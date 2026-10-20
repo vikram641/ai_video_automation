@@ -255,7 +255,7 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
     if not ps["images"]:
         tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\nAaj {total} scenes hain. Images bana raha hoon…")
     for sc in part["scenes"]:
-        if str(sc["id"]) in ps["images"]:
+        if str(sc["id"]) in ps["images"]:  # "" = filter ne roka, text prompt bhej diya
             continue
         _send_scene(s, n, sc, total, ps, cast)
         s.save()  # har scene ke baad save — beech mein fail hua to agla tick yahin se shuru karega
@@ -272,8 +272,20 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
 
 
 def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
-    jpeg = images.generate(sc, cast)
     lines = "\n".join(f"• <b>{tg.esc(d['speaker'])}:</b> {tg.esc(d['line'])}" for d in sc.get("dialogue", []))
+    try:
+        jpeg = images.generate(sc, cast)
+    except images.ContentFlagged:
+        # image nahi bani → text prompt bhejo; user Kling Text-to-Video se clip bana sakta hai
+        names = ", ".join(sc.get("characters", []))
+        text = (f"<b>Scene {sc['id']}/{total}</b> ⚠️ image filter ne rok di — is scene ki clip "
+                f"<b>Kling Text-to-Video</b> se banao (9:16, 5s). Is message ko reply karke clip bhejo.\n\n"
+                f"🎬 Prompt:\n<code>{tg.esc(images.soften(sc['image_prompt'] + ' ' + sc['video_prompt']))}</code>"
+                + (f"\n\n👥 {tg.esc(names)}" if names else "") + (f"\n\n🗣 {lines}" if lines else ""))
+        msg = tg.send(text[:4096])
+        ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
+        ps["images"][str(sc["id"])] = ""
+        return
     caption = f"<b>Scene {sc['id']}/{total}</b>\n\n🎥 Prompt:\n<code>{tg.esc(sc['video_prompt'])}</code>"
     if lines and len(caption) + len(lines) + 4 <= 1024:  # Telegram caption limit; HTML must not be cut
         caption += f"\n\n🗣 {lines}"
@@ -287,7 +299,10 @@ def assemble(s: Story, n: int, part: dict, ps: dict, cast) -> Path:
     imgs, clips = {}, {}
     for sc in part["scenes"]:
         sid = str(sc["id"])
-        imgs[sc["id"]] = tg.download(ps["images"][sid], media_dir / f"img_{sid}.jpg")
+        if ps["images"].get(sid):
+            imgs[sc["id"]] = tg.download(ps["images"][sid], media_dir / f"img_{sid}.jpg")
+        else:  # filter ne image rok di thi; clip na ho to saada placeholder
+            imgs[sc["id"]] = _placeholder(media_dir / f"img_{sid}.jpg")
         if sid in ps["clips"]:
             clips[sc["id"]] = tg.download(ps["clips"][sid], media_dir / f"clip_{sid}.mp4")
     if "music" not in ps:
@@ -304,6 +319,13 @@ def pick_music(mood: str | None) -> str | None:
     tracks = sorted((root / (mood or "")).glob("*.mp3")) if mood else []
     tracks = tracks or sorted(root.rglob("*.mp3"))
     return str(random.choice(tracks).relative_to(root)) if tracks else None
+
+
+def _placeholder(path: Path) -> Path:
+    from PIL import Image
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (CFG["video"]["width"], CFG["video"]["height"]), (24, 20, 16)).save(path, "JPEG")
+    return path
 
 
 def final_path(s: Story, n: int) -> Path:

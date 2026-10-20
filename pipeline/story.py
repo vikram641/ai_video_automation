@@ -32,7 +32,10 @@ RULES
   Speaker is a cast member's name or "Narrator". 1–3 lines per scene, total part speech ≤ 35 seconds.
 - image_prompt: English, a single still frame for a photo-realistic image generator: who is
   where, doing what, expression, camera angle, lighting. Do NOT describe a character's
-  clothes/looks (they are added automatically) — just name them.
+  clothes/looks (they are added automatically) — just name them. Images must pass a strict
+  family-friendly safety filter: show romance only through gestures (sharing an umbrella, a shy
+  smile, holding hands at most), never words like intimate, sensual, passionate, "romantic tension";
+  prefer medium/wide shots over close-ups between a couple; no blood, weapons or injuries on screen.
 - video_prompt: English, 1–2 sentences for an image-to-video model (Kling): the motion only,
   plus camera move. 5 seconds.
 - Captions must be written for Indian audience, Hinglish allowed.

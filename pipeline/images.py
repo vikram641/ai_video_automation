@@ -34,17 +34,46 @@ def build_prompt(scene: dict, cast: list[Character]) -> str:
     return f"{CFG['style'].strip()}\n\nCharacters: {' '.join(looks)}\n\nScene: {scene['image_prompt']}"
 
 
+class ContentFlagged(RuntimeError):
+    """Image model's safety filter rejected every attempt for this scene."""
+
+
+_SOFTEN = [
+    (r"\b(intense |deep )?romantic tension\b", "warm, shy, respectful smile"),
+    (r"\b(intimate|sensual|seductive|passionate|sexy)\b", "gentle"),
+    (r"\bextreme close-up\b|\bclose-up( two-shot)?\b", "medium shot"),
+    (r"\b(drenched|soaking wet|wet body)\b", "in a raincoat"),
+    (r"\bstanding over\b", "standing beside"),
+    (r"\b(blood|bloody|gore|weapon|gun|knife)\b", ""),
+]
+_SAFE_SUFFIX = ("\n\nWholesome, family-friendly scene; everyone fully and modestly clothed; "
+                "no intimacy, no violence.")
+
+
+def soften(prompt: str) -> str:
+    import re
+    for pat, rep in _SOFTEN:
+        prompt = re.sub(pat, rep, prompt, flags=re.IGNORECASE)
+    return prompt + _SAFE_SUFFIX
+
+
 def generate(scene: dict, cast: list[Character]) -> bytes:
-    """Returns a 9:16 JPEG."""
+    """Returns a 9:16 JPEG. Safety-filter rejections are retried with softer wording,
+    then without reference images; ContentFlagged if nothing works."""
     prompt = build_prompt(scene, cast)
     provider = CFG["models"]["image_provider"]
     if provider == "gemini":
-        img = _gemini(prompt, scene, cast)
-    elif provider == "cloudflare":
-        img = _cloudflare(prompt, _scene_refs(scene, cast))
-    else:
+        return _to_jpeg(to_vertical(_gemini(prompt, scene, cast)))
+    if provider != "cloudflare":
         raise ValueError(f"Unknown image_provider: {provider}")
-    return _to_jpeg(to_vertical(img))
+    refs = _scene_refs(scene, cast)
+    attempts = [(prompt, refs), (soften(prompt), refs), (soften(prompt), [])]
+    for p, r in attempts:
+        try:
+            return _to_jpeg(to_vertical(_cloudflare(p, r)))
+        except ContentFlagged:
+            continue
+    raise ContentFlagged(f"scene {scene.get('id')}")
 
 
 def _scene_refs(scene: dict, cast: list[Character]) -> list[tuple[Character, Path]]:
@@ -89,6 +118,8 @@ def _cloudflare(prompt: str, refs: list[tuple[Character, Path]]) -> Image.Image:
                       files=files, timeout=300)
     if r.status_code == 429 or "daily free allocation" in r.text:
         raise QuotaExceeded(r.text[:300])
+    if "flagged" in r.text.lower():
+        raise ContentFlagged(r.text[:300])
     if r.status_code != 200:
         raise RuntimeError(f"Cloudflare image error {r.status_code}: {r.text[:500]}")
     if "json" in r.headers.get("content-type", ""):
