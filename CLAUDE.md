@@ -59,7 +59,7 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - IG captions max 5 hashtags, series tag `#pokopeai`, page_name `pokopeai`. "🤖 AI-generated story" har caption mein.
 - Inspiration: Instagram page animalcity.india — apne characters, copy nahi.
 
-## Status (2026-10-20)
+## Status (updated 2026-10-20 night)
 - ✅ Telegram, Gemini, Cloudflare, Meta (IG+FB) keys `.env` mein verified (`.env` gitignored, kabhi commit nahi).
 - ✅ Offline simulation `python -m tests.test_tick_sim` pass (idea flow, postpone, /skip, /postnow, redo, no double post).
 - ✅ Demo reels render (`python -m pipeline demo`).
@@ -136,7 +136,8 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - Thumbnails: `video.make_thumbnail` (scene image + PART N/7 + hook) uploaded to FB reel; IG uses `thumb_offset`
   1.5 s (title + hook frame). YouTube manual for now.
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
-- Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
+- Schedule (user ne confirm kiya 2026-10-20): prepare 09:00 (run 9:47), clip_deadline 20:00, posting = jab user
+  preview par 🚀 Post karo / /postnow dabaye → agle :47 run mein (`require_approval: true`; publish_time ignore hota hai).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
   usage → likely FixMoney Workers AI eating the shared 10k neurons. Fix recommended: dedicated free Cloudflare account.
   Gemini image models have NO free tier on this key (429). `images.QuotaExceeded` → one Telegram notice/day, retry hourly.
@@ -146,3 +147,13 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - Telegram photo caption limit 1024 — HTML beech se nahi kaatna (dialogue drop karte hain).
 - Bot sirf `TELEGRAM_CHAT_ID` ki chat sunta hai.
 - GitHub Actions cron UTC mein hai; free private minutes 2000/mahina (~600–900 use).
+
+## Next session checklist
+- 2026-10-21 ~9:47 IST: Part 2 should arrive automatically via cron-job.org → verify run + Telegram messages
+  (first part using locations/bg-refs, narrator VOICEOVER in Flow prompt, pronunciation rules).
+- Trend ideas (Google Search grounding) untested end-to-end because Gemini free quota was exhausted on 10-20.
+- Local `.env` lacks META_* and YOUTUBE_* values (GitHub secrets are complete). Re-run tools/meta_setup.py /
+  tools/youtube_auth.py only if local publishing is needed.
+- Optional: user may regenerate the cron GitHub PAT (it was pasted in chat once; scope = Actions RW on this repo).
+- YouTube: wait for API audit email (gomechg@gmail.com) → set publish.youtube: true.
+- Music folders still empty (assets/music/<mood>/).
