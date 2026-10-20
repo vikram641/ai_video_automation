@@ -129,23 +129,53 @@ def write_story(cast: list[Character], theme: str | None, feedback: str | None =
     return data
 
 
-IDEAS_PROMPT = """You pitch story ideas for the viral Indian AI-reels page "{page}": anthropomorphic
-animals with human bodies living ordinary Indian lives, emotional/dramatic 7-part serialized stories.
-Cast: {cast}
-Already done recently (do NOT repeat these): {done}
-Give 3 fresh, very different, highly relatable story ideas (setting + conflict + twist hint).
-Write each idea in Hinglish, 1–2 short lines. Return ONLY JSON: {{"ideas": ["...", "...", "..."]}}"""
+IDEAS_PROMPT = """You pitch story ideas for the viral Indian AI-reels page "{page}": anthropomorphic animals with
+human bodies living ordinary Indian lives; emotional/dramatic 7-part serialized stories in Hindi.
+Cast available: {cast}
+Already done recently (do NOT repeat): {done}
+Today is {today}.
+
+First use Google Search to research what is trending RIGHT NOW (this week) for Indian audiences on Instagram Reels
+and YouTube Shorts: viral story formats and emotional themes, upcoming festivals/events in the next 2 weeks,
+big news/social topics people are talking about, trending meme formats or songs moods (only as inspiration).
+
+Then pitch {n} fresh, very different 7-part story ideas that ride those trends but stay wholesome and relatable.
+Each idea: Hinglish, max 2 short lines (setting + conflict + twist hint), plus one short line on which trend it uses.
+
+Return ONLY JSON (no markdown):
+{{"ideas": [{{"idea": "...", "trend": "why it fits a current trend"}}]}}"""
 
 
-def suggest_ideas(cast: list[Character], done_titles: list[str]) -> list[str]:
+def suggest_ideas(cast: list[Character], done_titles: list[str], n: int = 5) -> list[dict]:
+    """[{"idea": ..., "trend": ...}] — Google Search grounded; falls back to a plain call if search fails."""
+    import datetime
+
     client = genai.Client(api_key=secret("GEMINI_API_KEY"))
-    resp = client.models.generate_content(
-        model=CFG["models"]["text"],
-        contents=IDEAS_PROMPT.format(page=CFG["page_name"], cast=_cast_block(cast),
-                                     done="; ".join(done_titles) or "nothing yet"),
-        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.1),
-    )
-    return [str(i) for i in json.loads(resp.text)["ideas"]][:3]
+    prompt = IDEAS_PROMPT.format(page=CFG["page_name"], cast=_cast_block(cast), n=n,
+                                 done="; ".join(done_titles) or "nothing yet",
+                                 today=datetime.date.today().strftime("%d %B %Y"))
+    try:
+        resp = client.models.generate_content(
+            model=CFG["models"]["text"], contents=prompt,
+            config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())],
+                                               temperature=1.0),
+        )
+        text = resp.text
+    except Exception:  # noqa: BLE001 — search tool na chale to bina search ke
+        resp = client.models.generate_content(
+            model=CFG["models"]["text"], contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.1),
+        )
+        text = resp.text
+    raw = text[text.find("{"): text.rfind("}") + 1]
+    ideas = json.loads(raw)["ideas"]
+    out = []
+    for i in ideas[:n]:
+        if isinstance(i, str):
+            out.append({"idea": i, "trend": ""})
+        else:
+            out.append({"idea": str(i.get("idea", "")), "trend": str(i.get("trend", ""))})
+    return out
 
 
 LOCATIONS_PROMPT = """This is a 7-part AI-video story. Its scene images are generated one at a time, and the

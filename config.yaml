@@ -63,10 +63,12 @@ video:
   voice_source: "clip"                # "clip" = saari awaaz (dialogue + narrator) clip se; TTS sirf jis scene ki clip na ho
   clip_volume: 1.0
   max_clip_seconds: 8.0
-  captions: true
+  captions: false                     # user: subtitles nahi chahiye
   caption_size: 52                    # pehle 76 tha (bahut bada)
   caption_bottom: 420                 # neeche se kitna upar (px)
   title_size: 50
+  # Flow/Veo clips ke ✦ watermark ki jagah pokopeai badge (1080x1920 frame mein center x,y). enabled: false = band
+  clip_badge: {enabled: true, x: 900, y: 1040, size: 38}
   music_volume: 0.12                  # assets/music/<mood>/*.mp3 — har part ka mood Gemini batata hai
 
 publish:

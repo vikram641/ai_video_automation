@@ -58,7 +58,7 @@ def fake_build(part, total, cast, imgs, clips, workdir, out, music=None, edl=Non
 
 
 tick.story_mod.write_story = fake_story
-tick.story_mod.suggest_ideas = lambda cast, done: ["idea A", "idea B", "idea C"]
+tick.story_mod.suggest_ideas = lambda cast, done: [{"idea": x, "trend": "t"} for x in ("idea A", "idea B", "idea C")]
 tick.images.generate = lambda sc, cast, setting=None, bg_ref=None: b"jpg"
 tick.story_mod.add_locations = lambda data: data.update(locations={"x": "y"}) or data
 tick.images.ensure_refs = lambda cast: []

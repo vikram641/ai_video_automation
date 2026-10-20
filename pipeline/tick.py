@@ -150,11 +150,13 @@ def _ask_for_idea(g: dict, latest: Story | None) -> None:
     when = (f"Part 1 post hoga <b>{(latest.end + timedelta(days=1)).strftime('%d %b')}</b> se. "
             f"Jawab nahi aaya to kal {CFG['schedule']['story_time']} baje main khud chun lunga."
             if latest else "Jawab nahi aaya to 2 ghante baad main khud chun lunga.")
-    options = "\n".join(f"{n}️⃣ {tg.esc(i)}" for n, i in enumerate(ideas, 1))
-    tg.send("💡 <b>Agli story ka idea kya rakhein?</b>\n\n"
-            + (f"{options}\n\n👉 <b>1, 2 ya 3</b> bhejo, ya " if ideas else "👉 ")
+    options = "\n\n".join(f"<b>{n}.</b> {tg.esc(i['idea'])}" + (f"\n   📈 <i>{tg.esc(i['trend'])}</i>" if i.get("trend") else "")
+                            for n, i in enumerate(ideas, 1))
+    nums = ", ".join(str(k) for k in range(1, len(ideas) + 1))
+    tg.send("💡 <b>Agli story ka idea kya rakhein?</b> (is hafte ke trends ke hisaab se)\n\n"
+            + (f"{options}\n\n👉 <b>{nums}</b> mein se number bhejo, ya " if ideas else "👉 ")
             + "apna idea likh ke bhejo (jaise: <i>Tiger ki shaadi mein dahej ka drama</i>)\n\n" + when)
-    g["idea_request"] = {"asked_at": now().isoformat(), "ideas": ideas, "answer": None}
+    g["idea_request"] = {"asked_at": now().isoformat(), "ideas": [i["idea"] for i in ideas], "answer": None}
 
 
 def _regenerate(g: dict, s: Story, feedback: str) -> None:

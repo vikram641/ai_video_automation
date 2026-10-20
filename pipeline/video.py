@@ -415,6 +415,13 @@ def _build_overlays(workdir: Path, lines: list[Line], part: dict, total_parts: i
     title_size = int(vcfg.get("title_size", 50))
     out = [
         overlays.top_right(CFG["page_name"], workdir / "ov_mark.png", 34, 0, total),
+    ]
+    badge = vcfg.get("clip_badge") or {}
+    if badge.get("enabled"):
+        png, bw, bh = overlays.render(CFG["page_name"], workdir / "ov_badge.png", int(badge.get("size", 38)),
+                                      box=(0, 0, 0, 170), stroke=2)
+        out.append(overlays.Overlay(png, int(badge["x"]) - bw // 2, int(badge["y"]) - bh // 2, 0, total))
+    out += [
         overlays.centered(f"Part {part['part']}/{total_parts}", workdir / "ov_title.png", title_size, 250, 0, intro,
                           color="#FFD700", box=(0, 0, 0, 160), stroke=3),
     ]
