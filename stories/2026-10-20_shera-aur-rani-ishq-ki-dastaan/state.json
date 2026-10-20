@@ -42,7 +42,7 @@
         "6": "AgACAgUAAxkDAAMfatdacLvI3xMpX7ZP_F-Bv3mbiPMAAvkSaxu5IbhWAq3slvtSArEBAAMCAAN3AAM9BA"
       },
       "prepared": true,
-      "assembled": true,
+      "assembled": false,
       "music": null,
       "edl": {
         "clips": [
