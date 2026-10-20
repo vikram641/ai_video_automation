@@ -70,7 +70,10 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   same Google account; youtube_auth.py forces the channel picker and prints the channel name). Cloud project
   `pokopeai-pipeline` (number 638748100325) in a separate Google account (gomechg@gmail.com), consent screen In production,
   links = public repo vikram641/pokopeai (GitHub Pages). 3 YOUTUBE_* secrets uploaded. `publish.youtube` still false
-  until the API audit (form: support.google.com/youtube/contact/yt_api_form) is approved.
+  until the API audit is approved. **Audit form SUBMITTED 2026-10-20 17:01 IST** (from gomechg@gmail.com; default quota,
+  endpoints videos.insert/channels.list/playlists.insert/playlistItems.insert; evidence files in
+  ~/Downloads/pokopeai_audit_evidence incl. upload-script PDF + architecture/user-flow diagrams; demo script
+  tools/youtube_audit_demo.py). On approval: set publish.youtube: true + youtube_privacy: public, push.
 - ✅ Real publish verified 2026-10-20: test reel posted to IG (REELS + first comment) and FB Reel
   (published, copyright check clean) via pipeline/publish/meta.py. User will delete the test posts.
 - ⏳ Music tracks; Rani ref image; first full scheduled run with Kling clips.
