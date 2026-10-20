@@ -107,6 +107,11 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   e.g. /postnow). edge-tts is blocked from GitHub runners → Gemini TTS fallback (`gemini_voice` per character).
   Transitions: same location = dissolve, location change = fadeblack (`video._transition`). Captions small (52px).
   Final reel bitrate capped 6M (~35MB); Telegram preview uses 720p copy if > 48MB.
+- **AI editor** (`pipeline/editor.py`, `video._build_edited`): when every scene has a voiced clip, Gemini (video input,
+  free) returns an EDL — trim, speed segments (slow-mo 0.6–0.85 / fast 1.15–1.5, forced 1.0 over speech), speech
+  window (captions timed to it), per-cut transition (cut/dissolve/fadeblack/slide/zoom). `editor.sanitize` clamps it;
+  failure → `editor.simple`. EDL cached in part state (`edl`, `edl_clips`) so publish re-render matches the preview.
+  Slow-mo uses minterpolate (`smooth_slowmo`). Plan ~2.5 min, render ~2 min on Mac.
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
