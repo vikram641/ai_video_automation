@@ -97,7 +97,8 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   phir text-only scene (Flow Text-to-Video). Story prompt mein family-friendly rule.
 - `.env` ko TextEdit se mat kholo (purani copy save hokar values mitati hai — 3 baar hua). `tools/set_env.py KEY --github`.
   Local `.env` mein Meta/YouTube values abhi KHAALI hain; GitHub secrets complete hain → tests GitHub par chalao.
-- Pipeline Cloudflare account ab alag (3f6a…), FixMoney wale (d41c…) se nahi.
+- Pipeline Cloudflare account = NEW dedicated account (3f6a…) for both local and GitHub (user confirmed 2026-10-20);
+  FixMoney's account (d41c…) is not used.
 - Background consistency: story.json has `locations` {key: ~40-word fixed description}, part `time_weather`, scene
   `location`. Image prompt adds them; first image of a location in a part is passed to FLUX.2 as background ref
   (`tick._bg_ref`). Old stories get locations via `story.add_locations()` on first prepare. Tested 2026-10-20: same
