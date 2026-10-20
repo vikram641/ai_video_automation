@@ -66,7 +66,10 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - ✅ LIVE on GitHub Actions: vikram641/ai_video_automation (private), 8 secrets set (YouTube ke baaki).
   First run 2026-10-20 00:21Z: story "Shera Aur Rani: Ishq Ki Dastaan" (romantic, cast rani/shera/tiger),
   Part 1 = 2026-10-20. Pre-launch Telegram messages skipped via telegram_offset.
-- ⏳ YouTube OAuth + audit form (Step 5).
+- ⏳ YouTube (Step 5): channel pokopeai; Google Cloud project `pokopeai-pipeline` lives in a SEPARATE Google account
+  (main account hit project limit; don't touch FixMoney/GoMechanic Firebase projects' consent screens).
+  Consent-screen links = public repo vikram641/pokopeai (GitHub Pages): https://vikram641.github.io/pokopeai/
+  (+ privacy.html, terms.html). Then: publish app → Desktop client → tools/youtube_auth.py → audit form.
 - ✅ Real publish verified 2026-10-20: test reel posted to IG (REELS + first comment) and FB Reel
   (published, copyright check clean) via pipeline/publish/meta.py. User will delete the test posts.
 - ⏳ Music tracks; Rani ref image; first full scheduled run with Kling clips.
