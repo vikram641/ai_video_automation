@@ -3,7 +3,13 @@
   "approved": true,
   "parts": {
     "1": {
-      "clips": {},
+      "clips": {
+        "1": "BAACAgUAAxkBAAMvatdjwDGOkRrvHi1A7abZnfQ5FLAAAkUjAAK5IbhWCGLZhoPyqss9BA",
+        "2": "BAACAgUAAxkBAAMwatdlNolBp7-tH5YdMAVmRzCbBu4AAkkjAAK5IbhWNQVLgHscIkc9BA",
+        "4": "BAACAgUAAxkBAAMzatdnsPKiZaLwv3z1i2xqKUvBzyYAAk4jAAK5IbhWy61w4RQxCEg9BA",
+        "5": "BAACAgUAAxkBAAM0atdo1qUbQN9EdkJEL9wAAQS7oZbxAAJRIwACuSG4VgWGJtJ6YesQPQQ",
+        "6": "BAACAgUAAxkBAAM1atdqBzYoSbLs6Q1UyoBKDpOQ_j4AAlkjAAK5IbhW_GekgF5BEB09BA"
+      },
       "scene_msgs": {
         "25": 1,
         "26": 2,
@@ -34,7 +40,8 @@
         "5": "AgACAgUAAxkDAAMeatdaT_Ft1tgV-8hH5KZc444glw4AAvgSaxu5IbhW6g8UQ9AuvN4BAAMCAAN3AAM9BA",
         "6": "AgACAgUAAxkDAAMfatdacLvI3xMpX7ZP_F-Bv3mbiPMAAvkSaxu5IbhWAq3slvtSArEBAAMCAAN3AAM9BA"
       },
-      "prepared": true
+      "prepared": true,
+      "assembled": false
     }
   }
 }
