@@ -63,7 +63,9 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - ✅ Telegram, Gemini, Cloudflare, Meta (IG+FB) keys `.env` mein verified (`.env` gitignored, kabhi commit nahi).
 - ✅ Offline simulation `python -m tests.test_tick_sim` pass (idea flow, postpone, /skip, /postnow, redo, no double post).
 - ✅ Demo reels render (`python -m pipeline demo`).
-- ⏳ GitHub repo vikram641/ai_video_automation (private) — push + Actions secrets.
+- ✅ LIVE on GitHub Actions: vikram641/ai_video_automation (private), 8 secrets set (YouTube ke baaki).
+  First run 2026-10-20 00:21Z: story "Shera Aur Rani: Ishq Ki Dastaan" (romantic, cast rani/shera/tiger),
+  Part 1 = 2026-10-20. Pre-launch Telegram messages skipped via telegram_offset.
 - ⏳ YouTube OAuth + audit form (Step 5).
 - ⏳ Music tracks; Rani ref image; first real end-to-end run (real IG/FB post abhi tak nahi hua).
 
