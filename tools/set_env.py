@@ -2,6 +2,7 @@
 
     .venv/bin/python tools/set_env.py CLOUDFLARE_API_TOKEN
     .venv/bin/python tools/set_env.py CLOUDFLARE_ACCOUNT_ID --github   # GitHub secret bhi update
+    .venv/bin/python tools/set_env.py CLOUDFLARE_API_TOKEN --github-only   # sirf GitHub, .env nahi badlega
 """
 import getpass
 import subprocess
@@ -17,6 +18,10 @@ key = sys.argv[1].strip().upper()
 value = getpass.getpass(f"{key} paste karo (dikhega nahi) aur Enter: ").strip().strip("'\"")
 if not value:
     sys.exit("❌ Khaali value — kuch nahi badla.")
+
+if "--github-only" in sys.argv:
+    subprocess.run(["gh", "secret", "set", key, "-R", REPO], input=value, text=True, check=True)
+    sys.exit(f"✅ Sirf GitHub secret {key} update hua (local .env waisa hi hai).")
 
 lines = ENV.read_text().splitlines() if ENV.exists() else []
 out, found = [], False
