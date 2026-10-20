@@ -29,6 +29,7 @@ HELP = """<b>Commands</b>
 /setchar <i>naam</i> [look] — photo ke caption mein likho, character ki reference image badal jayegi
 /redoscene <i>N</i> — aaj ka scene N dobara banao
 /skip — aaj post mat karo, part kal chala jayega
+/prompts — aaj ke scenes ke strict Flow prompts dobara bhejo
 /postnow — abhi post karo (jo clips nahi aayi wo scenes image-motion se)
 
 <b>Clip bhejna:</b> scene wale message ko <b>reply</b> karke video bhejo (ya caption mein scene number likho)."""
@@ -263,8 +264,8 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
     s.save()
     tg.send(
         "👉 <b>Kaise karna hai:</b>\n"
-        "1. Scene ki image save karo, prompt copy karo (prompt par tap = copy)\n"
-        "2. Kling / Hailuo mein Image-to-Video, 9:16, 5 sec\n"
+        "1. Scene ki image save karo, uske neeche wala Flow prompt copy karo (tap = copy)\n"
+        "2. Google Flow → Frames to Video → image + prompt → 9:16, Veo Fast\n"
         "3. Bani hui video us <b>scene wale message ko reply</b> karke yahan bhejo\n\n"
         f"⏰ {CFG['schedule']['clip_deadline']} baje tak saari clips nahi aayi to aaj post nahi hoga, "
         "part kal chala jayega. Aaj time nahi hai? /skip"
@@ -272,26 +273,33 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
 
 
 def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
+    """Scene image (caption: number + dialogue), then a separate copy-paste Flow prompt as a reply to it.
+    Dono messages scene se mapped hain — clip kisi ko bhi reply karke bhej sakte ho."""
     lines = "\n".join(f"• <b>{tg.esc(d['speaker'])}:</b> {tg.esc(d['line'])}" for d in sc.get("dialogue", []))
     try:
         jpeg = images.generate(sc, cast)
     except images.ContentFlagged:
-        # image nahi bani → text prompt bhejo; user Kling Text-to-Video se clip bana sakta hai
-        names = ", ".join(sc.get("characters", []))
-        text = (f"<b>Scene {sc['id']}/{total}</b> ⚠️ image filter ne rok di — is scene ki clip "
-                f"<b>Kling Text-to-Video</b> se banao (9:16, 5s). Is message ko reply karke clip bhejo.\n\n"
-                f"🎬 Prompt:\n<code>{tg.esc(images.soften(sc['image_prompt'] + ' ' + sc['video_prompt']))}</code>"
-                + (f"\n\n👥 {tg.esc(names)}" if names else "") + (f"\n\n🗣 {lines}" if lines else ""))
-        msg = tg.send(text[:4096])
+        # image nahi bani → Flow "Text to Video" wala prompt bhejo
+        head = (f"<b>Scene {sc['id']}/{total}</b> ⚠️ image filter ne rok di — Flow mein "
+                f"<b>Text to Video</b> se banao. Clip is message ko reply karke bhejo.")
+        msg = tg.send(head + (f"\n\n🗣 {lines}" if lines else ""))
         ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
         ps["images"][str(sc["id"])] = ""
+        _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=False)
         return
-    caption = f"<b>Scene {sc['id']}/{total}</b>\n\n🎥 Prompt:\n<code>{tg.esc(sc['video_prompt'])}</code>"
-    if lines and len(caption) + len(lines) + 4 <= 1024:  # Telegram caption limit; HTML must not be cut
-        caption += f"\n\n🗣 {lines}"
-    msg = tg.send_photo(jpeg, caption)
+    caption = f"<b>Scene {sc['id']}/{total}</b> · Flow: <b>Frames to Video</b> — neeche wala prompt copy karo"
+    msg = tg.send_photo(jpeg, caption[:1024])
     ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
     ps["images"][str(sc["id"])] = tg.largest_photo_id(msg)
+    _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=True)
+
+
+def _send_prompt(sc: dict, cast, ps: dict, reply_to: int, from_image: bool) -> None:
+    from .prompts import flow_prompt
+
+    text = f"🎥 <b>Scene {sc['id']} — Flow prompt</b> (tap = copy)\n<code>{tg.esc(flow_prompt(sc, cast, from_image))}</code>"
+    msg = tg.send(text[:4096], reply_to=reply_to)
+    ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
 
 
 def assemble(s: Story, n: int, part: dict, ps: dict, cast) -> Path:
@@ -451,6 +459,19 @@ def _handle_message(g: dict, msg: dict) -> None:
         ps["skip"] = True
         s_today.save()
         tg.send("⏭ Theek hai, aaj post nahi hoga. Part kal jayega (agle run mein schedule khisak jayega).")
+    elif cmd == "/prompts":
+        target = _open_part(g)
+        if not target:
+            return tg.send("Abhi koi part clips ka wait nahi kar raha.")
+        s, n = target
+        ps = s.part_state(n)
+        cast = characters.load_cast(s.data.get("cast"))
+        first_msg = {}
+        for mid, sid in ps["scene_msgs"].items():
+            first_msg.setdefault(sid, int(mid))
+        for sc in s.part(n)["scenes"]:
+            _send_prompt(sc, cast, ps, reply_to=first_msg.get(sc["id"]), from_image=bool(ps["images"].get(str(sc["id"]))))
+        s.save()
     elif cmd == "/postnow" and s_today:
         ps = s_today.part_state(s_today.part_number_on(today()))
         ps["post_now"] = True

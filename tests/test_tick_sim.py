@@ -94,7 +94,10 @@ def user_says(text: str = "", video: str | None = None, reply_to: int | None = N
 def scene_msg_ids(g) -> list[int]:
     s = state.story_for(g, config.today())
     ps = s.part_state(s.part_number_on(config.today()))
-    return [int(k) for k in ps["scene_msgs"]]
+    first = {}
+    for k, sid in ps["scene_msgs"].items():   # har scene ke 2 messages (image + prompt) — pehla lo
+        first.setdefault(sid, int(k))
+    return [first[sid] for sid in sorted(first)]
 
 
 # Day 1, 08:00 — first run ever: bot asks for an idea, no story yet
