@@ -1,0 +1,792 @@
+{
+  "title": "Shera Aur Rani: Ishq Ki Dastaan",
+  "logline": "Gareeb mechanic Shera aur swabhimaani Rani ki wo prem kahani jisne aukaat aur kismat dono ko jhuka diya.",
+  "parts": [
+    {
+      "part": 1,
+      "title": "Pehli Nazar Aur Bheegi Barsaat",
+      "hook": "Pehli nazar mein dil haar baitha...",
+      "music_mood": "emotional",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera working intently under the hood of a vintage car in a gritty roadside Indian mechanic garage, rain pouring outside, dramatic neon and tungsten lighting, low angle shot, gritty photorealistic.",
+          "video_prompt": "Shera wipes grease from his forehead and turns his head toward the street as thunder flashes. Camera slow dolly push-in.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Zindagi mein bas mehnat jaani thi... tab tak."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Rani stranded beside her broken scooter on a waterlogged Delhi street, pouring rain, frustrated and stressed expression, wide shot, cinematic blue color grade.",
+          "video_prompt": "Rani kicks the scooter kickstand repeatedly in frustration, raindrops splashing off her shoulders. Handheld shaky camera tracking.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Arey yaar! Yeh kabaad bhi abhi band hona tha!"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "image_prompt": "Shera standing over Rani holding a large black umbrella above her, eye contact, intense romantic tension, close-up two-shot, rain drops falling in slow motion bokeh.",
+          "video_prompt": "Shera steps forward into frame holding the umbrella, Rani looks up startled, eyes locking. Slow rack focus from umbrella to their eyes.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Aap bheegh jaogi... laaiye, main dekhta hoon."
+            },
+            {
+              "speaker": "Rani",
+              "line": "Tum kaun? Main khud theek kar lungi."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "image_prompt": "Shera crouching in water fixing the scooter spark plug while completely drenched, Tiger leaning against garage pillar in background smiling teasingly, mid shot, warm ambient streetlights.",
+          "video_prompt": "Shera tightens a bolt with a wrench quickly, Tiger whistles and shakes his head teasingly. Camera tilts up from the wet asphalt.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Abe hero, paani mein pighal mat jaana!"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "image_prompt": "Rani extending a wet five hundred rupee note toward Shera with hesitation and gratitude, Shera smiling gently and gently shaking his head in refusal, medium close-up, soft cinematic lighting.",
+          "video_prompt": "Rani offers the money forward, Shera gently pushes her hand back with a faint respectful smile. Smooth tracking pan.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Yeh lo mehnat ke paise... ehsaan nahi leti main."
+            },
+            {
+              "speaker": "Shera",
+              "line": "Izzat ki koi keemat nahi hoti, madam."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "image_prompt": "A luxury black SUV splashing muddy dirty puddle water all over Shera, an arrogant human driver rolling down window pointing finger, extreme tension, dramatic low angle lighting.",
+          "video_prompt": "The car window rolls down rapidly, human driver leans out yelling furiously, mud splashing over Shera. Fast whip-pan to Shera's stoic face.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Abe raste se hat saale bhikhari! Aukaat dekhi hai apni?"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Ek aam mechanic aur ek swabhimaani ladki ki shuruwat... Kya aukaat pyaar se badi hai? Part 1/7. Kal dekhiye agla part! #pokopeai #lovestory #desireels #hindishorts #animallover",
+      "youtube_title": "Ek Nazar Mein Dil Haar Baitha | Shera Aur Rani | Part 1 #shorts",
+      "youtube_description": "Watch Part 1 of Shera aur Rani's viral love story on pokopeai. A poor mechanic meets a proud girl in heavy rain. Subscribe for daily episodes!",
+      "youtube_tags": [
+        "pokopeai",
+        "shera rani",
+        "hindi love story",
+        "ai animation",
+        "viral shorts",
+        "emotional reel",
+        "indian reels",
+        "shorts"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Izzat Ki Ladai",
+      "hook": "Usne meri izzat ke liye aawaz uthayi!",
+      "music_mood": "tense",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Rani stepping furiously in front of the luxury SUV, fiery angry expression, pointing finger at the driver, rain pouring over her face, low angle heroic shot.",
+          "video_prompt": "Rani slams her hand on the car bonnet, yelling aggressively with fierce authority. Camera zooms in rapidly to her fiery glare.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Zabaan sambhaal ke! Mehnati insaan hai, koi gulam nahi!"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "image_prompt": "Tiger clapping aggressively with a mocking smirk, Shera standing completely stunned looking at Rani in awe, mid shot, rainy evening backdrop.",
+          "video_prompt": "Tiger laughs sarcastically and steps forward cracking knuckles, Shera remains frozen staring at Rani. Camera arc shot around Shera.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Sun liya na ameer baap ke bigdail? Nikal ab!"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "image_prompt": "Rani turning back to Shera, her fierce expression softening into gentle warmth, hair damp with rain, eye contact, cinematic golden backlighting from streetlamp.",
+          "video_prompt": "Rani sighs, adjusts her hair, and looks into Shera's eyes with a gentle nod. Slow motion camera drift.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Apna haq maangna seekho... chup mat raha karo."
+            },
+            {
+              "speaker": "Shera",
+              "line": "Aaj tak kisi ne mere liye aawaz nahi uthayi..."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera sitting alone on a dimly lit garage rooftop at midnight, holding a small brass keychain dropped by Rani, nostalgic gentle smile, Mumbai night skyline in background.",
+          "video_prompt": "Shera turns the shiny keychain between his fingers under the moonlight, smiling softly. Slow cinematic pull-back.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Naam tak nahi jaanta... par dil le gayi wo."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera walking into a narrow, colorful middle-class Indian mohalla lane carrying the keychain, searching anxiously, morning sunlight filtering through clotheslines.",
+          "video_prompt": "Shera walks down the cobblestone lane, turning left and right looking at house numbers. Steadycam forward follow shot.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Bas yeh keychain lauta ke uska naam jaan loon."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "image_prompt": "Shera frozen in shock at a corner, watching a thuggish loan shark aggressively banging on Rani's house gate while Rani stands terrified inside, high tension dramatic shot.",
+          "video_prompt": "Shera hides behind a wall as the goon kicks the iron gate violently shouting abuses. Fast zoom-in to Shera's clenching fists.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Pachaas laakh lauta, warna kal shaadi ke mandap mein baith!"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Jab Rani ne Shera ke liye aawaz uthayi... par Rani par aayi badi musibat! Part 2/7. Comments mein batao Shera kya karega? #pokopeai #sherarani #reelsindia #love #cliffhanger",
+      "youtube_title": "Usne Meri Izzat Ke Liye Awaaz Uthayi | Part 2 #shorts",
+      "youtube_description": "Rani stands up for Shera, but now Rani is in deep trouble with loan sharks. Watch Part 2 on pokopeai! Subscribe for Part 3.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera rani",
+        "viral drama",
+        "indian shorts",
+        "romance story",
+        "action shorts",
+        "trending reels",
+        "shorts"
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Majboori Aur Dard",
+      "hook": "Rani ki majboori dekh Shera toot gaya!",
+      "music_mood": "tense",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Rani standing inside her modest courtyard, holding her crying elderly mother, dignified yet trembling with fear, harsh midday sunlight, Dutch angle.",
+          "video_prompt": "Rani grips her mother's trembling hand tight while tears brim in her eyes. Slow upward camera pedestal.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Bauji ka ilaaj karwaya tha... hum bekaar nahi hain!"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera marching boldly into the courtyard with roaring fury in his eyes, stepping between the aggressive goons and Rani's family, dynamic action angle.",
+          "video_prompt": "Shera bursts into frame pushing a burly goon back with immense force. Quick whip pan to his fierce snarl.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Ghar ki beti par aawaz uthayi toh haath tod dunga!"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "A goon striking a heavy wooden stick across Shera's shoulder, Shera flinching in pain but refusing to step back, dramatic dust rising, high contrast lighting.",
+          "video_prompt": "The stick lands with a loud thud, Shera stumbles slightly but glares right back into the goon's eyes without retreat. Fast dynamic camera shudder.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Abe kahan ka collector hai tu? Nikal yahan se!"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Tiger"
+          ],
+          "image_prompt": "Tiger running into the alley holding a giant iron pipe, ferocious roaring face, lunging forward to protect Shera, wide angle chaotic action shot.",
+          "video_prompt": "Tiger swings the iron pipe hitting an empty tin drum with a deafening clang, charging forward. Rapid tracking shot.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Abe kamino! Mere bhai ko haath lagaya kaise?!"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "image_prompt": "Rani gently pressing a clean wet cotton cloth to a bleeding cut above Shera's eyebrow on the quiet porch, soft weeping eyes, intimate close-up, golden hour light.",
+          "video_prompt": "Rani's fingers tremble as she dabs the wound, Shera watches her face silently without blinking. Slow tender pan.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Kyu jaan jokhim mein daali? Kaun ho tum mere?"
+            },
+            {
+              "speaker": "Shera",
+              "line": "Jo bhi hoon... tumhe bikne nahi dunga."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Rani breaking down in tears, hiding her face in both hands as Shera stands helpless beside her, deep emotional shadow across the courtyard, wide shot.",
+          "video_prompt": "Rani collapses against the doorframe sobbing, Shera reaches out his hand but hesitates to touch her. Camera pulls back slowly.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Parso meri shaadi hai us gunde se... sab khatam!"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Shera ne khaya vaar, par Rani ke aansu nahi dekh paya! Kya bacha payega Rani ko? Part 3/7. Share karo agar dil ko chhu gaya! #pokopeai #emotional #lovestory #viralreels #dosti",
+      "youtube_title": "Rani Ki Majboori Dekh Shera Toot Gaya | Part 3 #shorts",
+      "youtube_description": "Shera fights goons to protect Rani's honor, but discovers she has to marry the goon in 48 hours. Watch Part 3 on pokopeai!",
+      "youtube_tags": [
+        "pokopeai",
+        "shera rani",
+        "emotional reels",
+        "action scene",
+        "hindi story",
+        "shorts",
+        "yt shorts",
+        "viral videos"
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Dil Ke Zakhm",
+      "hook": "Pyaar ka izhaar... bina bole!",
+      "music_mood": "emotional",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "image_prompt": "Shera gently reaching out and stopping Rani's trembling hand holding the bandage, eye lock filled with pure unspoken love, intimate macro close-up shot.",
+          "video_prompt": "Shera's rough, grease-stained paw gently covers Rani's trembling hand. Camera tilts slowly up to their locked gaze.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Rani... jab tak main zinda hoon, himmat mat harna."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Rani looking deep into Shera's eyes, single tear glistening on her cheek, realization of deep true love washing over her face, soft cinematic portrait.",
+          "video_prompt": "A tear rolls down Rani's cheek, she whispers his name softly while blinking slowly. Slow motion push-in.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Duniya ne aukaat dekhi... sirf tumne mera dard samjha."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "image_prompt": "Rani's father, an elderly stern lion with a walking cane, opening the front wooden door, glaring sharply at Shera holding Rani's hand, harsh shadow split.",
+          "video_prompt": "The wooden door creaks open violently, the father steps out tapping his cane loudly. Fast camera snap zoom to the father's eyes.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Chhod meri beti ka haath! Aukaat kya hai teri?"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera standing with head bowed in deep respect, hands folded in Namaste before the angry father, humble yet unshakeable posture, mid shot.",
+          "video_prompt": "Shera lowers his gaze with immense dignity, folding his hands together calmly. Camera tracks down to his folded hands.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Gareeb zaroor hoon babuji... par Rani ki izzat meri jaan hai."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Tiger",
+            "Shera"
+          ],
+          "image_prompt": "Later in the garage alley, Tiger grabbing Shera by the collar with worried anger, neon red garage sign flickering, intense dramatic side angle.",
+          "video_prompt": "Tiger shakes Shera by his shirt collar with fierce frustration, breathing heavily. Handheld dynamic close-up.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Abe ullu ke patthe! 50 laakh do din mein kahan se layega?!"
+            },
+            {
+              "speaker": "Shera",
+              "line": "Chahe khud ko bechna pade, par Rani ko bachaunga!"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera picking up a heavy iron sledgehammer in the dark garage, sweat dripping from his face, eyes burning with dangerous resolve, dramatic rim lighting.",
+          "video_prompt": "Shera lifts the sledgehammer onto his shoulder, staring directly into the lens with fire in his eyes. Extreme low angle dramatic push-in.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Mohabbat ki aukaat ab yeh zamana dekhega."
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Shera ne liya sabse bada faisla! Kya do din mein badlegi kismat? Part 4/7. Agla part miss mat karna! #pokopeai #truelove #sacrifice #romance #bollywoodfeel",
+      "youtube_title": "Pyaar Ka Izhaar Bina Bole | Part 4 #shorts",
+      "youtube_description": "Shera promises to save Rani at any cost, even when her father humiliates him. Watch Part 4 on pokopeai! Subscribe now.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera rani",
+        "romantic scene",
+        "indian drama",
+        "emotional shorts",
+        "love and respect",
+        "shorts",
+        "viral story"
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Imtihaan-e-Ishq",
+      "hook": "Do din mein kismat badalni thi...",
+      "music_mood": "tense",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera working double shifts in a hot iron welding factory, sparks raining down around him, drenched in sweat, muscular silhouette, cinematic high contrast.",
+          "video_prompt": "Shera welds an iron beam as golden sparks fly in slow motion across the frame. Camera arcs around his focused face.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Haath jalte hain toh jalein... Rani ka bharosa nahi tutega."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Tiger",
+            "Shera"
+          ],
+          "image_prompt": "Tiger handing Shera a roti roll while wiping sweat off Shera's back, emotional brotherhood, tender lighting inside the dim workshop, medium two-shot.",
+          "video_prompt": "Tiger forces the food into Shera's tired hand, his eyes moist with care. Gentle tracking slider movement.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Kha le chupchaap saale... tu girega toh main kaise ladunga?"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Rani sitting by a barred window in her room, holding Shera's worn-out grease cloth against her heart, tears flowing quietly, moonlight illuminating her face.",
+          "video_prompt": "Rani presses the cloth to her cheek and closes her eyes, weeping softly. Slow dolly forward to an emotional close-up.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Kahan ho Shera? Kal subah meri doli uth jayegi..."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera counting crumpled notes from an old rusted tin box at 3 AM on the garage floor, desperate sorrow on his tired face, harsh bulb overhead.",
+          "video_prompt": "Shera throws the small stack of money on the ground and slams his fist into the floor in anguish. Fast tilt down to his shaking fist.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Bas do laakh? Pachaas laakh kahan se lau main?!"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Tiger",
+            "Shera"
+          ],
+          "image_prompt": "Tiger rushing into the garage holding a stolen brown legal envelope, panting heavily, eyes wide with shocking revelation, high energy composition.",
+          "video_prompt": "Tiger slams the file onto the workbench, gasping for breath while pointing at the forged seal. Quick zoom-in to the legal document.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Shera! Us gunde ne Rani ke baap ke nakli sign kiye hain!"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera reading the forged stamp papers, eyes widening with ferocious realization, dangerous smile appearing on his scarred face, dramatic low angle.",
+          "video_prompt": "Shera lifts his face from the paper, his jaw hardening into lethal determination. Camera rapidly zooms into his fiery eyes.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Khel bada khela usne... par ab kissa main khatam karunga!"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Shera ke haath laga sabse bada saboot! Kal subah mandap mein hoga dhamaka! Part 5/7. Share karo jaldi! #pokopeai #twist #revenge #lovewins #cliffhanger",
+      "youtube_title": "Do Din Mein Kismat Badalni Thi | Part 5 #shorts",
+      "youtube_description": "Shera uncovers a shocking fraud that could save Rani's life and marriage. Watch Part 5 on pokopeai! Don't miss Part 6 tomorrow.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera rani",
+        "suspense",
+        "plot twist",
+        "indian shorts",
+        "viral drama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "part": 6,
+      "title": "Jung Mohabbat Ki",
+      "hook": "Shaadi ke mandap tak ka safar!",
+      "music_mood": "action",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Rani sitting in a lavish red wedding mandap, dressed as a bride, head bowed in utter despair, tears silently ruining her kajal, high angle dramatic shot.",
+          "video_prompt": "Rani's tear falls directly onto the sacred fire wood in the havan kund. Slow tilt up to her lifeless, weeping face.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Shera... mera aakhri saans bhi bas tumhara rahega."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Tiger"
+          ],
+          "image_prompt": "Tiger driving a yellow-green Mumbai auto rickshaw recklessly through crowded Indian wedding bazaar traffic, horn blaring, aggressive expressions, motion blur.",
+          "video_prompt": "Tiger spins the auto steering wheel violently, dodging pedestrians with tires screeching. Fast-paced tracking camera beside the auto.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Abe hato raste se! Bhai ki zindagi ka sawaal hai!"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "The auto engine smoking and breaking down on a jammed bridge, Shera jumping out of the auto clutching the evidence file, wide action shot.",
+          "video_prompt": "Shera leaps out over the auto door onto the road and starts sprinting at full speed. Dynamic low camera following his sprinting paws.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Gaadi ruk sakti hai... main nahi rukunga!"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera sprinting relentlessly through crowded alleys, pushing through obstacles, chest heaving, sheer adrenaline and desperation in his eyes, tracking close-up.",
+          "video_prompt": "Shera knocks past bazaar stalls, his focus locked dead ahead as sweat sprays off him. Intense handheld forward dolly.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Rani... main aa raha hoon!"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Rani"
+          ],
+          "image_prompt": "Inside the wedding hall, the arrogant loan shark groom smirking triumphantly, raising the red varmala garland over Rani's head, high tension.",
+          "video_prompt": "The groom lifts the garland slowly towards Rani's neck while she flinches backward in disgust. Extreme slow motion.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Pandit ji mantra padho... ab yeh meri hui!"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera violently kicking open the massive grand carved wooden doors of the wedding hall, dramatic backlight silhouette, dust and rose petals flying everywhere.",
+          "video_prompt": "The heavy doors slam open against the walls, Shera stands framed in the bright doorway roaring with unbridled fury. Whip zoom into his face.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Ruk ja kamine! Yeh shaadi nahi hogi!"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Shera ne tode mandap ke darwaaze! Kya rok payega shaadi? Part 6/7. Final part kal dekhiye! #pokopeai #climax #action #bollywoodending #viralshorts",
+      "youtube_title": "Shaadi Ke Mandap Tak Ka Safar | Part 6 #shorts",
+      "youtube_description": "Shera breaks into the wedding hall at the final second! Watch the intense climax setup in Part 6 on pokopeai. Subscribe for the grand finale!",
+      "youtube_tags": [
+        "pokopeai",
+        "shera rani",
+        "climax",
+        "wedding scene",
+        "action shorts",
+        "viral reels",
+        "indian wedding drama",
+        "shorts"
+      ]
+    },
+    {
+      "part": 7,
+      "title": "Sach Ki Jeet, Pyaar Ka Milan",
+      "hook": "Pyaar jeet gaya, aukaat haar gayi!",
+      "music_mood": "happy",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Shera throwing the forged property papers directly into the groom's chest in the middle of the crowded mandap, guests gasping in shock, dramatic low angle.",
+          "video_prompt": "The white papers scatter through the air in slow motion as Shera steps up aggressively on stage. Camera orbits around the mandap.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Yeh dekh tere nakli dastawez! Saala chor hai tu!"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Tiger"
+          ],
+          "image_prompt": "Indian police officers escorted by Tiger marching onto the stage, handcuffing the terrified humiliated groom, crowd cheering in background, medium shot.",
+          "video_prompt": "Police grab the groom by his wedding sherwani and drag him down the steps as Tiger laughs triumphantly. Smooth tracking pan.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Chalo sahab, dulhe miyan ko jail ki biryani khilao!"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera"
+          ],
+          "image_prompt": "Rani's elderly father crying with folded hands before Shera, deeply humbled and apologetic, Shera immediately holding the father's hands with immense respect.",
+          "video_prompt": "The old father attempts to bow down, Shera catches him gently by the arms and lifts him with tears in his own eyes. Tender close-up.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Mujhe maaf kar de bete... tu hi meri beti ka asli rakhwala hai."
+            },
+            {
+              "speaker": "Shera",
+              "line": "Babuji, beti ka baap kabhi nahi jhukta."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "image_prompt": "Shera turning to walk away into the sunlight, but Rani sprinting down the steps, catching Shera's arm from behind, golden wedding hall backdrop.",
+          "video_prompt": "Rani's hand catches Shera's forearm, Shera stops and slowly turns around. Slow motion emotional track.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "Mujhe bacha ke khud ja rahe the? Aukaat nahi poochoge?"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "image_prompt": "Shera and Rani smiling through happy tears, Shera gently putting the black umbrella over both of them just like their first meeting, warm golden sunlight filling frame.",
+          "video_prompt": "Shera opens the umbrella over them both, Rani smiles radiantly and places her hand over his heart. Camera slow zoom-in to their radiant faces.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "Mohabbat ki aukaat bas do dilon se hoti hai, Rani."
+            },
+            {
+              "speaker": "Rani",
+              "line": "Aur mera dil... sirf tumhara hai Shera."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera",
+            "Rani",
+            "Tiger"
+          ],
+          "image_prompt": "Shera and Rani embracing warmly under the golden sun while Tiger dances wildly with dhol players in the courtyard, pure celebration, cinematic wide ending shot.",
+          "video_prompt": "Rose petals rain down in slow motion as Shera and Rani embrace and Tiger dances in circles joyfully. Camera crane rises up high into the sunny sky.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "Arrey dhol bajao re! Mere bhai ki shaadi pakki!"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Pyaar jeet gaya aur aukaat haar gayi! Kaisi lagi Shera aur Rani ki kahani? Part 7/7. Comment karke batao agla kissa kiska dekhna hai! #pokopeai #happyending #truelove #finale #bollywood",
+      "youtube_title": "Pyaar Jeet Gaya, Aukaat Haar Gayi | Finale Part 7 #shorts",
+      "youtube_description": "The emotional grand finale of Shera and Rani's love story! Truth triumphs over greed. Watch Part 7 on pokopeai! Subscribe for more stories.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera rani",
+        "grand finale",
+        "happy ending",
+        "love story",
+        "hindi emotional story",
+        "viral shorts",
+        "shorts"
+      ]
+    }
+  ],
+  "cast": [
+    "rani",
+    "shera",
+    "tiger"
+  ],
+  "idea": "Romantic love story (Shera aur Rani), thoda emotional, Bollywood-style feel, sabse strong hook"
+}
