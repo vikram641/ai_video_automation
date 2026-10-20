@@ -285,19 +285,25 @@ def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
         msg = tg.send(head + (f"\n\n🗣 {lines}" if lines else ""))
         ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
         ps["images"][str(sc["id"])] = ""
-        _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=False)
+        _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=False, ctx=_ctx(s, n))
         return
     caption = f"<b>Scene {sc['id']}/{total}</b> · Flow: <b>Frames to Video</b> — neeche wala prompt copy karo"
     msg = tg.send_photo(jpeg, caption[:1024])
     ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
     ps["images"][str(sc["id"])] = tg.largest_photo_id(msg)
-    _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=True)
+    _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=True, ctx=_ctx(s, n))
 
 
-def _send_prompt(sc: dict, cast, ps: dict, reply_to: int, from_image: bool) -> None:
+def _ctx(s: Story, n: int) -> dict:
+    part = s.part(n)
+    return {"story": s.data["title"], "part": n, "parts": s.num_parts, "part_title": part["title"],
+            "scenes": len(part["scenes"])}
+
+
+def _send_prompt(sc: dict, cast, ps: dict, reply_to: int, from_image: bool, ctx: dict | None = None) -> None:
     from .prompts import flow_prompt
 
-    text = f"🎥 <b>Scene {sc['id']} — Flow prompt</b> (tap = copy)\n<code>{tg.esc(flow_prompt(sc, cast, from_image))}</code>"
+    text = f"🎥 <b>Scene {sc['id']} — Flow prompt</b> (tap = copy)\n<code>{tg.esc(flow_prompt(sc, cast, from_image, ctx))}</code>"
     msg = tg.send(text[:4096], reply_to=reply_to)
     ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
 
@@ -470,7 +476,8 @@ def _handle_message(g: dict, msg: dict) -> None:
         for mid, sid in ps["scene_msgs"].items():
             first_msg.setdefault(sid, int(mid))
         for sc in s.part(n)["scenes"]:
-            _send_prompt(sc, cast, ps, reply_to=first_msg.get(sc["id"]), from_image=bool(ps["images"].get(str(sc["id"]))))
+            _send_prompt(sc, cast, ps, reply_to=first_msg.get(sc["id"]),
+                         from_image=bool(ps["images"].get(str(sc["id"]))), ctx=_ctx(s, n))
         s.save()
     elif cmd == "/postnow" and s_today:
         ps = s_today.part_state(s_today.part_number_on(today()))
