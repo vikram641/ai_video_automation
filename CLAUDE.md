@@ -130,6 +130,11 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - **Trigger = cron-job.org** (account gomechg@gmail.com, job "pokopeai pipeline", crontab `17 3-15 * * *` UTC =
   8:47–20:47 IST, POST .../actions/workflows/tick.yml/dispatches body {"ref":"main"}, fine-grained PAT
   Actions RW on this repo only). GitHub's own `schedule` fired 2h late once → removed from tick.yml (2026-10-20).
+- ✅ **First real episode published 2026-10-20 ~23:20 IST**: Part 1 "Shera Aur Rani" → FB reel 1842209266797228,
+  IG reel DeuYtm9ivFo. IG binary upload of the 30 MB final failed once (rupload ProcessingFailedError); fix: publish
+  order FB → IG, IG gets `video.ig_safe()` copy (Main@4.0, 2s GOP, 48 kHz) and falls back to FB reel `source` URL.
+- Thumbnails: `video.make_thumbnail` (scene image + PART N/7 + hook) uploaded to FB reel; IG uses `thumb_offset`
+  1.5 s (title + hook frame). YouTube manual for now.
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
