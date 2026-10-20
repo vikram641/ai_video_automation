@@ -112,6 +112,10 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   window (captions timed to it), per-cut transition (cut/dissolve/fadeblack/slide/zoom). `editor.sanitize` clamps it;
   failure → `editor.simple`. EDL cached in part state (`edl`, `edl_clips`) so publish re-render matches the preview.
   Slow-mo uses minterpolate (`smooth_slowmo`). Plan ~2.5 min, render ~2 min on Mac.
+- User prefs 2026-10-20: **no subtitles** (`video.captions: false`); pokopeai badge over Flow's ✦ watermark
+  (`video.clip_badge` x=900,y=1040 in 1080x1920 — adjust if Flow moves it; AI disclosure kept in captions/YouTube flag).
+- Weekly idea ask: `story.suggest_ideas` → 5 ideas with "📈 trend" line, Gemini + Google Search grounding (≈2 min;
+  falls back to no-search JSON call). User replies 1–5 or own text.
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
