@@ -89,6 +89,16 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 ```
 
 ## Gotchas
+- Clips ab **Google Flow (Veo)** se (Kling/Hailuo free nahi mile). Har scene: image (caption = header) + reply mein ek
+  strict Flow prompt (`pipeline/prompts.py`: 9:16/8s, start frame, action, Hindi dialogue w/ lip-sync, looks, rules).
+  Dono message ids scene se mapped. `/prompts` = open part ke prompts dobara. Veo API = paid only (no free tier;
+  Lite ~$0.05/s) — user ne abhi manual Flow chuna.
+- Cloudflare safety filter ("flagged", code 3030) romantic close-ups rokta hai → `images.soften()` retry, phir no-refs,
+  phir text-only scene (Flow Text-to-Video). Story prompt mein family-friendly rule.
+- `.env` ko TextEdit se mat kholo (purani copy save hokar values mitati hai — 3 baar hua). `tools/set_env.py KEY --github`.
+  Local `.env` mein Meta/YouTube values abhi KHAALI hain; GitHub secrets complete hain → tests GitHub par chalao.
+- Pipeline Cloudflare account ab alag (3f6a…), FixMoney wale (d41c…) se nahi.
+- Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
   usage → likely FixMoney Workers AI eating the shared 10k neurons. Fix recommended: dedicated free Cloudflare account.
   Gemini image models have NO free tier on this key (429). `images.QuotaExceeded` → one Telegram notice/day, retry hourly.
