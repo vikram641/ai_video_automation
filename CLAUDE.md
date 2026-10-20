@@ -102,6 +102,12 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   `location`. Image prompt adds them; first image of a location in a part is passed to FLUX.2 as background ref
   (`tick._bg_ref`). Old stories get locations via `story.add_locations()` on first prepare. Tested 2026-10-20: same
   garage/neon/rain across scenes — but poses can get static (ref copies pose); watch action scenes.
+- **Voice = clip ki apni awaaz** (user ka faisla 2026-10-20): Flow prompt mein DIALOGUE (lip-sync) + VOICEOVER
+  (narrator) dono; `video.voice_source: clip` → no TTS for scenes with a voiced clip (TTS only if a scene has no clip,
+  e.g. /postnow). edge-tts is blocked from GitHub runners → Gemini TTS fallback (`gemini_voice` per character).
+  Transitions: same location = dissolve, location change = fadeblack (`video._transition`). Captions small (52px).
+  Final reel bitrate capped 6M (~35MB); Telegram preview uses 720p copy if > 48MB.
+- Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
   usage → likely FixMoney Workers AI eating the shared 10k neurons. Fix recommended: dedicated free Cloudflare account.
