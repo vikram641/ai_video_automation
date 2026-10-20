@@ -198,7 +198,11 @@ def _finish(workdir: Path, part: dict, total_parts: int, lines: list[Line], clip
     """video.mp4 (already joined) + text overlays + all audio → final.mp4 → out."""
     vcfg = CFG["video"]
     # 3. Captions / title / watermark as PNG overlays
-    texts = _build_overlays(workdir, lines, part, total_parts, total, clips or [])
+    badge = vcfg.get("clip_badge") or {}
+    spot = None
+    if badge.get("enabled") and clips:
+        spot = (detect_watermark(clips) if badge.get("auto", True) else None) or (int(badge["x"]), int(badge["y"]), 64)
+    texts = _build_overlays(workdir, lines, part, total_parts, total, spot)
 
     # 4. Overlay text + mix audio
     voiced = [ln for ln in lines if ln.audio]
@@ -213,6 +217,14 @@ def _finish(workdir: Path, part: dict, total_parts: int, lines: list[Line], clip
         cmd += ["-stream_loop", "-1", "-i", str(music)]
     filters, labels = [], []
     vlabel = "0:v"
+    if spot and badge.get("remove", True):  # Flow ka ✦ wala chhota hissa blur karke mitao, upar pokopeai text
+        cx, cy, size = spot
+        pad = max(int(size * 0.35), 10)
+        x, y = max(cx - size // 2 - pad, 1), max(cy - size // 2 - pad, 1)
+        w = min(size + 2 * pad, vcfg["width"] - x - 1)
+        h = min(size + 2 * pad, vcfg["height"] - y - 1)
+        filters.append(f"[0:v]delogo=x={x}:y={y}:w={w}:h={h}[dl]")
+        vlabel = "dl"
     for k, ov in enumerate(texts, start=1):
         filters.append(f"[{vlabel}][{k}:v]overlay={ov.x}:{ov.y}:enable='between(t,{ov.start:.3f},{ov.end:.3f})'[v{k}]")
         vlabel = f"v{k}"
@@ -440,20 +452,18 @@ def _chunks(text: str, max_words: int = 5) -> list[str]:
 
 
 def _build_overlays(workdir: Path, lines: list[Line], part: dict, total_parts: int, total: float,
-                    clips: list[Path] | None = None) -> list[overlays.Overlay]:
+                    spot: tuple[int, int, int] | None = None) -> list[overlays.Overlay]:
     vcfg = CFG["video"]
     H = vcfg["height"]
     intro = min(3.0, total)
     title_size = int(vcfg.get("title_size", 50))
-    out = [
-        overlays.top_right(CFG["page_name"], workdir / "ov_mark.png", 34, 0, total),
-    ]
-    badge = vcfg.get("clip_badge") or {}
-    if badge.get("enabled") and clips:
-        spot = detect_watermark(clips) if badge.get("auto", True) else None
-        cx, cy, size = spot or (int(badge["x"]), int(badge["y"]), 64)
-        font = max(int(size * 0.55), 28)  # logo ko poora dhakne layak
-        png, bw, bh = overlays.render(CFG["page_name"], workdir / "ov_badge.png", font, box=(0, 0, 0, 185), stroke=2)
+    out = []
+    if vcfg.get("top_mark", False):
+        out.append(overlays.top_right(CFG["page_name"], workdir / "ov_mark.png", 34, 0, total))
+    if spot:  # Flow logo ki jagah — top-right wale style mein (halka safed, patla outline, box nahi)
+        cx, cy, _ = spot
+        png, bw, bh = overlays.render(CFG["page_name"], workdir / "ov_badge.png", 38,
+                                      color=(255, 255, 255, 200), stroke=2)
         x = min(max(cx - bw // 2, 0), vcfg["width"] - bw)
         out.append(overlays.Overlay(png, x, cy - bh // 2, 0, total))
     out += [
