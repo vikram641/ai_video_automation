@@ -51,7 +51,7 @@ def fake_photo(data, caption):
     return {"message_id": next(msg_id), "photo": [{"file_id": f"photo{len(sent)}"}]}
 
 
-def fake_build(part, total, cast, imgs, clips, workdir, out, music=None):
+def fake_build(part, total, cast, imgs, clips, workdir, out, music=None, edl=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(f"reel part {part['part']} clips={sorted(clips)}")
     return out
@@ -63,6 +63,7 @@ tick.images.generate = lambda sc, cast, setting=None, bg_ref=None: b"jpg"
 tick.story_mod.add_locations = lambda data: data.update(locations={"x": "y"}) or data
 tick.images.ensure_refs = lambda cast: []
 tick.video.build_reel = fake_build
+tick.video.voiced_clips_only = lambda part, clips: False
 tg.send = tick.tg.send = fake_send
 tg.send_photo = fake_photo
 tg.send_video = lambda path, caption: sent.append("VIDEO " + caption)

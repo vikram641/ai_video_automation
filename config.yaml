@@ -57,6 +57,8 @@ video:
   fps: 30
   min_scene_seconds: 3.0
   transition_seconds: 0.4             # scenes ke beech fade (0 = seedha cut)
+  smart_edit: true                    # Gemini clips dekh ke trim / slow-mo / fast / transitions tay kare
+  smooth_slowmo: true                 # slow-mo mein beech ke frames banao (minterpolate) — smooth, thoda slow render
   use_clip_audio: true                # clip mein apni awaaz ho (Flow/Veo) to wahi rakho
   voice_source: "clip"                # "clip" = saari awaaz (dialogue + narrator) clip se; TTS sirf jis scene ki clip na ho
   clip_volume: 1.0

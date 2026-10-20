@@ -358,7 +358,26 @@ def assemble(s: Story, n: int, part: dict, ps: dict, cast) -> Path:
     music = ASSETS_DIR / "music" / ps["music"] if ps.get("music") else None
     out = final_path(s, n)
     return video.build_reel(part, s.num_parts, cast, imgs, clips, WORK_DIR / s.id / f"part{n}_build", out,
-                            music=music if music and music.exists() else None)
+                            music=music if music and music.exists() else None, edl=_edit_plan(s, n, part, ps, clips))
+
+
+def _edit_plan(s: Story, n: int, part: dict, ps: dict, clips: dict) -> dict | None:
+    """AI editor ka plan (trim, slow-mo/fast, transitions). Clips badle tabhi dobara banta hai."""
+    from . import editor
+
+    if not CFG["video"].get("smart_edit", True) or not video.voiced_clips_only(part, clips):
+        return None
+    if ps.get("edl") and ps.get("edl_clips") == ps["clips"]:
+        return ps["edl"]
+    durs = {sid: video.duration_of(path) for sid, path in clips.items()}
+    try:
+        edl = editor.plan(part, s.data["title"], clips, durs)
+    except Exception:  # noqa: BLE001 — editor fail → simple edit, reel phir bhi banegi
+        traceback.print_exc()
+        edl = editor.simple(part, durs, float(CFG["video"].get("transition_seconds", 0.4)), video._transition)
+    ps["edl"], ps["edl_clips"] = edl, dict(ps["clips"])
+    s.save()
+    return edl
 
 
 def pick_music(mood: str | None) -> str | None:
