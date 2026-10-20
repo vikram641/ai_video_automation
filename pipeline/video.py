@@ -196,7 +196,8 @@ def build_reel(
     if labels:
         cmd += ["-map", "[aout]", "-c:a", "aac", "-b:a", "160k"]
     cmd += [
-        "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+        "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+        "-maxrate", str(vcfg.get("max_bitrate", "6M")), "-bufsize", "12M",
         "-pix_fmt", "yuv420p", "-r", str(vcfg["fps"]), "-movflags", "+faststart", "final.mp4",
     ]
     run(cmd, cwd=workdir)
@@ -218,6 +219,17 @@ def _fade_after(part: dict, i: int, fade: float) -> float:
     if fade <= 0 or i + 1 >= len(part["scenes"]):
         return 0.0
     return fade if _transition(part, i) == "dissolve" else fade * 1.5
+
+
+def preview_copy(path: Path, limit_mb: float = 48) -> Path:
+    """Telegram bot 50 MB se badi video nahi bhejta → zaroorat ho to halki 720p copy."""
+    if path.stat().st_size <= limit_mb * 1024 * 1024:
+        return path
+    small = path.with_name(path.stem + "_preview.mp4")
+    run(["ffmpeg", "-y", "-i", str(path), "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "26", "-maxrate", "3M", "-bufsize", "6M", "-c:a", "aac", "-b:a", "128k",
+         "-movflags", "+faststart", str(small)])
+    return small
 
 
 def _join(segs: list[Path], durations: list[float], part: dict, fade: float, workdir: Path) -> None:

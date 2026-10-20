@@ -220,7 +220,7 @@ def handle_today(g: dict, s: Story) -> None:
         when = ("✅ Pasand hai to <b>/postnow</b> bhejo — tabhi post hoga."
                 if CFG["publish"].get("require_approval")
                 else f"Post hoga {CFG['schedule']['publish_time']} baje. Abhi chahiye to /postnow")
-        tg.send_video(final, f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n{when}")
+        tg.send_video(video.preview_copy(final), f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n{when}")
         if not CFG["publish"].get("youtube"):
             tg.send(f"▶️ <b>YouTube (manual upload)</b>\nTitle:\n<code>{tg.esc(part['youtube_title'])}</code>\n\n"
                     f"Description:\n<code>{tg.esc(part['youtube_description'])}\n\n🤖 AI-generated story</code>\n\n"
