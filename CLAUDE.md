@@ -116,6 +116,17 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   (`video.clip_badge` x=900,y=1040 in 1080x1920 — adjust if Flow moves it; AI disclosure kept in captions/YouTube flag).
 - Weekly idea ask: `story.suggest_ideas` → 5 ideas with "📈 trend" line, Gemini + Google Search grounding (≈2 min;
   falls back to no-search JSON call). User replies 1–5 or own text.
+- Telegram inline buttons: `idea:N` (✅ Ye wala under each idea), `story:ok` (Approve), `post:now` (🚀 Post karo).
+  callback_query handled in `tick._handle_button` (answered late is fine — runs are hourly/manual).
+- Ideas include `characters` (existing + max 2 new with species/gender/role/look); choosing one sets `g.cast` and
+  auto-creates new `characters/<slug>/character.yaml` (`tick._create_character`); ref image made at first prepare.
+- **Cast frozen per story**: `characters.snapshot()` copies yaml + ref into `stories/<id>/cast/`; all story-time loads
+  use `load_story_cast` → edits/`/setchar` only affect the NEXT story.
+- Flow watermark position auto-detected per reel (`video.detect_watermark`: edges common to all clips' time-average;
+  2026-10-20 = (900,1736) 64px); badge covers it.
+- Flow prompt has explicit Hindi pronunciation rules. Gemini free quota got exhausted on 2026-10-20 after heavy use
+  (search grounding 429, model 503) → ideas retry: search → no-search → `text_fallback` model.
+- **GitHub schedule has NEVER fired** (only workflow_dispatch runs as of 2026-10-20 20:00 IST) → needs external trigger.
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
