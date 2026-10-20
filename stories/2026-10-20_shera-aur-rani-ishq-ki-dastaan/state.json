@@ -1,5 +1,17 @@
 {
   "start_date": "2026-10-20",
   "approved": true,
-  "parts": {}
+  "parts": {
+    "1": {
+      "clips": {},
+      "scene_msgs": {
+        "25": 1,
+        "26": 2
+      },
+      "images": {
+        "1": "AgACAgUAAxkDAAMZatdZEl_kyLjci-0vDiKiUfB-cykAAvUSaxu5IbhWieLYsVDhWdABAAMCAAN3AAM9BA",
+        "2": "AgACAgUAAxkDAAMaatdZGiwj20Y-GR3rp05aHdnGoqgAAvYSaxu5IbhWdRp6aIE4iG0BAAMCAAN3AAM9BA"
+      }
+    }
+  }
 }
