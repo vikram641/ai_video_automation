@@ -98,6 +98,10 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - `.env` ko TextEdit se mat kholo (purani copy save hokar values mitati hai — 3 baar hua). `tools/set_env.py KEY --github`.
   Local `.env` mein Meta/YouTube values abhi KHAALI hain; GitHub secrets complete hain → tests GitHub par chalao.
 - Pipeline Cloudflare account ab alag (3f6a…), FixMoney wale (d41c…) se nahi.
+- Background consistency: story.json has `locations` {key: ~40-word fixed description}, part `time_weather`, scene
+  `location`. Image prompt adds them; first image of a location in a part is passed to FLUX.2 as background ref
+  (`tick._bg_ref`). Old stories get locations via `story.add_locations()` on first prepare. Tested 2026-10-20: same
+  garage/neon/rain across scenes — but poses can get static (ref copies pose); watch action scenes.
 - Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
   usage → likely FixMoney Workers AI eating the shared 10k neurons. Fix recommended: dedicated free Cloudflare account.
