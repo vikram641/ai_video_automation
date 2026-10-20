@@ -20,14 +20,15 @@ class Character:
     pitch: str
     gemini_voice: str
     ref_images: list[Path] = field(default_factory=list)
+    folder: Path | None = None
 
     @property
     def ref_images_dir(self) -> Path:
-        return CHARACTERS_DIR / self.slug
+        return self.folder or CHARACTERS_DIR / self.slug
 
 
-def load(slug: str) -> Character:
-    folder = CHARACTERS_DIR / slug
+def load(slug: str, base: Path = CHARACTERS_DIR) -> Character:
+    folder = base / slug
     meta = yaml.safe_load((folder / "character.yaml").read_text(encoding="utf-8"))
     refs = sorted(p for p in folder.iterdir() if p.name.startswith("ref") and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
     return Character(
@@ -40,6 +41,7 @@ def load(slug: str) -> Character:
         pitch=meta.get("pitch") or "+0Hz",
         gemini_voice=meta.get("gemini_voice") or "Charon",
         ref_images=refs,
+        folder=folder,
     )
 
 
@@ -51,6 +53,24 @@ def load_cast(slugs: list[str] | None) -> list[Character]:
     available = all_slugs()
     chosen = [s for s in (slugs or available) if s in available] or available
     return [load(s) for s in chosen]
+
+
+def snapshot(slugs: list[str], story_dir: Path) -> None:
+    """Story shuru hote hi uske characters (yaml + ref image) story folder mein freeze — poori story mein same look."""
+    import shutil
+
+    for slug in slugs:
+        src, dst = CHARACTERS_DIR / slug, story_dir / "cast" / slug
+        if src.exists() and not dst.exists():
+            shutil.copytree(src, dst)
+
+
+def load_story_cast(story_dir: Path, slugs: list[str] | None) -> list[Character]:
+    """Story ka frozen cast; snapshot na ho (purani story) to abhi bana ke wahi use karo."""
+    snap = story_dir / "cast"
+    slugs = slugs or all_slugs()
+    snapshot(slugs, story_dir)
+    return [load(s, snap) for s in slugs if (snap / s / "character.yaml").exists()]
 
 
 def find(cast: list[Character], name: str) -> Character | None:

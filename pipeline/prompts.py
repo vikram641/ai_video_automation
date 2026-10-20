@@ -19,7 +19,9 @@ RULES = """RULES:
 - Keep every character's face, fur, body, clothes and colors exactly the same for the whole clip.
 - Do NOT add new characters or people in the foreground, text, captions, subtitles, logos or watermarks.
 - Do NOT change outfits, morph faces, cut to another shot or change the location.
-- Only the voices given above are heard, with exactly those words. No background music, no extra speech."""
+- Only the voices given above are heard, with exactly those words. No background music, no extra speech.
+- Pronunciation: native Hindi speakers; pronounce Hindi sounds correctly (retroflex ट ड, aspirated ख घ, nasal ं);
+  English loan words (like "madam", "sorry") in an Indian accent; no mumbling, no skipped words."""
 
 
 def flow_prompt(scene: dict, cast: list[Character], from_image: bool = True, ctx: dict | None = None) -> str:
@@ -30,7 +32,9 @@ def flow_prompt(scene: dict, cast: list[Character], from_image: bool = True, ctx
     if ctx:
         spec.insert(0, f'STORY: "{ctx["story"]}" — Part {ctx["part"]}/{ctx["parts"]} "{ctx["part_title"]}", '
                        f'Scene {scene["id"]}/{ctx["scenes"]}.')
-    spec.append("LANGUAGE: Hindi — all spoken words in natural Hindi (Indian accent). No English speech.")
+    spec.append("LANGUAGE: Hindi — all spoken words in natural, conversational Hindi with a native North Indian "
+                "accent and correct Hindi pronunciation (do NOT anglicise words, no American/British accent). "
+                "Speak every line exactly as written, word for word, clearly and at a natural pace.")
     spec.append("MODE: " + ("Image to video — animate the provided image. Start exactly from this frame "
                             "(same characters, outfits, lighting, location)." if from_image
                             else "Text to video (no image)."))

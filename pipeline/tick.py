@@ -133,6 +133,7 @@ def ensure_stories(g: dict) -> None:
     data["idea"] = theme
     sid = f"{start.isoformat()}_{story_mod.slugify(data['title'])}"
     Story.create(sid, data, start)
+    characters.snapshot(data["cast"], Story(sid).dir)  # characters is story ke liye freeze
     g["stories"].append(sid)
     g["theme"] = None  # theme ek story ke liye tha
     save_global(g)
@@ -150,17 +151,67 @@ def _ask_for_idea(g: dict, latest: Story | None) -> None:
     when = (f"Part 1 post hoga <b>{(latest.end + timedelta(days=1)).strftime('%d %b')}</b> se. "
             f"Jawab nahi aaya to kal {CFG['schedule']['story_time']} baje main khud chun lunga."
             if latest else "Jawab nahi aaya to 2 ghante baad main khud chun lunga.")
-    options = "\n\n".join(f"<b>{n}.</b> {tg.esc(i['idea'])}" + (f"\n   📈 <i>{tg.esc(i['trend'])}</i>" if i.get("trend") else "")
-                            for n, i in enumerate(ideas, 1))
-    nums = ", ".join(str(k) for k in range(1, len(ideas) + 1))
-    tg.send("💡 <b>Agli story ka idea kya rakhein?</b> (is hafte ke trends ke hisaab se)\n\n"
-            + (f"{options}\n\n👉 <b>{nums}</b> mein se number bhejo, ya " if ideas else "👉 ")
-            + "apna idea likh ke bhejo (jaise: <i>Tiger ki shaadi mein dahej ka drama</i>)\n\n" + when)
-    g["idea_request"] = {"asked_at": now().isoformat(), "ideas": [i["idea"] for i in ideas], "answer": None}
+    tg.send("💡 <b>Agli story ka idea kya rakhein?</b> (is hafte ke trends ke hisaab se)\n"
+            "Har idea ke neeche <b>✅ Ye wala</b> dabao — ya apna idea likh ke bhejo.\n" + when)
+    for n, i in enumerate(ideas, 1):
+        tg.send(_idea_text(n, i), buttons=[[("✅ Ye wala", f"idea:{n}")]])
+    g["idea_request"] = {"asked_at": now().isoformat(), "ideas": [i["idea"] for i in ideas],
+                         "details": ideas, "answer": None}
+
+
+def _idea_text(n: int, i: dict) -> str:
+    lines = [f"<b>{n}.</b> {tg.esc(i['idea'])}"]
+    if i.get("trend"):
+        lines.append(f"📈 <i>{tg.esc(i['trend'])}</i>")
+    chars = i.get("characters") or []
+    if chars:
+        old = [c["name"] for c in chars if not c.get("new")]
+        new = [c for c in chars if c.get("new")]
+        if old:
+            lines.append("👥 " + ", ".join(tg.esc(x) for x in old))
+        for c in new:
+            lines.append(f"🆕 <b>{tg.esc(c['name'])}</b> ({tg.esc(c.get('species', ''))}) — {tg.esc(c.get('role', ''))}")
+    return "\n".join(lines)
+
+
+def _choose_idea(g: dict, n: int | None, text: str | None) -> str:
+    """Idea select: cast set karo, naye characters bana do. Returns confirmation text."""
+    req = g["idea_request"]
+    details = req.get("details") or []
+    if n is not None and 1 <= n <= len(details):
+        pick = details[n - 1]
+        req["answer"] = pick["idea"]
+        cast, created = [], []
+        for c in pick.get("characters") or []:
+            slug = story_mod.slugify(c["name"])
+            if c.get("new") and not (CHARACTERS_DIR / slug / "character.yaml").exists():
+                _create_character(slug, c)
+                created.append(c["name"])
+            if (CHARACTERS_DIR / slug / "character.yaml").exists():
+                cast.append(slug)
+        if cast:
+            g["cast"] = cast
+        extra = f"\n🆕 Naye characters bana diye: {', '.join(created)} (reference image pehle scene se pehle banegi)" if created else ""
+        return f"👍 Pakka! Idea {n}:\n<i>{tg.esc(pick['idea'])}</i>{extra}"
+    req["answer"] = text
+    return f"👍 Pakka! Agli story is idea par:\n<i>{tg.esc(text or '')}</i>"
+
+
+def _create_character(slug: str, c: dict) -> None:
+    female = str(c.get("gender", "")).lower().startswith("f")
+    folder = CHARACTERS_DIR / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "character.yaml").write_text(yaml.safe_dump({
+        "name": c["name"], "species": c.get("species", ""),
+        "look": c.get("look") or f"Anthropomorphic {c.get('species', 'animal')} with a human body, Indian everyday clothes",
+        "personality": c.get("role", ""),
+        "voice": "hi-IN-SwaraNeural" if female else "hi-IN-MadhurNeural",
+        "pitch": "+0Hz", "gemini_voice": "Kore" if female else "Fenrir",
+    }, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
 
 def _regenerate(g: dict, s: Story, feedback: str) -> None:
-    cast = characters.load_cast(s.data.get("cast"))
+    cast = characters.load_story_cast(s.dir, s.data.get("cast"))
     tg.send("✍️ Feedback ke saath story dobara likh raha hoon…")
     data = story_mod.write_story(cast, s.data.get("idea"), feedback)
     data["cast"] = [c.slug for c in cast]
@@ -175,8 +226,9 @@ def _send_for_approval(s: Story) -> None:
     tg.send(
         story_mod.summary_text(s.data)
         + f"\n\n🗓 Part 1 post hoga: <b>{s.start.strftime('%d %b')}</b>"
-        + "\n\n✅ /ok — approve\n🔄 /redo <i>feedback</i> — badlo"
-        + f"\n(Reply nahi kiya to {CFG['schedule']['prepare_time']} baje auto-approve ho jayegi)"
+        + "\n\n🔄 Badlav chahiye? <code>/redo</code> <i>feedback</i> likh ke bhejo"
+        + f"\n(Reply nahi kiya to {CFG['schedule']['prepare_time']} baje auto-approve ho jayegi)",
+        buttons=[[("✅ Approve", "story:ok")]],
     )
 
 
@@ -194,7 +246,7 @@ def handle_today(g: dict, s: Story) -> None:
     n = s.part_number_on(today())
     part = s.part(n)
     ps = s.part_state(n)
-    cast = characters.load_cast(s.data.get("cast"))
+    cast = characters.load_story_cast(s.dir, s.data.get("cast"))
 
     if not ps.get("prepared") and (is_past("prepare_time") or ps.get("post_now")):
         if not s.state["approved"]:
@@ -219,10 +271,11 @@ def handle_today(g: dict, s: Story) -> None:
     if ps.get("prepared") and not ps.get("assembled") and (not missing or ps.get("post_now")):
         final = assemble(s, n, part, ps, cast)
         note = "saari clips ke saath" if not missing else f"scene {', '.join(map(str, missing))} auto-motion se"
-        when = ("✅ Pasand hai to <b>/postnow</b> bhejo — tabhi post hoga."
+        when = ("✅ Pasand hai to neeche <b>🚀 Post karo</b> dabao (ya /postnow) — tabhi post hoga."
                 if CFG["publish"].get("require_approval")
                 else f"Post hoga {CFG['schedule']['publish_time']} baje. Abhi chahiye to /postnow")
-        tg.send_video(video.preview_copy(final), f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n{when}")
+        tg.send_video(video.preview_copy(final), f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n{when}",
+                      buttons=[[("🚀 Post karo", "post:now")]])
         if not CFG["publish"].get("youtube"):
             tg.send(f"▶️ <b>YouTube (manual upload)</b>\nTitle:\n<code>{tg.esc(part['youtube_title'])}</code>\n\n"
                     f"Description:\n<code>{tg.esc(part['youtube_description'])}\n\n🤖 AI-generated story</code>\n\n"
@@ -469,6 +522,13 @@ def _youtube(s: Story, part: dict, final: Path, youtube, nxt: str, ai_note: str)
 def process_updates(g: dict) -> None:
     for u in tg.get_updates(g.get("telegram_offset", 0)):
         g["telegram_offset"] = u["update_id"] + 1
+        if u.get("callback_query"):
+            try:
+                _handle_button(g, u["callback_query"])
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                tg.send(f"⚠️ {tg.esc(str(e))[:1000]}")
+            continue
         msg = u.get("message")
         if not msg or str(msg["chat"]["id"]) != str(tg.chat_id()):
             continue  # sirf tumhari chat ki baat sunega
@@ -477,6 +537,35 @@ def process_updates(g: dict) -> None:
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             tg.send(f"⚠️ {tg.esc(str(e))[:1000]}", reply_to=msg["message_id"])
+
+
+def _handle_button(g: dict, cq: dict) -> None:
+    if str(((cq.get("message") or {}).get("chat") or {}).get("id")) != str(tg.chat_id()):
+        return
+    data = cq.get("data", "")
+    if data.startswith("idea:"):
+        req = g.get("idea_request")
+        if not req or req.get("answer"):
+            tg.answer_callback(cq["id"], "Idea pehle hi chuna ja chuka hai")
+            return
+        reply = _choose_idea(g, int(data.split(":")[1]), None)
+        tg.answer_callback(cq["id"], "✅ Chun liya")
+        tg.send(reply + "\nAgle run mein story likh ke approval ke liye bhejta hoon.")
+    elif data == "story:ok":
+        p = _pending_story(g)
+        if p:
+            p.state["approved"] = True
+            p.save()
+        tg.answer_callback(cq["id"], "✅ Approved")
+        tg.send(f"✅ Story approved: <b>{tg.esc(p.data['title'])}</b>" if p else "Koi story pending nahi.")
+    elif data == "post:now":
+        target = _open_part(g)
+        if target:
+            s, n = target
+            s.part_state(n)["post_now"] = True
+            s.save()
+        tg.answer_callback(cq["id"], "🚀 Post ho jayega")
+        tg.send("🚀 Agle run mein post ho jayega." if target else "Koi part post ke liye ready nahi.")
 
 
 def _handle_message(g: dict, msg: dict) -> None:
@@ -492,10 +581,9 @@ def _handle_message(g: dict, msg: dict) -> None:
         return _set_character(msg, arg)
     req = g.get("idea_request")
     if req and not req.get("answer") and text and not text.startswith("/"):
-        ideas = req.get("ideas") or []
-        req["answer"] = ideas[int(text) - 1] if text.isdigit() and 1 <= int(text) <= len(ideas) else text
-        return tg.send(f"👍 Pakka! Agli story is idea par:\n<i>{tg.esc(req['answer'])}</i>\n"
-                       "Agle run mein likh ke approval ke liye bhejta hoon.", reply_to=msg["message_id"])
+        n = int(text) if text.isdigit() else None
+        return tg.send(_choose_idea(g, n, None if n else text) + "\nAgle run mein likh ke approval ke liye bhejta hoon.",
+                       reply_to=msg["message_id"])
 
     s_today = story_for(g, today())
     if cmd in ("/start", "/help"):
@@ -539,7 +627,7 @@ def _handle_message(g: dict, msg: dict) -> None:
             return tg.send("Abhi koi part clips ka wait nahi kar raha.")
         s, n = target
         ps = s.part_state(n)
-        cast = characters.load_cast(s.data.get("cast"))
+        cast = characters.load_story_cast(s.dir, s.data.get("cast"))
         first_msg = {}
         for mid, sid in ps["scene_msgs"].items():
             first_msg.setdefault(sid, int(mid))
@@ -605,7 +693,7 @@ def _redo_scene(s: Story, arg: str) -> None:
     sc = next(sc for sc in part["scenes"] if sc["id"] == int(arg))
     ps["clips"].pop(str(sc["id"]), None)
     ps["assembled"] = False
-    _send_scene(s, n, sc, len(part["scenes"]), ps, characters.load_cast(s.data.get("cast")))
+    _send_scene(s, n, sc, len(part["scenes"]), ps, characters.load_story_cast(s.dir, s.data.get("cast")))
     s.save()
 
 

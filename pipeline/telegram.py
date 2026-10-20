@@ -32,11 +32,27 @@ def esc(text: str) -> str:
     return html.escape(text, quote=False)
 
 
-def send(text: str, reply_to: int | None = None) -> dict:
+def _keyboard(buttons: list[list[tuple[str, str]]] | None) -> dict:
+    import json
+
+    if not buttons:
+        return {}
+    return {"reply_markup": json.dumps({"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row]
+                                                            for row in buttons]})}
+
+
+def send(text: str, reply_to: int | None = None, buttons: list[list[tuple[str, str]]] | None = None) -> dict:
     params = {"chat_id": chat_id(), "text": text[:4096], "parse_mode": "HTML", "disable_web_page_preview": "true"}
     if reply_to:
         params["reply_to_message_id"] = reply_to
-    return call("sendMessage", **params)
+    return call("sendMessage", **params, **_keyboard(buttons))
+
+
+def answer_callback(callback_id: str, text: str) -> None:
+    try:  # button purana ho (run ghante baad chala) to Telegram mana kar deta hai — koi baat nahi
+        call("answerCallbackQuery", callback_query_id=callback_id, text=text[:200])
+    except RuntimeError:
+        pass
 
 
 def send_photo(data: bytes, caption: str) -> dict:
@@ -44,14 +60,15 @@ def send_photo(data: bytes, caption: str) -> dict:
                 chat_id=chat_id(), caption=caption[:1024], parse_mode="HTML")
 
 
-def send_video(path: Path, caption: str) -> dict:
+def send_video(path: Path, caption: str, buttons: list[list[tuple[str, str]]] | None = None) -> dict:
     with open(path, "rb") as f:
         return call("sendVideo", files={"video": (path.name, f, "video/mp4")},
-                    chat_id=chat_id(), caption=caption[:1024], parse_mode="HTML", supports_streaming="true")
+                    chat_id=chat_id(), caption=caption[:1024], parse_mode="HTML", supports_streaming="true",
+                    **_keyboard(buttons))
 
 
 def get_updates(offset: int) -> list[dict]:
-    return call("getUpdates", offset=offset, timeout=0, allowed_updates='["message"]')
+    return call("getUpdates", offset=offset, timeout=0, allowed_updates='["message","callback_query"]')
 
 
 def download(file_id: str, out: Path) -> Path:

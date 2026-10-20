@@ -29,6 +29,7 @@ story:
 
 models:
   text: "gemini-flash-latest"         # hamesha latest Flash (abhi gemini-3.8-flash)
+  text_fallback: "gemini-flash-lite-latest"   # busy/limit par backup
   # Image provider:
   #   cloudflare → FREE (FLUX.2 Klein). characters/*/ref_front.png reference images use karta hai.
   #   gemini     → PAID. Reference images ke saath, alternative.
@@ -68,7 +69,7 @@ video:
   caption_bottom: 420                 # neeche se kitna upar (px)
   title_size: 50
   # Flow/Veo clips ke ✦ watermark ki jagah pokopeai badge (1080x1920 frame mein center x,y). enabled: false = band
-  clip_badge: {enabled: true, x: 900, y: 1040, size: 38}
+  clip_badge: {enabled: true, auto: true, x: 900, y: 1736}   # auto = har reel mein logo khud dhoondo
   music_volume: 0.12                  # assets/music/<mood>/*.mp3 — har part ka mood Gemini batata hai
 
 publish:

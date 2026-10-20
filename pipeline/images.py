@@ -138,6 +138,11 @@ def ensure_refs(cast: list[Character]) -> list[Character]:
         to_vertical(_cloudflare(prompt, []) if CFG["models"]["image_provider"] == "cloudflare"
                     else _gemini(prompt, {"characters": []}, [])).save(path)
         c.ref_images = [path]
+        from .config import CHARACTERS_DIR
+        glob_ref = CHARACTERS_DIR / c.slug / "ref_front.png"
+        if glob_ref.parent.exists() and not any(glob_ref.parent.glob("ref*")):
+            import shutil
+            shutil.copy(path, glob_ref)
         created.append(c)
     return created
 

@@ -41,7 +41,7 @@ def fake_story(cast, theme, feedback=None):
         for i in range(1, 8)]}
 
 
-def fake_send(text, reply_to=None):
+def fake_send(text, reply_to=None, buttons=None):
     sent.append(text)
     return {"message_id": next(msg_id)}
 
@@ -58,7 +58,7 @@ def fake_build(part, total, cast, imgs, clips, workdir, out, music=None, edl=Non
 
 
 tick.story_mod.write_story = fake_story
-tick.story_mod.suggest_ideas = lambda cast, done: [{"idea": x, "trend": "t"} for x in ("idea A", "idea B", "idea C")]
+tick.story_mod.suggest_ideas = lambda cast, done: [{"idea": x, "trend": "t", "characters": [{"name": "Shera", "new": False}]} for x in ("idea A", "idea B", "idea C")]
 tick.images.generate = lambda sc, cast, setting=None, bg_ref=None: b"jpg"
 tick.story_mod.add_locations = lambda data: data.update(locations={"x": "y"}) or data
 tick.images.ensure_refs = lambda cast: []
@@ -66,7 +66,8 @@ tick.video.build_reel = fake_build
 tick.video.voiced_clips_only = lambda part, clips: False
 tg.send = tick.tg.send = fake_send
 tg.send_photo = fake_photo
-tg.send_video = lambda path, caption: sent.append("VIDEO " + caption)
+tg.send_video = lambda path, caption, buttons=None: sent.append("VIDEO " + caption)
+tg.answer_callback = lambda cid, text: None
 tg.download = lambda fid, out: out
 tg.get_updates = lambda offset: [u for u in inbox if u["update_id"] >= offset]
 
@@ -107,12 +108,13 @@ def scene_msg_ids(g) -> list[int]:
 run_at("2026-10-21T08:00")
 g = state.load_global()
 assert not g["stories"] and g["idea_request"]["ideas"] == ["idea A", "idea B", "idea C"], g
-assert "Agli story ka idea" in sent[-1]
+assert any("Agli story ka idea" in x for x in sent[-4:]) and sent[-1].startswith("<b>3.</b>")
 run_at("2026-10-21T08:15")
 assert not state.load_global()["stories"], "still waiting for the answer"
 
-# User picks option 2 → story written with that idea, starting today
-user_says("2")
+# User taps the "✅ Ye wala" button under idea 2 → story written with that idea, starting today
+inbox.append({"update_id": next(update_id), "callback_query": {"id": "cb1", "data": "idea:2",
+              "message": {"message_id": 1, "chat": {"id": 42}}}})
 run_at("2026-10-21T08:30")
 g = state.load_global()
 assert len(g["stories"]) == 1 and g["stories"][0].startswith("2026-10-21_"), g

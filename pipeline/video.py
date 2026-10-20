@@ -61,6 +61,37 @@ def has_audio(path: Path) -> bool:
     return bool(out)
 
 
+def detect_watermark(clips: list[Path]) -> tuple[int, int, int] | None:
+    """Flow/Veo ka static logo dhoondo: jo edges har clip ke time-average mein maujood hain wahi overlay hai.
+    Returns (center_x, center_y, size) in output pixels, or None."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    W, H = CFG["video"]["width"] // 4, CFG["video"]["height"] // 4
+    maps = []
+    for clip in clips:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-vf",
+                              f"fps=4,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},format=gray",
+                              "-f", "rawvideo", "-"], capture_output=True).stdout
+        if not raw:
+            continue
+        frames = np.frombuffer(raw, np.uint8)[: (len(raw) // (W * H)) * W * H].reshape(-1, H, W).astype(np.float32)
+        edges = np.asarray(Image.fromarray(frames.mean(0).astype(np.uint8)).filter(ImageFilter.FIND_EDGES), np.float32)
+        maps.append(edges / (edges.max() + 1e-6))
+    if len(maps) < 2:
+        return None
+    common = np.min(np.stack(maps), axis=0)
+    common[:8, :] = common[-8:, :] = 0
+    common[:, :8] = common[:, -8:] = 0
+    if common.max() < 0.25:
+        return None
+    ys, xs = np.where(common > common.max() * 0.35)
+    x0, x1, y0, y1 = xs.min() * 4, xs.max() * 4, ys.min() * 4, ys.max() * 4
+    if (x1 - x0) > W or (y1 - y0) > H:  # bahut bada = background static tha, logo nahi
+        return None
+    return (x0 + x1) // 2, (y0 + y1) // 2, max(x1 - x0, y1 - y0)
+
+
 def _tts_line(d: dict, cast: list[Character], out: Path) -> tuple[Path, float]:
     speaker = find(cast, d.get("speaker", ""))
     voice, pitch = (speaker.voice, speaker.pitch) if speaker else (CFG["voice"]["narrator"], "+0Hz")
@@ -159,15 +190,15 @@ def build_reel(
         segs.append(seg)
     _join(segs, durations, part, fade, workdir)
 
-    return _finish(workdir, part, total_parts, lines, clip_audio, music, total, out)
+    return _finish(workdir, part, total_parts, lines, clip_audio, music, total, out, list(clips.values()))
 
 
 def _finish(workdir: Path, part: dict, total_parts: int, lines: list[Line], clip_audio: list[ClipAudio],
-            music: Path | None, total: float, out: Path) -> Path:
+            music: Path | None, total: float, out: Path, clips: list[Path] | None = None) -> Path:
     """video.mp4 (already joined) + text overlays + all audio → final.mp4 → out."""
     vcfg = CFG["video"]
     # 3. Captions / title / watermark as PNG overlays
-    texts = _build_overlays(workdir, lines, part, total_parts, total)
+    texts = _build_overlays(workdir, lines, part, total_parts, total, clips or [])
 
     # 4. Overlay text + mix audio
     voiced = [ln for ln in lines if ln.audio]
@@ -341,7 +372,7 @@ def _build_edited(part: dict, total_parts: int, clips: dict[int, Path], edl: dic
             dur = (s1 - s0) * w / sum(weights)
             lines.append(Line(None, cur, dur, d["line"]))
             cur += dur
-    return _finish(workdir, part, total_parts, lines, clip_audio, music, total, out)
+    return _finish(workdir, part, total_parts, lines, clip_audio, music, total, out, list(clips.values()))
 
 
 def preview_copy(path: Path, limit_mb: float = 48) -> Path:
@@ -408,7 +439,8 @@ def _chunks(text: str, max_words: int = 5) -> list[str]:
     return [" ".join(words[i:i + max_words]) for i in range(0, len(words), max_words)] or [text]
 
 
-def _build_overlays(workdir: Path, lines: list[Line], part: dict, total_parts: int, total: float) -> list[overlays.Overlay]:
+def _build_overlays(workdir: Path, lines: list[Line], part: dict, total_parts: int, total: float,
+                    clips: list[Path] | None = None) -> list[overlays.Overlay]:
     vcfg = CFG["video"]
     H = vcfg["height"]
     intro = min(3.0, total)
@@ -417,10 +449,13 @@ def _build_overlays(workdir: Path, lines: list[Line], part: dict, total_parts: i
         overlays.top_right(CFG["page_name"], workdir / "ov_mark.png", 34, 0, total),
     ]
     badge = vcfg.get("clip_badge") or {}
-    if badge.get("enabled"):
-        png, bw, bh = overlays.render(CFG["page_name"], workdir / "ov_badge.png", int(badge.get("size", 38)),
-                                      box=(0, 0, 0, 170), stroke=2)
-        out.append(overlays.Overlay(png, int(badge["x"]) - bw // 2, int(badge["y"]) - bh // 2, 0, total))
+    if badge.get("enabled") and clips:
+        spot = detect_watermark(clips) if badge.get("auto", True) else None
+        cx, cy, size = spot or (int(badge["x"]), int(badge["y"]), 64)
+        font = max(int(size * 0.55), 28)  # logo ko poora dhakne layak
+        png, bw, bh = overlays.render(CFG["page_name"], workdir / "ov_badge.png", font, box=(0, 0, 0, 185), stroke=2)
+        x = min(max(cx - bw // 2, 0), vcfg["width"] - bw)
+        out.append(overlays.Overlay(png, x, cy - bh // 2, 0, total))
     out += [
         overlays.centered(f"Part {part['part']}/{total_parts}", workdir / "ov_title.png", title_size, 250, 0, intro,
                           color="#FFD700", box=(0, 0, 0, 160), stroke=3),

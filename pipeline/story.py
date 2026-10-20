@@ -140,10 +140,16 @@ and YouTube Shorts: viral story formats and emotional themes, upcoming festivals
 big news/social topics people are talking about, trending meme formats or songs moods (only as inspiration).
 
 Then pitch {n} fresh, very different 7-part story ideas that ride those trends but stay wholesome and relatable.
-Each idea: Hinglish, max 2 short lines (setting + conflict + twist hint), plus one short line on which trend it uses.
+Each idea: Hinglish, max 2 short lines (setting + conflict + twist hint), plus one short line on which trend it uses,
+plus the characters it needs: reuse existing cast members where they fit, and suggest at most 2 NEW characters
+(anthropomorphic animal, Indian name) only if the story really needs them — with species, gender, role and a
+~25-word English visual look (body, fur, outfit, accessories) for the image generator.
 
 Return ONLY JSON (no markdown):
-{{"ideas": [{{"idea": "...", "trend": "why it fits a current trend"}}]}}"""
+{{"ideas": [{{"idea": "...", "trend": "why it fits a current trend",
+  "characters": [{{"name": "Shera", "new": false, "role": "hero"}},
+                 {{"name": "Bholu", "new": true, "species": "elephant", "gender": "male", "role": "funny landlord",
+                   "look": "..."}}]}}]}}"""
 
 
 def suggest_ideas(cast: list[Character], done_titles: list[str], n: int = 5) -> list[dict]:
@@ -154,27 +160,33 @@ def suggest_ideas(cast: list[Character], done_titles: list[str], n: int = 5) -> 
     prompt = IDEAS_PROMPT.format(page=CFG["page_name"], cast=_cast_block(cast), n=n,
                                  done="; ".join(done_titles) or "nothing yet",
                                  today=datetime.date.today().strftime("%d %B %Y"))
-    try:
-        resp = client.models.generate_content(
-            model=CFG["models"]["text"], contents=prompt,
-            config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())],
-                                               temperature=1.0),
-        )
-        text = resp.text
-    except Exception:  # noqa: BLE001 — search tool na chale to bina search ke
-        resp = client.models.generate_content(
-            model=CFG["models"]["text"], contents=prompt,
-            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.1),
-        )
-        text = resp.text
+    import time
+
+    attempts = [  # (model, use Google Search) — search ki free limit / model busy ho to agla try
+        (CFG["models"]["text"], True), (CFG["models"]["text"], False),
+        (CFG["models"].get("text_fallback", "gemini-flash-lite-latest"), False),
+    ]
+    text, last = "", None
+    for k, (model, search) in enumerate(attempts):
+        try:
+            cfg = (types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())], temperature=1.0)
+                   if search else types.GenerateContentConfig(response_mime_type="application/json", temperature=1.1))
+            text = client.models.generate_content(model=model, contents=prompt, config=cfg).text
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(5 * (k + 1))
+    if not text:
+        raise RuntimeError(f"ideas nahi bane: {last}")
     raw = text[text.find("{"): text.rfind("}") + 1]
     ideas = json.loads(raw)["ideas"]
     out = []
     for i in ideas[:n]:
         if isinstance(i, str):
-            out.append({"idea": i, "trend": ""})
+            out.append({"idea": i, "trend": "", "characters": []})
         else:
-            out.append({"idea": str(i.get("idea", "")), "trend": str(i.get("trend", ""))})
+            out.append({"idea": str(i.get("idea", "")), "trend": str(i.get("trend", "")),
+                        "characters": [c for c in (i.get("characters") or []) if isinstance(c, dict) and c.get("name")]})
     return out
 
 
