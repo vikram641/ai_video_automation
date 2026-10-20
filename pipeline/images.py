@@ -48,8 +48,21 @@ def build_prompt(scene: dict, cast: list[Character], setting: dict | None = None
         if c:
             looks.append(f"{c.name}: {c.look}.")
     where = setting_text(scene, setting)
-    return (f"{CFG['style'].strip()}\n\nCharacters: {' '.join(looks)}"
-            + (f"\n\n{where}" if where else "") + f"\n\nScene: {scene['image_prompt']}")
+    names = [n for n in scene.get("characters", []) if find(cast, n)]
+    on_screen = (f"ON SCREEN (exactly): {', '.join(names)} — no other animal characters; any humans only small "
+                 "in the background." if names else "ON SCREEN: no main characters, only the setting.")
+    parts = [CFG["style"].strip(), f"SHOT: {scene['image_prompt']}", on_screen]
+    if scene.get("emotion"):
+        parts.append(f"EMOTION: {scene['emotion']}, clearly visible on the faces.")
+    if looks:
+        parts.append("CHARACTERS: " + " ".join(looks))
+    if where:
+        parts.append(where)
+    parts.append("COMPOSITION: vertical 9:16, faces and action in the upper two-thirds, keep the bottom quarter "
+                 "uncluttered for subtitles.")
+    parts.append("AVOID: captions, watermarks, logos or random text (names on helmets/boards are fine), extra "
+                 "limbs, duplicated characters, cartoon style.")
+    return "\n\n".join(parts)
 
 
 class ContentFlagged(RuntimeError):

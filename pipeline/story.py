@@ -35,6 +35,21 @@ CONSISTENT LOCATIONS (very important — images are generated one by one and mus
 - image_prompt must NOT re-describe the location or weather (added automatically) — only who, action,
   expression, camera angle.
 
+SCENE RULES (each scene becomes ONE 8-second video clip made in Google Veo from ONE still image)
+- One scene = one continuous 8-second shot in one place. No time jumps inside a scene.
+- Dialogue per scene: at most 2 lines and about 18 words in total, so it can be spoken inside 8 seconds.
+  Narrator lines are short voiceovers (max ~12 words).
+- "characters" lists EVERY character visible in the shot, including every speaker (except Narrator).
+- image_prompt = the exact frozen moment when the dialogue starts: shot type first (wide/medium/close),
+  who stands where, who faces whom, hands and props, facial emotion. It must match the dialogue and the
+  previous scene (no contradictions).
+- video_prompt = what physically happens during those 8 seconds, starting from that image: body movement,
+  acting of the speakers, one simple camera move. Never introduce new characters or change location.
+- "emotion" = one or two words for the main feeling of the scene (e.g. "shy hope", "anger").
+- Continuity across scenes and parts: wet clothes, injuries, props, money, vehicles carry over; the same
+  location must look the same; a character can't be in two places at once.
+- Parts 2 to 7: the first scene starts with a short Narrator recap of the previous part (max ~10 words).
+
 RULES
 - Part 1 must hook in the first 2 seconds. EVERY part except the last ends on a cliffhanger.
 - The last part gives a satisfying emotional payoff.
@@ -72,6 +87,7 @@ Return ONLY JSON in this shape:
           "id": 1,
           "characters": ["Shera"],
           "location": "garage",
+          "emotion": "shy hope",
           "image_prompt": "...",
           "video_prompt": "...",
           "dialogue": [{{"speaker": "Shera", "line": "..."}}]
@@ -178,6 +194,10 @@ def _validate(data: dict) -> None:
             s["id"] = j
             s.setdefault("dialogue", [])
             s.setdefault("characters", [])
+            for d in s["dialogue"]:  # jo bol raha hai wo screen par hona chahiye
+                sp = d.get("speaker", "")
+                if sp and sp != "Narrator" and sp not in s["characters"]:
+                    s["characters"].append(sp)
 
 
 def slugify(text: str) -> str:
