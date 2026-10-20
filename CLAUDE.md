@@ -67,7 +67,9 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   First run 2026-10-20 00:21Z: story "Shera Aur Rani: Ishq Ki Dastaan" (romantic, cast rani/shera/tiger),
   Part 1 = 2026-10-20. Pre-launch Telegram messages skipped via telegram_offset.
 - ⏳ YouTube OAuth + audit form (Step 5).
-- ⏳ Music tracks; Rani ref image; first real end-to-end run (real IG/FB post abhi tak nahi hua).
+- ✅ Real publish verified 2026-10-20: test reel posted to IG (REELS + first comment) and FB Reel
+  (published, copyright check clean) via pipeline/publish/meta.py. User will delete the test posts.
+- ⏳ Music tracks; Rani ref image; first full scheduled run with Kling clips.
 
 ## Commands
 ```bash
