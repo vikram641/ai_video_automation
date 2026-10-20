@@ -217,8 +217,10 @@ def handle_today(g: dict, s: Story) -> None:
     if ps.get("prepared") and not ps.get("assembled") and (not missing or ps.get("post_now")):
         final = assemble(s, n, part, ps, cast)
         note = "saari clips ke saath" if not missing else f"scene {', '.join(map(str, missing))} auto-motion se"
-        tg.send_video(final, f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n"
-                             f"Post hoga {CFG['schedule']['publish_time']} baje. Abhi chahiye to /postnow")
+        when = ("✅ Pasand hai to <b>/postnow</b> bhejo — tabhi post hoga."
+                if CFG["publish"].get("require_approval")
+                else f"Post hoga {CFG['schedule']['publish_time']} baje. Abhi chahiye to /postnow")
+        tg.send_video(final, f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n{when}")
         if not CFG["publish"].get("youtube"):
             tg.send(f"▶️ <b>YouTube (manual upload)</b>\nTitle:\n<code>{tg.esc(part['youtube_title'])}</code>\n\n"
                     f"Description:\n<code>{tg.esc(part['youtube_description'])}\n\n🤖 AI-generated story</code>\n\n"
@@ -226,7 +228,8 @@ def handle_today(g: dict, s: Story) -> None:
         ps["assembled"] = True
         s.save()
 
-    if ps.get("assembled") and not ps.get("published") and (is_past("publish_time") or ps.get("post_now")):
+    approved = ps.get("post_now") or not CFG["publish"].get("require_approval")
+    if ps.get("assembled") and not ps.get("published") and approved and (is_past("publish_time") or ps.get("post_now")):
         publish(g, s, n, part, ps, cast)
 
 

@@ -56,6 +56,8 @@ video:
   music_volume: 0.12                  # assets/music/<mood>/*.mp3 — har part ka mood Gemini batata hai
 
 publish:
+  # true = preview ke baad post sirf tab hoga jab Telegram par /postnow bhejoge
+  require_approval: true
   instagram: true
   facebook: true
   # YouTube API audit pass hone tak false rakho: unverified API se upload hui videos
