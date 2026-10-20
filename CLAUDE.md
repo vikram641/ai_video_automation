@@ -1,0 +1,84 @@
+# AI Story Pipeline (pokopeai) — project context
+
+Roz 1 AI animal-story reel, har 7 din ek nayi 7-part story. Instagram **@pokope_ai** + Facebook Page
+**pokopeai** par auto-post; YouTube abhi manual. Owner se baat **Hinglish** mein karo.
+Setup steps (user ke liye): `SETUP.md`. Ye file: decisions, current state, gotchas.
+
+> Is file ko har change ke baad update karo (same session mein).
+
+## Kaise chalta hai
+- GitHub Actions `.github/workflows/tick.yml` har ghante (08:30–20:30 IST) `python -m pipeline tick` chalata hai.
+- `pipeline/tick.py` = idempotent state machine. State JSON repo mein commit hota hai
+  (`state/pipeline.json`, `stories/<start>_<slug>/{story.json,state.json}`). Media git mein nahi —
+  scene images/clips Telegram `file_id` ke roop mein rehte hain (Telegram = free storage, getFile ≤ 20 MB).
+  Final reel har run par dobara render hoti hai agar `work/` mein nahi hai (Actions = fresh machine).
+- Human-in-loop: bot (@Social_story_ai_bot) Telegram par scenes + Kling prompts bhejta hai; user Kling/Hailuo
+  free web credits se clips banake **scene message ko reply** karta hai. Free video API exist nahi karti.
+
+## Daily / weekly flow
+| Time (config.yaml) | Kya |
+|---|---|
+| Part 5 ke din `story_time` (10:00) | Bot agli story ka idea poochta hai: Gemini ke 3 ideas, ya user apna likhe |
+| Jawab aate hi / part 6 ke din 10:00 deadline | Gemini poori 7-part story ek call mein likhta hai → approval (`/ok`, `/redo <feedback>`) |
+| `prepare_time` 09:00 | Aaj ke 6 scenes ki images (FLUX.2 Klein) + prompts Telegram par |
+| saari clips aate hi | Reel assemble → preview Telegram par |
+| `clip_deadline` 17:00 tak clips adhoori | **Aaj post nahi.** Story (aur aage ki stories) 1 din khisakti hai; aayi clips save; agle din reminder, same scenes |
+| `publish_time` 19:00 | Instagram Reel + Facebook Reel (+ YouTube jab on) |
+
+User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips nahi = us din post nahi, wahi part agle din.
+`/postnow` se user khud force kar sakta hai (missing scenes image-motion se).
+
+## Stack (sab free tier)
+- **Story:** Gemini `gemini-flash-latest` (resolved gemini-3.8-flash). `gemini-2.5-flash` naye users ke liye 404 deta hai.
+  Key ek Firebase project (Spark/free plan) se hai.
+- **Images:** Cloudflare Workers AI `@cf/black-forest-labs/flux-2-klein-4b` — multipart (`prompt`, `width`, `height`,
+  `input_image_0..3`). 768x1344 native vertical, character ref images se consistency achhi. ~160 neurons/image
+  + chhoti refs. Account **Workers Free** plan: 10k neurons/din, upar 429 (charge nahi). Model tests mein quota mat jalao.
+  flux-1-schnell sirf square + width/height reject karta hai; flux-2-dev kapde badal deta hai.
+- **Voice:** edge-tts — Hindi mein sirf `hi-IN-MadhurNeural` (M) + `hi-IN-SwaraNeural` (F); characters ko `pitch` se alag karte hain.
+  Narrator = Swara.
+- **Captions/title/watermark:** Pillow + raqm se PNG overlays (`pipeline/overlays.py`), fonts `assets/fonts/` (Noto, OFL).
+  ffmpeg libass par depend nahi — Homebrew ffmpeg 8 mein libass nahi hai, aur ek static build mein Devanagari shaping tooti thi.
+- **Video:** ffmpeg (`pipeline/video.py`): clip loop/trim ya zoompan, TTS lines `adelay`+`amix`, music `assets/music/<mood>/`.
+- **Publish:** Meta Graph API v25 — IG resumable upload (`rupload.facebook.com/ig-api-upload`), FB `video_reels`.
+  Page token never-expiring (long-lived user token → `me/accounts`), helper `tools/meta_setup.py`.
+  Permissions granted: pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic,
+  instagram_content_publish, instagram_manage_comments, business_management. Meta app "pokopeai pipeline"
+  (id 1881857719842777) development mode — publish/App Review ki zaroorat nahi.
+- **YouTube:** code ready (`pipeline/publish/youtube.py`) par `publish.youtube: false` — unaudited API projects ki uploads
+  "Locked as private" ho jaati hain (baad mein public nahi hoti). Tab tak bot title/desc/tags Telegram par bhejta hai.
+
+## Content decisions
+- Characters `characters/<slug>/character.yaml` + `ref_front.png`: **shera** (lion), **tiger**, **rani** (lioness, romance
+  ke liye; ref image abhi nahi bani — pehle prepare par auto-banegi). User `/setchar` se ya git push se badal sakta hai.
+  Open question: Shera/Tiger ka construction-worker look har story mein rahega (ref image look decide karti hai).
+- Dialogue: Devanagari Hindi, `story.dialogue_style` = mild desi gaali (abe, saala, kamina…), heavy/sexual/slur nahi
+  (YouTube ads + IG reach). User ne gaali maangi thi.
+- Music: Gemini har part ka `music_mood` (emotional/tense/happy/action) deta hai. User ne Bollywood music maanga —
+  copyright ki wajah se nahi; royalty-free "bollywood style" tracks `assets/music/<mood>/` mein daalne hain (abhi khaali).
+- IG captions max 5 hashtags, series tag `#pokopeai`, page_name `pokopeai`. "🤖 AI-generated story" har caption mein.
+- Inspiration: Instagram page animalcity.india — apne characters, copy nahi.
+
+## Status (2026-10-20)
+- ✅ Telegram, Gemini, Cloudflare, Meta (IG+FB) keys `.env` mein verified (`.env` gitignored, kabhi commit nahi).
+- ✅ Offline simulation `python -m tests.test_tick_sim` pass (idea flow, postpone, /skip, /postnow, redo, no double post).
+- ✅ Demo reels render (`python -m pipeline demo`).
+- ⏳ GitHub repo vikram641/ai_video_automation (private) — push + Actions secrets.
+- ⏳ YouTube OAuth + audit form (Step 5).
+- ⏳ Music tracks; Rani ref image; first real end-to-end run (real IG/FB post abhi tak nahi hua).
+
+## Commands
+```bash
+.venv/bin/python -m pipeline tick          # asli run (.env se)
+.venv/bin/python -m pipeline demo          # bina keys sample reel → work/demo.mp4
+.venv/bin/python -m tests.test_tick_sim    # offline hafte ka simulation
+.venv/bin/python tools/telegram_chat_id.py # chat id
+.venv/bin/python tools/meta_setup.py       # Meta page token / ids → .env
+.venv/bin/python tools/youtube_auth.py client_secret.json
+```
+
+## Gotchas
+- TextEdit mein purani khuli `.env` save karne se values mit jaati hain (ek baar chat id gayab hui thi).
+- Telegram photo caption limit 1024 — HTML beech se nahi kaatna (dialogue drop karte hain).
+- Bot sirf `TELEGRAM_CHAT_ID` ki chat sunta hai.
+- GitHub Actions cron UTC mein hai; free private minutes 2000/mahina (~600–900 use).

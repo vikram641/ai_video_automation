@@ -1,0 +1,9 @@
+name: Rani
+species: lioness
+look: >
+  Anthropomorphic young lioness with a human body, soft golden-tan fur, big expressive
+  amber eyes, graceful slim build, long braided hair decorated with a small jasmine gajra,
+  pastel pink cotton kurti with white embroidered dupatta, light blue jeans, silver jhumka earrings
+personality: samajhdaar, khuddar, middle-class ghar ki ladki, sapne bade
+voice: hi-IN-SwaraNeural
+pitch: "+6Hz"     # narrator (Swara) se alag

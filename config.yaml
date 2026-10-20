@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────
+#  AI Story Pipeline — main config
+#  Is file ko edit karke git push karo, agla run naya config lega.
+# ─────────────────────────────────────────────────────────────
+
+page_name: "pokopeai"               # watermark + captions mein jayega
+series_hashtag: "#pokopeai"          # har post mein (series tag)
+timezone: "Asia/Kolkata"
+
+schedule:
+  story_time: "10:00"     # nayi story kab banegi (current story ke part 6 wale din)
+  prepare_time: "09:00"   # aaj ke scenes + prompts Telegram par kab aayenge
+  clip_deadline: "17:00"  # tab tak saari clips nahi aayi → aaj post nahi, part kal (story 1 din khisakti hai)
+  publish_time: "19:00"   # roz post time
+
+story:
+  parts: 7
+  scenes_per_part: 6
+  language: "Hindi"       # dialogue Devanagari mein, captions bhi
+  # Khaali chhodo to Gemini khud theme chunega. Telegram par /theme se bhi badal sakte ho.
+  default_theme: ""
+  # Story mein kaun aayega. Khaali = characters/ folder ke sab. Telegram par /cast se badlo.
+  default_cast: []
+  # Dialogue ki bhasha. Bhaari gaali se YouTube ads limit karta hai aur Instagram reach girata hai.
+  dialogue_style: >
+    Natural street Hindi like real viral Indian reels. Villains and angry characters use casual
+    desi slang and mild gaali where it fits (abe, saala, kamina, ullu ka pattha, bakwaas band kar,
+    aukaat mein reh). No heavy or sexual abuse, no slurs, no caste/religion/region insults.
+
+models:
+  text: "gemini-flash-latest"         # hamesha latest Flash (abhi gemini-3.8-flash)
+  # Image provider:
+  #   cloudflare → FREE (FLUX.2 Klein). characters/*/ref_front.png reference images use karta hai.
+  #   gemini     → PAID. Reference images ke saath, alternative.
+  image_provider: "cloudflare"
+  gemini_image: "gemini-3.1-flash-image"
+  cloudflare_image: "@cf/black-forest-labs/flux-2-klein-4b"
+
+style: >
+  Hyper-realistic cinematic photo, anthropomorphic animal characters with human
+  bodies wearing human clothes, realistic Indian setting, warm golden-hour lighting,
+  detailed fur texture, shot on 35mm, shallow depth of field, vertical 9:16 composition,
+  subject centered
+
+voice:
+  # edge-tts (free) mein Hindi ki 2 voices hain: hi-IN-MadhurNeural (male), hi-IN-SwaraNeural (female).
+  # Characters ko alag awaaz dene ke liye character.yaml mein "pitch" use karo.
+  narrator: "hi-IN-SwaraNeural"
+  rate: "+8%"
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  min_scene_seconds: 3.0
+  music_volume: 0.12                  # assets/music/<mood>/*.mp3 — har part ka mood Gemini batata hai
+
+publish:
+  instagram: true
+  facebook: true
+  # YouTube API audit pass hone tak false rakho: unverified API se upload hui videos
+  # "Locked as private" ho jaati hain aur baad mein public nahi ho sakti.
+  # Tab tak bot Telegram par YouTube ka title/description/tags bhejega → app se manually upload karo.
+  # Audit pass → youtube: true + youtube_privacy: "public"
+  youtube: false
+  youtube_privacy: "public"
+  graph_api_version: "v25.0"

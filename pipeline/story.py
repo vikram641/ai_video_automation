@@ -1,0 +1,140 @@
+"""Story writer: one Gemini call → a full 7-part serialized story as JSON."""
+from __future__ import annotations
+
+import json
+import re
+
+from google import genai
+from google.genai import types
+
+from .characters import Character
+from .config import CFG, secret
+
+PROMPT = """You are the head writer of a viral Indian Instagram Reels / YouTube Shorts page
+"{page}". The page posts hyper-realistic AI stories where animals with human bodies
+(anthropomorphic lions, tigers, bears, foxes...) live ordinary Indian lives alongside humans.
+Stories are emotional, relatable and dramatic: respect vs. insult, rich vs. poor,
+friendship, sacrifice, karma, a twist that makes people comment and share.
+
+Write ONE serialized story in exactly {parts} parts. One part is posted per day.
+Each part is a 30–45 second vertical reel with exactly {scenes} scenes.
+
+CAST (use only these as main characters; humans may appear as side characters):
+{cast}
+
+THEME: {theme}
+{feedback}
+RULES
+- Part 1 must hook in the first 2 seconds. EVERY part except the last ends on a cliffhanger.
+- The last part gives a satisfying emotional payoff.
+- Dialogue in natural spoken {language} written in Devanagari script, short lines (max ~12 words).
+  Dialogue style: {dialogue_style}
+  Speaker is a cast member's name or "Narrator". 1–3 lines per scene, total part speech ≤ 35 seconds.
+- image_prompt: English, a single still frame for a photo-realistic image generator: who is
+  where, doing what, expression, camera angle, lighting. Do NOT describe a character's
+  clothes/looks (they are added automatically) — just name them.
+- video_prompt: English, 1–2 sentences for an image-to-video model (Kling): the motion only,
+  plus camera move. 5 seconds.
+- Captions must be written for Indian audience, Hinglish allowed.
+- instagram_caption: hook line + "Part N/{parts}" + CTA for next part; max 5 hashtags at the
+  end, always include {series_tag}.
+- youtube_title: ≤ 90 chars, include "Part N" and "#shorts".
+- youtube_tags: 8–12 plain keywords (no #).
+
+Return ONLY JSON in this shape:
+{{
+  "title": "story title (Hinglish)",
+  "logline": "one line summary",
+  "parts": [
+    {{
+      "part": 1,
+      "title": "part title",
+      "hook": "first-line hook text shown on screen (Hinglish, ≤ 8 words)",
+      "music_mood": "one of: emotional, tense, happy, action",
+      "scenes": [
+        {{
+          "id": 1,
+          "characters": ["Shera"],
+          "image_prompt": "...",
+          "video_prompt": "...",
+          "dialogue": [{{"speaker": "Shera", "line": "..."}}]
+        }}
+      ],
+      "instagram_caption": "...",
+      "youtube_title": "...",
+      "youtube_description": "...",
+      "youtube_tags": ["..."]
+    }}
+  ]
+}}"""
+
+
+def _cast_block(cast: list[Character]) -> str:
+    return "\n".join(f"- {c.name} ({c.species}): personality — {c.personality}" for c in cast)
+
+
+def write_story(cast: list[Character], theme: str | None, feedback: str | None = None) -> dict:
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    prompt = PROMPT.format(
+        page=CFG["page_name"],
+        parts=CFG["story"]["parts"],
+        scenes=CFG["story"]["scenes_per_part"],
+        cast=_cast_block(cast),
+        theme=theme or CFG["story"].get("default_theme") or "your choice — pick something fresh and relatable",
+        feedback=f"\nEDITOR FEEDBACK ON THE PREVIOUS DRAFT (apply it): {feedback}\n" if feedback else "",
+        language=CFG["story"]["language"],
+        dialogue_style=" ".join(CFG["story"].get("dialogue_style", "natural").split()),
+        series_tag=CFG["series_hashtag"],
+    )
+    resp = client.models.generate_content(
+        model=CFG["models"]["text"],
+        contents=prompt,
+        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.0),
+    )
+    data = json.loads(resp.text)
+    _validate(data)
+    return data
+
+
+IDEAS_PROMPT = """You pitch story ideas for the viral Indian AI-reels page "{page}": anthropomorphic
+animals with human bodies living ordinary Indian lives, emotional/dramatic 7-part serialized stories.
+Cast: {cast}
+Already done recently (do NOT repeat these): {done}
+Give 3 fresh, very different, highly relatable story ideas (setting + conflict + twist hint).
+Write each idea in Hinglish, 1–2 short lines. Return ONLY JSON: {{"ideas": ["...", "...", "..."]}}"""
+
+
+def suggest_ideas(cast: list[Character], done_titles: list[str]) -> list[str]:
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    resp = client.models.generate_content(
+        model=CFG["models"]["text"],
+        contents=IDEAS_PROMPT.format(page=CFG["page_name"], cast=_cast_block(cast),
+                                     done="; ".join(done_titles) or "nothing yet"),
+        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.1),
+    )
+    return [str(i) for i in json.loads(resp.text)["ideas"]][:3]
+
+
+def _validate(data: dict) -> None:
+    parts = data.get("parts") or []
+    if len(parts) != CFG["story"]["parts"]:
+        raise ValueError(f"Story mein {len(parts)} parts aaye, {CFG['story']['parts']} chahiye the")
+    for i, p in enumerate(parts, 1):
+        p["part"] = i
+        if not p.get("scenes"):
+            raise ValueError(f"Part {i} mein scenes nahi hain")
+        for j, s in enumerate(p["scenes"], 1):
+            s["id"] = j
+            s.setdefault("dialogue", [])
+            s.setdefault("characters", [])
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "story"
+
+
+def summary_text(data: dict) -> str:
+    lines = [f"📖 <b>{data['title']}</b>", f"<i>{data.get('logline', '')}</i>", ""]
+    for p in data["parts"]:
+        lines.append(f"<b>Part {p['part']}:</b> {p['title']} — {p.get('hook', '')}")
+    return "\n".join(lines)

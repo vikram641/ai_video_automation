@@ -1,0 +1,79 @@
+"""Minimal Telegram Bot API client. Telegram also acts as free file storage:
+we keep file_ids of scene images and clips instead of committing media to git."""
+from __future__ import annotations
+
+import html
+from pathlib import Path
+
+import requests
+
+from .config import secret
+
+API = "https://api.telegram.org"
+
+
+def _token() -> str:
+    return secret("TELEGRAM_BOT_TOKEN")
+
+
+def chat_id() -> str:
+    return secret("TELEGRAM_CHAT_ID")
+
+
+def call(method: str, files: dict | None = None, **params):
+    r = requests.post(f"{API}/bot{_token()}/{method}", data=params, files=files, timeout=300)
+    body = r.json()
+    if not body.get("ok"):
+        raise RuntimeError(f"Telegram {method} fail: {body.get('description')}")
+    return body["result"]
+
+
+def esc(text: str) -> str:
+    return html.escape(text, quote=False)
+
+
+def send(text: str, reply_to: int | None = None) -> dict:
+    params = {"chat_id": chat_id(), "text": text[:4096], "parse_mode": "HTML", "disable_web_page_preview": "true"}
+    if reply_to:
+        params["reply_to_message_id"] = reply_to
+    return call("sendMessage", **params)
+
+
+def send_photo(data: bytes, caption: str) -> dict:
+    return call("sendPhoto", files={"photo": ("scene.jpg", data, "image/jpeg")},
+                chat_id=chat_id(), caption=caption[:1024], parse_mode="HTML")
+
+
+def send_video(path: Path, caption: str) -> dict:
+    with open(path, "rb") as f:
+        return call("sendVideo", files={"video": (path.name, f, "video/mp4")},
+                    chat_id=chat_id(), caption=caption[:1024], parse_mode="HTML", supports_streaming="true")
+
+
+def get_updates(offset: int) -> list[dict]:
+    return call("getUpdates", offset=offset, timeout=0, allowed_updates='["message"]')
+
+
+def download(file_id: str, out: Path) -> Path:
+    info = call("getFile", file_id=file_id)
+    r = requests.get(f"{API}/file/bot{_token()}/{info['file_path']}", timeout=300)
+    r.raise_for_status()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(r.content)
+    return out
+
+
+def largest_photo_id(message: dict) -> str | None:
+    photos = message.get("photo") or []
+    return photos[-1]["file_id"] if photos else None
+
+
+def video_file_id(message: dict) -> str | None:
+    if message.get("video"):
+        return message["video"]["file_id"]
+    doc = message.get("document") or {}
+    if (doc.get("mime_type") or "").startswith("video/"):
+        return doc["file_id"]
+    if message.get("animation"):
+        return message["animation"]["file_id"]
+    return None

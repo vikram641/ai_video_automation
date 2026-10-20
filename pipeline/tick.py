@@ -1,0 +1,512 @@
+"""The scheduler brain. `tick()` runs every hour and is idempotent:
+it looks at the clock + saved state and does whatever is due.
+
+  1. Telegram messages padho (commands, clips, character photos)
+  2. Story nahi hai / khatam hone wali hai → nayi 7-part story likho, approval ke liye bhejo
+  3. prepare_time ke baad → aaj ke scenes ki images + Kling prompts Telegram par bhejo
+  4. Saari clips aa gayi (ya clip_deadline nikal gayi) → reel assemble karo, preview bhejo
+  5. publish_time ke baad → Instagram + Facebook + YouTube par post karo
+"""
+from __future__ import annotations
+
+import random
+import traceback
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import yaml
+
+from . import characters, images, story as story_mod, telegram as tg, video
+from .config import ASSETS_DIR, CFG, CHARACTERS_DIR, WORK_DIR, is_past, now, today
+from .state import Story, all_stories, latest_story, load_global, save_global, story_for
+
+HELP = """<b>Commands</b>
+/status — aaj kya chal raha hai
+/ok — agli story approve
+/redo <i>feedback</i> — agli story dobara likho (jaise: /redo ending aur emotional karo)
+/theme <i>text</i> — agli story ka idea pehle se de do (jaise: /theme college ragging)
+/cast shera tiger — agli story mein kaun aayega
+/setchar <i>naam</i> [look] — photo ke caption mein likho, character ki reference image badal jayegi
+/redoscene <i>N</i> — aaj ka scene N dobara banao
+/skip — aaj post mat karo, part kal chala jayega
+/postnow — abhi post karo (jo clips nahi aayi wo scenes image-motion se)
+
+<b>Clip bhejna:</b> scene wale message ko <b>reply</b> karke video bhejo (ya caption mein scene number likho)."""
+
+
+# ───────────────────────────── entry point ─────────────────────────────
+
+def tick() -> None:
+    g = load_global()
+    try:
+        process_updates(g)
+        save_global(g)
+        ensure_stories(g)
+        save_global(g)
+        s = story_for(g, today())
+        if s:
+            handle_today(g, s)
+    except Exception as e:  # noqa: BLE001 — bot ko batao, phir fail karo taaki Actions mein dikhe
+        traceback.print_exc()
+        try:
+            tg.send(f"⚠️ Pipeline error:\n<code>{tg.esc(str(e))[:3000]}</code>")
+        except Exception:  # noqa: BLE001
+            pass
+        raise
+    finally:
+        save_global(g)
+
+
+# ───────────────────────────── stories ─────────────────────────────
+
+def ensure_stories(g: dict) -> None:
+    redo = g.pop("pending_redo", None)
+    if redo:
+        _regenerate(g, Story(redo["story_id"]), redo["feedback"])
+
+    latest = latest_story(g)
+    d = today()
+    req = g.get("idea_request")
+    if latest is None:
+        # pehli story: turant poochho, 2 ghante jawab ka wait
+        ask = True
+        deadline = bool(req) and now() >= datetime.fromisoformat(req["asked_at"]) + timedelta(hours=2)
+    else:
+        days_left = (latest.end - d).days
+        ask = days_left <= 2 and (days_left < 2 or is_past("story_time"))          # part 5 ke din
+        deadline = days_left < 0 or (days_left <= 1 and (days_left < 1 or is_past("story_time")))  # part 6
+        if not ask:
+            return
+
+    if not req and not g.get("theme"):
+        _ask_for_idea(g, latest)
+        return
+    if req and not (req.get("answer") or g.get("theme") or deadline):
+        return  # jawab ka wait
+
+    if latest is None:
+        start = d if not is_past("publish_time") else d + timedelta(days=1)
+    else:
+        start = max(latest.end + timedelta(days=1), d if not is_past("publish_time") else d + timedelta(days=1))
+    theme = g.get("theme") or (req or {}).get("answer")
+    g.pop("idea_request", None)
+
+    cast = characters.load_cast(g.get("cast"))
+    tg.send(f"✍️ Nayi story likh raha hoon… (cast: {', '.join(c.name for c in cast)})"
+            + (f"\n💡 Idea: <i>{tg.esc(theme)}</i>" if theme else "\n💡 Idea: meri marzi (tumhara jawab nahi aaya)"))
+    data = story_mod.write_story(cast, theme)
+    data["cast"] = [c.slug for c in cast]
+    data["idea"] = theme
+    sid = f"{start.isoformat()}_{story_mod.slugify(data['title'])}"
+    Story.create(sid, data, start)
+    g["stories"].append(sid)
+    g["theme"] = None  # theme ek story ke liye tha
+    save_global(g)
+    _send_for_approval(Story(sid))
+
+
+def _ask_for_idea(g: dict, latest: Story | None) -> None:
+    cast = characters.load_cast(g.get("cast"))
+    done = [Story(sid).data.get("title", "") for sid in g["stories"][-6:]]
+    try:
+        ideas = story_mod.suggest_ideas(cast, done)
+    except Exception:  # noqa: BLE001 — ideas na bhi bane to sawaal to poochna hai
+        traceback.print_exc()
+        ideas = []
+    when = (f"Part 1 post hoga <b>{(latest.end + timedelta(days=1)).strftime('%d %b')}</b> se. "
+            f"Jawab nahi aaya to kal {CFG['schedule']['story_time']} baje main khud chun lunga."
+            if latest else "Jawab nahi aaya to 2 ghante baad main khud chun lunga.")
+    options = "\n".join(f"{n}️⃣ {tg.esc(i)}" for n, i in enumerate(ideas, 1))
+    tg.send("💡 <b>Agli story ka idea kya rakhein?</b>\n\n"
+            + (f"{options}\n\n👉 <b>1, 2 ya 3</b> bhejo, ya " if ideas else "👉 ")
+            + "apna idea likh ke bhejo (jaise: <i>Tiger ki shaadi mein dahej ka drama</i>)\n\n" + when)
+    g["idea_request"] = {"asked_at": now().isoformat(), "ideas": ideas, "answer": None}
+
+
+def _regenerate(g: dict, s: Story, feedback: str) -> None:
+    cast = characters.load_cast(s.data.get("cast"))
+    tg.send("✍️ Feedback ke saath story dobara likh raha hoon…")
+    data = story_mod.write_story(cast, s.data.get("idea"), feedback)
+    data["cast"] = [c.slug for c in cast]
+    data["idea"] = s.data.get("idea")
+    s.data = data
+    s.state.update({"approved": False, "parts": {}})
+    s.save()
+    _send_for_approval(s)
+
+
+def _send_for_approval(s: Story) -> None:
+    tg.send(
+        story_mod.summary_text(s.data)
+        + f"\n\n🗓 Part 1 post hoga: <b>{s.start.strftime('%d %b')}</b>"
+        + "\n\n✅ /ok — approve\n🔄 /redo <i>feedback</i> — badlo"
+        + f"\n(Reply nahi kiya to {CFG['schedule']['prepare_time']} baje auto-approve ho jayegi)"
+    )
+
+
+def _pending_story(g: dict) -> Story | None:
+    """Story jo abhi shuru nahi hui (approve/redo isi par lagta hai)."""
+    s = latest_story(g)
+    if s and not any(p.get("prepared") for p in s.state["parts"].values()):
+        return s
+    return None
+
+
+# ───────────────────────────── today's part ─────────────────────────────
+
+def handle_today(g: dict, s: Story) -> None:
+    n = s.part_number_on(today())
+    part = s.part(n)
+    ps = s.part_state(n)
+    cast = characters.load_cast(s.data.get("cast"))
+
+    if not ps.get("prepared") and (is_past("prepare_time") or ps.get("post_now")):
+        if not s.state["approved"]:
+            s.state["approved"] = True
+            tg.send("ℹ️ Story auto-approve ho gayi.")
+        prepare_part(s, n, part, ps, cast)
+
+    scene_ids = [sc["id"] for sc in part["scenes"]]
+    missing = [i for i in scene_ids if str(i) not in ps["clips"]]
+    if ps.get("prepared") and ps.get("remind") and is_past("prepare_time"):
+        ps["remind"] = False
+        s.save()
+        tg.send(f"🔁 <b>Part {n}/{s.num_parts} aaj post hoga</b> (kal clips nahi aayi thi).\n"
+                f"Scenes upar wale messages mein hain. Bachi hui clips: scene {', '.join(map(str, missing))} "
+                f"— scene message ko reply karke bhejo. Deadline {CFG['schedule']['clip_deadline']}.")
+
+    if ps.get("prepared") and not ps.get("published") and not ps.get("post_now") and missing and (
+        ps.get("skip") or is_past("clip_deadline")
+    ):
+        return postpone(g, s, n, ps, missing)
+
+    if ps.get("prepared") and not ps.get("assembled") and (not missing or ps.get("post_now")):
+        final = assemble(s, n, part, ps, cast)
+        note = "saari clips ke saath" if not missing else f"scene {', '.join(map(str, missing))} auto-motion se"
+        tg.send_video(final, f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n"
+                             f"Post hoga {CFG['schedule']['publish_time']} baje. Abhi chahiye to /postnow")
+        if not CFG["publish"].get("youtube"):
+            tg.send(f"▶️ <b>YouTube (manual upload)</b>\nTitle:\n<code>{tg.esc(part['youtube_title'])}</code>\n\n"
+                    f"Description:\n<code>{tg.esc(part['youtube_description'])}\n\n🤖 AI-generated story</code>\n\n"
+                    f"Tags:\n<code>{tg.esc(', '.join(part.get('youtube_tags', [])))}</code>")
+        ps["assembled"] = True
+        s.save()
+
+    if ps.get("assembled") and not ps.get("published") and (is_past("publish_time") or ps.get("post_now")):
+        publish(g, s, n, part, ps, cast)
+
+
+def postpone(g: dict, s: Story, n: int, ps: dict, missing: list[int]) -> None:
+    """Clips nahi aayi → aaj post nahi. Ye story (aur aage wali stories) 1 din khisak jaati hain,
+    taaki series ka order na toote. Aayi hui clips save rehti hain."""
+    for other in all_stories(g):
+        if other.id != s.id and other.start > s.start:
+            other.state["start_date"] = (other.start + timedelta(days=1)).isoformat()
+            other.save()
+    s.state["start_date"] = (s.start + timedelta(days=1)).isoformat()
+    ps.update({"skip": False, "remind": True})
+    s.save()
+    got = len(ps["clips"])
+    tg.send(f"⏸ <b>Aaj post nahi hoga.</b> Part {n} ki {len(missing)} clip(s) baaki hain "
+            f"(scene {', '.join(map(str, missing))}).\n"
+            f"Part {n} ab kal {CFG['schedule']['publish_time']} baje jayega, poori story 1 din aage khisak gayi."
+            + (f"\nJo {got} clip(s) aa chuki hain wo save hain." if got else ""))
+
+
+def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
+    total = len(part["scenes"])
+    for c in images.ensure_refs(cast):
+        tg.send_photo(c.ref_images[0].read_bytes(),
+                      f"🆕 <b>{tg.esc(c.name)}</b> ki reference image bana di (characters/{c.slug}/ref_front.png).\n"
+                      f"Pasand nahi aayi? Nayi photo bhejo caption <code>/setchar {c.slug}</code> ke saath.")
+    if not ps["images"]:
+        tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\nAaj {total} scenes hain. Images bana raha hoon…")
+    for sc in part["scenes"]:
+        if str(sc["id"]) in ps["images"]:
+            continue
+        _send_scene(s, n, sc, total, ps, cast)
+        s.save()  # har scene ke baad save — beech mein fail hua to agla tick yahin se shuru karega
+    ps["prepared"] = True
+    s.save()
+    tg.send(
+        "👉 <b>Kaise karna hai:</b>\n"
+        "1. Scene ki image save karo, prompt copy karo (prompt par tap = copy)\n"
+        "2. Kling / Hailuo mein Image-to-Video, 9:16, 5 sec\n"
+        "3. Bani hui video us <b>scene wale message ko reply</b> karke yahan bhejo\n\n"
+        f"⏰ {CFG['schedule']['clip_deadline']} baje tak saari clips nahi aayi to aaj post nahi hoga, "
+        "part kal chala jayega. Aaj time nahi hai? /skip"
+    )
+
+
+def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
+    jpeg = images.generate(sc, cast)
+    lines = "\n".join(f"• <b>{tg.esc(d['speaker'])}:</b> {tg.esc(d['line'])}" for d in sc.get("dialogue", []))
+    caption = f"<b>Scene {sc['id']}/{total}</b>\n\n🎥 Prompt:\n<code>{tg.esc(sc['video_prompt'])}</code>"
+    if lines and len(caption) + len(lines) + 4 <= 1024:  # Telegram caption limit; HTML must not be cut
+        caption += f"\n\n🗣 {lines}"
+    msg = tg.send_photo(jpeg, caption)
+    ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
+    ps["images"][str(sc["id"])] = tg.largest_photo_id(msg)
+
+
+def assemble(s: Story, n: int, part: dict, ps: dict, cast) -> Path:
+    media_dir = WORK_DIR / s.id / f"part{n}_media"
+    imgs, clips = {}, {}
+    for sc in part["scenes"]:
+        sid = str(sc["id"])
+        imgs[sc["id"]] = tg.download(ps["images"][sid], media_dir / f"img_{sid}.jpg")
+        if sid in ps["clips"]:
+            clips[sc["id"]] = tg.download(ps["clips"][sid], media_dir / f"clip_{sid}.mp4")
+    if "music" not in ps:
+        ps["music"] = pick_music(part.get("music_mood"))
+    music = ASSETS_DIR / "music" / ps["music"] if ps.get("music") else None
+    out = final_path(s, n)
+    return video.build_reel(part, s.num_parts, cast, imgs, clips, WORK_DIR / s.id / f"part{n}_build", out,
+                            music=music if music and music.exists() else None)
+
+
+def pick_music(mood: str | None) -> str | None:
+    """Track from assets/music/<mood>/, else any track in assets/music/. Returns path relative to assets/music."""
+    root = ASSETS_DIR / "music"
+    tracks = sorted((root / (mood or "")).glob("*.mp3")) if mood else []
+    tracks = tracks or sorted(root.rglob("*.mp3"))
+    return str(random.choice(tracks).relative_to(root)) if tracks else None
+
+
+def final_path(s: Story, n: int) -> Path:
+    return WORK_DIR / s.id / f"part{n}.mp4"
+
+
+# ───────────────────────────── publishing ─────────────────────────────
+
+def publish(g: dict, s: Story, n: int, part: dict, ps: dict, cast) -> None:
+    from .publish import meta, youtube
+
+    final = final_path(s, n)
+    if not final.exists():  # GitHub Actions: har run naya machine hai → dobara render
+        final = assemble(s, n, part, ps, cast)
+
+    posts = ps.setdefault("posts", {})
+    attempts = ps.setdefault("attempts", {})
+    ai_note = "🤖 AI-generated story"
+    nxt = (f"Part {n + 1} kal {CFG['schedule']['publish_time']} baje 🔔" if n < s.num_parts
+           else "Nayi kahani kal se 🔔")
+    pub = CFG["publish"]
+
+    jobs = {
+        "instagram": lambda: meta.instagram_reel(final, f"{part['instagram_caption']}\n\n{ai_note}",
+                                                 first_comment=f"{nxt} | Saare parts profile par 👆"),
+        "facebook": lambda: meta.facebook_reel(final, f"{part['instagram_caption']}\n\n{ai_note}"),
+        "youtube": lambda: _youtube(s, part, final, youtube, nxt, ai_note),
+    }
+    for platform, job in jobs.items():
+        if not pub.get(platform) or platform in posts or attempts.get(platform, 0) >= 3:
+            continue
+        attempts[platform] = attempts.get(platform, 0) + 1
+        try:
+            posts[platform] = job()
+        except Exception as e:  # noqa: BLE001 — ek platform fail ho to baaki chalte rahein
+            traceback.print_exc()
+            tg.send(f"❌ {platform} fail (try {attempts[platform]}/3, agle ghante phir try hoga):\n"
+                    f"<code>{tg.esc(str(e))[:1500]}</code>")
+        s.save()
+
+    wanted = [p for p in jobs if pub.get(p)]
+    if all(p in posts or attempts.get(p, 0) >= 3 for p in wanted):
+        ps["published"] = True
+        s.save()
+        links = "\n".join(f"• {p}: {posts[p]}" for p in wanted if p in posts)
+        tg.send(f"🚀 <b>Part {n}/{s.num_parts} post ho gaya!</b>\n{links}")
+
+
+def _youtube(s: Story, part: dict, final: Path, youtube, nxt: str, ai_note: str) -> str:
+    s.state["yt_playlist"] = youtube.ensure_playlist(f"{s.data['title']} | {CFG['page_name']}", s.state.get("yt_playlist"))
+    s.save()
+    desc = (f"{part['youtube_description']}\n\n{nxt}\n"
+            f"Poori kahani: https://www.youtube.com/playlist?list={s.state['yt_playlist']}\n\n{ai_note}")
+    return youtube.upload_short(final, part["youtube_title"], desc, part.get("youtube_tags", []), s.state["yt_playlist"])
+
+
+# ───────────────────────────── telegram inbox ─────────────────────────────
+
+def process_updates(g: dict) -> None:
+    for u in tg.get_updates(g.get("telegram_offset", 0)):
+        g["telegram_offset"] = u["update_id"] + 1
+        msg = u.get("message")
+        if not msg or str(msg["chat"]["id"]) != str(tg.chat_id()):
+            continue  # sirf tumhari chat ki baat sunega
+        try:
+            _handle_message(g, msg)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            tg.send(f"⚠️ {tg.esc(str(e))[:1000]}", reply_to=msg["message_id"])
+
+
+def _handle_message(g: dict, msg: dict) -> None:
+    text = (msg.get("text") or msg.get("caption") or "").strip()
+    cmd, _, arg = text.partition(" ")
+    cmd = cmd.split("@")[0].lower()
+    arg = arg.strip()
+
+    vid = tg.video_file_id(msg)
+    if vid:
+        return _receive_clip(g, msg, vid, text)
+    if cmd == "/setchar":
+        return _set_character(msg, arg)
+    req = g.get("idea_request")
+    if req and not req.get("answer") and text and not text.startswith("/"):
+        ideas = req.get("ideas") or []
+        req["answer"] = ideas[int(text) - 1] if text.isdigit() and 1 <= int(text) <= len(ideas) else text
+        return tg.send(f"👍 Pakka! Agli story is idea par:\n<i>{tg.esc(req['answer'])}</i>\n"
+                       "Agle run mein likh ke approval ke liye bhejta hoon.", reply_to=msg["message_id"])
+
+    s_today = story_for(g, today())
+    if cmd in ("/start", "/help"):
+        tg.send(HELP + f"\n\nTumhara chat id: <code>{msg['chat']['id']}</code>")
+    elif cmd == "/status":
+        tg.send(_status(g))
+    elif cmd == "/ok":
+        p = _pending_story(g)
+        if p:
+            p.state["approved"] = True
+            p.save()
+            tg.send(f"✅ Approved: <b>{tg.esc(p.data['title'])}</b>")
+        else:
+            tg.send("Abhi koi story approval ke liye pending nahi hai.")
+    elif cmd == "/redo":
+        p = _pending_story(g)
+        if p:
+            g["pending_redo"] = {"story_id": p.id, "feedback": arg or "Aur zyada emotional aur dramatic banao"}
+            tg.send("🔄 Theek hai, abhi dobara likhta hoon.")
+        else:
+            tg.send("Story shuru ho chuki hai, ab redo nahi ho sakta. Agli story ke liye /theme use karo.")
+    elif cmd == "/theme":
+        g["theme"] = arg or None
+        tg.send(f"🎭 Agli story ka theme: <b>{tg.esc(arg) or 'Gemini ki marzi'}</b>")
+    elif cmd == "/cast":
+        slugs = [x.lower() for x in arg.split()]
+        valid = [x for x in slugs if x in characters.all_slugs()]
+        g["cast"] = valid or None
+        tg.send(f"🎬 Agli story ka cast: <b>{', '.join(valid) or 'sab characters'}</b>\n"
+                f"Available: {', '.join(characters.all_slugs())}")
+    elif cmd == "/redoscene" and s_today:
+        _redo_scene(s_today, arg)
+    elif cmd == "/skip" and s_today:
+        ps = s_today.part_state(s_today.part_number_on(today()))
+        ps["skip"] = True
+        s_today.save()
+        tg.send("⏭ Theek hai, aaj post nahi hoga. Part kal jayega (agle run mein schedule khisak jayega).")
+    elif cmd == "/postnow" and s_today:
+        ps = s_today.part_state(s_today.part_number_on(today()))
+        ps["post_now"] = True
+        s_today.save()
+        tg.send("🚀 Agle run mein post ho jayega (har ghante chalta hai).")
+    elif cmd.startswith("/"):
+        tg.send(HELP)
+
+
+def _open_part(g: dict) -> tuple[Story, int] | None:
+    """Sabse pehla part jiske scenes bhej diye gaye par post nahi hua (postpone ke baad kal wala bhi)."""
+    best = None
+    for st in all_stories(g):
+        for key, ps in st.state["parts"].items():
+            if ps.get("prepared") and not ps.get("published"):
+                d = st.start + timedelta(days=int(key) - 1)
+                if best is None or d < best[0]:
+                    best = (d, st, int(key))
+    return (best[1], best[2]) if best else None
+
+
+def _receive_clip(g: dict, msg: dict, file_id: str, text: str) -> None:
+    target = _open_part(g)
+    if not target:
+        return tg.send("Abhi koi part clips ka wait nahi kar raha.", reply_to=msg["message_id"])
+    s, n = target
+    ps = s.part_state(n)
+    scene_ids = [sc["id"] for sc in s.part(n)["scenes"]]
+
+    reply = (msg.get("reply_to_message") or {}).get("message_id")
+    if reply and str(reply) in ps["scene_msgs"]:
+        sid = ps["scene_msgs"][str(reply)]
+    elif text.strip().isdigit() and int(text) in scene_ids:
+        sid = int(text)
+    else:
+        pending = [i for i in scene_ids if str(i) not in ps["clips"]]
+        if not pending:
+            return tg.send("Saari clips aa chuki hain. Kisi scene ko badalna hai to us scene ko reply karke bhejo.",
+                           reply_to=msg["message_id"])
+        sid = pending[0]
+
+    ps["clips"][str(sid)] = file_id
+    ps["assembled"] = False  # nayi clip aayi → reel dobara banegi
+    s.save()
+    got = sum(1 for i in scene_ids if str(i) in ps["clips"])
+    done = " Sab aa gayi! Agle run mein reel ban jayegi 🎬" if got == len(scene_ids) else ""
+    tg.send(f"✅ Scene {sid} ki clip mil gayi ({got}/{len(scene_ids)}).{done}", reply_to=msg["message_id"])
+
+
+def _redo_scene(s: Story, arg: str) -> None:
+    n = s.part_number_on(today())
+    ps = s.part_state(n)
+    part = s.part(n)
+    if not arg.isdigit() or not any(sc["id"] == int(arg) for sc in part["scenes"]):
+        return tg.send("Scene number do, jaise: /redoscene 3")
+    sc = next(sc for sc in part["scenes"] if sc["id"] == int(arg))
+    ps["clips"].pop(str(sc["id"]), None)
+    ps["assembled"] = False
+    _send_scene(s, n, sc, len(part["scenes"]), ps, characters.load_cast(s.data.get("cast")))
+    s.save()
+
+
+def _set_character(msg: dict, arg: str) -> None:
+    photo = tg.largest_photo_id(msg)
+    doc = msg.get("document") or {}
+    if not photo and (doc.get("mime_type") or "").startswith("image/"):
+        photo = doc["file_id"]
+    name, _, look = arg.partition(" ")
+    slug = story_mod.slugify(name)
+    if not photo or not name:
+        return tg.send("Photo bhejo aur caption mein likho: <code>/setchar shera</code>\n"
+                       "Naya character: <code>/setchar lomdi Fox with red fur in a black suit…</code>")
+    folder = CHARACTERS_DIR / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("ref_front.*"):
+        old.unlink()
+    tg.download(photo, folder / "ref_front.jpg")
+    yml = folder / "character.yaml"
+    if not yml.exists():
+        yml.write_text(yaml.safe_dump({
+            "name": name.capitalize(), "species": "", "look": look or f"{name} (look update karo)",
+            "personality": "", "voice": "hi-IN-MadhurNeural", "pitch": "+0Hz",
+        }, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        extra = "\n⚠️ Naya character bana hai — characters/{}/character.yaml mein look/voice zaroor bharna.".format(slug)
+    elif look:
+        data = yaml.safe_load(yml.read_text(encoding="utf-8"))
+        data["look"] = look
+        yml.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        extra = "\nLook bhi update ho gaya."
+    else:
+        extra = ""
+    tg.send(f"🖼 <b>{slug}</b> ki reference image update ho gayi (repo mein commit ho jayegi).{extra}",
+            reply_to=msg["message_id"])
+
+
+def _status(g: dict) -> str:
+    out = [f"🕐 {now().strftime('%d %b %H:%M')}"]
+    s = story_for(g, today())
+    if s:
+        n = s.part_number_on(today())
+        ps = s.part_state(n)
+        total = len(s.part(n)["scenes"])
+        out.append(f"📖 {tg.esc(s.data['title'])} — Part {n}/{s.num_parts}")
+        out.append(f"Scenes bheje: {len(ps['images'])}/{total} | Clips aayi: {len(ps['clips'])}/{total}")
+        out.append(f"Reel bani: {'✅' if ps.get('assembled') else '—'} | Post: "
+                   + (", ".join(ps.get('posts', {})) or '—'))
+    else:
+        out.append("Aaj koi part nahi.")
+    p = _pending_story(g)
+    if p and (not s or p.id != s.id):
+        out.append(f"\nAgli: {tg.esc(p.data['title'])} ({p.start.strftime('%d %b')}) "
+                   f"{'✅ approved' if p.state['approved'] else '⏳ approval pending — /ok'}")
+    out.append(f"Next theme: {g.get('theme') or 'auto'} | Next cast: {', '.join(g.get('cast') or []) or 'sab'}")
+    return "\n".join(out)
