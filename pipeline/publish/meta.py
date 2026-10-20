@@ -29,20 +29,23 @@ def _upload_bytes(url: str, token: str, video: Path) -> None:
     }, data=data, timeout=600))
 
 
-def instagram_reel(video: Path, caption: str, first_comment: str | None = None) -> str:
+def instagram_reel(video: Path, caption: str, first_comment: str | None = None, thumb_offset_ms: int = 1500,
+                   fallback_url: str | None = None) -> str:
+    """Binary (resumable) upload; agar Instagram use process na kare to fallback_url (jaise FB reel ka source)."""
     token = secret("META_PAGE_ACCESS_TOKEN")
     ig_user = secret("INSTAGRAM_USER_ID")
-    container = _check(requests.post(_graph(f"{ig_user}/media"), data={
-        "media_type": "REELS",
-        "upload_type": "resumable",
-        "caption": caption,
-        "share_to_feed": "true",
-        "access_token": token,
-    }, timeout=60))
-    cid = container["id"]
-    upload_url = container.get("uri") or (
-        f"https://rupload.facebook.com/ig-api-upload/{CFG['publish']['graph_api_version']}/{cid}")
-    _upload_bytes(upload_url, token, video)
+    base = {"media_type": "REELS", "caption": caption, "share_to_feed": "true",
+            "thumb_offset": str(thumb_offset_ms), "access_token": token}
+    try:
+        container = _check(requests.post(_graph(f"{ig_user}/media"), data={**base, "upload_type": "resumable"}, timeout=60))
+        cid = container["id"]
+        upload_url = container.get("uri") or (
+            f"https://rupload.facebook.com/ig-api-upload/{CFG['publish']['graph_api_version']}/{cid}")
+        _upload_bytes(upload_url, token, video)
+    except RuntimeError:
+        if not fallback_url:
+            raise
+        cid = _check(requests.post(_graph(f"{ig_user}/media"), data={**base, "video_url": fallback_url}, timeout=60))["id"]
 
     for _ in range(60):  # up to ~10 min of processing
         status = _check(requests.get(_graph(cid), params={"fields": "status_code,status", "access_token": token}, timeout=30))
@@ -66,7 +69,18 @@ def instagram_reel(video: Path, caption: str, first_comment: str | None = None) 
     return link.get("permalink", media_id)
 
 
-def facebook_reel(video: Path, description: str) -> str:
+def facebook_source(reel_url: str) -> str | None:
+    """Published FB reel ka public video URL (Instagram fallback ke liye)."""
+    vid = reel_url.rstrip("/").split("/")[-1]
+    try:
+        body = _check(requests.get(_graph(vid), params={"fields": "source", "access_token": secret("META_PAGE_ACCESS_TOKEN")},
+                                   timeout=30))
+        return body.get("source")
+    except RuntimeError:
+        return None
+
+
+def facebook_reel(video: Path, description: str, thumbnail: Path | None = None) -> str:
     token = secret("META_PAGE_ACCESS_TOKEN")
     page = secret("FACEBOOK_PAGE_ID")
     start = _check(requests.post(_graph(f"{page}/video_reels"),
@@ -80,4 +94,11 @@ def facebook_reel(video: Path, description: str) -> str:
         "description": description,
         "access_token": token,
     }, timeout=60))
+    if thumbnail and thumbnail.exists():
+        try:  # custom cover; fail ho to reel phir bhi post hai
+            with open(thumbnail, "rb") as f:
+                _check(requests.post(_graph(f"{video_id}/thumbnails"), files={"source": (thumbnail.name, f, "image/jpeg")},
+                                     data={"is_preferred": "true", "access_token": token}, timeout=60))
+        except RuntimeError:
+            pass
     return f"https://www.facebook.com/reel/{video_id}"

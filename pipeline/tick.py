@@ -463,6 +463,19 @@ def _placeholder(path: Path) -> Path:
     return path
 
 
+def _thumbnail(s: Story, n: int, part: dict, ps: dict) -> Path | None:
+    """Part ka cover: pehli available scene image + 'PART N/7' + hook."""
+    out = WORK_DIR / s.id / f"part{n}_thumb.jpg"
+    if out.exists():
+        return out
+    for sc in part["scenes"]:
+        fid = ps["images"].get(str(sc["id"]))
+        if fid:
+            img = tg.download(fid, WORK_DIR / s.id / f"part{n}_thumbsrc.jpg")
+            return video.make_thumbnail(img, part, s.num_parts, out)
+    return None
+
+
 def final_path(s: Story, n: int) -> Path:
     return WORK_DIR / s.id / f"part{n}.mp4"
 
@@ -483,10 +496,14 @@ def publish(g: dict, s: Story, n: int, part: dict, ps: dict, cast) -> None:
            else "Nayi kahani kal se 🔔")
     pub = CFG["publish"]
 
-    jobs = {
-        "instagram": lambda: meta.instagram_reel(final, f"{part['instagram_caption']}\n\n{ai_note}",
-                                                 first_comment=f"{nxt} | Saare parts profile par 👆"),
-        "facebook": lambda: meta.facebook_reel(final, f"{part['instagram_caption']}\n\n{ai_note}"),
+    thumb = _thumbnail(s, n, part, ps)
+    ig_video = video.ig_safe(final)
+    jobs = {  # Facebook pehle — Instagram fail ho to FB reel ka video URL fallback banta hai
+        "facebook": lambda: meta.facebook_reel(final, f"{part['instagram_caption']}\n\n{ai_note}", thumbnail=thumb),
+        "instagram": lambda: meta.instagram_reel(
+            ig_video, f"{part['instagram_caption']}\n\n{ai_note}",
+            first_comment=f"{nxt} | Saare parts profile par 👆",
+            fallback_url=meta.facebook_source(posts["facebook"]) if posts.get("facebook") else None),
         "youtube": lambda: _youtube(s, part, final, youtube, nxt, ai_note),
     }
     for platform, job in jobs.items():

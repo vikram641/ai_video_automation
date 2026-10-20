@@ -387,6 +387,40 @@ def _build_edited(part: dict, total_parts: int, clips: dict[int, Path], edl: dic
     return _finish(workdir, part, total_parts, lines, clip_audio, music, total, out, list(clips.values()))
 
 
+def ig_safe(path: Path) -> Path:
+    """Instagram-friendly copy: H.264 Main@4.0, 30fps CFR, 2s GOP, ~4.5 Mbps, AAC 48 kHz stereo, faststart."""
+    out = path.with_name(path.stem + "_ig.mp4")
+    run(["ffmpeg", "-y", "-i", str(path), "-c:v", "libx264", "-profile:v", "main", "-level", "4.0",
+         "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0",
+         "-b:v", "4500k", "-maxrate", "5M", "-bufsize", "10M", "-c:a", "aac", "-ar", "48000", "-ac", "2",
+         "-b:a", "128k", "-movflags", "+faststart", str(out)])
+    return out
+
+
+def make_thumbnail(image: Path, part: dict, total_parts: int, out: Path) -> Path:
+    """Cover: scene image + neeche dark gradient + bada 'Part N/7' aur hook."""
+    from PIL import Image, ImageDraw
+
+    W, H = CFG["video"]["width"], CFG["video"]["height"]
+    from .images import to_vertical
+    base = to_vertical(Image.open(image)).convert("RGBA")
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(shade)
+    for y in range(H // 2, H):  # neeche ki taraf gehra hota gradient
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(220 * (y - H // 2) / (H // 2))))
+    base.alpha_composite(shade)
+    title_png, tw, th = overlays.render(f"PART {part['part']}/{total_parts}", out.with_name("thumb_t.png"), 96,
+                                        color="#FFD700", stroke=6)
+    base.alpha_composite(Image.open(title_png), ((W - tw) // 2, H - 640))
+    if part.get("hook"):
+        hook_png, hw, hh = overlays.render(part["hook"], out.with_name("thumb_h.png"), 78, stroke=6)
+        base.alpha_composite(Image.open(hook_png), ((W - hw) // 2, H - 640 + th + 10))
+    mark, mw, _ = overlays.render(CFG["page_name"], out.with_name("thumb_m.png"), 40, color=(255, 255, 255, 220), stroke=2)
+    base.alpha_composite(Image.open(mark), ((W - mw) // 2, H - 150))
+    base.convert("RGB").save(out, "JPEG", quality=92)
+    return out
+
+
 def preview_copy(path: Path, limit_mb: float = 48) -> Path:
     """Telegram bot 50 MB se badi video nahi bhejta → zaroorat ho to halki 720p copy."""
     if path.stat().st_size <= limit_mb * 1024 * 1024:

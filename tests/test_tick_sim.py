@@ -64,6 +64,8 @@ tick.story_mod.add_locations = lambda data: data.update(locations={"x": "y"}) or
 tick.images.ensure_refs = lambda cast: []
 tick.video.build_reel = fake_build
 tick.video.voiced_clips_only = lambda part, clips: False
+tick.video.ig_safe = lambda p: p
+tick.video.make_thumbnail = lambda img, part, total, out: out
 tg.send = tick.tg.send = fake_send
 tg.send_photo = fake_photo
 tg.send_video = lambda path, caption, buttons=None: sent.append("VIDEO " + caption)
@@ -74,8 +76,9 @@ tg.get_updates = lambda offset: [u for u in inbox if u["update_id"] >= offset]
 import pipeline.publish.meta as meta  # noqa: E402
 import pipeline.publish.youtube as yt  # noqa: E402
 
-meta.instagram_reel = lambda f, cap, first_comment=None: posted.append(("ig", f.read_text())) or "ig-link"
-meta.facebook_reel = lambda f, d: posted.append(("fb", f.read_text())) or "fb-link"
+meta.instagram_reel = lambda f, cap, first_comment=None, fallback_url=None: posted.append(("ig", f.read_text())) or "ig-link"
+meta.facebook_reel = lambda f, d, thumbnail=None: posted.append(("fb", f.read_text())) or "fb-link"
+meta.facebook_source = lambda url: None
 yt.ensure_playlist = lambda title, existing: existing or "PL1"
 yt.upload_short = lambda f, t, d, tags, pl: posted.append(("yt", f.read_text())) or "yt-link"
 
@@ -154,7 +157,7 @@ assert sum(1 for x in sent if x.startswith("<b>Scene")) == n_scenes_before, "sce
 assert any(x.startswith("VIDEO") and "saari clips" in x for x in sent)
 shutil.rmtree(TMP / "work")
 run_at("2026-10-22T19:30")
-assert [p[0] for p in posted] == ["ig", "fb", "yt"] and "clips=[1, 2, 3]" in posted[0][1], posted
+assert [p[0] for p in posted] == ["fb", "ig", "yt"] and "clips=[1, 2, 3]" in posted[0][1], posted
 run_at("2026-10-22T20:30")
 assert len(posted) == 3, "no double posting"
 
