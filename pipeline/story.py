@@ -24,6 +24,17 @@ CAST (use only these as main characters; humans may appear as side characters):
 
 THEME: {theme}
 {feedback}
+CONSISTENT LOCATIONS (very important — images are generated one by one and must look like one film)
+- Define 2–5 recurring "locations" for the whole story. For each, write a ~40-word fixed visual description
+  with concrete anchors (layout, colors, signboards, key objects, architecture) — e.g. "Shera's garage: narrow
+  roadside workshop, rusty tin roof, red rolling shutter, hand-painted yellow 'SHERA MOTORS' board, tyres
+  stacked on the left, single bulb inside, cracked concrete road in front".
+- Every scene names exactly one "location" key. Keep each part to 1–2 locations.
+- Each part has one "time_weather" (e.g. "rainy evening, light rain, wet road, warm streetlights") that all its
+  scenes share, unless the story clearly moves to another time.
+- image_prompt must NOT re-describe the location or weather (added automatically) — only who, action,
+  expression, camera angle.
+
 RULES
 - Part 1 must hook in the first 2 seconds. EVERY part except the last ends on a cliffhanger.
 - The last part gives a satisfying emotional payoff.
@@ -48,16 +59,19 @@ Return ONLY JSON in this shape:
 {{
   "title": "story title (Hinglish)",
   "logline": "one line summary",
+  "locations": {{"garage": "fixed ~40-word visual description", "...": "..."}},
   "parts": [
     {{
       "part": 1,
       "title": "part title",
       "hook": "first-line hook text shown on screen (Hinglish, ≤ 8 words)",
       "music_mood": "one of: emotional, tense, happy, action",
+      "time_weather": "rainy evening, light rain, wet road, warm streetlights",
       "scenes": [
         {{
           "id": 1,
           "characters": ["Shera"],
+          "location": "garage",
           "image_prompt": "...",
           "video_prompt": "...",
           "dialogue": [{{"speaker": "Shera", "line": "..."}}]
@@ -116,6 +130,40 @@ def suggest_ideas(cast: list[Character], done_titles: list[str]) -> list[str]:
         config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.1),
     )
     return [str(i) for i in json.loads(resp.text)["ideas"]][:3]
+
+
+LOCATIONS_PROMPT = """This is a 7-part AI-video story. Its scene images are generated one at a time, and the
+backgrounds keep changing between scenes. Add consistent locations.
+
+Return ONLY JSON:
+{{"locations": {{"key": "fixed ~40-word visual description with concrete anchors (layout, colors, signboards, objects)"}},
+  "parts": [{{"part": 1, "time_weather": "e.g. rainy evening, light rain, wet road, warm streetlights",
+             "scene_locations": {{"1": "key", "2": "key"}}}}]}}
+Use 2–5 locations total and 1–2 per part. Story:
+{story}"""
+
+
+def add_locations(data: dict) -> dict:
+    """Older stories (written before locations existed): ask Gemini to add them. Mutates + returns data."""
+    slim = {"title": data.get("title"), "parts": [
+        {"part": p["part"], "title": p.get("title"),
+         "scenes": [{"id": s["id"], "image_prompt": s.get("image_prompt", "")} for s in p["scenes"]]}
+        for p in data["parts"]]}
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    resp = client.models.generate_content(
+        model=CFG["models"]["text"],
+        contents=LOCATIONS_PROMPT.format(story=json.dumps(slim, ensure_ascii=False)),
+        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4),
+    )
+    extra = json.loads(resp.text)
+    data["locations"] = extra.get("locations", {})
+    by_part = {int(p["part"]): p for p in extra.get("parts", [])}
+    for p in data["parts"]:
+        info = by_part.get(p["part"], {})
+        p.setdefault("time_weather", info.get("time_weather", ""))
+        for s in p["scenes"]:
+            s.setdefault("location", info.get("scene_locations", {}).get(str(s["id"]), ""))
+    return data
 
 
 def _validate(data: dict) -> None:

@@ -20,7 +20,8 @@
               "speaker": "Shera",
               "line": "Zindagi mein bas mehnat jaani thi... tab tak."
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 2,
@@ -34,7 +35,8 @@
               "speaker": "Rani",
               "line": "Arey yaar! Yeh kabaad bhi abhi band hona tha!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 3,
@@ -53,7 +55,8 @@
               "speaker": "Rani",
               "line": "Tum kaun? Main khud theek kar lungi."
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 4,
@@ -68,7 +71,8 @@
               "speaker": "Tiger",
               "line": "Abe hero, paani mein pighal mat jaana!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 5,
@@ -87,7 +91,8 @@
               "speaker": "Shera",
               "line": "Izzat ki koi keemat nahi hoti, madam."
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 6,
@@ -102,7 +107,8 @@
               "speaker": "Narrator",
               "line": "Abe raste se hat saale bhikhari! Aukaat dekhi hai apni?"
             }
-          ]
+          ],
+          "location": "shera_garage"
         }
       ],
       "instagram_caption": "Ek aam mechanic aur ek swabhimaani ladki ki shuruwat... Kya aukaat pyaar se badi hai? Part 1/7. Kal dekhiye agla part! #pokopeai #lovestory #desireels #hindishorts #animallover",
@@ -117,7 +123,8 @@
         "emotional reel",
         "indian reels",
         "shorts"
-      ]
+      ],
+      "time_weather": "torrential rainy evening, waterlogged streets, warm neon and tungsten reflections"
     },
     {
       "part": 2,
@@ -137,7 +144,8 @@
               "speaker": "Rani",
               "line": "Zabaan sambhaal ke! Mehnati insaan hai, koi gulam nahi!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 2,
@@ -152,7 +160,8 @@
               "speaker": "Tiger",
               "line": "Sun liya na ameer baap ke bigdail? Nikal ab!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 3,
@@ -171,7 +180,8 @@
               "speaker": "Shera",
               "line": "Aaj tak kisi ne mere liye aawaz nahi uthayi..."
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 4,
@@ -185,7 +195,8 @@
               "speaker": "Shera",
               "line": "Naam tak nahi jaanta... par dil le gayi wo."
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 5,
@@ -199,7 +210,8 @@
               "speaker": "Shera",
               "line": "Bas yeh keychain lauta ke uska naam jaan loon."
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 6,
@@ -214,7 +226,8 @@
               "speaker": "Narrator",
               "line": "Pachaas laakh lauta, warna kal shaadi ke mandap mein baith!"
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         }
       ],
       "instagram_caption": "Jab Rani ne Shera ke liye aawaz uthayi... par Rani par aayi badi musibat! Part 2/7. Comments mein batao Shera kya karega? #pokopeai #sherarani #reelsindia #love #cliffhanger",
@@ -229,7 +242,8 @@
         "action shorts",
         "trending reels",
         "shorts"
-      ]
+      ],
+      "time_weather": "rainy night clearing to a bright, misty morning with warm sunlight"
     },
     {
       "part": 3,
@@ -249,7 +263,8 @@
               "speaker": "Rani",
               "line": "Bauji ka ilaaj karwaya tha... hum bekaar nahi hain!"
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 2,
@@ -263,7 +278,8 @@
               "speaker": "Shera",
               "line": "Ghar ki beti par aawaz uthayi toh haath tod dunga!"
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 3,
@@ -277,7 +293,8 @@
               "speaker": "Narrator",
               "line": "Abe kahan ka collector hai tu? Nikal yahan se!"
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 4,
@@ -291,7 +308,8 @@
               "speaker": "Tiger",
               "line": "Abe kamino! Mere bhai ko haath lagaya kaise?!"
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 5,
@@ -310,7 +328,8 @@
               "speaker": "Shera",
               "line": "Jo bhi hoon... tumhe bikne nahi dunga."
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 6,
@@ -324,7 +343,8 @@
               "speaker": "Rani",
               "line": "Parso meri shaadi hai us gunde se... sab khatam!"
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         }
       ],
       "instagram_caption": "Shera ne khaya vaar, par Rani ke aansu nahi dekh paya! Kya bacha payega Rani ko? Part 3/7. Share karo agar dil ko chhu gaya! #pokopeai #emotional #lovestory #viralreels #dosti",
@@ -339,7 +359,8 @@
         "shorts",
         "yt shorts",
         "viral videos"
-      ]
+      ],
+      "time_weather": "harsh dusty midday sun transitioning into soft golden hour light"
     },
     {
       "part": 4,
@@ -360,7 +381,8 @@
               "speaker": "Shera",
               "line": "Rani... jab tak main zinda hoon, himmat mat harna."
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 2,
@@ -374,7 +396,8 @@
               "speaker": "Rani",
               "line": "Duniya ne aukaat dekhi... sirf tumne mera dard samjha."
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 3,
@@ -389,7 +412,8 @@
               "speaker": "Narrator",
               "line": "Chhod meri beti ka haath! Aukaat kya hai teri?"
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 4,
@@ -403,7 +427,8 @@
               "speaker": "Shera",
               "line": "Gareeb zaroor hoon babuji... par Rani ki izzat meri jaan hai."
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 5,
@@ -422,7 +447,8 @@
               "speaker": "Shera",
               "line": "Chahe khud ko bechna pade, par Rani ko bachaunga!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 6,
@@ -436,7 +462,8 @@
               "speaker": "Shera",
               "line": "Mohabbat ki aukaat ab yeh zamana dekhega."
             }
-          ]
+          ],
+          "location": "shera_garage"
         }
       ],
       "instagram_caption": "Shera ne liya sabse bada faisla! Kya do din mein badlegi kismat? Part 4/7. Agla part miss mat karna! #pokopeai #truelove #sacrifice #romance #bollywoodfeel",
@@ -451,7 +478,8 @@
         "love and respect",
         "shorts",
         "viral story"
-      ]
+      ],
+      "time_weather": "warm twilight sunset fading into a dark, shadowy night"
     },
     {
       "part": 5,
@@ -471,7 +499,8 @@
               "speaker": "Shera",
               "line": "Haath jalte hain toh jalein... Rani ka bharosa nahi tutega."
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 2,
@@ -486,7 +515,8 @@
               "speaker": "Tiger",
               "line": "Kha le chupchaap saale... tu girega toh main kaise ladunga?"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 3,
@@ -500,7 +530,8 @@
               "speaker": "Rani",
               "line": "Kahan ho Shera? Kal subah meri doli uth jayegi..."
             }
-          ]
+          ],
+          "location": "rani_courtyard"
         },
         {
           "id": 4,
@@ -514,7 +545,8 @@
               "speaker": "Shera",
               "line": "Bas do laakh? Pachaas laakh kahan se lau main?!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 5,
@@ -529,7 +561,8 @@
               "speaker": "Tiger",
               "line": "Shera! Us gunde ne Rani ke baap ke nakli sign kiye hain!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         },
         {
           "id": 6,
@@ -543,7 +576,8 @@
               "speaker": "Shera",
               "line": "Khel bada khela usne... par ab kissa main khatam karunga!"
             }
-          ]
+          ],
+          "location": "shera_garage"
         }
       ],
       "instagram_caption": "Shera ke haath laga sabse bada saboot! Kal subah mandap mein hoga dhamaka! Part 5/7. Share karo jaldi! #pokopeai #twist #revenge #lovewins #cliffhanger",
@@ -558,7 +592,8 @@
         "viral drama",
         "shorts",
         "reels"
-      ]
+      ],
+      "time_weather": "deep midnight, cool moonlight through windows and harsh overhead bulbs"
     },
     {
       "part": 6,
@@ -578,7 +613,8 @@
               "speaker": "Rani",
               "line": "Shera... mera aakhri saans bhi bas tumhara rahega."
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         },
         {
           "id": 2,
@@ -592,7 +628,8 @@
               "speaker": "Tiger",
               "line": "Abe hato raste se! Bhai ki zindagi ka sawaal hai!"
             }
-          ]
+          ],
+          "location": "city_bazaar_road"
         },
         {
           "id": 3,
@@ -606,7 +643,8 @@
               "speaker": "Shera",
               "line": "Gaadi ruk sakti hai... main nahi rukunga!"
             }
-          ]
+          ],
+          "location": "city_bazaar_road"
         },
         {
           "id": 4,
@@ -620,7 +658,8 @@
               "speaker": "Shera",
               "line": "Rani... main aa raha hoon!"
             }
-          ]
+          ],
+          "location": "city_bazaar_road"
         },
         {
           "id": 5,
@@ -634,7 +673,8 @@
               "speaker": "Narrator",
               "line": "Pandit ji mantra padho... ab yeh meri hui!"
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         },
         {
           "id": 6,
@@ -648,7 +688,8 @@
               "speaker": "Shera",
               "line": "Ruk ja kamine! Yeh shaadi nahi hogi!"
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         }
       ],
       "instagram_caption": "Shera ne tode mandap ke darwaaze! Kya rok payega shaadi? Part 6/7. Final part kal dekhiye! #pokopeai #climax #action #bollywoodending #viralshorts",
@@ -663,7 +704,8 @@
         "viral reels",
         "indian wedding drama",
         "shorts"
-      ]
+      ],
+      "time_weather": "sunny daytime, dusty midday bazaar haze, warm indoor chandeliers"
     },
     {
       "part": 7,
@@ -683,7 +725,8 @@
               "speaker": "Shera",
               "line": "Yeh dekh tere nakli dastawez! Saala chor hai tu!"
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         },
         {
           "id": 2,
@@ -697,7 +740,8 @@
               "speaker": "Tiger",
               "line": "Chalo sahab, dulhe miyan ko jail ki biryani khilao!"
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         },
         {
           "id": 3,
@@ -715,7 +759,8 @@
               "speaker": "Shera",
               "line": "Babuji, beti ka baap kabhi nahi jhukta."
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         },
         {
           "id": 4,
@@ -730,7 +775,8 @@
               "speaker": "Rani",
               "line": "Mujhe bacha ke khud ja rahe the? Aukaat nahi poochoge?"
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         },
         {
           "id": 5,
@@ -749,7 +795,8 @@
               "speaker": "Rani",
               "line": "Aur mera dil... sirf tumhara hai Shera."
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         },
         {
           "id": 6,
@@ -765,7 +812,8 @@
               "speaker": "Tiger",
               "line": "Arrey dhol bajao re! Mere bhai ki shaadi pakki!"
             }
-          ]
+          ],
+          "location": "grand_wedding_hall"
         }
       ],
       "instagram_caption": "Pyaar jeet gaya aur aukaat haar gayi! Kaisi lagi Shera aur Rani ki kahani? Part 7/7. Comment karke batao agla kissa kiska dekhna hai! #pokopeai #happyending #truelove #finale #bollywood",
@@ -780,7 +828,8 @@
         "hindi emotional story",
         "viral shorts",
         "shorts"
-      ]
+      ],
+      "time_weather": "bright celebratory afternoon, radiant warm golden sunlight"
     }
   ],
   "cast": [
@@ -788,5 +837,11 @@
     "shera",
     "tiger"
   ],
-  "idea": "Romantic love story (Shera aur Rani), thoda emotional, Bollywood-style feel, sabse strong hook"
+  "idea": "Romantic love story (Shera aur Rani), thoda emotional, Bollywood-style feel, sabse strong hook",
+  "locations": {
+    "shera_garage": "Gritty roadside auto workshop under rusted corrugated tin with a glowing red 'Shera Auto' neon sign, grease-stained concrete pavement extending to waterlogged asphalt, stacked black tires, an exposed engine bay, and a flickering naked tungsten bulb.",
+    "rani_courtyard": "Narrow residential mohalla courtyard flanked by weathered teal-painted plaster walls, an ornate rusted iron front gate, low wooden porch steps, a raised brick holy basil planter, and overhead crisscrossing clotheslines hung between balconies.",
+    "city_bazaar_road": "Crowded Delhi market road bordered by peeling yellow storefronts, tangled overhead black power cables, a cracked stone bridge parapet, chaotic wooden vendor carts, and potholed wet asphalt splashed with neon reflections.",
+    "grand_wedding_hall": "Lavish banquet hall centered around a velvet red-and-gold mandap, polished cream marble flooring, draped marigold flower garlands across fluted white pillars, tall brass oil lamps, and heavy carved dark-wood double entrance doors."
+  }
 }

@@ -253,6 +253,7 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
         tg.send_photo(c.ref_images[0].read_bytes(),
                       f"🆕 <b>{tg.esc(c.name)}</b> ki reference image bana di (characters/{c.slug}/ref_front.png).\n"
                       f"Pasand nahi aayi? Nayi photo bhejo caption <code>/setchar {c.slug}</code> ke saath.")
+    _ensure_locations(s)
     if not ps["images"]:
         tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\nAaj {total} scenes hain. Images bana raha hoon…")
     for sc in part["scenes"]:
@@ -277,7 +278,7 @@ def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
     Dono messages scene se mapped hain — clip kisi ko bhi reply karke bhej sakte ho."""
     lines = "\n".join(f"• <b>{tg.esc(d['speaker'])}:</b> {tg.esc(d['line'])}" for d in sc.get("dialogue", []))
     try:
-        jpeg = images.generate(sc, cast)
+        jpeg = images.generate(sc, cast, _setting(s, n), _bg_ref(s, n, sc, ps))
     except images.ContentFlagged:
         # image nahi bani → Flow "Text to Video" wala prompt bhejo
         head = (f"<b>Scene {sc['id']}/{total}</b> ⚠️ image filter ne rok di — Flow mein "
@@ -294,10 +295,40 @@ def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
     _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=True, ctx=_ctx(s, n))
 
 
+def _setting(s: Story, n: int) -> dict:
+    return {"locations": s.data.get("locations") or {}, "time_weather": s.part(n).get("time_weather", "")}
+
+
 def _ctx(s: Story, n: int) -> dict:
     part = s.part(n)
     return {"story": s.data["title"], "part": n, "parts": s.num_parts, "part_title": part["title"],
-            "scenes": len(part["scenes"])}
+            "scenes": len(part["scenes"]), "setting": _setting(s, n)}
+
+
+def _ensure_locations(s: Story) -> None:
+    """Purani stories (locations se pehle likhi) — Gemini se locations jodo, taaki background na badle."""
+    if s.data.get("locations"):
+        return
+    try:
+        story_mod.add_locations(s.data)
+        s.save()
+    except Exception:  # noqa: BLE001 — locations na mile to bhi images banti rahein
+        traceback.print_exc()
+
+
+def _bg_ref(s: Story, n: int, sc: dict, ps: dict) -> Path | None:
+    """Isi part mein same location wale pehle scene ki image → background reference."""
+    loc = sc.get("location")
+    if not loc:
+        return None
+    for other in s.part(n)["scenes"]:
+        if other["id"] == sc["id"]:
+            break
+        fid = ps["images"].get(str(other["id"]))
+        if other.get("location") == loc and fid:
+            path = WORK_DIR / s.id / f"part{n}_bg" / f"{loc}.jpg"
+            return path if path.exists() else tg.download(fid, path)
+    return None
 
 
 def _send_prompt(sc: dict, cast, ps: dict, reply_to: int, from_image: bool, ctx: dict | None = None) -> None:

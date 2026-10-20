@@ -34,6 +34,12 @@ def flow_prompt(scene: dict, cast: list[Character], from_image: bool = True, ctx
     spec.append("MODE: " + ("Image to video — animate the provided image. Start exactly from this frame "
                             "(same characters, outfits, lighting, location)." if from_image
                             else "Text to video (no image)."))
+    from .images import setting_text
+    where = setting_text(scene, ctx.get("setting"))
+    if where:
+        spec.append(where.replace("Location (must look exactly the same in every scene):", "LOCATION:")
+                    .replace("Time and weather:", "TIME & WEATHER:")
+                    + ("\nKeep the background exactly as in the image." if from_image else ""))
     body = f"ACTION & CAMERA: {scene['video_prompt']}"
     if not from_image:
         body = f"SCENE: {soften(scene['image_prompt']).split(chr(10))[0]}\n" + body

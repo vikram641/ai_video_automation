@@ -12,6 +12,8 @@ from __future__ import annotations
 import base64
 import io
 
+from pathlib import Path
+
 import requests
 from PIL import Image, ImageFilter
 
@@ -23,7 +25,21 @@ class QuotaExceeded(RuntimeError):
     """Cloudflare ki daily free limit khatam (roz 00:00 UTC = 5:30 AM IST reset)."""
 
 
-def build_prompt(scene: dict, cast: list[Character]) -> str:
+def setting_text(scene: dict, setting: dict | None) -> str:
+    """setting = {"locations": {...}, "time_weather": "..."} from the story/part."""
+    if not setting:
+        return ""
+    loc = (setting.get("locations") or {}).get(scene.get("location", ""), "")
+    tw = setting.get("time_weather", "")
+    out = []
+    if loc:
+        out.append(f"Location (must look exactly the same in every scene): {loc}")
+    if tw:
+        out.append(f"Time and weather: {tw}")
+    return "\n".join(out)
+
+
+def build_prompt(scene: dict, cast: list[Character], setting: dict | None = None) -> str:
     from .characters import find
 
     looks = []
@@ -31,7 +47,9 @@ def build_prompt(scene: dict, cast: list[Character]) -> str:
         c = find(cast, name)
         if c:
             looks.append(f"{c.name}: {c.look}.")
-    return f"{CFG['style'].strip()}\n\nCharacters: {' '.join(looks)}\n\nScene: {scene['image_prompt']}"
+    where = setting_text(scene, setting)
+    return (f"{CFG['style'].strip()}\n\nCharacters: {' '.join(looks)}"
+            + (f"\n\n{where}" if where else "") + f"\n\nScene: {scene['image_prompt']}")
 
 
 class ContentFlagged(RuntimeError):
@@ -57,16 +75,19 @@ def soften(prompt: str) -> str:
     return prompt + _SAFE_SUFFIX
 
 
-def generate(scene: dict, cast: list[Character]) -> bytes:
+def generate(scene: dict, cast: list[Character], setting: dict | None = None,
+             bg_ref: Path | None = None) -> bytes:
     """Returns a 9:16 JPEG. Safety-filter rejections are retried with softer wording,
     then without reference images; ContentFlagged if nothing works."""
-    prompt = build_prompt(scene, cast)
+    prompt = build_prompt(scene, cast, setting)
     provider = CFG["models"]["image_provider"]
     if provider == "gemini":
         return _to_jpeg(to_vertical(_gemini(prompt, scene, cast)))
     if provider != "cloudflare":
         raise ValueError(f"Unknown image_provider: {provider}")
     refs = _scene_refs(scene, cast)
+    if bg_ref and Path(bg_ref).exists():
+        refs = refs[:3] + [(BG_LABEL, Path(bg_ref))]
     attempts = [(prompt, refs), (soften(prompt), refs), (soften(prompt), [])]
     for p, r in attempts:
         try:
@@ -76,15 +97,20 @@ def generate(scene: dict, cast: list[Character]) -> bytes:
     raise ContentFlagged(f"scene {scene.get('id')}")
 
 
-def _scene_refs(scene: dict, cast: list[Character]) -> list[tuple[Character, Path]]:
+BG_LABEL = ("ONLY the location/background reference — keep the same place, layout, colors, lighting and "
+            "weather, but do NOT copy the people or their poses from it")
+
+
+def _scene_refs(scene: dict, cast: list[Character]) -> list[tuple[str, Path]]:
+    """[(what this reference image is, path)] — FLUX.2 takes up to 4 input images."""
     from .characters import find
 
     refs = []
     for name in scene.get("characters", []):
         c = find(cast, name)
         if c and c.ref_images:
-            refs.append((c, c.ref_images[0]))
-    return refs[:4]  # FLUX.2 takes up to 4 input images
+            refs.append((f"{c.name} (keep face, fur, outfit and colors exactly)", c.ref_images[0]))
+    return refs[:4]
 
 
 def ensure_refs(cast: list[Character]) -> list[Character]:
@@ -103,12 +129,12 @@ def ensure_refs(cast: list[Character]) -> list[Character]:
     return created
 
 
-def _cloudflare(prompt: str, refs: list[tuple[Character, Path]]) -> Image.Image:
+def _cloudflare(prompt: str, refs: list[tuple[str, Path]]) -> Image.Image:
     account = secret("CLOUDFLARE_ACCOUNT_ID")
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CFG['models']['cloudflare_image']}"
     if refs:
-        mapping = "; ".join(f"{c.name} is the character in reference image {i + 1}" for i, (c, _) in enumerate(refs))
-        prompt = f"{prompt}\n\n{mapping}. Keep their face, fur, outfit and colors exactly as in the reference images."
+        mapping = "\n".join(f"Reference image {i + 1}: {label}" for i, (label, _) in enumerate(refs))
+        prompt = f"{prompt}\n\n{mapping}"
     files = {"prompt": (None, prompt[:4000]), "width": (None, "768"), "height": (None, "1344")}
     for i, (_, path) in enumerate(refs):
         ref = Image.open(path).convert("RGB")

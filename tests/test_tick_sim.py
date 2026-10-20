@@ -58,7 +58,8 @@ def fake_build(part, total, cast, imgs, clips, workdir, out, music=None):
 
 tick.story_mod.write_story = fake_story
 tick.story_mod.suggest_ideas = lambda cast, done: ["idea A", "idea B", "idea C"]
-tick.images.generate = lambda sc, cast: b"jpg"
+tick.images.generate = lambda sc, cast, setting=None, bg_ref=None: b"jpg"
+tick.story_mod.add_locations = lambda data: data.update(locations={"x": "y"}) or data
 tick.images.ensure_refs = lambda cast: []
 tick.video.build_reel = fake_build
 tg.send = tick.tg.send = fake_send
@@ -212,7 +213,7 @@ assert "reel part 1" in posted[-1][1]
 
 # 11-01: Cloudflare quota exhausted → one notice per day, no crash, no duplicate
 real_generate = tick.images.generate
-def no_quota(sc, cast):
+def no_quota(sc, cast, setting=None, bg_ref=None):
     raise tick.images.QuotaExceeded("daily free allocation")
 tick.images.generate = no_quota
 run_at("2026-11-01T09:30")
