@@ -43,9 +43,13 @@ def tick() -> None:
         save_global(g)
         ensure_stories(g)
         save_global(g)
+        catch_up(g)
         s = story_for(g, today())
         if s:
-            handle_today(g, s)
+            try:
+                handle_today(g, s)
+            except images.QuotaExceeded:
+                _quota_notice(g)
     except Exception as e:  # noqa: BLE001 — bot ko batao, phir fail karo taaki Actions mein dikhe
         traceback.print_exc()
         try:
@@ -55,6 +59,35 @@ def tick() -> None:
         raise
     finally:
         save_global(g)
+
+
+def catch_up(g: dict) -> None:
+    """Pichhle din ka koi part post nahi hua (scenes bane hi nahi / run nahi chala) → story khisakao,
+    taaki chhoota hua part aaj jaye aur series ka order na toote."""
+    d = today()
+    for s in sorted(all_stories(g), key=lambda x: x.start):
+        for n in range(1, s.num_parts + 1):
+            when = s.start + timedelta(days=n - 1)
+            if when >= d:
+                return
+            if not s.state["parts"].get(str(n), {}).get("published"):
+                shift = (d - when).days
+                for other in all_stories(g):
+                    if other.start >= s.start:
+                        other.state["start_date"] = (other.start + timedelta(days=shift)).isoformat()
+                        other.save()
+                tg.send(f"⏩ Part {n} pichhle din post nahi ho paya — ab <b>aaj</b> jayega. "
+                        f"Story {shift} din aage khisak gayi.")
+                return
+
+
+def _quota_notice(g: dict) -> None:
+    if g.get("quota_notice") == today().isoformat():
+        return
+    g["quota_notice"] = today().isoformat()
+    tg.send("⚠️ <b>Cloudflare ki aaj ki free image limit khatam</b> (10,000 neurons).\n"
+            "Scenes abhi nahi ban sakte — har ghante phir try hoga; limit 5:30 AM IST par reset hoti hai.\n"
+            "Aaj scenes nahi bane to ye part kal jayega (story khisak jayegi).")
 
 
 # ───────────────────────────── stories ─────────────────────────────

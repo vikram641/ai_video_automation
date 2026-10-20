@@ -160,7 +160,14 @@ user_says("/postnow")
 run_at("2026-10-24T09:30")
 assert len(posted) == 6 and "clips=[]" in posted[-1][1] and "reel part 2" in posted[-1][1], posted
 
+# Parts 3, 4 posted on their days (so nothing needs catch-up)
+for day in ("25", "26"):
+    user_says("/postnow")
+    run_at(f"2026-10-{day}T09:30")
+assert len(posted) == 12, len(posted)
+
 # Part 5 day (10-27) after story_time → bot asks for the next idea; no answer
+user_says("/postnow")
 run_at("2026-10-27T10:30")
 g = state.load_global()
 assert g.get("idea_request") and len(g["stories"]) == 1, g
@@ -177,10 +184,38 @@ assert any("dobara likh" in x for x in sent)
 user_says("/ok")
 run_at("2026-10-28T12:30")
 assert state.Story(g["stories"][1]).state["approved"]
+user_says("/postnow")
+run_at("2026-10-28T13:30")   # part 6
+user_says("/postnow")
+run_at("2026-10-29T09:30")   # part 7
+assert len(posted) == 21 and "reel part 7" in posted[-1][1], len(posted)
 
 # 10-30 → new story's part 1
 run_at("2026-10-30T09:30")
 s = state.story_for(state.load_global(), config.today())
 assert s.id == g["stories"][1] and s.part_number_on(config.today()) == 1
+
+# 10-30 run at 17:30 never happened (GitHub skipped it) → 10-31: catch-up, part 1 moves to today
+run_at("2026-10-31T09:30")
+assert any(x.startswith("⏩ Part 1") for x in sent), sent[-3:]
+s = state.story_for(state.load_global(), config.today())
+assert s.part_number_on(config.today()) == 1
+user_says("/postnow")
+run_at("2026-10-31T10:30")
+assert "reel part 1" in posted[-1][1]
+
+# 11-01: Cloudflare quota exhausted → one notice per day, no crash, no duplicate
+real_generate = tick.images.generate
+def no_quota(sc, cast):
+    raise tick.images.QuotaExceeded("daily free allocation")
+tick.images.generate = no_quota
+run_at("2026-11-01T09:30")
+run_at("2026-11-01T10:30")
+assert sum(1 for x in sent if "free image limit khatam" in x) == 1
+# 11-02: quota back → part 2 caught up to today and prepared
+tick.images.generate = real_generate
+run_at("2026-11-02T09:30")
+s = state.story_for(state.load_global(), config.today())
+assert s.part_number_on(config.today()) == 2 and s.part_state(2).get("prepared"), s.state
 
 print("✅ simulation passed —", len(sent), "telegram messages,", len(posted), "posts")

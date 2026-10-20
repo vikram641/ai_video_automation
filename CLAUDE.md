@@ -82,6 +82,11 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 ```
 
 ## Gotchas
+- Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline
+  usage → likely FixMoney Workers AI eating the shared 10k neurons. Fix recommended: dedicated free Cloudflare account.
+  Gemini image models have NO free tier on this key (429). `images.QuotaExceeded` → one Telegram notice/day, retry hourly.
+- `catch_up()`: koi pichhla part unpublished hai (run skip / scenes nahi bane) → stories khisak jaati hain, chhoota part aaj.
+- GitHub schedule: minute 0 avoid (runs dropped). Cron `17 3-15 * * *` = :47 IST. Naye repo par schedule shuru hone mein late ho sakta hai.
 - TextEdit mein purani khuli `.env` save karne se values mit jaati hain (ek baar chat id gayab hui thi).
 - Telegram photo caption limit 1024 — HTML beech se nahi kaatna (dialogue drop karte hain).
 - Bot sirf `TELEGRAM_CHAT_ID` ki chat sunta hai.

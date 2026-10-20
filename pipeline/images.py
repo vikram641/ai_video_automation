@@ -19,6 +19,10 @@ from .characters import Character
 from .config import CFG, secret
 
 
+class QuotaExceeded(RuntimeError):
+    """Cloudflare ki daily free limit khatam (roz 00:00 UTC = 5:30 AM IST reset)."""
+
+
 def build_prompt(scene: dict, cast: list[Character]) -> str:
     from .characters import find
 
@@ -83,6 +87,8 @@ def _cloudflare(prompt: str, refs: list[tuple[Character, Path]]) -> Image.Image:
         files[f"input_image_{i}"] = (f"ref{i}.jpg", _to_jpeg(ref), "image/jpeg")
     r = requests.post(url, headers={"Authorization": f"Bearer {secret('CLOUDFLARE_API_TOKEN')}"},
                       files=files, timeout=300)
+    if r.status_code == 429 or "daily free allocation" in r.text:
+        raise QuotaExceeded(r.text[:300])
     if r.status_code != 200:
         raise RuntimeError(f"Cloudflare image error {r.status_code}: {r.text[:500]}")
     if "json" in r.headers.get("content-type", ""):
