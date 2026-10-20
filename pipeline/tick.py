@@ -295,6 +295,7 @@ def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
     msg = tg.send_photo(jpeg, caption[:1024])
     ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
     ps["images"][str(sc["id"])] = tg.largest_photo_id(msg)
+    _remember_location(s, sc, ps["images"][str(sc["id"])])
     _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=True, ctx=_ctx(s, n))
 
 
@@ -320,7 +321,8 @@ def _ensure_locations(s: Story) -> None:
 
 
 def _bg_ref(s: Story, n: int, sc: dict, ps: dict) -> Path | None:
-    """Isi part mein same location wale pehle scene ki image → background reference."""
+    """Same location ki pehli image (poori story mein) → background reference, taaki jagah har part mein same dikhe.
+    Pehle isi part mein dhoondo (time/mausam bhi match), warna story-level anchor."""
     loc = sc.get("location")
     if not loc:
         return None
@@ -331,7 +333,18 @@ def _bg_ref(s: Story, n: int, sc: dict, ps: dict) -> Path | None:
         if other.get("location") == loc and fid:
             path = WORK_DIR / s.id / f"part{n}_bg" / f"{loc}.jpg"
             return path if path.exists() else tg.download(fid, path)
+    fid = (s.state.get("location_refs") or {}).get(loc)
+    if fid:
+        path = WORK_DIR / s.id / "story_bg" / f"{loc}.jpg"
+        return path if path.exists() else tg.download(fid, path)
     return None
+
+
+def _remember_location(s: Story, sc: dict, file_id: str | None) -> None:
+    """Kisi location ki pehli successful image poori story ka anchor ban jaati hai."""
+    loc = sc.get("location")
+    if loc and file_id:
+        s.state.setdefault("location_refs", {}).setdefault(loc, file_id)
 
 
 def _send_prompt(sc: dict, cast, ps: dict, reply_to: int, from_image: bool, ctx: dict | None = None) -> None:

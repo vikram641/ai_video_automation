@@ -252,5 +252,8 @@
         "3": "BAACAgUAAxkBAAM7atdrYNbf2GZmqH87b2y2SHvDoRcAAlwjAAK5IbhWVF4sa_SLamk9BA"
       }
     }
+  },
+  "location_refs": {
+    "shera_garage": "AgACAgUAAxkDAAMZatdZEl_kyLjci-0vDiKiUfB-cykAAvUSaxu5IbhWieLYsVDhWdABAAMCAAN3AAM9BA"
   }
 }
