@@ -18,6 +18,7 @@ class Character:
     personality: str
     voice: str
     pitch: str
+    gemini_voice: str
     ref_images: list[Path] = field(default_factory=list)
 
     @property
@@ -37,6 +38,7 @@ def load(slug: str) -> Character:
         personality=meta.get("personality", ""),
         voice=meta.get("voice") or CFG["voice"]["narrator"],
         pitch=meta.get("pitch") or "+0Hz",
+        gemini_voice=meta.get("gemini_voice") or "Charon",
         ref_images=refs,
     )
 

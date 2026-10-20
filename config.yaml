@@ -46,6 +46,9 @@ voice:
   # edge-tts (free) mein Hindi ki 2 voices hain: hi-IN-MadhurNeural (male), hi-IN-SwaraNeural (female).
   # Characters ko alag awaaz dene ke liye character.yaml mein "pitch" use karo.
   narrator: "hi-IN-SwaraNeural"
+  # edge-tts GitHub servers se block ho jaata hai → backup Gemini TTS (free). Voices: Charon, Puck, Kore, Aoede, Fenrir…
+  gemini_model: "gemini-2.5-flash-preview-tts"
+  gemini_narrator: "Aoede"
   rate: "+8%"
 
 video:

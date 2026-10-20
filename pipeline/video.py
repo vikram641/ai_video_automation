@@ -66,7 +66,8 @@ def build_reel(
         for k, d in enumerate(scene.get("dialogue", [])):
             speaker = find(cast, d.get("speaker", ""))
             voice, pitch = (speaker.voice, speaker.pitch) if speaker else (CFG["voice"]["narrator"], "+0Hz")
-            mp3 = tts.speak(d["line"], voice, workdir / f"s{scene['id']}_l{k}.mp3", pitch)
+            gvoice = speaker.gemini_voice if speaker else CFG["voice"].get("gemini_narrator", "Kore")
+            mp3 = tts.speak(d["line"], voice, workdir / f"s{scene['id']}_l{k}.mp3", pitch, gvoice)
             dur = duration_of(mp3)
             lines.append(Line(mp3, cursor, dur, d["line"]))
             cursor += dur + LINE_GAP

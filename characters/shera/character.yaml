@@ -7,3 +7,4 @@ look: >
 personality: mehnati, seedha-saada, izzatdaar, dil ka saaf
 voice: hi-IN-MadhurNeural
 pitch: "-10Hz"    # bhaari awaaz
+gemini_voice: Charon   # backup Gemini TTS voice

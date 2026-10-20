@@ -7,3 +7,4 @@ look: >
 personality: mazakiya, thoda gussail, Shera ka pakka dost
 voice: hi-IN-MadhurNeural
 pitch: "+8Hz"     # Shera se alag, thodi patli awaaz
+gemini_voice: Puck   # backup Gemini TTS voice

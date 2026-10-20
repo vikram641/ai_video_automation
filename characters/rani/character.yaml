@@ -7,3 +7,4 @@ look: >
 personality: samajhdaar, khuddar, middle-class ghar ki ladki, sapne bade
 voice: hi-IN-SwaraNeural
 pitch: "+6Hz"     # narrator (Swara) se alag
+gemini_voice: Kore   # backup Gemini TTS voice
