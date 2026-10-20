@@ -19,7 +19,7 @@ RULES = """RULES:
 - Keep every character's face, fur, body, clothes and colors exactly the same for the whole clip.
 - Do NOT add new characters or people in the foreground, text, captions, subtitles, logos or watermarks.
 - Do NOT change outfits, morph faces, cut to another shot or change the location.
-- Only the characters listed above speak, and only the dialogue given. No background music."""
+- Only the voices given above are heard, with exactly those words. No background music, no extra speech."""
 
 
 def flow_prompt(scene: dict, cast: list[Character], from_image: bool = True, ctx: dict | None = None) -> str:
@@ -47,10 +47,13 @@ def flow_prompt(scene: dict, cast: list[Character], from_image: bool = True, ctx
     lines = [f'{d["speaker"]}: "{d["line"]}"' for d in scene.get("dialogue", []) if d.get("speaker") != "Narrator"]
     narr = [d["line"] for d in scene.get("dialogue", []) if d.get("speaker") == "Narrator"]
     if lines:
-        parts.append("DIALOGUE (Hindi, natural acting, lip-sync):\n" + "\n".join(lines))
-    elif narr:
-        parts.append("No one speaks on screen (a narrator voice is added later). Show the emotion of: "
-                     + " ".join(narr))
+        parts.append("DIALOGUE (Hindi, natural acting, clear voice, accurate lip-sync, finish all lines within the clip):\n"
+                     + "\n".join(lines))
+    if narr:
+        parts.append("VOICEOVER (off-screen narrator — warm, emotional female voice, Hindi, no lip movement):\n"
+                     + "\n".join(f'"{x}"' for x in narr))
+    if not lines and not narr:
+        parts.append("AUDIO: no speech — only natural ambient sound of the scene.")
     if looks:
         parts.append("CHARACTERS (anthropomorphic animals with human bodies):\n" + looks)
     parts.append(RULES)

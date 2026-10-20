@@ -56,6 +56,15 @@ video:
   height: 1920
   fps: 30
   min_scene_seconds: 3.0
+  transition_seconds: 0.4             # scenes ke beech fade (0 = seedha cut)
+  use_clip_audio: true                # clip mein apni awaaz ho (Flow/Veo) to wahi rakho
+  voice_source: "clip"                # "clip" = saari awaaz (dialogue + narrator) clip se; TTS sirf jis scene ki clip na ho
+  clip_volume: 1.0
+  max_clip_seconds: 8.0
+  captions: true
+  caption_size: 52                    # pehle 76 tha (bahut bada)
+  caption_bottom: 420                 # neeche se kitna upar (px)
+  title_size: 50
   music_volume: 0.12                  # assets/music/<mood>/*.mp3 — har part ka mood Gemini batata hai
 
 publish:
