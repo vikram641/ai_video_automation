@@ -250,6 +250,14 @@
         "5": "BAACAgUAAxkBAAM0atdo1qUbQN9EdkJEL9wAAQS7oZbxAAJRIwACuSG4VgWGJtJ6YesQPQQ",
         "6": "BAACAgUAAxkBAAM1atdqBzYoSbLs6Q1UyoBKDpOQ_j4AAlkjAAK5IbhW_GekgF5BEB09BA",
         "3": "BAACAgUAAxkBAAM7atdrYNbf2GZmqH87b2y2SHvDoRcAAlwjAAK5IbhWVF4sa_SLamk9BA"
+      },
+      "post_now": true,
+      "posts": {
+        "facebook": "https://www.facebook.com/reel/1842209266797228"
+      },
+      "attempts": {
+        "instagram": 1,
+        "facebook": 1
       }
     }
   },
