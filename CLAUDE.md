@@ -127,7 +127,9 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   2026-10-20 = (900,1736) 64px); badge covers it.
 - Flow prompt has explicit Hindi pronunciation rules. Gemini free quota got exhausted on 2026-10-20 after heavy use
   (search grounding 429, model 503) → ideas retry: search → no-search → `text_fallback` model.
-- **GitHub schedule has NEVER fired** (only workflow_dispatch runs as of 2026-10-20 20:00 IST) → needs external trigger.
+- **Trigger = cron-job.org** (account gomechg@gmail.com, job "pokopeai pipeline", crontab `17 3-15 * * *` UTC =
+  8:47–20:47 IST, POST .../actions/workflows/tick.yml/dispatches body {"ref":"main"}, fine-grained PAT
+  Actions RW on this repo only). GitHub's own `schedule` fired 2h late once → removed from tick.yml (2026-10-20).
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule abhi: clip_deadline 20:00, publish 20:30 (2026-10-20 test ke liye badla).
 - Cloudflare account (d41c…) shared with FixMoney Worker — 2026-10-20 7:12 UTC quota already exhausted without pipeline

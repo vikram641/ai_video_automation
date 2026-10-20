@@ -1,10 +1,9 @@
 name: story-pipeline
 
 on:
-  schedule:
-    # Har ghante ke :47 IST par (UTC :17), 8:47 AM se 8:47 PM. Minute 0 avoid — GitHub wahan runs late/drop karta hai.
-    - cron: "17 3-15 * * *"
-  workflow_dispatch: {}   # Actions tab se "Run workflow" dabake turant chala sakte ho
+  # Trigger: cron-job.org har ghante (8:47 AM–8:47 PM IST) GitHub API se "Run workflow" dabata hai.
+  # GitHub ka apna `schedule` is repo par late/miss hota tha (2026-10-20), isliye hata diya.
+  workflow_dispatch: {}   # Actions tab se "Run workflow" dabake turant bhi chala sakte ho
 
 concurrency:
   group: story-pipeline
