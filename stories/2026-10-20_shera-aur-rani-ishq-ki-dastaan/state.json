@@ -253,12 +253,14 @@
       },
       "post_now": true,
       "posts": {
-        "facebook": "https://www.facebook.com/reel/1842209266797228"
+        "facebook": "https://www.facebook.com/reel/1842209266797228",
+        "instagram": "https://www.instagram.com/reel/DeuYtm9ivFo/"
       },
       "attempts": {
-        "instagram": 1,
+        "instagram": 2,
         "facebook": 1
-      }
+      },
+      "published": true
     }
   },
   "location_refs": {
