@@ -60,6 +60,17 @@ def send_photo(data: bytes, caption: str) -> dict:
                 chat_id=chat_id(), caption=caption[:1024], parse_mode="HTML")
 
 
+def send_photo_id(file_id: str, caption: str) -> dict:
+    """Pehle se Telegram par maujood photo (user ki bheji) dobara bhejo."""
+    return call("sendPhoto", chat_id=chat_id(), photo=file_id, caption=caption[:1024], parse_mode="HTML")
+
+
+def send_document(path: Path, caption: str) -> dict:
+    with open(path, "rb") as f:
+        return call("sendDocument", files={"document": (path.name, f, "text/plain")},
+                    chat_id=chat_id(), caption=caption[:1024], parse_mode="HTML")
+
+
 def send_video(path: Path, caption: str, buttons: list[list[tuple[str, str]]] | None = None) -> dict:
     with open(path, "rb") as f:
         return call("sendVideo", files={"video": (path.name, f, "video/mp4")},

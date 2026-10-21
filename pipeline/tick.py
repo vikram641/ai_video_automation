@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from . import characters, images, story as story_mod, telegram as tg, video
+from . import characters, imagepack, images, story as story_mod, telegram as tg, video
 from .config import ASSETS_DIR, CFG, CHARACTERS_DIR, WORK_DIR, is_past, now, today
 from .state import Story, all_stories, latest_story, load_global, save_global, story_for
 
@@ -134,6 +134,9 @@ def ensure_stories(g: dict) -> None:
     sid = f"{start.isoformat()}_{story_mod.slugify(data['title'])}"
     Story.create(sid, data, start)
     characters.snapshot(data["cast"], Story(sid).dir)  # characters is story ke liye freeze
+    st = Story(sid)
+    st.data["side_cast"] = characters.add_side_cast(st.dir, data.get("side_characters"))
+    st.save()
     g["stories"].append(sid)
     g["theme"] = None  # theme ek story ke liye tha
     save_global(g)
@@ -211,13 +214,16 @@ def _create_character(slug: str, c: dict) -> None:
 
 
 def _regenerate(g: dict, s: Story, feedback: str) -> None:
-    cast = characters.load_story_cast(s.dir, s.data.get("cast"))
+    main = s.data.get("cast") or []
+    cast = [c for c in characters.load_story_cast(s.dir, main) if c.slug in main]  # side characters naye aayenge
     tg.send("✍️ Feedback ke saath story dobara likh raha hoon…")
     data = story_mod.write_story(cast, s.data.get("idea"), feedback)
-    data["cast"] = [c.slug for c in cast]
+    data["cast"] = main
     data["idea"] = s.data.get("idea")
     s.data = data
     s.state.update({"approved": False, "parts": {}})
+    s.state.pop("image_pack", None)
+    s.data["side_cast"] = characters.add_side_cast(s.dir, data.get("side_characters"))
     s.save()
     _send_for_approval(s)
 
@@ -246,12 +252,13 @@ def handle_today(g: dict, s: Story) -> None:
     n = s.part_number_on(today())
     part = s.part(n)
     ps = s.part_state(n)
-    cast = characters.load_story_cast(s.dir, s.data.get("cast"))
+    cast = characters.load_story_cast(s.dir, s.data.get("cast"), s.data.get("side_cast"))
 
     if not ps.get("prepared") and (is_past("prepare_time") or ps.get("post_now")):
         if not s.state["approved"]:
             s.state["approved"] = True
             tg.send("ℹ️ Story auto-approve ho gayi.")
+        _send_image_pack(s)
         prepare_part(s, n, part, ps, cast)
 
     scene_ids = [sc["id"] for sc in part["scenes"]]
@@ -312,23 +319,67 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
                       f"🆕 <b>{tg.esc(c.name)}</b> ki reference image bana di (characters/{c.slug}/ref_front.png).\n"
                       f"Pasand nahi aayi? Nayi photo bhejo caption <code>/setchar {c.slug}</code> ke saath.")
     _ensure_locations(s)
+    imagepack.apply_character_refs(s, cast)  # user ki bheji character images = reference
     if not ps["images"]:
-        tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\nAaj {total} scenes hain. Images bana raha hoon…")
+        tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\nAaj {total} clips hain.")
+    made = []
     for sc in part["scenes"]:
-        if str(sc["id"]) in ps["images"]:  # "" = filter ne roka, text prompt bhej diya
+        sid = str(sc["id"])
+        if sid in ps["images"]:  # "" = filter ne roka, text prompt
             continue
-        _send_scene(s, n, sc, total, ps, cast)
+        user_img = imagepack.scene_image(s, n, sc["id"])
+        if user_img:
+            msg = tg.send_photo_id(user_img, f"<b>CLIP {sc['id']}/{total}</b> · tumhari image")
+            ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
+            ps["images"][sid] = tg.largest_photo_id(msg) or user_img
+        else:
+            _send_scene(s, n, sc, total, ps, cast)
+            made.append(sc["id"])
         s.save()  # har scene ke baad save — beech mein fail hua to agla tick yahin se shuru karega
     ps["prepared"] = True
     s.save()
+    _send_part_prompt(s, n, ps, cast)
     tg.send(
         "👉 <b>Kaise karna hai:</b>\n"
-        "1. Scene ki image save karo, uske neeche wala Flow prompt copy karo (tap = copy)\n"
-        "2. Google Flow → Frames to Video → image + prompt → 9:16, Veo Fast\n"
-        "3. Bani hui video us <b>scene wale message ko reply</b> karke yahan bhejo\n\n"
-        f"⏰ {CFG['schedule']['clip_deadline']} baje tak saari clips nahi aayi to aaj post nahi hoga, "
+        "1. Upar wala <b>ek prompt</b> Flow mein use karo — har CLIP block se alag clip banao\n"
+        "2. [IMAGE] wale clip ke liye usi number ki photo (CLIP N) first frame banao\n"
+        "3. Clip bot ko bhejo, <b>caption mein sirf clip number</b> (jaise 3) — order ki fikar nahi\n\n"
+        + (f"ℹ️ Clip {', '.join(map(str, made))} ki image tumne nahi bheji thi, maine bana di.\n\n" if made else "")
+        + f"⏰ {CFG['schedule']['clip_deadline']} baje tak saari clips nahi aayi to aaj post nahi hoga, "
         "part kal chala jayega. Aaj time nahi hai? /skip"
     )
+
+
+def _send_image_pack(s: Story) -> None:
+    if s.state.get("image_pack"):
+        return
+    try:
+        imagepack.send_pack(s, characters.load_story_cast(s.dir, s.data.get("cast"), s.data.get("side_cast")))
+    except Exception:  # noqa: BLE001 — pack na jaye to bhi pipeline chale (images phir script banayegi)
+        traceback.print_exc()
+
+
+def _send_part_prompt(s: Story, n: int, ps: dict, cast) -> None:
+    """Part ke saare clips ka ek prompt — copy-friendly <code> chunks (Telegram 4096 limit) + .txt file."""
+    from .prompts import part_prompt
+
+    part = s.part(n)
+    has_image = {sc["id"]: bool(ps["images"].get(str(sc["id"]))) for sc in part["scenes"]}
+    text = part_prompt(s.data["title"], part, s.num_parts, cast, _setting(s, n), has_image)
+    path = WORK_DIR / s.id / f"part{n}_flow_prompt.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    tg.send_document(path, f"🎥 <b>Part {n} — Flow prompt</b> (saare {len(part['scenes'])} clips, ek file)")
+    chunks, cur = [], ""
+    for block in text.split("\n\n"):
+        if len(cur) + len(block) + 2 > 3800 and cur:
+            chunks.append(cur)
+            cur = ""
+        cur = f"{cur}\n\n{block}" if cur else block
+    if cur:
+        chunks.append(cur)
+    for i, ch in enumerate(chunks, 1):
+        tg.send(f"🎥 <b>Flow prompt {i}/{len(chunks)}</b> (tap = copy)\n<code>{tg.esc(ch)}</code>")
 
 
 def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
@@ -339,19 +390,16 @@ def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
         jpeg = images.generate(sc, cast, _setting(s, n), _bg_ref(s, n, sc, ps))
     except images.ContentFlagged:
         # image nahi bani → Flow "Text to Video" wala prompt bhejo
-        head = (f"<b>Scene {sc['id']}/{total}</b> ⚠️ image filter ne rok di — Flow mein "
-                f"<b>Text to Video</b> se banao. Clip is message ko reply karke bhejo.")
-        msg = tg.send(head + (f"\n\n🗣 {lines}" if lines else ""))
+        head = (f"<b>CLIP {sc['id']}/{total}</b> ⚠️ image nahi bani (filter) — is clip ko prompt ke "
+                f"[TEXT] block se Flow ke <b>Text to Video</b> mein banao.")
+        msg = tg.send(head)
         ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
         ps["images"][str(sc["id"])] = ""
-        _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=False, ctx=_ctx(s, n))
         return
-    caption = f"<b>Scene {sc['id']}/{total}</b> · Flow: <b>Frames to Video</b> — neeche wala prompt copy karo"
-    msg = tg.send_photo(jpeg, caption[:1024])
+    msg = tg.send_photo(jpeg, f"<b>CLIP {sc['id']}/{total}</b>")
     ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
     ps["images"][str(sc["id"])] = tg.largest_photo_id(msg)
     _remember_location(s, sc, ps["images"][str(sc["id"])])
-    _send_prompt(sc, cast, ps, reply_to=msg["message_id"], from_image=True, ctx=_ctx(s, n))
 
 
 def _setting(s: Story, n: int) -> dict:
@@ -573,6 +621,7 @@ def _handle_button(g: dict, cq: dict) -> None:
         if p:
             p.state["approved"] = True
             p.save()
+            _send_image_pack(p)
         tg.answer_callback(cq["id"], "✅ Approved")
         tg.send(f"✅ Story approved: <b>{tg.esc(p.data['title'])}</b>" if p else "Koi story pending nahi.")
     elif data == "post:now":
@@ -596,6 +645,10 @@ def _handle_message(g: dict, msg: dict) -> None:
         return _receive_clip(g, msg, vid, text)
     if cmd == "/setchar":
         return _set_character(msg, arg)
+    photo = tg.largest_photo_id(msg) or (
+        (msg.get("document") or {}).get("file_id") if ((msg.get("document") or {}).get("mime_type") or "").startswith("image/") else None)
+    if photo:
+        return _receive_pack_image(g, msg, photo, text)
     req = g.get("idea_request")
     if req and not req.get("answer") and text and not text.startswith("/"):
         n = int(text) if text.isdigit() else None
@@ -613,6 +666,7 @@ def _handle_message(g: dict, msg: dict) -> None:
             p.state["approved"] = True
             p.save()
             tg.send(f"✅ Approved: <b>{tg.esc(p.data['title'])}</b>")
+            _send_image_pack(p)
         else:
             tg.send("Abhi koi story approval ke liye pending nahi hai.")
     elif cmd == "/redo":
@@ -644,14 +698,7 @@ def _handle_message(g: dict, msg: dict) -> None:
             return tg.send("Abhi koi part clips ka wait nahi kar raha.")
         s, n = target
         ps = s.part_state(n)
-        cast = characters.load_story_cast(s.dir, s.data.get("cast"))
-        first_msg = {}
-        for mid, sid in ps["scene_msgs"].items():
-            first_msg.setdefault(sid, int(mid))
-        for sc in s.part(n)["scenes"]:
-            _send_prompt(sc, cast, ps, reply_to=first_msg.get(sc["id"]),
-                         from_image=bool(ps["images"].get(str(sc["id"]))), ctx=_ctx(s, n))
-        s.save()
+        _send_part_prompt(s, n, ps, characters.load_story_cast(s.dir, s.data.get("cast"), s.data.get("side_cast")))
     elif cmd == "/postnow" and s_today:
         ps = s_today.part_state(s_today.part_number_on(today()))
         ps["post_now"] = True
@@ -673,6 +720,27 @@ def _open_part(g: dict) -> tuple[Story, int] | None:
     return (best[1], best[2]) if best else None
 
 
+def _caption_number(text: str) -> int | None:
+    import re
+
+    m = re.search(r"\d+", text or "")
+    return int(m.group()) if m else None
+
+
+def _receive_pack_image(g: dict, msg: dict, file_id: str, text: str) -> None:
+    num = _caption_number(text)
+    if num is None:
+        return tg.send("Image ke caption mein uska <b>number</b> likho (Image Pack wala, jaise 7).",
+                       reply_to=msg["message_id"])
+    stories = [st for st in all_stories(g) if st.state.get("image_pack")]
+    for st in sorted(stories, key=lambda x: x.start, reverse=True):  # sabse nayi story ka pack pehle
+        label = imagepack.receive(st, num, file_id)
+        if label:
+            got, total = imagepack.progress(st)
+            return tg.send(f"✅ IMG {num:02d} mil gayi — {tg.esc(label)} ({got}/{total})", reply_to=msg["message_id"])
+    tg.send(f"IMG {num} kisi Image Pack mein nahi hai.", reply_to=msg["message_id"])
+
+
 def _receive_clip(g: dict, msg: dict, file_id: str, text: str) -> None:
     target = _open_part(g)
     if not target:
@@ -681,24 +749,22 @@ def _receive_clip(g: dict, msg: dict, file_id: str, text: str) -> None:
     ps = s.part_state(n)
     scene_ids = [sc["id"] for sc in s.part(n)["scenes"]]
 
+    num = _caption_number(text)
     reply = (msg.get("reply_to_message") or {}).get("message_id")
-    if reply and str(reply) in ps["scene_msgs"]:
+    if num in scene_ids:  # caption number sabse pehle — order upar-neeche ho to bhi sahi
+        sid = num
+    elif reply and str(reply) in ps["scene_msgs"]:
         sid = ps["scene_msgs"][str(reply)]
-    elif text.strip().isdigit() and int(text) in scene_ids:
-        sid = int(text)
     else:
-        pending = [i for i in scene_ids if str(i) not in ps["clips"]]
-        if not pending:
-            return tg.send("Saari clips aa chuki hain. Kisi scene ko badalna hai to us scene ko reply karke bhejo.",
-                           reply_to=msg["message_id"])
-        sid = pending[0]
+        return tg.send(f"Clip ke caption mein <b>clip number</b> likho (1–{len(scene_ids)}), phir dobara bhejo.",
+                       reply_to=msg["message_id"])
 
     ps["clips"][str(sid)] = file_id
     ps["assembled"] = False  # nayi clip aayi → reel dobara banegi
     s.save()
     got = sum(1 for i in scene_ids if str(i) in ps["clips"])
     done = " Sab aa gayi! Agle run mein reel ban jayegi 🎬" if got == len(scene_ids) else ""
-    tg.send(f"✅ Scene {sid} ki clip mil gayi ({got}/{len(scene_ids)}).{done}", reply_to=msg["message_id"])
+    tg.send(f"✅ CLIP {sid} mil gayi ({got}/{len(scene_ids)}).{done}", reply_to=msg["message_id"])
 
 
 def _redo_scene(s: Story, arg: str) -> None:
@@ -710,7 +776,7 @@ def _redo_scene(s: Story, arg: str) -> None:
     sc = next(sc for sc in part["scenes"] if sc["id"] == int(arg))
     ps["clips"].pop(str(sc["id"]), None)
     ps["assembled"] = False
-    _send_scene(s, n, sc, len(part["scenes"]), ps, characters.load_story_cast(s.dir, s.data.get("cast")))
+    _send_scene(s, n, sc, len(part["scenes"]), ps, characters.load_story_cast(s.dir, s.data.get("cast"), s.data.get("side_cast")))
     s.save()
 
 

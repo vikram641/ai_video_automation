@@ -135,6 +135,16 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   order FB → IG, IG gets `video.ig_safe()` copy (Main@4.0, 2s GOP, 48 kHz) and falls back to FB reel `source` URL.
 - Thumbnails: `video.make_thumbnail` (scene image + PART N/7 + hook) uploaded to FB reel; IG uses `thumb_offset`
   1.5 s (title + hook frame). YouTube manual for now.
+- **Image Pack (2026-10-21, user's choice — images by the user in Google Flow, not API):** on story approval
+  (`/ok`, ✅ Approve, or auto-approve) `imagepack.send_pack` sends one .txt with numbered images: IMG 01.. characters
+  (main + side), then locations, then every Part·Clip scene. User sends images back with ONLY the number as caption →
+  `imagepack.receive` (locations become bg anchors, characters replace story refs at prepare). At prepare, a part uses
+  the user's scene image (`send_photo_id`, caption "CLIP n"), else Cloudflare fallback.
+- **Daily clip prompt = ONE prompt per part** (`prompts.part_prompt`): common rules once + CLIP 1…N blocks
+  ([IMAGE]/[TEXT]); sent as .txt + <code> chunks. Flow still makes one clip per block (Flow can't split one prompt).
+- **Clips identified ONLY by caption number** (reply mapping as secondary); no number → bot asks to resend.
+- Story now has `side_characters` (humans/animals with fixed looks) → `characters.add_side_cast` into the story
+  snapshot (`data.side_cast`).
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule (user ne confirm kiya 2026-10-20): prepare 09:00 (run 9:47), clip_deadline 20:00, posting = jab user
   preview par 🚀 Post karo / /postnow dabaye → agle :47 run mein (`require_approval: true`; publish_time ignore hota hai).

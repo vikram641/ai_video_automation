@@ -65,12 +65,38 @@ def snapshot(slugs: list[str], story_dir: Path) -> None:
             shutil.copytree(src, dst)
 
 
-def load_story_cast(story_dir: Path, slugs: list[str] | None) -> list[Character]:
-    """Story ka frozen cast; snapshot na ho (purani story) to abhi bana ke wahi use karo."""
+def add_side_cast(story_dir: Path, side: list[dict]) -> list[str]:
+    """Story ke side characters (insaan/jaanwar) — sirf is story ke snapshot mein. Returns slugs."""
+    import re
+
+    slugs = []
+    for c in side or []:
+        slug = re.sub(r"[^a-z0-9]+", "-", str(c.get("name", "")).lower()).strip("-")[:30]
+        if not slug:
+            continue
+        folder = story_dir / "cast" / slug
+        if not (folder / "character.yaml").exists():
+            folder.mkdir(parents=True, exist_ok=True)
+            female = str(c.get("gender", "")).lower().startswith("f")
+            kind = str(c.get("kind", "human"))
+            look = c.get("look") or kind
+            if kind.lower() != "human" and "anthropomorphic" not in look.lower():
+                look = f"Anthropomorphic {kind} with a human body. {look}"
+            (folder / "character.yaml").write_text(yaml.safe_dump({
+                "name": c["name"], "species": kind, "look": look, "personality": c.get("role", ""),
+                "voice": "hi-IN-SwaraNeural" if female else "hi-IN-MadhurNeural", "pitch": "+0Hz",
+                "gemini_voice": "Kore" if female else "Fenrir", "side": True,
+            }, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        slugs.append(slug)
+    return slugs
+
+
+def load_story_cast(story_dir: Path, slugs: list[str] | None, side: list[str] | None = None) -> list[Character]:
+    """Story ka frozen cast (main + side); snapshot na ho (purani story) to abhi bana ke wahi use karo."""
     snap = story_dir / "cast"
     slugs = slugs or all_slugs()
     snapshot(slugs, story_dir)
-    return [load(s, snap) for s in slugs if (snap / s / "character.yaml").exists()]
+    return [load(s, snap) for s in [*slugs, *(side or [])] if (snap / s / "character.yaml").exists()]
 
 
 def find(cast: list[Character], name: str) -> Character | None:

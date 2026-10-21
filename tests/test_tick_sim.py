@@ -70,6 +70,8 @@ tg.send = tick.tg.send = fake_send
 tg.send_photo = fake_photo
 tg.send_video = lambda path, caption, buttons=None: sent.append("VIDEO " + caption)
 tg.answer_callback = lambda cid, text: None
+tg.send_document = lambda path, caption: sent.append('DOC ' + caption) or {'message_id': next(msg_id)}
+tg.send_photo_id = lambda fid, caption: fake_photo(b'', caption)
 tg.download = lambda fid, out: out
 tg.get_updates = lambda offset: [u for u in inbox if u["update_id"] >= offset]
 
@@ -124,8 +126,14 @@ assert len(g["stories"]) == 1 and g["stories"][0].startswith("2026-10-21_"), g
 assert "idea_request" not in g and state.Story(g["stories"][0]).data["idea"] == "idea B"
 assert not posted
 
-# 09:30 — scenes sent
+# 09:30 — story auto-approved → Image Pack file sent, then today's clips
 run_at("2026-10-21T09:30")
+assert any(x.startswith("DOC") and "Image Pack" in x for x in sent), "image pack not sent"
+pack = state.Story(state.load_global()["stories"][0]).state["image_pack"]
+p2c1 = next(i["no"] for i in pack["items"] if i["kind"] == "scene" and i["part"] == 2 and i["scene"] == 1)
+# user sends Part 2 · Clip 1 image with its number as caption
+inbox.append({"update_id": next(update_id), "message": {"message_id": next(msg_id), "chat": {"id": 42},
+              "caption": str(p2c1), "photo": [{"file_id": "USERIMG"}]}})
 ids = scene_msg_ids(state.load_global())
 assert len(ids) == 3, ids
 
@@ -144,7 +152,7 @@ run_at("2026-10-21T19:30")
 assert not posted
 
 # Late clip for scene 3 (no reply) still lands on the postponed part 1
-user_says(video="clipC")
+user_says(text="3", video="clipC")   # caption number zaroori
 run_at("2026-10-21T20:30")
 s = state.Story(g["stories"][0])
 assert sorted(s.part_state(1)["clips"]) == ["1", "2", "3"], s.part_state(1)
@@ -166,6 +174,12 @@ user_says("/skip")
 run_at("2026-10-23T09:30")
 s = state.Story(g["stories"][0])
 assert s.start.isoformat() == "2026-10-23" and s.part_number_on(config.today()) == 1
+assert any("tumhari image" in x for x in sent), "user's pack image not used for part 2 clip 1"
+assert state.Story(state.load_global()["stories"][0]).state["image_pack"]["received"][str(p2c1)] == "USERIMG"
+# a clip with no number is rejected (not guessed) while part 2 waits for clips
+user_says(video="clipX")
+run_at("2026-10-23T12:00")
+assert any("clip number" in x for x in sent[-3:]), sent[-3:]
 run_at("2026-10-23T19:30")
 assert len(posted) == 3
 

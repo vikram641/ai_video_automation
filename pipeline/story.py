@@ -19,8 +19,13 @@ friendship, sacrifice, karma, a twist that makes people comment and share.
 Write ONE serialized story in exactly {parts} parts. One part is posted per day.
 Each part is a 30–45 second vertical reel with exactly {scenes} scenes.
 
-CAST (use only these as main characters; humans may appear as side characters):
+CAST (main characters):
 {cast}
+
+SIDE CHARACTERS: you may add recurring side characters (humans or animals) the story needs — define each in
+"side_characters" with a unique name, kind ("human" or the animal species), gender, role and a ~30-word fixed
+visual look (face/body, hair or fur, outfit, accessories). Use exactly these names in scene "characters" lists
+and as dialogue speakers. Unnamed extras (crowd, passers-by) stay unnamed and only in the background.
 
 THEME: {theme}
 {feedback}
@@ -75,6 +80,8 @@ Return ONLY JSON in this shape:
   "title": "story title (Hinglish)",
   "logline": "one line summary",
   "locations": {{"garage": "fixed ~40-word visual description", "...": "..."}},
+  "side_characters": [{{"name": "Sharma", "kind": "human", "gender": "male", "role": "greedy builder",
+                       "look": "~30-word fixed visual description"}}],
   "parts": [
     {{
       "part": 1,

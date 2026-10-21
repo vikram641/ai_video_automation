@@ -62,3 +62,58 @@ def flow_prompt(scene: dict, cast: list[Character], from_image: bool = True, ctx
         parts.append("CHARACTERS (anthropomorphic animals with human bodies):\n" + looks)
     parts.append(RULES)
     return "\n\n".join(parts)
+
+
+def part_prompt(story_title: str, part: dict, total_parts: int, cast: list[Character], setting: dict,
+                has_image: dict[int, bool]) -> str:
+    """Ek part ke saare clips ka EK prompt: common rules ek baar, phir CLIP 1…N blocks.
+    Flow har block se alag 8-sec clip banata hai; user caption mein clip number ke saath bhejta hai."""
+    from .images import setting_text
+
+    names: list[str] = []
+    for sc in part["scenes"]:
+        for nm in sc.get("characters", []):
+            if nm not in names:
+                names.append(nm)
+    looks = []
+    for nm in names:
+        c = find(cast, nm)
+        if c:
+            looks.append(f"- {c.name}: {c.look}")
+    n = len(part["scenes"])
+    out = [
+        f'STORY: "{story_title}" — Part {part["part"]}/{total_parts} "{part.get("title", "")}"',
+        f"Make {n} SEPARATE video clips, one for each CLIP block below, in order (CLIP 1 … CLIP {n}). "
+        "Do not merge clips. Each clip: vertical 9:16 (1080x1920), 8 seconds, single continuous shot, photorealistic.",
+        "For a clip marked [IMAGE], use Frames to Video with the photo labelled with the same CLIP number as the "
+        "first frame — keep its characters, outfits, lighting and background exactly. [TEXT] = Text to Video.",
+        "Save/send each finished clip with its clip number (CLIP 1, CLIP 2 …) — send it to the bot with only the "
+        "number as caption.",
+        "LANGUAGE: Hindi — natural conversational Hindi, native North Indian accent, correct Hindi pronunciation "
+        "(retroflex ट ड, aspirated ख घ, nasal ं); English loan words in an Indian accent; speak every line exactly "
+        "as written, clearly, finishing inside the 8 seconds.",
+    ]
+    if looks:
+        out.append("CHARACTERS (keep identical in every clip):\n" + "\n".join(looks))
+    out.append(RULES)
+    for sc in part["scenes"]:
+        sid = sc["id"]
+        block = [f"━━━━ CLIP {sid} of {n} {'[IMAGE]' if has_image.get(sid) else '[TEXT]'} ━━━━"]
+        where = setting_text(sc, setting)
+        if where:
+            block.append(where.replace("Location (must look exactly the same in every scene):", "LOCATION:")
+                         .replace("Time and weather:", "TIME & WEATHER:"))
+        if not has_image.get(sid):
+            block.append(f"SCENE: {sc['image_prompt']}")
+        block.append(f"ON SCREEN: {', '.join(sc.get('characters', [])) or 'no main characters'}")
+        block.append(f"ACTION & CAMERA: {sc['video_prompt']}")
+        talk = [f'{d["speaker"]}: "{d["line"]}"' for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
+        narr = [d["line"] for d in sc.get("dialogue", []) if d.get("speaker") == "Narrator"]
+        if talk:
+            block.append("DIALOGUE (lip-sync):\n" + "\n".join(talk))
+        if narr:
+            block.append("VOICEOVER (off-screen warm female narrator, Hindi):\n" + "\n".join(f'"{x}"' for x in narr))
+        if not talk and not narr:
+            block.append("AUDIO: no speech, only ambient sound.")
+        out.append("\n".join(block))
+    return "\n\n".join(out)

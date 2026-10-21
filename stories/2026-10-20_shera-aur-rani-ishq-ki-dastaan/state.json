@@ -430,5 +430,307 @@
   "location_refs": {
     "shera_garage": "AgACAgUAAxkDAAMZatdZEl_kyLjci-0vDiKiUfB-cykAAvUSaxu5IbhWieLYsVDhWdABAAMCAAN3AAM9BA",
     "rani_courtyard": "AgACAgUAAxkDAANYatg9Z1Hiu8qXZxXR2-FeuowT1FsAAv4WaxvE1slWqolvEeGLFG4BAAMCAAN3AAM9BA"
+  },
+  "image_pack": {
+    "items": [
+      {
+        "kind": "character",
+        "slug": "rani",
+        "name": "Rani",
+        "look": "Anthropomorphic young lioness with a human body, soft golden-tan fur, big expressive amber eyes, graceful slim build, long braided hair decorated with a small jasmine gajra, pastel pink cotton kurti with white embroidered dupatta, light blue jeans, silver jhumka earrings",
+        "no": 1
+      },
+      {
+        "kind": "character",
+        "slug": "shera",
+        "name": "Shera",
+        "look": "Anthropomorphic male lion with a human body, thick golden mane, muscular build, warm brown eyes, yellow hard hat with the name \"Shera\" written on it, orange reflective safety vest over a blue work shirt, muddy jeans, brown work boots",
+        "no": 2
+      },
+      {
+        "kind": "character",
+        "slug": "tiger",
+        "name": "Tiger",
+        "look": "Anthropomorphic male Bengal tiger with a human body, orange fur with black stripes, green eyes, lean build, yellow hard hat with the name \"Tiger\" written on it, orange reflective safety vest, grey t-shirt, dusty cargo pants, black boots",
+        "no": 3
+      },
+      {
+        "kind": "location",
+        "key": "shera_garage",
+        "desc": "Gritty roadside auto workshop under rusted corrugated tin with a glowing red 'Shera Auto' neon sign, grease-stained concrete pavement extending to waterlogged asphalt, stacked black tires, an exposed engine bay, and a flickering naked tungsten bulb.",
+        "no": 4
+      },
+      {
+        "kind": "location",
+        "key": "rani_courtyard",
+        "desc": "Narrow residential mohalla courtyard flanked by weathered teal-painted plaster walls, an ornate rusted iron front gate, low wooden porch steps, a raised brick holy basil planter, and overhead crisscrossing clotheslines hung between balconies.",
+        "no": 5
+      },
+      {
+        "kind": "location",
+        "key": "city_bazaar_road",
+        "desc": "Crowded Delhi market road bordered by peeling yellow storefronts, tangled overhead black power cables, a cracked stone bridge parapet, chaotic wooden vendor carts, and potholed wet asphalt splashed with neon reflections.",
+        "no": 6
+      },
+      {
+        "kind": "location",
+        "key": "grand_wedding_hall",
+        "desc": "Lavish banquet hall centered around a velvet red-and-gold mandap, polished cream marble flooring, draped marigold flower garlands across fluted white pillars, tall brass oil lamps, and heavy carved dark-wood double entrance doors.",
+        "no": 7
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 1,
+        "no": 8
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 2,
+        "no": 9
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 3,
+        "no": 10
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 4,
+        "no": 11
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 5,
+        "no": 12
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 6,
+        "no": 13
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 1,
+        "no": 14
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 2,
+        "no": 15
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 3,
+        "no": 16
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 4,
+        "no": 17
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 5,
+        "no": 18
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 6,
+        "no": 19
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 1,
+        "no": 20
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 2,
+        "no": 21
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 3,
+        "no": 22
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 4,
+        "no": 23
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 5,
+        "no": 24
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 6,
+        "no": 25
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 1,
+        "no": 26
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 2,
+        "no": 27
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 3,
+        "no": 28
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 4,
+        "no": 29
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 5,
+        "no": 30
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 6,
+        "no": 31
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 1,
+        "no": 32
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 2,
+        "no": 33
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 3,
+        "no": 34
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 4,
+        "no": 35
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 5,
+        "no": 36
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 6,
+        "no": 37
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 1,
+        "no": 38
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 2,
+        "no": 39
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 3,
+        "no": 40
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 4,
+        "no": 41
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 5,
+        "no": 42
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 6,
+        "no": 43
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 1,
+        "no": 44
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 2,
+        "no": 45
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 3,
+        "no": 46
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 4,
+        "no": 47
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 5,
+        "no": 48
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 6,
+        "no": 49
+      }
+    ],
+    "received": {}
   }
 }
