@@ -101,7 +101,7 @@ def add_side_cast(story_dir: Path, side: list[dict]) -> list[str]:
 def load_story_cast(story_dir: Path, slugs: list[str] | None, side: list[str] | None = None) -> list[Character]:
     """Story ka frozen cast (main + side); snapshot na ho (purani story) to abhi bana ke wahi use karo."""
     snap = story_dir / "cast"
-    slugs = slugs or all_slugs()
+    slugs = all_slugs() if slugs is None else slugs  # [] = koi main cast nahi (sirf side characters)
     snapshot(slugs, story_dir)
     ordered = list(dict.fromkeys([*slugs, *(side or [])]))  # main + side, bina duplicate
     return [load(s, snap) for s in ordered if (snap / s / "character.yaml").exists()]
