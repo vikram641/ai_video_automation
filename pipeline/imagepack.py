@@ -49,7 +49,8 @@ def pack_text(data: dict, items: list[dict], cast) -> str:
         "reference when making locations and scenes. For scenes, also attach the listed LOCATION image so the "
         "background stays the same.",
         "- No text, captions, logos or watermarks in any image (names on helmets/boards are fine).",
-        "- Send each finished image to the Telegram bot with ONLY its number as the caption (e.g. 7).",
+        "- Send each finished image to the Telegram bot (caption optional — the bot recognises which IMG it is; "
+        "a number as caption, e.g. 7, makes it 100% sure).",
         "",
     ]
     for it in items:
@@ -97,7 +98,8 @@ def send_pack(s, cast) -> None:
         f"🖼 <b>Image Pack — {tg.esc(s.data['title'])}</b>\n"
         f"Total <b>{len(items)}</b> images: IMG 01–{nc:02d} characters, "
         f"IMG {nc + 1:02d}–{nc + nl:02d} locations, baaki har part ke clips.\n\n"
-        "Flow mein ek-ek karke banao aur bot ko bhejo — <b>caption mein sirf number</b> (jaise 7).\n"
+        "Flow mein ek-ek karke banao aur bot ko bhejo — caption ki zaroorat nahi, main dekh ke pehchan lunga "
+        "(number likh doge to 100% pakka).\n"
         "Jo scene image na bhejo, uska din aane par main khud bana dunga."))
     s.state["image_pack"] = {"items": items, "received": {}}
     s.save()
@@ -148,3 +150,59 @@ def apply_character_refs(s, cast) -> None:
 
 def pack_path(s) -> Path:
     return WORK_DIR / s.id / "image_pack.txt"
+
+
+def _item_desc(data: dict, it: dict) -> str:
+    if it["kind"] == "character":
+        return f"CHARACTER reference of {it['name']}: {it['look']}"
+    if it["kind"] == "location":
+        return f"LOCATION (empty place, no people) '{it['key']}': {it['desc']}"
+    sc = data["parts"][it["part"] - 1]["scenes"][it["scene"] - 1]
+    return (f"SCENE Part {it['part']} Clip {it['scene']}: characters {', '.join(sc.get('characters', [])) or 'none'}; "
+            f"location {sc.get('location', '?')}; {sc['image_prompt']}")
+
+
+def identify(s, image_path: Path) -> tuple[int | None, float]:
+    """Bina caption wali image: Gemini dekh ke batata hai ye pack ka kaunsa number hai (jo abhi baaki hain unme se)."""
+    import json
+    import time
+
+    from google import genai
+    from google.genai import types
+    from PIL import Image
+
+    from .config import secret
+
+    pack = s.state.get("image_pack") or {}
+    pending = [it for it in pack.get("items", []) if str(it["no"]) not in pack.get("received", {})]
+    if not pending:
+        return None, 0.0
+    listing = "\n".join(f"{it['no']}: {_item_desc(s.data, it)}" for it in pending)
+    prompt = ("This image was made for an AI story. Which ONE of the numbered items below does it show? "
+              "Character references show one character alone on a plain background; locations show an empty place; "
+              "scenes show characters doing something in a location.\n\n" + listing +
+              '\n\nReturn ONLY JSON: {"no": <number>, "confidence": <0..1>}')
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    img = Image.open(image_path)
+    for k, model in enumerate([CFG["models"]["text"], CFG["models"]["text"], *CFG["models"].get("text_backups", [])]):
+        try:
+            r = client.models.generate_content(
+                model=model, contents=[img, prompt],
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1))
+            out = json.loads(r.text)
+            no = int(out.get("no"))
+            if any(it["no"] == no for it in pending):
+                return no, float(out.get("confidence", 0))
+            return None, 0.0
+        except Exception:  # noqa: BLE001 — busy/limit: thoda ruk ke agla model
+            time.sleep(8 * (k + 1))
+    return None, 0.0
+
+
+def reassign(s, file_id: str, number: int) -> str | None:
+    """User ne bot ke andaze ko sudhara: image ko naye number par le jao."""
+    pack = s.state.get("image_pack") or {}
+    for k, v in list(pack.get("received", {}).items()):
+        if v == file_id:
+            del pack["received"][k]
+    return receive(s, number, file_id)

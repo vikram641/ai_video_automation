@@ -656,6 +656,15 @@ def _handle_message(g: dict, msg: dict) -> None:
         (msg.get("document") or {}).get("file_id") if ((msg.get("document") or {}).get("mime_type") or "").startswith("image/") else None)
     if photo:
         return _receive_pack_image(g, msg, photo, text)
+    reply_id = str((msg.get("reply_to_message") or {}).get("message_id", ""))
+    fix_num = _caption_number(text) if text and not text.startswith("/") else None
+    if reply_id and fix_num is not None:  # bot ke "✅ IMG …" jawab ko reply karke sahi number
+        for st in all_stories(g):
+            fid = (st.state.get("pack_msgs") or {}).get(reply_id)
+            if fid:
+                label = imagepack.reassign(st, fid, fix_num)
+                return tg.send(f"🔁 Theek kiya: IMG {fix_num:02d} — {tg.esc(label)}" if label
+                               else f"IMG {fix_num} is pack mein nahi hai.", reply_to=msg["message_id"])
     req = g.get("idea_request")
     if req and not req.get("answer") and text and not text.startswith("/"):
         n = int(text) if text.isdigit() else None
@@ -735,16 +744,31 @@ def _caption_number(text: str) -> int | None:
 
 
 def _receive_pack_image(g: dict, msg: dict, file_id: str, text: str) -> None:
+    stories = [st for st in all_stories(g) if st.state.get("image_pack")]
+    if not stories:
+        return tg.send("Abhi koi Image Pack khula nahi hai.", reply_to=msg["message_id"])
+    # number: caption → reply (bot ke galat andaze ko sudharna) → file ka naam → AI pehchaan
     num = _caption_number(text)
     if num is None:
-        return tg.send("Image ke caption mein uska <b>number</b> likho (Image Pack wala, jaise 7).",
-                       reply_to=msg["message_id"])
-    stories = [st for st in all_stories(g) if st.state.get("image_pack")]
+        num = _caption_number((msg.get("document") or {}).get("file_name", "").rsplit(".", 1)[0])
+    guessed = False
+    if num is None:
+        newest = max(stories, key=lambda x: x.start)
+        path = tg.download(file_id, WORK_DIR / newest.id / "incoming" / f"{msg['message_id']}.jpg")
+        num, conf = imagepack.identify(newest, path)
+        if num is None or conf < 0.45:
+            return tg.send("🤔 Ye image pehchaan nahi paya — is message ko reply karke <b>IMG number</b> likh do.",
+                           reply_to=msg["message_id"])
+        guessed = True
     for st in sorted(stories, key=lambda x: x.start, reverse=True):  # sabse nayi story ka pack pehle
         label = imagepack.receive(st, num, file_id)
         if label:
             got, total = imagepack.progress(st)
-            return tg.send(f"✅ IMG {num:02d} mil gayi — {tg.esc(label)} ({got}/{total})", reply_to=msg["message_id"])
+            note = "\n<i>(maine dekh ke pehchana — galat ho to is message ko reply karke sahi number likho)</i>" if guessed else ""
+            m = tg.send(f"✅ IMG {num:02d} — {tg.esc(label)} ({got}/{total}){note}", reply_to=msg["message_id"])
+            st.state.setdefault("pack_msgs", {})[str(m["message_id"])] = file_id  # reply se number sudharne ke liye
+            st.save()
+            return
     tg.send(f"IMG {num} kisi Image Pack mein nahi hai.", reply_to=msg["message_id"])
 
 
