@@ -145,6 +145,17 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - **Clips identified ONLY by caption number** (reply mapping as secondary); no number → bot asks to resend.
 - Story now has `side_characters` (humans/animals with fixed looks) → `characters.add_side_cast` into the story
   snapshot (`data.side_cast`).
+- **Weekly Clip Pack mode (default, `story.clip_mode: weekly`, 2026-10-21):** on approval the bot also sends
+  `clippack` .txt with ALL clips of the week; CLIP number = that scene's IMG number. User sends all clips at once
+  (caption/filename number, else Gemini watches the video → `clippack.identify`; reply with a number to correct).
+  On each part's day `prepare_part` copies the part's clips from the pack → straight to AI edit → preview →
+  🚀 Post. Missing clips are listed by CLIP number; deadline/postpone rules unchanged. `/clippack` resends.
+  `daily` mode = old per-day scenes + one Flow prompt. Tests: tests/test_weekly_sim.py and tests/test_tick_sim.py.
+- Image Pack images without caption are recognised by Gemini (`imagepack.identify`); reply to the bot's ✅ with a
+  number to move it. Story fields: Gemini output is schema-enforced (pydantic) with model fallback chain.
+- `/redo` feedback accumulates in `story.feedback_history` and may replace the cast (side characters take over).
+- `PIPELINE_SANDBOX=1` → local test with separate `sandbox/` state (gitignored). Disable the GitHub workflow while
+  testing locally (both read the same Telegram updates).
 - Publish needs approval: `publish.require_approval: true` → only after `/postnow`.
 - Schedule (user ne confirm kiya 2026-10-20): prepare 09:00 (run 9:47), clip_deadline 20:00, posting = jab user
   preview par 🚀 Post karo / /postnow dabaye → agle :47 run mein (`require_approval: true`; publish_time ignore hota hai).

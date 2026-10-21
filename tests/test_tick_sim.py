@@ -21,6 +21,7 @@ state.GLOBAL_PATH = TMP / "state" / "pipeline.json"
 tick.WORK_DIR = TMP / "work"
 config.CFG["publish"]["youtube"] = True  # audit ke baad wala path test karo
 config.CFG["publish"]["require_approval"] = False
+config.CFG["story"]["clip_mode"] = "daily"  # ye simulation roz wala mode test karta hai (weekly alag neeche)
 # test apna fixed schedule use karta hai — config.yaml ke time badalne se test nahi tootna chahiye
 config.CFG["schedule"].update({"story_time": "10:00", "prepare_time": "09:00",
                                "clip_deadline": "17:00", "publish_time": "19:00"})

@@ -21,6 +21,9 @@ story:
   default_theme: ""
   # Story mein kaun aayega. Khaali = characters/ folder ke sab. Telegram par /cast se badlo.
   default_cast: []
+  # weekly = story approve hote hi poore hafte ka Clip Pack; user saari clips ek saath bhejta hai, roz sirf preview.
+  # daily  = roz us din ke scenes + Flow prompt aate hain, clips roz.
+  clip_mode: "weekly"
   # Dialogue ki bhasha. Bhaari gaali se YouTube ads limit karta hai aur Instagram reach girata hai.
   dialogue_style: >
     Natural street Hindi like real viral Indian reels. Villains and angry characters use casual

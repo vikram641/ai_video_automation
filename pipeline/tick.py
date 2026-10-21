@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from . import characters, imagepack, images, story as story_mod, telegram as tg, video
+from . import characters, clippack, imagepack, images, story as story_mod, telegram as tg, video
 from .config import ASSETS_DIR, CFG, CHARACTERS_DIR, WORK_DIR, is_past, now, today
 from .state import Story, all_stories, latest_story, load_global, save_global, story_for
 
@@ -321,6 +321,24 @@ def postpone(g: dict, s: Story, n: int, ps: dict, missing: list[int]) -> None:
 
 def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
     total = len(part["scenes"])
+    if s.state.get("clip_pack") is not None:  # weekly mode: clips pehle se Clip Pack se
+        ps["clips"].update(clippack.clips_for_part(s, n))
+        for sc in part["scenes"]:
+            ps["images"].setdefault(str(sc["id"]), imagepack.scene_image(s, n, sc["id"]) or "")
+        ps["prepared"] = True
+        s.save()
+        missing = [sc["id"] for sc in part["scenes"] if str(sc["id"]) not in ps["clips"]]
+        items = {i["scene"]: i["no"] for i in (s.state.get("image_pack") or {}).get("items", [])
+                 if i["kind"] == "scene" and i["part"] == n}
+        if missing:
+            need = ", ".join(f"CLIP {items.get(m, m):02d}" for m in missing)
+            tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\n"
+                    f"Clip Pack se {total - len(missing)}/{total} clips mil gayi. Baaki chahiye: <b>{need}</b>\n"
+                    f"⏰ {CFG['schedule']['clip_deadline']} baje tak — warna part kal.")
+        else:
+            tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\nSaari clips Clip Pack se mil gayi — "
+                    "edit karke preview bhej raha hoon 🎬")
+        return
     for c in images.ensure_refs(cast):
         tg.send_photo(c.ref_images[0].read_bytes(),
                       f"🆕 <b>{tg.esc(c.name)}</b> ki reference image bana di (characters/{c.slug}/ref_front.png).\n"
@@ -358,11 +376,14 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
 
 
 def _send_image_pack(s: Story) -> None:
-    if s.state.get("image_pack"):
-        return
+    """Story final → Image Pack + Clip Pack (poore hafte ke clips)."""
+    cast = characters.load_story_cast(s.dir, s.data.get("cast"), s.data.get("side_cast"))
     try:
-        imagepack.send_pack(s, characters.load_story_cast(s.dir, s.data.get("cast"), s.data.get("side_cast")))
-    except Exception:  # noqa: BLE001 — pack na jaye to bhi pipeline chale (images phir script banayegi)
+        if not s.state.get("image_pack"):
+            imagepack.send_pack(s, cast)
+        if CFG["story"].get("clip_mode", "weekly") == "weekly" and s.state.get("clip_pack") is None:
+            clippack.send_pack(s, cast)
+    except Exception:  # noqa: BLE001 — pack na jaye to bhi pipeline chale
         traceback.print_exc()
 
 
@@ -660,6 +681,15 @@ def _handle_message(g: dict, msg: dict) -> None:
     fix_num = _caption_number(text) if text and not text.startswith("/") else None
     if reply_id and fix_num is not None:  # bot ke "✅ IMG …" jawab ko reply karke sahi number
         for st in all_stories(g):
+            cfid = (st.state.get("clip_msgs") or {}).get(reply_id)
+            if cfid:
+                rec = st.state["clip_pack"]["received"]
+                for k, v in list(rec.items()):
+                    if v == cfid:
+                        del rec[k]
+                label = clippack.receive(st, fix_num, cfid)
+                return tg.send(f"🔁 Theek kiya: CLIP {fix_num:02d} — {tg.esc(label)}" if label
+                               else f"CLIP {fix_num} is pack mein nahi hai.", reply_to=msg["message_id"])
             fid = (st.state.get("pack_msgs") or {}).get(reply_id)
             if fid:
                 label = imagepack.reassign(st, fid, fix_num)
@@ -708,6 +738,10 @@ def _handle_message(g: dict, msg: dict) -> None:
         ps["skip"] = True
         s_today.save()
         tg.send("⏭ Theek hai, aaj post nahi hoga. Part kal jayega (agle run mein schedule khisak jayega).")
+    elif cmd == "/clippack":
+        st = latest_story(g)
+        if st:
+            clippack.send_pack(st, characters.load_story_cast(st.dir, st.data.get("cast"), st.data.get("side_cast")))
     elif cmd == "/prompts":
         target = _open_part(g)
         if not target:
@@ -773,6 +807,9 @@ def _receive_pack_image(g: dict, msg: dict, file_id: str, text: str) -> None:
 
 
 def _receive_clip(g: dict, msg: dict, file_id: str, text: str) -> None:
+    packs = [st for st in all_stories(g) if st.state.get("clip_pack") is not None]
+    if packs:
+        return _receive_pack_clip(g, msg, file_id, text, packs)
     target = _open_part(g)
     if not target:
         return tg.send("Abhi koi part clips ka wait nahi kar raha.", reply_to=msg["message_id"])
@@ -796,6 +833,38 @@ def _receive_clip(g: dict, msg: dict, file_id: str, text: str) -> None:
     got = sum(1 for i in scene_ids if str(i) in ps["clips"])
     done = " Sab aa gayi! Agle run mein reel ban jayegi 🎬" if got == len(scene_ids) else ""
     tg.send(f"✅ CLIP {sid} mil gayi ({got}/{len(scene_ids)}).{done}", reply_to=msg["message_id"])
+
+
+def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[Story]) -> None:
+    """Weekly mode: clip ka CLIP number (= scene ki IMG number) — caption → file ka naam → Gemini pehchaan."""
+    num = _caption_number(text)
+    if num is None:
+        num = _caption_number((msg.get("video") or msg.get("document") or {}).get("file_name", "").rsplit(".", 1)[0])
+    newest = max(packs, key=lambda x: x.start)
+    guessed = False
+    if num is None:
+        path = tg.download(file_id, WORK_DIR / newest.id / "incoming" / f"{msg['message_id']}.mp4")
+        num, conf = clippack.identify(newest, path)
+        if num is None or conf < 0.45:
+            return tg.send("🤔 Ye clip pehchaan nahi paya — is message ko reply karke <b>CLIP number</b> likh do.",
+                           reply_to=msg["message_id"])
+        guessed = True
+    for st in sorted(packs, key=lambda x: x.start, reverse=True):
+        label = clippack.receive(st, num, file_id)
+        if not label:
+            continue
+        part_no = int(label.split()[1])
+        ps = st.state["parts"].get(str(part_no))
+        if ps and ps.get("prepared") and not ps.get("published"):  # aaj/khula part → reel dobara banegi
+            ps["clips"].update(clippack.clips_for_part(st, part_no))
+            ps["assembled"] = False
+        got, total = clippack.progress(st)
+        note = "\n<i>(maine dekh ke pehchana — galat ho to is message ko reply karke sahi CLIP number likho)</i>" if guessed else ""
+        m = tg.send(f"✅ CLIP {num:02d} — {tg.esc(label)} ({got}/{total}){note}", reply_to=msg["message_id"])
+        st.state.setdefault("clip_msgs", {})[str(m["message_id"])] = file_id
+        st.save()
+        return
+    tg.send(f"CLIP {num} kisi Clip Pack mein nahi hai.", reply_to=msg["message_id"])
 
 
 def _redo_scene(s: Story, arg: str) -> None:
