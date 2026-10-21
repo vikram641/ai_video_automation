@@ -46,6 +46,10 @@ def tick() -> None:
         save_global(g)
         for st, pn in _overdue_post_now(g):  # tareekh nikal gayi par user ne /postnow kiya → abhi post
             handle_today(g, st, pn)
+        try:
+            retry_pending_platforms(g)  # jo platform pehle fail hua, post hone tak har run mein
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
         catch_up(g)
         s = story_for(g, today())
         if s:
@@ -581,11 +585,45 @@ def final_path(s: Story, n: int) -> Path:
 # ───────────────────────────── publishing ─────────────────────────────
 
 def publish(g: dict, s: Story, n: int, part: dict, ps: dict, cast) -> None:
-    from .publish import meta, youtube
+    """Har platform par post jab tak ho na jaye: ek run mein 2 koshish, phir har run (ghante) mein dobara — koi limit nahi.
+    Ek bhi platform par chala gaya to part 'published' (story aage badhe); baaki platform peeche se retry hote rahenge."""
+    final = _final_video(s, n, part, ps, cast)
+    _post_platforms(s, n, part, ps, final)
+    pub = CFG["publish"]
+    wanted = [p for p in ("facebook", "instagram", "youtube") if pub.get(p)]
+    posts = ps.get("posts", {})
+    if posts and not ps.get("published"):
+        ps["published"] = True
+        s.save()
+        links = "\n".join(f"• {p}: {posts[p]}" for p in wanted if p in posts)
+        pending = [p for p in wanted if p not in posts]
+        tg.send(f"🚀 <b>Part {n}/{s.num_parts} post ho gaya!</b>\n{links}"
+                + (f"\n⏳ {', '.join(pending)}: abhi nahi hua — har ghante try hota rahega." if pending else ""))
 
+
+def _final_video(s: Story, n: int, part: dict, ps: dict, cast) -> Path:
+    """Final reel: local → saved copy (GitHub storage) → warna render karke save. Retries par dobara render nahi."""
     final = final_path(s, n)
-    if not final.exists():  # GitHub Actions: har run naya machine hai → dobara render
-        final = assemble(s, n, part, ps, cast)
+    if final.exists():
+        return final
+    if ps.get("final_ref"):
+        try:
+            return storage.fetch(ps["final_ref"], final)
+        except Exception:  # noqa: BLE001 — saved copy na mile to render
+            traceback.print_exc()
+    final = assemble(s, n, part, ps, cast)
+    try:
+        ps["final_ref"] = storage.put(final, storage.release_tag(s.id), f"part{n}_final.mp4")
+        s.save()
+    except Exception:  # noqa: BLE001 — save fail ho to bhi post chale
+        traceback.print_exc()
+    return final
+
+
+def _post_platforms(s: Story, n: int, part: dict, ps: dict, final: Path) -> None:
+    import time
+
+    from .publish import meta, youtube
 
     posts = ps.setdefault("posts", {})
     attempts = ps.setdefault("attempts", {})
@@ -593,35 +631,58 @@ def publish(g: dict, s: Story, n: int, part: dict, ps: dict, cast) -> None:
     nxt = (f"Part {n + 1} kal {CFG['schedule']['publish_time']} baje 🔔" if n < s.num_parts
            else "Nayi kahani kal se 🔔")
     pub = CFG["publish"]
+    caption = f"{part['instagram_caption']}\n\n{ai_note}"
+    thumb = ig_video = None
 
-    thumb = _thumbnail(s, n, part, ps)
-    ig_video = video.ig_safe(final)
-    jobs = {  # Facebook pehle — Instagram fail ho to FB reel ka video URL fallback banta hai
-        "facebook": lambda: meta.facebook_reel(final, f"{part['instagram_caption']}\n\n{ai_note}", thumbnail=thumb),
-        "instagram": lambda: meta.instagram_reel(
-            ig_video, f"{part['instagram_caption']}\n\n{ai_note}",
-            first_comment=f"{nxt} | Saare parts profile par 👆",
-            fallback_url=meta.facebook_source(posts["facebook"]) if posts.get("facebook") else None),
-        "youtube": lambda: _youtube(s, part, final, youtube, nxt, ai_note),
-    }
+    def facebook():
+        return meta.facebook_reel(final, caption, thumbnail=thumb)
+
+    def instagram():
+        nonlocal ig_video
+        ig_video = ig_video or video.ig_safe(final)
+        return meta.instagram_reel(ig_video, caption, first_comment=f"{nxt} | Saare parts profile par 👆",
+                                   fallback_url=meta.facebook_source(posts["facebook"]) if posts.get("facebook") else None)
+
+    jobs = {"facebook": facebook, "instagram": instagram,  # FB pehle — IG fallback FB reel ka video URL leta hai
+            "youtube": lambda: _youtube(s, part, final, youtube, nxt, ai_note)}
     for platform, job in jobs.items():
-        if not pub.get(platform) or platform in posts or attempts.get(platform, 0) >= 3:
+        if not pub.get(platform) or platform in posts:
             continue
-        attempts[platform] = attempts.get(platform, 0) + 1
-        try:
-            posts[platform] = job()
-        except Exception as e:  # noqa: BLE001 — ek platform fail ho to baaki chalte rahein
-            traceback.print_exc()
-            tg.send(f"❌ {platform} fail (try {attempts[platform]}/3, agle ghante phir try hoga):\n"
-                    f"<code>{tg.esc(str(e))[:1500]}</code>")
-        s.save()
+        if platform == "facebook" and thumb is None:
+            thumb = _thumbnail(s, n, part, ps)
+        for attempt in range(2):  # is run mein 2 koshish
+            attempts[platform] = attempts.get(platform, 0) + 1
+            try:
+                posts[platform] = job()
+                if attempts[platform] > 1:
+                    tg.send(f"✅ Part {n}: <b>{platform}</b> par post ho gaya (koshish {attempts[platform]}) — {posts[platform]}")
+                break
+            except Exception as e:  # noqa: BLE001 — ek platform fail ho to baaki chalte rahein
+                traceback.print_exc()
+                k = attempts[platform]
+                if attempt == 1 and (k <= 2 or k % 6 == 0):  # pehli baar + har ~3 run mein ek baar batao
+                    tg.send(f"❌ Part {n}: {platform} fail (koshish {k}) — post hone tak har ghante try karunga.\n"
+                            f"<code>{tg.esc(str(e))[:800]}</code>")
+                if attempt == 0:
+                    time.sleep(60)
+            finally:
+                s.save()
 
-    wanted = [p for p in jobs if pub.get(p)]
-    if all(p in posts or attempts.get(p, 0) >= 3 for p in wanted):
-        ps["published"] = True
-        s.save()
-        links = "\n".join(f"• {p}: {posts[p]}" for p in wanted if p in posts)
-        tg.send(f"🚀 <b>Part {n}/{s.num_parts} post ho gaya!</b>\n{links}")
+
+def retry_pending_platforms(g: dict) -> None:
+    """Published parts jinka koi platform abhi baaki hai (jaise IG fail) → har run mein dobara try."""
+    pub = CFG["publish"]
+    wanted = [p for p in ("facebook", "instagram", "youtube") if pub.get(p)]
+    for st in all_stories(g):
+        for key, ps in st.state.get("parts", {}).items():
+            if not ps.get("published") or all(p in ps.get("posts", {}) for p in wanted):
+                continue
+            n = int(key)
+            if st.start + timedelta(days=n - 1) < today() - timedelta(days=3):
+                continue  # 3 din se purana — chhod do
+            cast = characters.load_story_cast(st.dir, st.data.get("cast"), st.data.get("side_cast"))
+            final = _final_video(st, n, st.part(n), ps, cast)
+            _post_platforms(st, n, st.part(n), ps, final)
 
 
 def _youtube(s: Story, part: dict, final: Path, youtube, nxt: str, ai_note: str) -> str:

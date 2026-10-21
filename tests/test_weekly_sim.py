@@ -63,6 +63,17 @@ tick.video.make_thumbnail = lambda img, part, total, out: out
 tick.video.preview_copy = lambda p: p
 clippack.identify = lambda s, path: (next(int(k) for k in [10] ), 0.9)  # "AI" says the uncaptioned clip is CLIP 10
 
+
+def _fake_fetch(ref, out):
+    if str(ref).startswith("gh:"):
+        raise RuntimeError("no gh in tests")
+    return tg.download(ref, out)
+
+
+tick.storage.put = lambda path, tag, name: f"gh:{tag}/{name}"
+tick.storage.fetch = _fake_fetch
+tick.time = __import__("time")
+
 import pipeline.publish.meta as meta  # noqa: E402
 
 meta.facebook_reel = lambda f, d, thumbnail=None: posted.append(("fb", f.read_text())) or "fb"
@@ -125,7 +136,35 @@ assert len(posted) == 2, "approved part must wait for publish_time"
 run_at("2026-11-02T19:40")
 assert "part 2 clips=[1, 2]" in posted[-1][1], posted
 
+# Instagram flaky: fails all of one run → part still "published" (FB ok), IG retried next run until it works
+import time as _t  # noqa: E402
+_t.sleep = lambda s: None
+real_ig = meta.instagram_reel
+ig_fail = {"left": 2}
+
+
+def flaky_ig(*a, **k):
+    if ig_fail["left"] > 0:
+        ig_fail["left"] -= 1
+        raise RuntimeError("ProcessingFailedError")
+    return real_ig(*a, **k)
+
+
+meta.instagram_reel = flaky_ig
+before = len(posted)
+say(callback_query={"id": "c5", "data": "post:now", "message": {"message_id": 1, "chat": {"id": 42}}})
 # Part 3 day: only clip 1 known (AI) → bot asks for the missing one
 run_at("2026-11-03T09:30")
 assert any("Baaki chahiye" in x and f"CLIP {items[(3, 2)]:02d}" in x for x in sent), sent[-2:]
+# missing CLIP arrives → preview → post: FB ok, IG fails in this run → part published, IG pending
+say(message={"message_id": 4000, "chat": {"id": 42}, "caption": f"{items[(3, 2)]:02d}", "video": {"file_id": "v32"}})
+run_at("2026-11-03T10:00")
+say(callback_query={"id": "c6", "data": "post:now", "message": {"message_id": 1, "chat": {"id": 42}}})
+run_at("2026-11-03T10:10")
+ps3 = state.Story(g["stories"][0]).part_state(3)
+assert ps3["published"] and "facebook" in ps3["posts"] and "instagram" not in ps3["posts"], ps3.get("posts")
+assert any("instagram fail" in x for x in sent)
+run_at("2026-11-03T11:10")  # next run: IG retried and posted
+ps3 = state.Story(g["stories"][0]).part_state(3)
+assert "instagram" in ps3["posts"] and any("instagram</b> par post ho gaya" in x for x in sent), ps3.get("posts")
 print("✅ weekly simulation passed —", len(sent), "messages,", len(posted), "posts")

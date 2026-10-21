@@ -189,6 +189,11 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   `sandbox-media-*` tags. Tested 2026-10-22 (dup skipped, 4/4 matched, download back OK).
 - `tools/import_clips.py` (folder) still uploads via Telegram — prefer import_zip.
 
+- **Publish retries forever (2026-10-22):** `_post_platforms` tries each platform twice per run (60 s gap), no cap
+  across runs. As soon as ONE platform posts, the part is `published` (story moves on); missing platforms are
+  retried every run by `retry_pending_platforms` (up to 3 days). Final reel is saved once to GitHub storage
+  (`ps.final_ref`) so retries don't re-render. Telegram: first failures + every ~6th, and a ✅ when it finally posts.
+
 ## Next session checklist
 - 2026-10-21 ~9:47 IST: Part 2 should arrive automatically via cron-job.org → verify run + Telegram messages
   (first part using locations/bg-refs, narrator VOICEOVER in Flow prompt, pronunciation rules).

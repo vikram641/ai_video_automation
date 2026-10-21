@@ -76,6 +76,17 @@ tg.send_photo_id = lambda fid, caption: fake_photo(b'', caption)
 tg.download = lambda fid, out: out
 tg.get_updates = lambda offset: [u for u in inbox if u["update_id"] >= offset]
 
+
+def _fake_fetch(ref, out):
+    if str(ref).startswith("gh:"):
+        raise RuntimeError("no gh in tests")
+    return tg.download(ref, out)
+
+
+tick.storage.put = lambda path, tag, name: f"gh:{tag}/{name}"
+tick.storage.fetch = _fake_fetch
+tick.time = __import__("time")
+
 import pipeline.publish.meta as meta  # noqa: E402
 import pipeline.publish.youtube as yt  # noqa: E402
 
