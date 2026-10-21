@@ -169,6 +169,16 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - Bot sirf `TELEGRAM_CHAT_ID` ki chat sunta hai.
 - GitHub Actions cron UTC mein hai; free private minutes 2000/mahina (~600–900 use).
 
+## Live state (2026-10-22 ~00:45 IST)
+- LIVE story: "Diwali Ka Raaz" (`stories/2026-10-22_purana-khat-aur-bachpan-ka-raaz`, start 2026-10-21, cast = side
+  characters Chhotu (ant) + Banti (rabbit) only). "Shera Aur Rani" archived (`state.archived`) after Part 1.
+- Clip Pack: 39/42 received (missing CLIP 29, 32 = Part 5 clips 1,4; CLIP 43 = Part 7 clip 3; prompts sent).
+- Part 1 preview sent (late part → Approve posts immediately via post_now). Schedule: preview ~9:47 AM, Approve →
+  post at publish_time 19:30 (cron runs :47 → ~19:47), clip_deadline 18:00.
+- `pipeline/gemini.py`: shared model chain; quota-exhausted models (429) skipped for the run. On 2026-10-21 the free
+  quota for gemini-flash-latest / 3.7 ran out after heavy testing; 3.5-flash still worked.
+- Bulk uploads (>3 videos) → one summary + missing-clip prompts instead of per-clip acks.
+
 ## Next session checklist
 - 2026-10-21 ~9:47 IST: Part 2 should arrive automatically via cron-job.org → verify run + Telegram messages
   (first part using locations/bg-refs, narrator VOICEOVER in Flow prompt, pronunciation rules).
