@@ -287,11 +287,12 @@ def handle_today(g: dict, s: Story) -> None:
     if ps.get("prepared") and not ps.get("assembled") and (not missing or ps.get("post_now")):
         final = assemble(s, n, part, ps, cast)
         note = "saari clips ke saath" if not missing else f"scene {', '.join(map(str, missing))} auto-motion se"
-        when = ("✅ Pasand hai to neeche <b>🚀 Post karo</b> dabao (ya /postnow) — tabhi post hoga."
+        when = (f"✅ Pasand hai to neeche <b>Approve</b> dabao — post <b>{CFG['schedule']['publish_time']}</b> baje jayega. "
+                "Abhi turant chahiye to /postnow"
                 if CFG["publish"].get("require_approval")
                 else f"Post hoga {CFG['schedule']['publish_time']} baje. Abhi chahiye to /postnow")
         tg.send_video(video.preview_copy(final), f"🎬 <b>Preview — Part {n}/{s.num_parts}</b> ({note})\n{when}",
-                      buttons=[[("🚀 Post karo", "post:now")]])
+                      buttons=[[(f"✅ Approve ({CFG['schedule']['publish_time']} par post)", "post:approve")]])
         if not CFG["publish"].get("youtube"):
             tg.send(f"▶️ <b>YouTube (manual upload)</b>\nTitle:\n<code>{tg.esc(part['youtube_title'])}</code>\n\n"
                     f"Description:\n<code>{tg.esc(part['youtube_description'])}\n\n🤖 AI-generated story</code>\n\n"
@@ -299,8 +300,9 @@ def handle_today(g: dict, s: Story) -> None:
         ps["assembled"] = True
         s.save()
 
-    approved = ps.get("post_now") or not CFG["publish"].get("require_approval")
-    if ps.get("assembled") and not ps.get("published") and approved and (is_past("publish_time") or ps.get("post_now")):
+    # ✅ Approve → publish_time (7:30 PM) par; /postnow → turant; approval off → publish_time par
+    approved = ps.get("approved_post") or not CFG["publish"].get("require_approval")
+    if ps.get("assembled") and not ps.get("published") and (ps.get("post_now") or (approved and is_past("publish_time"))):
         publish(g, s, n, part, ps, cast)
 
 
@@ -615,8 +617,31 @@ def _youtube(s: Story, part: dict, final: Path, youtube, nxt: str, ai_note: str)
 
 # ───────────────────────────── telegram inbox ─────────────────────────────
 
+_NAME_HINTS: dict[str, tuple[int, float]] = {}  # file_unique_id → (CLIP no, confidence), naamon se ek saath
+
+
+def _prefetch_name_hints(g: dict, updates: list[dict]) -> None:
+    """Bina caption wali saari clips ke file naam ek Gemini call mein scenes se milao (har video dekhne se tez)."""
+    packs = [st for st in all_stories(g) if st.state.get("clip_pack") is not None]
+    if not packs:
+        return
+    entries = []
+    for u in updates:
+        m = u.get("message") or {}
+        media = m.get("video") or m.get("document") or {}
+        if tg.video_file_id(m) and media.get("file_name") and _caption_number(m.get("caption") or "") is None:
+            entries.append((media.get("file_unique_id"), media["file_name"]))
+    if entries:
+        try:
+            _NAME_HINTS.update(clippack.identify_names(max(packs, key=lambda x: x.start), entries))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+
+
 def process_updates(g: dict) -> None:
-    for u in tg.get_updates(g.get("telegram_offset", 0)):
+    updates = tg.get_updates(g.get("telegram_offset", 0))
+    _prefetch_name_hints(g, updates)
+    for u in updates:
         g["telegram_offset"] = u["update_id"] + 1
         if u.get("callback_query"):
             try:
@@ -655,6 +680,16 @@ def _handle_button(g: dict, cq: dict) -> None:
             _send_image_pack(p)
         tg.answer_callback(cq["id"], "✅ Approved")
         tg.send(f"✅ Story approved: <b>{tg.esc(p.data['title'])}</b>" if p else "Koi story pending nahi.")
+    elif data == "post:approve":
+        target = _open_part(g)
+        if target:
+            s, n = target
+            s.part_state(n)["approved_post"] = True
+            s.save()
+        when = CFG["schedule"]["publish_time"]
+        tg.answer_callback(cq["id"], f"✅ {when} par post hoga")
+        tg.send(f"✅ Approved — Part {target[1]} {when} baje post hoga (us waqt ke baad approve kiya to agle run mein)."
+                if target else "Koi part approval ke liye ready nahi.")
     elif data == "post:now":
         target = _open_part(g)
         if target:
@@ -791,6 +826,14 @@ def _caption_number(text: str) -> int | None:
     return int(m.group()) if m else None
 
 
+def _clip_no_from_name(name: str) -> int | None:
+    import re
+
+    stem = name.rsplit(".", 1)[0].lower().strip()
+    m = re.search(r"(?:clip|img)[\s_\-]*0*(\d{1,3})(?!\d)", stem) or re.fullmatch(r"0*(\d{1,3})", stem)
+    return int(m.group(1)) if m else None
+
+
 def _receive_pack_image(g: dict, msg: dict, file_id: str, text: str) -> None:
     stories = [st for st in all_stories(g) if st.state.get("image_pack")]
     if not stories:
@@ -798,7 +841,7 @@ def _receive_pack_image(g: dict, msg: dict, file_id: str, text: str) -> None:
     # number: caption → reply (bot ke galat andaze ko sudharna) → file ka naam → AI pehchaan
     num = _caption_number(text)
     if num is None:
-        num = _caption_number((msg.get("document") or {}).get("file_name", "").rsplit(".", 1)[0])
+        num = _clip_no_from_name((msg.get("document") or {}).get("file_name", ""))
     guessed = False
     if num is None:
         newest = max(stories, key=lambda x: x.start)
@@ -858,10 +901,13 @@ def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[
         if uid and uid in known:
             return tg.send(f"⏭ Ye video pehle aa chuki hai (CLIP {known[uid]:02d}) — skip.", reply_to=msg["message_id"])
     num = _caption_number(text)
-    if num is None:
-        num = _caption_number((msg.get("video") or msg.get("document") or {}).get("file_name", "").rsplit(".", 1)[0])
+    if num is None:  # sirf "clip 05" / "05" jaisa naam — Flow ke naam mein date-time ke number hote hain
+        num = _clip_no_from_name((msg.get("video") or msg.get("document") or {}).get("file_name", ""))
     newest = max(packs, key=lambda x: x.start)
     guessed = False
+    hint = _NAME_HINTS.get(uid)
+    if num is None and hint and hint[1] >= 0.6 and str(hint[0]) not in newest.state["clip_pack"]["received"]:
+        num, guessed = hint[0], True  # file ke naam se pehchana
     if num is None:
         path = tg.download(file_id, WORK_DIR / newest.id / "incoming" / f"{msg['message_id']}.mp4")
         num, conf = clippack.identify(newest, path)

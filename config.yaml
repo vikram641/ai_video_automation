@@ -10,8 +10,8 @@ timezone: "Asia/Kolkata"
 schedule:
   story_time: "10:00"     # nayi story kab banegi (current story ke part 6 wale din)
   prepare_time: "09:00"   # aaj ke scenes + prompts Telegram par kab aayenge
-  clip_deadline: "20:00"  # tab tak saari clips nahi aayi → aaj post nahi, part kal (story 1 din khisakti hai)
-  publish_time: "20:30"   # roz post time
+  clip_deadline: "18:00"  # tab tak saari clips nahi aayi → aaj post nahi, part kal (story 1 din khisakti hai)
+  publish_time: "19:30"   # ✅ Approve ke baad post isi time (research: India mein Reels ke liye 7–9 PM)
 
 story:
   parts: 7

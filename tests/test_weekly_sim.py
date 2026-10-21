@@ -21,7 +21,7 @@ tick.WORK_DIR = clippack.WORK_DIR = TMP / "work"
 config.CFG["story"]["clip_mode"] = "weekly"
 config.CFG["publish"].update({"youtube": False, "require_approval": True})
 config.CFG["schedule"].update({"story_time": "10:00", "prepare_time": "09:00", "clip_deadline": "17:00",
-                               "publish_time": "19:00"})
+                               "publish_time": "19:30"})
 
 sent, inbox, posted = [], [], []
 ids = iter(range(1000, 99999))
@@ -111,10 +111,13 @@ say(callback_query={"id": "c3", "data": "post:now", "message": {"message_id": 1,
 run_at("2026-11-01T19:40")
 assert [p[0] for p in posted] == ["fb", "ig"] and "clips=[1, 2]" in posted[0][1], posted
 
-# Part 2 day: clips already there too → preview → 🚀 → post
+# Part 2 day: preview in the morning → ✅ Approve → waits → posts at publish_time (19:30)
 run_at("2026-11-02T09:30")
-say(callback_query={"id": "c4", "data": "post:now", "message": {"message_id": 1, "chat": {"id": 42}}})
+say(callback_query={"id": "c4", "data": "post:approve", "message": {"message_id": 1, "chat": {"id": 42}}})
 run_at("2026-11-02T09:40")
+run_at("2026-11-02T15:00")
+assert len(posted) == 2, "approved part must wait for publish_time"
+run_at("2026-11-02T19:40")
 assert "part 2 clips=[1, 2]" in posted[-1][1], posted
 
 # Part 3 day: only clip 1 known (AI) → bot asks for the missing one

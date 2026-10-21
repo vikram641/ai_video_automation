@@ -62,6 +62,9 @@ def main() -> None:
     hashes = cp.setdefault("hashes", {})  # sha → CLIP number (pehle se import hui)
     print(f"Story: {s.data['title']} | {len(files)} videos in {folder}\n")
 
+    # pehle saare naam ek Gemini call mein scenes se milao (Flow naam = scene ka description) — tez
+    unnamed = [p for p in files if number_from_name(p.name) is None]
+    hints = clippack.identify_names(s, [(p.name, p.name) for p in unnamed]) if unnamed else {}
     seen, report = {}, []
     for path in files:
         digest = sha(path)
@@ -74,6 +77,9 @@ def main() -> None:
             continue
         num = number_from_name(path.name)
         how = "naam se"
+        hint = hints.get(path.name)
+        if num is None and hint and hint[1] >= 0.6 and str(hint[0]) not in cp["received"]:
+            num, how = hint[0], f"naam+AI {hint[1]:.0%}"
         if num is None:
             num, conf = clippack.identify(s, path)
             how = f"AI {conf:.0%}"

@@ -193,3 +193,40 @@ def identify(s, video: Path) -> tuple[int | None, float]:
         except Exception:  # noqa: BLE001
             pass
     return None, 0.0
+
+
+def identify_names(s, entries: list[tuple[str, str]]) -> dict[str, tuple[int, float]]:
+    """Flow file ke naam scene ka chhota description hote hain → saare naam EK Gemini call mein scenes se milao.
+    entries = [(key, file_name)] → {key: (clip_no, confidence)}."""
+    from google import genai
+    from google.genai import types
+
+    from .config import secret
+
+    rec = (s.state.get("clip_pack") or {}).get("received", {})
+    pending = [i for i in _scene_items(s) if str(i["no"]) not in rec]
+    if not entries or not pending:
+        return {}
+    scenes = []
+    for it in pending:
+        sc = s.data["parts"][it["part"] - 1]["scenes"][it["scene"] - 1]
+        talk = " / ".join(d["line"] for d in sc.get("dialogue", []))
+        scenes.append(f"{it['no']}: Part {it['part']} Clip {it['scene']} — {', '.join(sc.get('characters', []))}; "
+                      f"{sc['image_prompt']} | {sc['video_prompt']} | {talk}")
+    files = "\n".join(f"{k}: {Path(n).stem}" for k, n in entries)
+    prompt = ("Video files were auto-named by the generator from their scene description. Match each FILE to the ONE "
+              "SCENE number it most likely shows. Two different files can be retakes of the same scene — then give both "
+              "the same number but lower confidence. Use null if unsure.\n\nSCENES:\n" + "\n".join(scenes) +
+              "\n\nFILES:\n" + files +
+              '\n\nReturn ONLY JSON: {"matches": [{"file": "<key>", "no": <number or null>, "confidence": <0..1>}]}')
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    for k, model in enumerate([CFG["models"]["text"], CFG["models"]["text"], *CFG["models"].get("text_backups", [])]):
+        try:
+            r = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(
+                response_mime_type="application/json", temperature=0.1))
+            valid = {i["no"] for i in pending}
+            return {m["file"]: (int(m["no"]), float(m.get("confidence", 0)))
+                    for m in json.loads(r.text).get("matches", []) if m.get("no") is not None and int(m["no"]) in valid}
+        except Exception:  # noqa: BLE001
+            time.sleep(8 * (k + 1))
+    return {}
