@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from . import characters, clippack, imagepack, images, story as story_mod, telegram as tg, video
+from . import characters, clippack, imagepack, images, storage, story as story_mod, telegram as tg, video
 from .config import ASSETS_DIR, CFG, CHARACTERS_DIR, WORK_DIR, is_past, now, today
 from .state import Story, all_stories, latest_story, load_global, save_global, story_for
 
@@ -372,7 +372,9 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
             continue
         user_img = imagepack.scene_image(s, n, sc["id"])
         if user_img:
-            msg = tg.send_photo_id(user_img, f"<b>CLIP {sc['id']}/{total}</b> · tumhari image")
+            cap = f"<b>CLIP {sc['id']}/{total}</b> · tumhari image"
+            msg = (tg.send_photo(storage.fetch(user_img, WORK_DIR / s.id / f"p{n}s{sid}.jpg").read_bytes(), cap)
+                   if storage.is_gh(user_img) else tg.send_photo_id(user_img, cap))
             ps["scene_msgs"][str(msg["message_id"])] = sc["id"]
             ps["images"][sid] = tg.largest_photo_id(msg) or user_img
         else:
@@ -481,11 +483,11 @@ def _bg_ref(s: Story, n: int, sc: dict, ps: dict) -> Path | None:
         fid = ps["images"].get(str(other["id"]))
         if other.get("location") == loc and fid:
             path = WORK_DIR / s.id / f"part{n}_bg" / f"{loc}.jpg"
-            return path if path.exists() else tg.download(fid, path)
+            return path if path.exists() else storage.fetch(fid, path)
     fid = (s.state.get("location_refs") or {}).get(loc)
     if fid:
         path = WORK_DIR / s.id / "story_bg" / f"{loc}.jpg"
-        return path if path.exists() else tg.download(fid, path)
+        return path if path.exists() else storage.fetch(fid, path)
     return None
 
 
@@ -510,11 +512,11 @@ def assemble(s: Story, n: int, part: dict, ps: dict, cast) -> Path:
     for sc in part["scenes"]:
         sid = str(sc["id"])
         if ps["images"].get(sid):
-            imgs[sc["id"]] = tg.download(ps["images"][sid], media_dir / f"img_{sid}.jpg")
+            imgs[sc["id"]] = storage.fetch(ps["images"][sid], media_dir / f"img_{sid}.jpg")
         else:  # filter ne image rok di thi; clip na ho to saada placeholder
             imgs[sc["id"]] = _placeholder(media_dir / f"img_{sid}.jpg")
         if sid in ps["clips"]:
-            clips[sc["id"]] = tg.download(ps["clips"][sid], media_dir / f"clip_{sid}.mp4")
+            clips[sc["id"]] = storage.fetch(ps["clips"][sid], media_dir / f"clip_{sid}.mp4")
     if "music" not in ps:
         ps["music"] = pick_music(part.get("music_mood"))
     music = ASSETS_DIR / "music" / ps["music"] if ps.get("music") else None
@@ -565,7 +567,7 @@ def _thumbnail(s: Story, n: int, part: dict, ps: dict) -> Path | None:
     for sc in part["scenes"]:
         fid = ps["images"].get(str(sc["id"]))
         if fid:
-            img = tg.download(fid, WORK_DIR / s.id / f"part{n}_thumbsrc.jpg")
+            img = storage.fetch(fid, WORK_DIR / s.id / f"part{n}_thumbsrc.jpg")
             return video.make_thumbnail(img, part, s.num_parts, out)
     return None
 

@@ -179,6 +179,14 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   quota for gemini-flash-latest / 3.7 ran out after heavy testing; 3.5-flash still worked.
 - Bulk uploads (>3 videos) → one summary + missing-clip prompts instead of per-clip acks.
 
+- **Zip import (preferred for weekly media):** `tools/import_zip.py ~/Downloads/<flow>.zip` — safe extract, dedupe by
+  sha256 (also vs earlier imports `state.media_hashes`), number from name ("img/clip NN") → one Gemini call matching
+  all Flow file names (`imagepack/clippack.identify_names`) → per-file vision fallback. Media stored as private
+  GitHub Release assets (`pipeline/storage.py`, refs `gh:media-<story_id>/clip_05.mp4`; workflow has GH_TOKEN) —
+  no Telegram spam. Sends one summary + missing-clip prompts. `--replace` to overwrite. Sandbox uses
+  `sandbox-media-*` tags. Tested 2026-10-22 (dup skipped, 4/4 matched, download back OK).
+- `tools/import_clips.py` (folder) still uploads via Telegram — prefer import_zip.
+
 ## Next session checklist
 - 2026-10-21 ~9:47 IST: Part 2 should arrive automatically via cron-job.org → verify run + Telegram messages
   (first part using locations/bg-refs, narrator VOICEOVER in Flow prompt, pronunciation rules).

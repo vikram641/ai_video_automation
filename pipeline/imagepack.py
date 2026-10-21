@@ -142,7 +142,8 @@ def apply_character_refs(s, cast) -> None:
         if c:
             for old in c.ref_images_dir.glob("ref*"):
                 old.unlink()
-            path = tg.download(fid, c.ref_images_dir / "ref_front.jpg")
+            from . import storage
+            path = storage.fetch(fid, c.ref_images_dir / "ref_front.jpg")
             c.ref_images = [path]
             it["applied"] = True
     s.save()
@@ -182,21 +183,16 @@ def identify(s, image_path: Path) -> tuple[int | None, float]:
               "Character references show one character alone on a plain background; locations show an empty place; "
               "scenes show characters doing something in a location.\n\n" + listing +
               '\n\nReturn ONLY JSON: {"no": <number>, "confidence": <0..1>}')
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
-    img = Image.open(image_path)
-    for k, model in enumerate([CFG["models"]["text"], CFG["models"]["text"], *CFG["models"].get("text_backups", [])]):
-        try:
-            r = client.models.generate_content(
-                model=model, contents=[img, prompt],
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1))
-            out = json.loads(r.text)
-            no = int(out.get("no"))
-            if any(it["no"] == no for it in pending):
-                return no, float(out.get("confidence", 0))
-            return None, 0.0
-        except Exception:  # noqa: BLE001 — busy/limit: thoda ruk ke agla model
-            time.sleep(8 * (k + 1))
-    return None, 0.0
+    from . import gemini
+    try:
+        r = gemini.generate([Image.open(image_path), prompt],
+                            types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1),
+                            validate=json.loads)
+        out = json.loads(r.text)
+        no = int(out.get("no"))
+        return (no, float(out.get("confidence", 0))) if any(it["no"] == no for it in pending) else (None, 0.0)
+    except Exception:  # noqa: BLE001
+        return None, 0.0
 
 
 def reassign(s, file_id: str, number: int) -> str | None:
@@ -206,3 +202,33 @@ def reassign(s, file_id: str, number: int) -> str | None:
         if v == file_id:
             del pack["received"][k]
     return receive(s, number, file_id)
+
+
+def identify_names(s, entries: list[tuple[str, str]]) -> dict[str, tuple[int, float]]:
+    """Flow image file naam (scene ka chhota description) → EK Gemini call mein IMG numbers se milao."""
+    import json
+
+    from google.genai import types
+
+    from . import gemini
+
+    pack = s.state.get("image_pack") or {}
+    pending = [it for it in pack.get("items", []) if str(it["no"]) not in pack.get("received", {})]
+    if not entries or not pending:
+        return {}
+    keys = {f"F{i}": k for i, (k, _) in enumerate(entries, 1)}
+    listing = "\n".join(f"{it['no']}: {_item_desc(s.data, it)}" for it in pending)
+    files = "\n".join(f"F{i}: {Path(n).stem}" for i, (_, n) in enumerate(entries, 1))
+    prompt = ("Image files were auto-named by the generator from their prompt. Match each FILE to the ONE numbered ITEM "
+              "it most likely shows (character reference = one character alone; location = empty place; scene = "
+              "characters doing something). Use null if unsure.\n\nITEMS:\n" + listing + "\n\nFILES:\n" + files +
+              '\n\nReturn ONLY JSON: {"matches": [{"file": "F1", "no": <number or null>, "confidence": <0..1>}]}')
+    r = gemini.generate(prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1),
+                        validate=json.loads)
+    valid = {it["no"] for it in pending}
+    out = {}
+    for m in json.loads(r.text).get("matches", []):
+        key = keys.get(str(m.get("file", "")).strip())
+        if key and m.get("no") is not None and int(m["no"]) in valid:
+            out[key] = (int(m["no"]), float(m.get("confidence", 0)))
+    return out
