@@ -177,16 +177,15 @@ def identify(s, video: Path) -> tuple[int | None, float]:
         time.sleep(2)
         f = client.files.get(name=f.name)
     try:
-        for k, model in enumerate([CFG["models"]["text"], CFG["models"]["text"], *CFG["models"].get("text_backups", [])]):
-            try:
-                r = client.models.generate_content(
-                    model=model, contents=[f, prompt],
-                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1))
-                out = json.loads(r.text)
-                no = int(out.get("no"))
-                return (no, float(out.get("confidence", 0))) if any(i["no"] == no for i in pending) else (None, 0.0)
-            except Exception:  # noqa: BLE001
-                time.sleep(8 * (k + 1))
+        from . import gemini
+        try:
+            r = gemini.generate([f, prompt], types.GenerateContentConfig(response_mime_type="application/json",
+                                                                        temperature=0.1), validate=json.loads)
+            out = json.loads(r.text)
+            no = int(out.get("no"))
+            return (no, float(out.get("confidence", 0))) if any(i["no"] == no for i in pending) else (None, 0.0)
+        except Exception:  # noqa: BLE001
+            return None, 0.0
     finally:
         try:
             client.files.delete(name=f.name)
@@ -213,20 +212,20 @@ def identify_names(s, entries: list[tuple[str, str]]) -> dict[str, tuple[int, fl
         talk = " / ".join(d["line"] for d in sc.get("dialogue", []))
         scenes.append(f"{it['no']}: Part {it['part']} Clip {it['scene']} — {', '.join(sc.get('characters', []))}; "
                       f"{sc['image_prompt']} | {sc['video_prompt']} | {talk}")
-    files = "\n".join(f"{k}: {Path(n).stem}" for k, n in entries)
+    keys = {f"F{i}": k for i, (k, _) in enumerate(entries, 1)}
+    files = "\n".join(f"F{i}: {Path(n).stem}" for i, (_, n) in enumerate(entries, 1))
     prompt = ("Video files were auto-named by the generator from their scene description. Match each FILE to the ONE "
               "SCENE number it most likely shows. Two different files can be retakes of the same scene — then give both "
               "the same number but lower confidence. Use null if unsure.\n\nSCENES:\n" + "\n".join(scenes) +
               "\n\nFILES:\n" + files +
-              '\n\nReturn ONLY JSON: {"matches": [{"file": "<key>", "no": <number or null>, "confidence": <0..1>}]}')
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
-    for k, model in enumerate([CFG["models"]["text"], CFG["models"]["text"], *CFG["models"].get("text_backups", [])]):
-        try:
-            r = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(
-                response_mime_type="application/json", temperature=0.1))
-            valid = {i["no"] for i in pending}
-            return {m["file"]: (int(m["no"]), float(m.get("confidence", 0)))
-                    for m in json.loads(r.text).get("matches", []) if m.get("no") is not None and int(m["no"]) in valid}
-        except Exception:  # noqa: BLE001
-            time.sleep(8 * (k + 1))
-    return {}
+              '\n\nReturn ONLY JSON: {"matches": [{"file": "F1", "no": <number or null>, "confidence": <0..1>}]}')
+    from . import gemini
+    r = gemini.generate(prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1),
+                        validate=json.loads)
+    valid = {i["no"] for i in pending}
+    out = {}
+    for m in json.loads(r.text).get("matches", []):
+        key = keys.get(str(m.get("file", "")).strip())
+        if key and m.get("no") is not None and int(m["no"]) in valid:
+            out[key] = (int(m["no"]), float(m.get("confidence", 0)))
+    return out

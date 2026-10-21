@@ -1,0 +1,49 @@
+"""Gemini calls with a shared model chain. A model that says its daily quota is exhausted (429) is skipped for
+the rest of this process instead of being retried with sleeps; 503/busy gets a short backoff."""
+from __future__ import annotations
+
+import time
+
+from .config import CFG, secret
+
+_exhausted: set[str] = set()
+_client = None
+
+
+def client():
+    global _client
+    if _client is None:
+        from google import genai
+        _client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    return _client
+
+
+def models() -> list[str]:
+    chain = [CFG["models"]["text"], *CFG["models"].get("text_backups", []),
+             CFG["models"].get("text_fallback", "gemini-flash-lite-latest")]
+    return [m for m in dict.fromkeys(chain) if m not in _exhausted]
+
+
+def generate(contents, config, validate=None):
+    """Try each model; returns the first response whose text passes validate(text) (if given)."""
+    last = None
+    for model in models():
+        for attempt in range(2):
+            try:
+                r = client().models.generate_content(model=model, contents=contents, config=config)
+                if validate:
+                    validate(r.text)
+                return r
+            except Exception as e:  # noqa: BLE001
+                last = e
+                msg = str(e)
+                if "RESOURCE_EXHAUSTED" in msg or "429" in msg:
+                    _exhausted.add(model)  # aaj ki limit khatam → is run mein skip
+                    break
+                if any(c in msg for c in ("503", "UNAVAILABLE", "500")):
+                    time.sleep(6 * (attempt + 1))
+                    continue
+                if validate and isinstance(e, ValueError):  # galat JSON → agla attempt
+                    continue
+                raise
+    raise RuntimeError(f"Gemini models available nahi: {last}")
