@@ -263,7 +263,9 @@
       "published": true
     },
     "2": {
-      "clips": {},
+      "clips": {
+        "1": "BAACAgUAAxkBAANdathGnP-6N5Ju-WVjOnvflndJ5vsAAkogAALE1slWZgUvs5OsDcQ9BA"
+      },
       "scene_msgs": {
         "80": 1,
         "81": 1,
@@ -286,7 +288,8 @@
         "5": "AgACAgUAAxkDAANYatg9Z1Hiu8qXZxXR2-FeuowT1FsAAv4WaxvE1slWqolvEeGLFG4BAAMCAAN3AAM9BA",
         "6": ""
       },
-      "prepared": true
+      "prepared": true,
+      "assembled": false
     }
   },
   "location_refs": {
