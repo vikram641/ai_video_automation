@@ -75,7 +75,14 @@ def add_side_cast(story_dir: Path, side: list[dict]) -> list[str]:
         if not slug:
             continue
         folder = story_dir / "cast" / slug
-        if not (folder / "character.yaml").exists():
+        yml = folder / "character.yaml"
+        if yml.exists():  # isi naam ka purana character (doosra look) → story wala look hi chalega
+            old_look = (yaml.safe_load(yml.read_text(encoding="utf-8")) or {}).get("look", "")
+            if c.get("look") and c["look"] not in old_look:
+                for ref in folder.glob("ref*"):
+                    ref.unlink()
+                yml.unlink()
+        if not yml.exists():
             folder.mkdir(parents=True, exist_ok=True)
             female = str(c.get("gender", "")).lower().startswith("f")
             kind = str(c.get("kind", "human"))
