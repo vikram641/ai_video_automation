@@ -837,6 +837,12 @@ def _receive_clip(g: dict, msg: dict, file_id: str, text: str) -> None:
 
 def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[Story]) -> None:
     """Weekly mode: clip ka CLIP number (= scene ki IMG number) — caption → file ka naam → Gemini pehchaan."""
+    media = msg.get("video") or msg.get("document") or msg.get("animation") or {}
+    uid = media.get("file_unique_id")
+    for st in packs:  # same video dobara aayi → skip
+        known = (st.state.get("clip_pack") or {}).get("uids", {})
+        if uid and uid in known:
+            return tg.send(f"⏭ Ye video pehle aa chuki hai (CLIP {known[uid]:02d}) — skip.", reply_to=msg["message_id"])
     num = _caption_number(text)
     if num is None:
         num = _caption_number((msg.get("video") or msg.get("document") or {}).get("file_name", "").rsplit(".", 1)[0])
@@ -853,6 +859,8 @@ def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[
         label = clippack.receive(st, num, file_id)
         if not label:
             continue
+        if uid:
+            st.state["clip_pack"].setdefault("uids", {})[uid] = num
         part_no = int(label.split()[1])
         ps = st.state["parts"].get(str(part_no))
         if ps and ps.get("prepared") and not ps.get("published"):  # aaj/khula part → reel dobara banegi
