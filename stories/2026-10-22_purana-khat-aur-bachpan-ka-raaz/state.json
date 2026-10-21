@@ -171,7 +171,14 @@
       },
       "assembled": true,
       "approved_post": true,
-      "post_now": true
+      "post_now": true,
+      "posts": {
+        "facebook": "https://www.facebook.com/reel/1134466112630990"
+      },
+      "attempts": {
+        "facebook": 1,
+        "instagram": 1
+      }
     }
   },
   "image_pack": {
