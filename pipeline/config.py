@@ -10,10 +10,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CHARACTERS_DIR = ROOT / "characters"
-STORIES_DIR = ROOT / "stories"
-STATE_DIR = ROOT / "state"
 ASSETS_DIR = ROOT / "assets"
-WORK_DIR = ROOT / "work"  # temp files, gitignored
+# PIPELINE_SANDBOX=1 → local test: alag stories/state (gitignored), asli story ko haath nahi lagta
+_BASE = ROOT / "sandbox" if os.environ.get("PIPELINE_SANDBOX") else ROOT
+STORIES_DIR = _BASE / "stories"
+STATE_DIR = _BASE / "state"
+WORK_DIR = _BASE / "work"  # temp files, gitignored
 
 
 def _load_dotenv() -> None:

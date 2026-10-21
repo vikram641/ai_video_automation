@@ -4,3 +4,4 @@ __pycache__/
 work/
 *.pyc
 client_secret*.json
+sandbox/

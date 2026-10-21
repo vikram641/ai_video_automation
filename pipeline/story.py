@@ -121,17 +121,17 @@ def write_story(cast: list[Character], theme: str | None, feedback: str | None =
         scenes=CFG["story"]["scenes_per_part"],
         cast=_cast_block(cast),
         theme=theme or CFG["story"].get("default_theme") or "your choice — pick something fresh and relatable",
-        feedback=f"\nEDITOR FEEDBACK ON THE PREVIOUS DRAFT (apply it): {feedback}\n" if feedback else "",
+        feedback=(f"\nEDITOR FEEDBACK ON THE PREVIOUS DRAFT (apply it — this overrides the cast rules above): {feedback}\n"
+                  "If the feedback asks to add, remove or replace characters, do it: drop those cast members completely "
+                  "and create the new characters in \"side_characters\" (with full looks) so they can take their roles.\n")
+                 if feedback else "",
         language=CFG["story"]["language"],
         dialogue_style=" ".join(CFG["story"].get("dialogue_style", "natural").split()),
         series_tag=CFG["series_hashtag"],
     )
-    resp = client.models.generate_content(
-        model=CFG["models"]["text"],
-        contents=prompt,
-        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=1.0),
-    )
-    data = json.loads(resp.text)
+    data = json.loads(_generate_json(client, prompt, 1.0, _story_schema()))
+    if isinstance(data.get("locations"), list):  # schema list → purana dict format
+        data["locations"] = {loc["key"]: loc["description"] for loc in data["locations"] if loc.get("key")}
     _validate(data)
     return data
 
@@ -229,6 +229,94 @@ def add_locations(data: dict) -> dict:
         for s in p["scenes"]:
             s.setdefault("location", info.get("scene_locations", {}).get(str(s["id"]), ""))
     return data
+
+
+def _story_schema():
+    """Gemini structured output — model sirf valid JSON de sakta hai (lite model bhi)."""
+    from pydantic import BaseModel
+
+    class Line(BaseModel):
+        speaker: str
+        line: str
+
+    class Scene(BaseModel):
+        id: int
+        characters: list[str]
+        location: str
+        emotion: str
+        image_prompt: str
+        video_prompt: str
+        dialogue: list[Line]
+
+    class Part(BaseModel):
+        part: int
+        title: str
+        hook: str
+        music_mood: str
+        time_weather: str
+        scenes: list[Scene]
+        instagram_caption: str
+        youtube_title: str
+        youtube_description: str
+        youtube_tags: list[str]
+
+    class Location(BaseModel):
+        key: str
+        description: str
+
+    class Side(BaseModel):
+        name: str
+        kind: str
+        gender: str
+        role: str
+        look: str
+
+    class StoryOut(BaseModel):
+        title: str
+        logline: str
+        locations: list[Location]
+        side_characters: list[Side]
+        parts: list[Part]
+
+    return StoryOut
+
+
+def _clean_json(text: str) -> str:
+    """```json fences, aage-peeche ka text aur trailing commas hatao."""
+    import re
+
+    text = (text or "").strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    if start != -1 and end != -1:
+        text = text[start:end + 1]
+    return re.sub(r",(\s*[}\]])", r"\1", text)
+
+
+def _generate_json(client, prompt: str, temperature: float, schema=None) -> str:
+    """Gemini busy (503) / rate limit (429) par ruk ke retry, phir doosre Flash versions, aakhir mein lite."""
+    import time
+
+    models = [CFG["models"]["text"], CFG["models"]["text"], *CFG["models"].get("text_backups", []),
+              CFG["models"].get("text_fallback", "gemini-flash-lite-latest")]
+    last = None
+    for k, model in enumerate(models):
+        try:
+            cfg = types.GenerateContentConfig(response_mime_type="application/json", temperature=temperature,
+                                              **({"response_schema": schema} if schema else {}))
+            resp = client.models.generate_content(model=model, contents=prompt, config=cfg)
+            text = _clean_json(resp.text)
+            json.loads(text)  # galat JSON → agla attempt
+            return text
+        except json.JSONDecodeError as e:
+            last = e
+            time.sleep(3)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if not any(code in str(e) for code in ("503", "429", "500", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
+                raise
+            time.sleep(15 * (k + 1))
+    raise RuntimeError(f"Gemini abhi available nahi: {last}")
 
 
 def _validate(data: dict) -> None:

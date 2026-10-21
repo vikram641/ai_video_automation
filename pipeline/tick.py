@@ -123,7 +123,6 @@ def ensure_stories(g: dict) -> None:
     else:
         start = max(latest.end + timedelta(days=1), d if not is_past("publish_time") else d + timedelta(days=1))
     theme = g.get("theme") or (req or {}).get("answer")
-    g.pop("idea_request", None)
 
     cast = characters.load_cast(g.get("cast"))
     tg.send(f"✍️ Nayi story likh raha hoon… (cast: {', '.join(c.name for c in cast)})"
@@ -133,6 +132,7 @@ def ensure_stories(g: dict) -> None:
     data["idea"] = theme
     sid = f"{start.isoformat()}_{story_mod.slugify(data['title'])}"
     Story.create(sid, data, start)
+    g.pop("idea_request", None)  # idea tabhi "use" hua jab story sach mein ban gayi
     characters.snapshot(data["cast"], Story(sid).dir)  # characters is story ke liye freeze
     st = Story(sid)
     st.data["side_cast"] = characters.add_side_cast(st.dir, data.get("side_characters"))
@@ -217,13 +217,20 @@ def _regenerate(g: dict, s: Story, feedback: str) -> None:
     main = s.data.get("cast") or []
     cast = [c for c in characters.load_story_cast(s.dir, main) if c.slug in main]  # side characters naye aayenge
     tg.send("✍️ Feedback ke saath story dobara likh raha hoon…")
-    data = story_mod.write_story(cast, s.data.get("idea"), feedback)
+    history = [*s.data.get("feedback_history", []), feedback]  # pichhle saare feedback bhi lagu rahein
+    combined = " | ".join(f"({i}) {f}" for i, f in enumerate(history, 1))
+    data = story_mod.write_story(cast, s.data.get("idea"), combined)
+    used = {n for p in data["parts"] for sc in p["scenes"] for n in sc.get("characters", [])}
+    used |= {d.get("speaker") for p in data["parts"] for sc in p["scenes"] for d in sc.get("dialogue", [])}
+    main = [c.slug for c in cast if c.name in used]  # feedback ne jinhe hataya wo cast se bahar
     data["cast"] = main
+    data["feedback_history"] = history
     data["idea"] = s.data.get("idea")
     s.data = data
     s.state.update({"approved": False, "parts": {}})
     s.state.pop("image_pack", None)
     s.data["side_cast"] = characters.add_side_cast(s.dir, data.get("side_characters"))
+    tg.send("📝 Lagu feedback:\n" + "\n".join(f"• {tg.esc(f)}" for f in history))
     s.save()
     _send_for_approval(s)
 

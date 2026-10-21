@@ -29,7 +29,8 @@ story:
 
 models:
   text: "gemini-flash-latest"         # hamesha latest Flash (abhi gemini-3.8-flash)
-  text_fallback: "gemini-flash-lite-latest"   # busy/limit par backup
+  text_backups: ["gemini-3.7-flash", "gemini-3.5-flash"]   # main busy ho to ye
+  text_fallback: "gemini-flash-lite-latest"   # sabse aakhir mein
   # Image provider:
   #   cloudflare → FREE (FLUX.2 Klein). characters/*/ref_front.png reference images use karta hai.
   #   gemini     → PAID. Reference images ke saath, alternative.

@@ -96,7 +96,8 @@ def load_story_cast(story_dir: Path, slugs: list[str] | None, side: list[str] | 
     snap = story_dir / "cast"
     slugs = slugs or all_slugs()
     snapshot(slugs, story_dir)
-    return [load(s, snap) for s in [*slugs, *(side or [])] if (snap / s / "character.yaml").exists()]
+    ordered = list(dict.fromkeys([*slugs, *(side or [])]))  # main + side, bina duplicate
+    return [load(s, snap) for s in ordered if (snap / s / "character.yaml").exists()]
 
 
 def find(cast: list[Character], name: str) -> Character | None:
