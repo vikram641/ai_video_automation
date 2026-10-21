@@ -72,12 +72,16 @@ def instagram_reel(video: Path, caption: str, first_comment: str | None = None, 
 def facebook_source(reel_url: str) -> str | None:
     """Published FB reel ka public video URL (Instagram fallback ke liye)."""
     vid = reel_url.rstrip("/").split("/")[-1]
-    try:
-        body = _check(requests.get(_graph(vid), params={"fields": "source", "access_token": secret("META_PAGE_ACCESS_TOKEN")},
-                                   timeout=30))
-        return body.get("source")
-    except RuntimeError:
-        return None
+    for _ in range(18):  # FB abhi-abhi upload hua ho to processing ke baad hi source milta hai (~3 min tak ruko)
+        try:
+            body = _check(requests.get(_graph(vid), params={"fields": "source", "access_token": secret("META_PAGE_ACCESS_TOKEN")},
+                                       timeout=30))
+            if body.get("source"):
+                return body["source"]
+        except RuntimeError:
+            pass
+        time.sleep(10)
+    return None
 
 
 def facebook_reel(video: Path, description: str, thumbnail: Path | None = None) -> str:
