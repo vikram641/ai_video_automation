@@ -261,9 +261,36 @@
         "facebook": 1
       },
       "published": true
+    },
+    "2": {
+      "clips": {},
+      "scene_msgs": {
+        "80": 1,
+        "81": 1,
+        "82": 2,
+        "83": 2,
+        "84": 3,
+        "85": 3,
+        "86": 4,
+        "87": 4,
+        "88": 5,
+        "89": 5,
+        "90": 6,
+        "91": 6
+      },
+      "images": {
+        "1": "AgACAgUAAxkDAANQatg9Emll5efZiKMulWawYqbVuZQAAvoWaxvE1slWK5HVs4U7uSYBAAMCAAN3AAM9BA",
+        "2": "AgACAgUAAxkDAANSatg9IPPunHdowo7IsxKwXLrZ-z4AAvwWaxvE1slWZdq3Bhe6mNEBAAMCAAN3AAM9BA",
+        "3": "",
+        "4": "AgACAgUAAxkDAANWatg9XTgBsbi8I8fOPCqaUGLTqdIAAv0WaxvE1slWEVs9whmMRtwBAAMCAAN3AAM9BA",
+        "5": "AgACAgUAAxkDAANYatg9Z1Hiu8qXZxXR2-FeuowT1FsAAv4WaxvE1slWqolvEeGLFG4BAAMCAAN3AAM9BA",
+        "6": ""
+      },
+      "prepared": true
     }
   },
   "location_refs": {
-    "shera_garage": "AgACAgUAAxkDAAMZatdZEl_kyLjci-0vDiKiUfB-cykAAvUSaxu5IbhWieLYsVDhWdABAAMCAAN3AAM9BA"
+    "shera_garage": "AgACAgUAAxkDAAMZatdZEl_kyLjci-0vDiKiUfB-cykAAvUSaxu5IbhWieLYsVDhWdABAAMCAAN3AAM9BA",
+    "rani_courtyard": "AgACAgUAAxkDAANYatg9Z1Hiu8qXZxXR2-FeuowT1FsAAv4WaxvE1slWqolvEeGLFG4BAAMCAAN3AAM9BA"
   }
 }
