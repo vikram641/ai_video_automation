@@ -39,6 +39,9 @@ CONSISTENT LOCATIONS (very important — images are generated one by one and mus
   scenes share, unless the story clearly moves to another time.
 - image_prompt must NOT re-describe the location or weather (added automatically) — only who, action,
   expression, camera angle.
+- LANGUAGE OF DESCRIPTIONS: every visual field — location descriptions, time_weather, side character "look",
+  image_prompt, video_prompt, emotion — must be in ENGLISH (image/video models need English). Only dialogue
+  lines are Hindi (Devanagari), and captions/titles/hooks are Hinglish.
 
 SCENE RULES (each scene becomes ONE 8-second video clip made in Google Veo from ONE still image)
 - One scene = one continuous 8-second shot in one place. No time jumps inside a scene.
