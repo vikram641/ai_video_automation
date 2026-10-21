@@ -276,6 +276,8 @@ def handle_today(g: dict, s: Story) -> None:
         tg.send(f"🔁 <b>Part {n}/{s.num_parts} aaj post hoga</b> (kal clips nahi aayi thi).\n"
                 f"Scenes upar wale messages mein hain. Bachi hui clips: scene {', '.join(map(str, missing))} "
                 f"— scene message ko reply karke bhejo. Deadline {CFG['schedule']['clip_deadline']}.")
+        if s.state.get("clip_pack") is not None:
+            clippack.send_missing(s, n, missing)
 
     if ps.get("prepared") and not ps.get("published") and not ps.get("post_now") and missing and (
         ps.get("skip") or is_past("clip_deadline")
@@ -334,7 +336,8 @@ def prepare_part(s: Story, n: int, part: dict, ps: dict, cast) -> None:
             need = ", ".join(f"CLIP {items.get(m, m):02d}" for m in missing)
             tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\n"
                     f"Clip Pack se {total - len(missing)}/{total} clips mil gayi. Baaki chahiye: <b>{need}</b>\n"
-                    f"⏰ {CFG['schedule']['clip_deadline']} baje tak — warna part kal.")
+                    f"⏰ {CFG['schedule']['clip_deadline']} baje tak — warna part kal. Neeche har missing clip ka prompt 👇")
+            clippack.send_missing(s, n, missing)
         else:
             tg.send(f"🦁 <b>Part {n}/{s.num_parts} — {tg.esc(part['title'])}</b>\nSaari clips Clip Pack se mil gayi — "
                     "edit karke preview bhej raha hoon 🎬")
@@ -738,6 +741,17 @@ def _handle_message(g: dict, msg: dict) -> None:
         ps["skip"] = True
         s_today.save()
         tg.send("⏭ Theek hai, aaj post nahi hoga. Part kal jayega (agle run mein schedule khisak jayega).")
+    elif cmd == "/missing":
+        target = _open_part(g)
+        if not target:
+            return tg.send("Abhi koi part clips ka wait nahi kar raha.")
+        st, n = target
+        ps = st.part_state(n)
+        miss = [sc["id"] for sc in st.part(n)["scenes"] if str(sc["id"]) not in ps["clips"]]
+        if miss:
+            clippack.send_missing(st, n, miss)
+        else:
+            tg.send("Is part ki saari clips aa chuki hain ✅")
     elif cmd == "/clippack":
         st = latest_story(g)
         if st:

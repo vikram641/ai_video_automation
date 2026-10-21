@@ -50,37 +50,69 @@ def pack_text(s, cast) -> str:
     ]
     for p in s.data["parts"]:
         out.append(f"══════════ PART {p['part']}/{s.num_parts}: {p.get('title', '')} ══════════")
-        setting = {"locations": s.data.get("locations") or {}, "time_weather": p.get("time_weather", "")}
         for sc in p["scenes"]:
-            it = next((i for i in _scene_items(s) if i["part"] == p["part"] and i["scene"] == sc["id"]), None)
-            no = it["no"] if it else None
-            have = bool(no and str(no) in received)
-            refs = [f"{n} = IMG {char_no[n]:02d}" for n in sc.get("characters", []) if n in char_no]
-            loc = sc.get("location", "")
-            block = [f"━━━ CLIP {no:02d} — Part {p['part']} · Clip {sc['id']} ━━━" if no else
-                     f"━━━ Part {p['part']} · Clip {sc['id']} ━━━",
-                     (f"FIRST FRAME: IMG {no:02d}" + (" (already made)" if have else "")) if no else "FIRST FRAME: —"]
-            if refs or loc in loc_no:
-                block.append("REFERENCES: " + "; ".join(refs + ([f"location {loc} = IMG {loc_no[loc]:02d}"] if loc in loc_no else [])))
-            where = setting_text(sc, setting)
-            if where:
-                block.append(where.replace("Location (must look exactly the same in every scene):", "LOCATION:")
-                             .replace("Time and weather:", "TIME & WEATHER:"))
-            block.append(f"SCENE: {sc['image_prompt']}")
-            block.append(f"ON SCREEN: {', '.join(sc.get('characters', [])) or 'no main characters'}")
-            if sc.get("emotion"):
-                block.append(f"EMOTION: {sc['emotion']}")
-            block.append(f"ACTION & CAMERA: {sc['video_prompt']}")
-            talk = [f'{d["speaker"]}: "{d["line"]}"' for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
-            narr = [d["line"] for d in sc.get("dialogue", []) if d.get("speaker") == "Narrator"]
-            if talk:
-                block.append("DIALOGUE (lip-sync):\n" + "\n".join(talk))
-            if narr:
-                block.append("VOICEOVER (off-screen warm female narrator, Hindi):\n" + "\n".join(f'"{x}"' for x in narr))
-            if not talk and not narr:
-                block.append("AUDIO: no speech, only ambient sound.")
-            out += ["\n".join(block), ""]
+            out += [clip_block(s, p["part"], sc["id"])[0], ""]
     return "\n".join(out)
+
+
+def clip_block(s, part_no: int, scene_id: int) -> tuple[str, dict]:
+    """Ek clip ka strict Flow block + {"no", "first", "refs"} (kaunsi IMG lagani hain)."""
+    from .images import setting_text
+
+    items = (s.state.get("image_pack") or {}).get("items", [])
+    char_no = {it["name"]: it["no"] for it in items if it["kind"] == "character"}
+    loc_no = {it["key"]: it["no"] for it in items if it["kind"] == "location"}
+    received = (s.state.get("image_pack") or {}).get("received", {})
+    p = s.data["parts"][part_no - 1]
+    sc = p["scenes"][scene_id - 1]
+    setting = {"locations": s.data.get("locations") or {}, "time_weather": p.get("time_weather", "")}
+    it = next((i for i in _scene_items(s) if i["part"] == part_no and i["scene"] == scene_id), None)
+    no = it["no"] if it else None
+    refs = [f"{n} = IMG {char_no[n]:02d}" for n in sc.get("characters", []) if n in char_no]
+    loc = sc.get("location", "")
+    if loc in loc_no:
+        refs.append(f"location {loc} = IMG {loc_no[loc]:02d}")
+    block = [f"━━━ CLIP {no:02d} — Part {part_no} · Clip {scene_id} ━━━" if no else f"━━━ Part {part_no} · Clip {scene_id} ━━━",
+             (f"FIRST FRAME: IMG {no:02d}" + (" (already made)" if str(no) in received else "")) if no else "FIRST FRAME: —"]
+    if refs:
+        block.append("REFERENCES: " + "; ".join(refs))
+    where = setting_text(sc, setting)
+    if where:
+        block.append(where.replace("Location (must look exactly the same in every scene):", "LOCATION:")
+                     .replace("Time and weather:", "TIME & WEATHER:"))
+    block.append("FORMAT: vertical 9:16, 8 seconds, one continuous shot, photorealistic; Hindi speech with native "
+                 "North Indian pronunciation; no text/subtitles/logos; keep characters and background identical "
+                 "to the reference images.")
+    block.append(f"SCENE: {sc['image_prompt']}")
+    block.append(f"ON SCREEN: {', '.join(sc.get('characters', [])) or 'no main characters'}")
+    if sc.get("emotion"):
+        block.append(f"EMOTION: {sc['emotion']}")
+    block.append(f"ACTION & CAMERA: {sc['video_prompt']}")
+    talk = [f'{d["speaker"]}: "{d["line"]}"' for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
+    narr = [d["line"] for d in sc.get("dialogue", []) if d.get("speaker") == "Narrator"]
+    if talk:
+        block.append("DIALOGUE (lip-sync):\n" + "\n".join(talk))
+    if narr:
+        block.append("VOICEOVER (off-screen warm female narrator, Hindi):\n" + "\n".join(f'"{x}"' for x in narr))
+    if not talk and not narr:
+        block.append("AUDIO: no speech, only ambient sound.")
+    return "\n".join(block), {"no": no, "first": no, "refs": refs}
+
+
+def send_missing(s, part_no: int, scene_ids: list[int]) -> None:
+    """Missing clips: har ek ka prompt + Flow project se kaunsi images lagani hain."""
+    for sid in scene_ids:
+        text, info = clip_block(s, part_no, sid)
+        no = info["no"]
+        head = [f"⚠️ <b>CLIP {no:02d} missing</b> — Part {part_no} · Clip {sid}" if no else
+                f"⚠️ <b>Part {part_no} · Clip {sid} missing</b>",
+                "🖼 <b>Flow project se ye images lo:</b>"]
+        if no:
+            head.append(f"   • FIRST FRAME: <b>IMG {no:02d}</b>")
+        if info["refs"]:
+            head.append("   • " + " · ".join(tg.esc(r) for r in info["refs"]))
+        head.append("🎥 Prompt (tap = copy):")
+        tg.send("\n".join(head) + f"\n<code>{tg.esc(text)}</code>")
 
 
 def send_pack(s, cast) -> Path:
