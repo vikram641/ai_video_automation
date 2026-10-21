@@ -44,6 +44,8 @@ def tick() -> None:
         save_global(g)
         ensure_stories(g)
         save_global(g)
+        for st, pn in _overdue_post_now(g):  # tareekh nikal gayi par user ne /postnow kiya → abhi post
+            handle_today(g, st, pn)
         catch_up(g)
         s = story_for(g, today())
         if s:
@@ -62,6 +64,16 @@ def tick() -> None:
         save_global(g)
 
 
+def _overdue_post_now(g: dict) -> list[tuple[Story, int]]:
+    out = []
+    for st in all_stories(g):
+        for key, ps in st.state.get("parts", {}).items():
+            n = int(key)
+            if ps.get("post_now") and not ps.get("published") and st.start + timedelta(days=n - 1) < today():
+                out.append((st, n))
+    return out
+
+
 def catch_up(g: dict) -> None:
     """Pichhle din ka koi part post nahi hua (scenes bane hi nahi / run nahi chala) → story khisakao,
     taaki chhoota hua part aaj jaye aur series ka order na toote."""
@@ -71,7 +83,8 @@ def catch_up(g: dict) -> None:
             when = s.start + timedelta(days=n - 1)
             if when >= d:
                 return
-            if not s.state["parts"].get(str(n), {}).get("published"):
+            pstate = s.state["parts"].get(str(n), {})
+            if not pstate.get("published") and not pstate.get("post_now"):
                 shift = (d - when).days
                 for other in all_stories(g):
                     if other.start >= s.start:
@@ -255,8 +268,8 @@ def _pending_story(g: dict) -> Story | None:
 
 # ───────────────────────────── today's part ─────────────────────────────
 
-def handle_today(g: dict, s: Story) -> None:
-    n = s.part_number_on(today())
+def handle_today(g: dict, s: Story, n: int | None = None) -> None:
+    n = n or s.part_number_on(today())
     part = s.part(n)
     ps = s.part_state(n)
     cast = characters.load_story_cast(s.dir, s.data.get("cast"), s.data.get("side_cast"))
