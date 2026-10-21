@@ -1,0 +1,300 @@
+{
+  "start_date": "2026-10-21",
+  "approved": true,
+  "parts": {
+    "1": {
+      "clips": {},
+      "scene_msgs": {},
+      "images": {},
+      "post_now": true
+    }
+  },
+  "image_pack": {
+    "items": [
+      {
+        "kind": "character",
+        "slug": "chhotu",
+        "name": "Chhotu",
+        "look": "Anthropomorphic ant with a human body. Chota kad, sir par choti cap, khaki rang ki purani shirt, bade ankhon mein imandari aur hamesha chehre par ek seedhi muskaan.",
+        "no": 1
+      },
+      {
+        "kind": "character",
+        "slug": "banti",
+        "name": "Banti",
+        "look": "Anthropomorphic rabbit with a human body. Lambe kaan, safed aur brown fur, neele rang ki hoodie, gale mein ek purana leather band aur tezi se chalne wala.",
+        "no": 2
+      },
+      {
+        "kind": "location",
+        "key": "chhotu_room",
+        "desc": "Chhotu ka chota sa kamra, purane lakdi ke dabbe, diwar par rang-birange kagaz ke poster, corner mein safai ka samaan, mitti ka ek chota diya aur halki peeli roshni.",
+        "no": 3
+      },
+      {
+        "kind": "location",
+        "key": "purana_park",
+        "desc": "Shehar ka ek purana park, bade neem ke ped ki chhaon, kachhi mitti ka rasta, ek tuta hua lakdi ka bench auras-paas khile hue safed phool.",
+        "no": 4
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 1,
+        "no": 5
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 2,
+        "no": 6
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 3,
+        "no": 7
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 4,
+        "no": 8
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 5,
+        "no": 9
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 6,
+        "no": 10
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 1,
+        "no": 11
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 2,
+        "no": 12
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 3,
+        "no": 13
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 4,
+        "no": 14
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 5,
+        "no": 15
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 6,
+        "no": 16
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 1,
+        "no": 17
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 2,
+        "no": 18
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 3,
+        "no": 19
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 4,
+        "no": 20
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 5,
+        "no": 21
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 6,
+        "no": 22
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 1,
+        "no": 23
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 2,
+        "no": 24
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 3,
+        "no": 25
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 4,
+        "no": 26
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 5,
+        "no": 27
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 6,
+        "no": 28
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 1,
+        "no": 29
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 2,
+        "no": 30
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 3,
+        "no": 31
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 4,
+        "no": 32
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 5,
+        "no": 33
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 6,
+        "no": 34
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 1,
+        "no": 35
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 2,
+        "no": 36
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 3,
+        "no": 37
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 4,
+        "no": 38
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 5,
+        "no": 39
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 6,
+        "no": 40
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 1,
+        "no": 41
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 2,
+        "no": 42
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 3,
+        "no": 43
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 4,
+        "no": 44
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 5,
+        "no": 45
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 6,
+        "no": 46
+      }
+    ],
+    "received": {}
+  },
+  "clip_pack": {
+    "received": {},
+    "uids": {},
+    "hashes": {}
+  }
+}

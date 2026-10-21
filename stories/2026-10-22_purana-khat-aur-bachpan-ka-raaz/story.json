@@ -1,0 +1,906 @@
+{
+  "title": "Diwali Ka Raaz",
+  "logline": "Diwali ki safai ke dauran Chhotu cheenti ko ek purana letter milta hai jo uske bachpan ke dost Banti khargosh ke sath ek ankahe sach ko samne laata hai.",
+  "locations": {
+    "chhotu_room": "Chhotu ka chota sa kamra, purane lakdi ke dabbe, diwar par rang-birange kagaz ke poster, corner mein safai ka samaan, mitti ka ek chota diya aur halki peeli roshni.",
+    "purana_park": "Shehar ka ek purana park, bade neem ke ped ki chhaon, kachhi mitti ka rasta, ek tuta hua lakdi ka bench auras-paas khile hue safed phool."
+  },
+  "side_characters": [
+    {
+      "name": "Chhotu",
+      "kind": "ant",
+      "gender": "male",
+      "role": "main hero, mehnati cheenti",
+      "look": "Chota kad, sir par choti cap, khaki rang ki purani shirt, bade ankhon mein imandari aur hamesha chehre par ek seedhi muskaan."
+    },
+    {
+      "name": "Banti",
+      "kind": "rabbit",
+      "gender": "male",
+      "role": "bachpan ka dost, khargosh",
+      "look": "Lambe kaan, safed aur brown fur, neele rang ki hoodie, gale mein ek purana leather band aur tezi se chalne wala."
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Purana Khazana",
+      "hook": "Diwali ki safai mein mila yeh kya!",
+      "music_mood": "emotional",
+      "time_weather": "dophar ka samay, halki dhoop, saaf mausam",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "chhotu_room",
+          "emotion": "hairat",
+          "image_prompt": "Medium shot of Chhotu sitting on a wooden box holding a yellowed folded letter, looking down with wide curious eyes.",
+          "video_prompt": "Chhotu slowly unfolds the old letter with trembling hands, camera zooms in slightly on his face.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Yeh khat... itne saal baad yahan kaise?"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "chhotu_room",
+          "emotion": "yaadein",
+          "image_prompt": "Close-up of Chhotu staring at the handwritten lines on the paper, gentle lighting reflecting in his eyes.",
+          "video_prompt": "Chhotu runs his tiny finger across the old ink lines, blinking slowly as memories flash.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Bachpan ka ek raaz jo dafn ho gaya tha."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "chhotu_room",
+          "emotion": "nirnay",
+          "image_prompt": "Wide shot of Chhotu standing up firmly from the wooden box, clutching the letter tightly to his chest.",
+          "video_prompt": "Chhotu turns around decisively and starts walking towards the door with a determined step.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Mujhe Banti se milna hi hoga."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "intezaar",
+          "image_prompt": "Medium shot of Chhotu standing near the broken wooden bench in the park, looking around expectantly.",
+          "video_prompt": "Chhotu scans the empty park path, shifting his weight from one foot to the other.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Vahi purana park jahan dosti shuru hui thi."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "chinta",
+          "image_prompt": "Close shot of Chhotu looking down at his watch, a worried expression on his face.",
+          "video_prompt": "Chhotu taps his foot impatiently and looks up at the setting sun.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Kahan reh gaya yaar Banti?"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "chhaunk",
+          "image_prompt": "Wide shot as Banti suddenly enters from behind a neem tree, waving his long ears with a nervous smile.",
+          "video_prompt": "Banti hops quickly into the frame and stops right in front of Chhotu, looking surprised.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Tune yaad kiya aur main aa gaya."
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Diwali ki safai mein mila ek aisa khat jisne sab badal diya! Part 1/7. Dekhiye aage kya hota hai! #pokopeai #diwali #dosti #shorts #viral",
+      "youtube_title": "Diwali Ka Raaz Part 1 #shorts",
+      "youtube_description": "Chhotu the ant finds an old letter during Diwali cleaning that reveals a secret about his childhood friend Banti the rabbit.",
+      "youtube_tags": [
+        "pokopeai",
+        "diwali",
+        "dosti",
+        "ant",
+        "rabbit",
+        "story",
+        "hindi",
+        "shorts"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Purani Yaadein",
+      "hook": "Khat mein kya likha tha?",
+      "music_mood": "emotional",
+      "time_weather": "shaam ka samay, halki thandi hawa, naram roshni",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "gambhirtata",
+          "image_prompt": "Medium shot of Chhotu handing the yellowed letter to Banti under the neem tree in the park.",
+          "video_prompt": "Banti takes the letter carefully with both paws, his long ears dropping slightly in surprise.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Purane khat ne khol diye dosti ke purane panne."
+            },
+            {
+              "speaker": "Chhotu",
+              "line": "Yeh padh, tu bhool gaya kya?"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "bhavuk",
+          "image_prompt": "Close-up of Banti reading the letter, his eyes moist with sudden tears and lips trembling.",
+          "video_prompt": "Banti slowly lowers the letter, swallowing hard as old memories overwhelm him.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Mujhe yaad hai... woh tufaan wala din."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "sawaal",
+          "image_prompt": "Two-shot of Chhotu crossing his arms, looking intently at Banti's face.",
+          "video_prompt": "Chhotu steps closer to Banti, tilting his head to demand an honest answer.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Tune mujhe sach kyu nahi bataya tab?"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "majboori",
+          "image_prompt": "Medium shot of Banti turning away slightly, looking at the ground with a guilty expression.",
+          "video_prompt": "Banti rubs the back of his neck with a paw, avoiding eye contact.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Main nahi chahta tha ki tu meri wajah se musibat mein pade."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "gussa",
+          "image_prompt": "Close-up of Chhotu speaking with slight anger and hurt in his eyes.",
+          "video_prompt": "Chhotu points a finger at the letter in Banti's hand, stepping forward firmly.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Dost musibat se darte nahi hain, Banti!"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "suspense",
+          "image_prompt": "Wide shot of Banti suddenly looking up towards the park entrance with a shocked face.",
+          "video_prompt": "Banti grabs Chhotu's arm and pulls him behind the wooden bench quickly.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Chhup ja... woh wahi aa raha hai!"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Woh kiska aane ka dar tha? Part 2/7. Dosti ka sabse bada raaz khulne wala hai! #pokopeai #dosti #secrets #shorts #viral",
+      "youtube_title": "Diwali Ka Raaz Part 2 #shorts",
+      "youtube_description": "Chhotu confronts Banti about the hidden letter in the park, but someone unexpected is approaching them.",
+      "youtube_tags": [
+        "pokopeai",
+        "diwali",
+        "dosti",
+        "secret",
+        "ant",
+        "rabbit",
+        "story",
+        "shorts"
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Anjaana Khatra",
+      "hook": "Kaun aa gaya andhere mein?",
+      "music_mood": "tense",
+      "time_weather": "raat ka samay, andhera, halki dhund",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "dar",
+          "image_prompt": "Medium shot of Chhotu and Banti hiding behind the wooden bench in the dark park, breathing heavily.",
+          "video_prompt": "Chhotu peaks over the bench edge while Banti holds his breath, clutching his ears down.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Andhere mein badh gayi thi dushman ki parchhai."
+            },
+            {
+              "speaker": "Chhotu",
+              "line": "Kaun hai wahan? Bata mujhe!"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "khauf",
+          "image_prompt": "Close-up of Banti whispering with trembling lips, his eyes wide with fear.",
+          "video_prompt": "Banti shakes his head rapidly and puts a paw over Chhotu's mouth to silence him.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Shh... agar usne sun liya toh sab khatam."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "zid",
+          "image_prompt": "Medium shot of Chhotu pushing Banti's paw away with a determined look on his tiny face.",
+          "video_prompt": "Chhotu stands up tall on the bench despite the risk, refusing to hide anymore.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Main nahi darunga ab kisi se."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "hairat",
+          "image_prompt": "Wide shot of the park pathway as a shadow looms large under the neem tree.",
+          "video_prompt": "The shadow stops moving and a low rustling sound echoes through the empty park.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Wahi purana saaya phir se samne aa gaya."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "chetawani",
+          "image_prompt": "Close-up of Banti pulling Chhotu back down behind the bench urgently.",
+          "video_prompt": "Banti drags Chhotu down to safety just as a twig snaps loudly nearby.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Pagal ho gaya hai kya? Bhaag yahan se!"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "tention",
+          "image_prompt": "Medium shot of both friends crouching together in the dark, watching the footsteps approach.",
+          "video_prompt": "Footsteps get closer to the bench, the camera slowly panning towards the dark path.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Abhi pata chalega sach kya hai."
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Khatre ka saaya aur paas aa raha hai! Part 3/7. Kya hoga Chhotu aur Banti ka agla kadam? #pokopeai #thriller #dosti #shorts #viral",
+      "youtube_title": "Diwali Ka Raaz Part 3 #shorts",
+      "youtube_description": "Chhotu and Banti hide in the dark park as a mysterious shadow approaches them closer.",
+      "youtube_tags": [
+        "pokopeai",
+        "suspense",
+        "dosti",
+        "ant",
+        "rabbit",
+        "hindi",
+        "shorts",
+        "story"
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Sach Ka Saamna",
+      "hook": "Samne aa gaya woh raaz!",
+      "music_mood": "tense",
+      "time_weather": "raat ka samay, khula asmaan, halki thand",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "sahas",
+          "image_prompt": "Medium shot of Chhotu stepping out from behind the bench with the letter held high.",
+          "video_prompt": "Chhotu steps directly into the moonlight, facing the approaching figure bravely.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Andhere se nikal kar samne aa gaya sach."
+            },
+            {
+              "speaker": "Chhotu",
+              "line": "Bahut chhupa liya ab sach bolna padega."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "chinta",
+          "image_prompt": "Close-up of Banti peering from behind the bench with wide terrified eyes.",
+          "video_prompt": "Banti reaches out a paw helplessly, unable to stop Chhotu's brave move.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Chhotu ruk ja, mat kar yeh!"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "atut vishwas",
+          "image_prompt": "Medium shot of Chhotu standing firm on the path, looking straight ahead without blinking.",
+          "video_prompt": "Chhotu crosses his arms confidently, waiting for the mysterious figure to step into the light.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Meri dosti itni kamzor nahi hai jo darr se toot jaye."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "hairani",
+          "image_prompt": "Wide shot of a friendly old squirrel stepping out of the dark into the moonlight with a warm smile.",
+          "video_prompt": "The figure steps fully into the light, revealing a gentle elderly squirrel holding a lantern.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Woh koi dushman nahi, ek purana hamsafar tha."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "rahat",
+          "image_prompt": "Close-up of Chhotu letting out a huge breath of relief, his shoulders dropping down.",
+          "video_prompt": "Chhotu smiles gently and lowers his hands as the tension fades away.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Aap... aap yahan is waqt?"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Banti",
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "utsukta",
+          "image_prompt": "Medium shot of Banti slowly walking out from behind the bench to join Chhotu.",
+          "video_prompt": "Banti hops over to Chhotu's side, looking at the elderly squirrel with astonished eyes.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Matlab jo khat mein tha... woh sach hai?"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Woh parchhai kinki thi? Part 4/7. Sach samne aane par sabki aankh bhar aayi! #pokopeai #dosti #secret #shorts #viral",
+      "youtube_title": "Diwali Ka Raaz Part 4 #shorts",
+      "youtube_description": "The mysterious figure in the dark park turns out to be an old acquaintance, confirming the letter's truth.",
+      "youtube_tags": [
+        "pokopeai",
+        "truth",
+        "dosti",
+        "ant",
+        "rabbit",
+        "story",
+        "hindi",
+        "shorts"
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Badi Qurbani",
+      "hook": "Usne dosti ke liye kya kiya tha?",
+      "music_mood": "emotional",
+      "time_weather": "raat ka samay, naram roshni, shaant vatavaran",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "bhavuk",
+          "image_prompt": "Medium shot of Chhotu and Banti sitting together on the wooden box inside Chhotu's room under the warm light.",
+          "video_prompt": "Chhotu hands the letter back to Banti while looking deeply into his eyes with affection.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Us din Banti ne jo kiya tha, woh koi nahi jaanta tha."
+            },
+            {
+              "speaker": "Chhotu",
+              "line": "Tune apni jaan jokhim mein daal di thi mere liye."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "vinamra",
+          "image_prompt": "Close-up of Banti looking down shyly, his long ears drooping with a soft emotional smile.",
+          "video_prompt": "Banti rubs his eyes with a paw to wipe away a stray tear.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Dost ke liye jaan bhi de doon toh kam hai, Chhotu."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "chhotu_room",
+          "emotion": "pyar",
+          "image_prompt": "Medium shot of Chhotu placing his tiny hand warmly on Banti's paw.",
+          "video_prompt": "Chhotu squeezes Banti's paw gently as a symbol of eternal trust and friendship.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Mujhe maaf kar de ki main itne saal tujhe galat samjha."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "khushi",
+          "image_prompt": "Close-up of Banti smiling brightly through his tears, looking relieved.",
+          "video_prompt": "Banti shakes his head and pulls Chhotu into a warm, heartfelt embrace.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Galti meri thi jo maine tujhe bataya nahi."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "jashn",
+          "image_prompt": "Wide shot of the room as Chhotu lights the small clay diya on the wooden box, filling the room with a golden glow.",
+          "video_prompt": "The small diya flickers brightly, casting warm shadows across their happy faces.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Is Diwali sachhi dosti ka diya phir se roshan hua."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "umeed",
+          "image_prompt": "Medium shot of both friends looking together at the glowing diya with happy expressions.",
+          "video_prompt": "Chhotu and Banti smile at each other as the camera slowly zooms out from the window.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Yeh Diwali hamari zindagi ki sabse khaas Diwali hai."
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Dosti ki aisi misaal nahi dekhi hogi! Part 5/7. Yeh Diwali hai sacche rishton ke naam! #pokopeai #diwali #dosti #shorts #viral",
+      "youtube_title": "Diwali Ka Raaz Part 5 #shorts",
+      "youtube_description": "Chhotu and Banti clear up all misunderstandings and celebrate a heartfelt Diwali together.",
+      "youtube_tags": [
+        "pokopeai",
+        "diwali",
+        "dosti",
+        "ant",
+        "rabbit",
+        "story",
+        "hindi",
+        "shorts"
+      ]
+    },
+    {
+      "part": 6,
+      "title": "Nayi Shuruaat",
+      "hook": "Ab badal gayi inki zindagi!",
+      "music_mood": "happy",
+      "time_weather": "subah ka samay, khili hui dhoop, taaza hawa",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "khushi",
+          "image_prompt": "Medium shot of Chhotu and Banti walking together side by side happily in the morning sunlit park.",
+          "video_prompt": "Chhotu and Banti stroll down the path, laughing and talking cheerfully with bright morning light around them.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Naye din ke sath shuru hui dosti ki nayi kahani."
+            },
+            {
+              "speaker": "Banti",
+              "line": "Chhotu, chal aaj kuch naya karte hain!"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "purana_park",
+          "emotion": "utsukta",
+          "image_prompt": "Close-up of Chhotu nodding eagerly with a wide enthusiastic smile.",
+          "video_prompt": "Chhotu pumps his little fist in the air excitedly, agreeing with Banti.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Haan bilkul, aaj se koi gile-shikwe nahi."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "josh",
+          "image_prompt": "Wide shot of the park as both friends run forward together along the dirt path.",
+          "video_prompt": "Chhotu hops onto Banti's back playfully as Banti runs forward with a joyful laugh.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Jo dosti purani thi, woh ab aur pakki ho gayi."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "hasi",
+          "image_prompt": "Close-up of Banti laughing openly, his ears bouncing up and down with every step.",
+          "video_prompt": "Banti slows down to a gentle jog, chuckling happily at Chhotu's antics.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Pakad ke baithna, gir mat jana!"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "sukoon",
+          "image_prompt": "Medium shot of Chhotu and Banti sitting side by side on the wooden bench, looking at the morning horizon.",
+          "video_prompt": "Both friends sit peacefully, watching the birds fly across the bright morning sky.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Sacha dost wahi hai jo mushkil waqt mein sath nibhaye."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "purana_park",
+          "emotion": "pyaar",
+          "image_prompt": "Close-up of Chhotu and Banti fist-pumping each other with proud, smiling faces.",
+          "video_prompt": "Chhotu's tiny fist bumps Banti's paw firmly as the screen glows warmly.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Hamesha ke liye, dost."
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Dosti ki jeet ho gayi! Part 6/7. Dekhiye is kahani ka antt agle part mein! #pokopeai #dosti #victory #shorts #viral",
+      "youtube_title": "Diwali Ka Raaz Part 6 #shorts",
+      "youtube_description": "Chhotu and Banti embrace their renewed friendship with joy and optimism for the future.",
+      "youtube_tags": [
+        "pokopeai",
+        "dosti",
+        "ant",
+        "rabbit",
+        "hindi",
+        "shorts",
+        "story",
+        "viral"
+      ]
+    },
+    {
+      "part": 7,
+      "title": "Hamesha Ke Liye",
+      "hook": "Sachi dosti ki aakhri jeet!",
+      "music_mood": "happy",
+      "time_weather": "dophar ka samay, sunehri dhoop, khubsurat mausam",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "khushi",
+          "image_prompt": "Medium shot of Chhotu framing the old letter in a nice wooden frame on his room wall.",
+          "video_prompt": "Chhotu hammers the final small nail in with a tiny hammer while Banti holds the frame straight.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Yeh khat ab sirf ek kagaz nahi, dosti ki pehchan hai."
+            },
+            {
+              "speaker": "Chhotu",
+              "line": "Yeh hamesha humein yaad dilaega ki sacha dost kaun hota hai."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "garv",
+          "image_prompt": "Close-up of Banti looking proudly at the framed letter hanging on the wall with a glowing smile.",
+          "video_prompt": "Banti folds his paws behind his back, nodding approvingly at the wall decoration.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Bahut hi khoobsurat jagah mili hai ise."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "jashn",
+          "image_prompt": "Wide shot of Chhotu and Banti standing together in their room, surrounded by festive Diwali lights.",
+          "video_prompt": "Fairy lights sparkle around the room as both friends cheer happily together.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Happy Diwali mere yaar!"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "sukoon",
+          "image_prompt": "Medium shot of Chhotu and Banti sharing a warm, joyful hug under the twinkling lights.",
+          "video_prompt": "The hug tightens affectionately, capturing the pure emotional peak of their bond.",
+          "dialogue": [
+            {
+              "speaker": "Banti",
+              "line": "Happy Diwali, Chhotu! Hamesha sath rahenge."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Chhotu"
+          ],
+          "location": "chhotu_room",
+          "emotion": "prerna",
+          "image_prompt": "Close-up of Chhotu looking directly into the camera with an inspiring and loving expression.",
+          "video_prompt": "Chhotu gives a confident nod and a warm smile directly to the audience.",
+          "dialogue": [
+            {
+              "speaker": "Chhotu",
+              "line": "Aapka bhi koi dost ho toh use gale laga lo."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Chhotu",
+            "Banti"
+          ],
+          "location": "chhotu_room",
+          "emotion": "pyar",
+          "image_prompt": "Wide shot of Chhotu and Banti waving goodbye together with broad smiles as the screen fades to warm golden light.",
+          "video_prompt": "Both friends wave their hands cheerfully at the camera as the scene softly fades out.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "Kyunki sachi dosti hi sabse bada tohfa hai."
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Sachi dosti ki kahani ka pyaara anth! Part 7/7 (Finale). Kaisi lagi yeh kahani? Comment karke batao! #pokopeai #diwali #dosti #finale #shorts #viral",
+      "youtube_title": "Diwali Ka Raaz Finale Part 7 #shorts",
+      "youtube_description": "The emotional finale of Diwali Ka Raaz where Chhotu and Banti frame their letter and celebrate true friendship.",
+      "youtube_tags": [
+        "pokopeai",
+        "finale",
+        "dosti",
+        "ant",
+        "rabbit",
+        "hindi",
+        "shorts",
+        "story",
+        "viral"
+      ]
+    }
+  ],
+  "cast": [],
+  "feedback_history": [
+    "tiger or shera ki jagah ant or rabbit rakho — yaani Shera aur Tiger DONO ko poori story se hata do; Ant aur Rabbit hi main characters (heroes) honge"
+  ],
+  "idea": "Diwali ki safai mein Tiger ko bachpan ka ek purana letter milta hai jo uske aur Shera ke dosti ke ek purane raaz se juda hai; naya character Chhotu (idea 2)",
+  "side_cast": [
+    "chhotu",
+    "banti"
+  ]
+}

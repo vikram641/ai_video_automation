@@ -1,0 +1,10 @@
+name: Rabbit
+species: animal
+look: Anthropomorphic animal with a human body. Tall white rabbit with floppy ears,
+  wearing a faded blue cotton kurta and carrying a small cloth jhola bag across his
+  chest, friendly smile, twitching nose.
+personality: Shera's clever childhood friend
+voice: hi-IN-MadhurNeural
+pitch: +0Hz
+gemini_voice: Fenrir
+side: true

@@ -1,0 +1,10 @@
+name: Tiger
+species: tiger
+look: >
+  Anthropomorphic male Bengal tiger with a human body, orange fur with black stripes,
+  green eyes, lean build, yellow hard hat with the name "Tiger" written on it,
+  orange reflective safety vest, grey t-shirt, dusty cargo pants, black boots
+personality: mazakiya, thoda gussail, Shera ka pakka dost
+voice: hi-IN-MadhurNeural
+pitch: "+8Hz"     # Shera se alag, thodi patli awaaz
+gemini_voice: Puck   # backup Gemini TTS voice

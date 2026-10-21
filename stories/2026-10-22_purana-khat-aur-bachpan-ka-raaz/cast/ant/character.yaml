@@ -1,0 +1,10 @@
+name: Ant
+species: ant
+look: Anthropomorphic ant with a human body. Tiny oversized black worker ant wearing
+  a faded blue oversized checked shirt, carrying a tiny black briefcase, stern serious
+  facial expression with antennae twitching constantly.
+personality: mysterious letter sender
+voice: hi-IN-MadhurNeural
+pitch: +0Hz
+gemini_voice: Fenrir
+side: true
