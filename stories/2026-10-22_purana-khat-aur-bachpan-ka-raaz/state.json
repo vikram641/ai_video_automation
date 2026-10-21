@@ -173,12 +173,14 @@
       "approved_post": true,
       "post_now": true,
       "posts": {
-        "facebook": "https://www.facebook.com/reel/1134466112630990"
+        "facebook": "https://www.facebook.com/reel/1134466112630990",
+        "instagram": "https://www.instagram.com/reel/DexIp5lDQZ1/"
       },
       "attempts": {
         "facebook": 1,
-        "instagram": 1
-      }
+        "instagram": 2
+      },
+      "published": true
     }
   },
   "image_pack": {
