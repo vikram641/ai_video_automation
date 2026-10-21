@@ -114,7 +114,8 @@ def scene_msg_ids(g) -> list[int]:
 run_at("2026-10-21T08:00")
 g = state.load_global()
 assert not g["stories"] and g["idea_request"]["ideas"] == ["idea A", "idea B", "idea C"], g
-assert any("Agli story ka idea" in x for x in sent[-4:]) and sent[-1].startswith("<b>3.</b>")
+assert any("Agli story ka idea" in x for x in sent[-5:]) and sent[-2].startswith("<b>3.</b>")
+assert "pasand nahi" in sent[-1]
 run_at("2026-10-21T08:15")
 assert not state.load_global()["stories"], "still waiting for the answer"
 

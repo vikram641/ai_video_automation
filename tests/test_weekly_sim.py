@@ -81,8 +81,13 @@ def say(**m):
 
 # Day 0 evening: idea → story → approve → packs
 run_at("2026-11-01T08:00")
-say(callback_query={"id": "c", "data": "idea:1", "message": {"message_id": 1, "chat": {"id": 42}}})
+# user taps "✍️ Apna idea dunga" and types an own idea → story uses it
+say(callback_query={"id": "c", "data": "idea:own", "message": {"message_id": 1, "chat": {"id": 42}}})
+run_at("2026-11-01T08:10")
+assert any("Apna idea likh ke bhejo" in x for x in sent)
+say(message={"message_id": 2, "chat": {"id": 42}, "text": "Ek chaiwala aur ameer ladki ki Mumbai local love story"})
 run_at("2026-11-01T08:30")
+assert state.Story(state.load_global()["stories"][0]).data["idea"].startswith("Ek chaiwala")
 g = state.load_global()
 s = state.Story(g["stories"][0])
 say(callback_query={"id": "c2", "data": "story:ok", "message": {"message_id": 1, "chat": {"id": 42}}})

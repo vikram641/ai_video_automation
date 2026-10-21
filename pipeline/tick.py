@@ -171,6 +171,8 @@ def _ask_for_idea(g: dict, latest: Story | None) -> None:
             "Har idea ke neeche <b>✅ Ye wala</b> dabao — ya apna idea likh ke bhejo.\n" + when)
     for n, i in enumerate(ideas, 1):
         tg.send(_idea_text(n, i), buttons=[[("✅ Ye wala", f"idea:{n}")]])
+    tg.send("Koi idea pasand nahi aaya?", buttons=[[("✍️ Apna idea dunga", "idea:own")],
+                                                  [("🔄 5 naye ideas", "idea:more")]])
     g["idea_request"] = {"asked_at": now().isoformat(), "ideas": [i["idea"] for i in ideas],
                          "details": ideas, "answer": None}
 
@@ -685,10 +687,16 @@ def _send_bulk_summary(g: dict, results: list[str]) -> None:
             row = [i for i in items if i["part"] == part]
             miss = [f"{i['no']:02d}" for i in row if str(i["no"]) not in rec]
             lines.append(f"Part {part}: {len(row) - len(miss)}/{len(row)}" + (f" — baaki CLIP {', '.join(miss)}" if miss else " ✅"))
+    if packs:
+        if all(str(i["no"]) in rec for i in items):
+            lines += ["", f"✅ <b>Poora hafta ready!</b> Saari {len(items)} clips mil gayi aur part-wise save ho gayi.",
+                      f"Roz subah preview aayega → Approve → {CFG['schedule']['publish_time']} par post."]
+        else:
+            lines += ["", "⚠️ Kuch clips missing hain — neeche har ek ka prompt aur kaunsi IMG lagani hai 👇"]
     tg.send("\n".join(lines))
     if packs:
         missing = [(i["part"], i["scene"]) for i in items if str(i["no"]) not in rec]
-        if 0 < len(missing) <= 8:  # thodi si baaki → unke prompts + reference IMG abhi bhej do
+        if missing:  # missing clips → har ek ka prompt + reference IMG
             for part in sorted({p for p, _ in missing}):
                 clippack.send_missing(st, part, [sc for p, sc in missing if p == part])
 
@@ -722,7 +730,18 @@ def _handle_button(g: dict, cq: dict) -> None:
         if not req or req.get("answer"):
             tg.answer_callback(cq["id"], "Idea pehle hi chuna ja chuka hai")
             return
-        reply = _choose_idea(g, int(data.split(":")[1]), None)
+        choice = data.split(":")[1]
+        if choice == "own":
+            tg.answer_callback(cq["id"], "✍️ Likh ke bhejo")
+            tg.send("✍️ <b>Apna idea likh ke bhejo</b> — jitna detail doge utna achha (kahani, characters, setting, "
+                    "ending). Jaise: <i>Ek gareeb chaiwala aur ek ameer ladki, Mumbai local train, happy ending</i>")
+            return
+        if choice == "more":
+            tg.answer_callback(cq["id"], "🔄 Naye ideas aa rahe hain")
+            g.pop("idea_request", None)
+            _ask_for_idea(g, latest_story(g))
+            return
+        reply = _choose_idea(g, int(choice), None)
         tg.answer_callback(cq["id"], "✅ Chun liya")
         tg.send(reply + "\nAgle run mein story likh ke approval ke liye bhejta hoon.")
     elif data == "story:ok":
