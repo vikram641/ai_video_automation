@@ -264,7 +264,12 @@
     },
     "2": {
       "clips": {
-        "1": "BAACAgUAAxkBAANdathGnP-6N5Ju-WVjOnvflndJ5vsAAkogAALE1slWZgUvs5OsDcQ9BA"
+        "1": "BAACAgUAAxkBAANdathGnP-6N5Ju-WVjOnvflndJ5vsAAkogAALE1slWZgUvs5OsDcQ9BA",
+        "2": "BQACAgUAAxkBAANfatjAkPRG9Foc_6pYAcdcpAbK8uIAAuEhAALE1slWHb0r5bZ2h_s9BA",
+        "3": "BQACAgUAAxkBAANgatjAlq0LzLbvhuQ1zF7gN7CFTVIAAuIhAALE1slWF2p3NmyHdSo9BA",
+        "4": "BQACAgUAAxkBAANhatjA9n080_iKyq5HGmonJxaDQ-0AAuYhAALE1slW2haasJijtvs9BA",
+        "5": "BQACAgUAAxkBAANiatjBsCleGNRspQtvq4DcnHqiCDYAAu8hAALE1slWVyTKbJOCl-c9BA",
+        "6": "BQACAgUAAxkBAANjatjCbzmTVr_mR_0WgSHfqrit6WMAAvIhAALE1slWhLzETvuv9WM9BA"
       },
       "scene_msgs": {
         "80": 1,
@@ -289,7 +294,137 @@
         "6": ""
       },
       "prepared": true,
-      "assembled": false
+      "assembled": true,
+      "music": null,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": null,
+            "segments": [
+              [
+                0.0,
+                8.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "fallback"
+          },
+          {
+            "id": 2,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": null,
+            "segments": [
+              [
+                0.0,
+                8.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "fallback"
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": null,
+            "segments": [
+              [
+                0.0,
+                8.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "fallback"
+          },
+          {
+            "id": 4,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": null,
+            "segments": [
+              [
+                0.0,
+                8.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "fadeblack",
+              "duration": 0.6000000000000001
+            },
+            "note": "fallback"
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": null,
+            "segments": [
+              [
+                0.0,
+                8.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "fallback"
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": null,
+            "segments": [
+              [
+                0.0,
+                8.0,
+                1.0
+              ]
+            ],
+            "transition": null,
+            "note": "fallback"
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "BAACAgUAAxkBAANdathGnP-6N5Ju-WVjOnvflndJ5vsAAkogAALE1slWZgUvs5OsDcQ9BA",
+        "2": "BQACAgUAAxkBAANfatjAkPRG9Foc_6pYAcdcpAbK8uIAAuEhAALE1slWHb0r5bZ2h_s9BA",
+        "3": "BQACAgUAAxkBAANgatjAlq0LzLbvhuQ1zF7gN7CFTVIAAuIhAALE1slWF2p3NmyHdSo9BA",
+        "4": "BQACAgUAAxkBAANhatjA9n080_iKyq5HGmonJxaDQ-0AAuYhAALE1slW2haasJijtvs9BA",
+        "5": "BQACAgUAAxkBAANiatjBsCleGNRspQtvq4DcnHqiCDYAAu8hAALE1slWVyTKbJOCl-c9BA",
+        "6": "BQACAgUAAxkBAANjatjCbzmTVr_mR_0WgSHfqrit6WMAAvIhAALE1slWhLzETvuv9WM9BA"
+      }
     }
   },
   "location_refs": {
