@@ -1,5 +1,5 @@
 {
-  "start_date": "2026-10-22",
+  "start_date": "2026-10-21",
   "approved": true,
   "parts": {
     "1": {
@@ -169,7 +169,9 @@
         "5": "BQACAgUAAxkBAAIBD2rZBMmBCQaiAYhAxgr62NbhvrLYAAJ0IgACxNbJVrAlx2awJdNXPQQ",
         "6": "BQACAgUAAxkBAAIBCWrZBMld-drsDQABigZolY6hW5IXFgACaSIAAsTWyVaajZTAXLv6kD0E"
       },
-      "assembled": true
+      "assembled": true,
+      "approved_post": true,
+      "post_now": true
     }
   },
   "image_pack": {
