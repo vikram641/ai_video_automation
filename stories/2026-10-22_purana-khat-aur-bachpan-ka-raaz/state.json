@@ -3,10 +3,173 @@
   "approved": true,
   "parts": {
     "1": {
-      "clips": {},
+      "clips": {
+        "1": "BQACAgUAAxkBAAP4atkEySHrcHN8uPfI00oRQq5hZqkAAmAiAALE1slWXr5rBWY_dxo9BA",
+        "2": "BQACAgUAAxkBAAP6atkEya10f1ifLhkFELOjoLWjWDMAAl8iAALE1slWGAeuuUYR8fo9BA",
+        "3": "BQACAgUAAxkBAAIBDWrZBMlZ0urXFLe7culv8yl8s6TRAAJzIgACxNbJVnpk8faggV7WPQQ",
+        "4": "BQACAgUAAxkBAAP7atkEyQ_RfUJJrVWIkAdNVpCvJEsAAoEiAALE1slWxBiFzlQCgQM9BA",
+        "5": "BQACAgUAAxkBAAIBD2rZBMmBCQaiAYhAxgr62NbhvrLYAAJ0IgACxNbJVrAlx2awJdNXPQQ",
+        "6": "BQACAgUAAxkBAAIBCWrZBMld-drsDQABigZolY6hW5IXFgACaSIAAsTWyVaajZTAXLv6kD0E"
+      },
       "scene_msgs": {},
-      "images": {},
-      "post_now": true
+      "images": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+      },
+      "prepared": true,
+      "music": null,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              0.3,
+              7.5
+            ],
+            "speech": [
+              2.2,
+              6.8
+            ],
+            "segments": [
+              [
+                0.3,
+                7.5,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Slow start to emphasize the emotional weight of reading the old letter, then smooth transition to memories."
+          },
+          {
+            "id": 2,
+            "trim": [
+              0.2,
+              7.2
+            ],
+            "speech": [
+              0.5,
+              4.5
+            ],
+            "segments": [
+              [
+                0.2,
+                7.2,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "fadeblack",
+              "duration": 0.6
+            },
+            "note": "Fades to black to transition from indoor memory flashback to his decision to go out."
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.3,
+              7.3
+            ],
+            "speech": [
+              1.5,
+              4.0
+            ],
+            "segments": [
+              [
+                0.3,
+                7.3,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "fadeblack",
+              "duration": 0.7
+            },
+            "note": "Speed up his walk slightly towards the door, ending with fadeblack for location change to the park."
+          },
+          {
+            "id": 4,
+            "trim": [
+              0.2,
+              7.0
+            ],
+            "speech": [
+              1.0,
+              5.2
+            ],
+            "segments": [
+              [
+                0.2,
+                7.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Direct cut to maintain continuity within the park setting."
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.2,
+              7.0
+            ],
+            "speech": [
+              4.0,
+              6.8
+            ],
+            "segments": [
+              [
+                0.2,
+                7.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "zoomin",
+              "duration": 0.4
+            },
+            "note": "Zoomin transition to punctuate the cliffhanger reveal of Banti in the final clip."
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.2,
+              7.0
+            ],
+            "speech": [
+              1.0,
+              4.0
+            ],
+            "segments": [
+              [
+                0.2,
+                7.0,
+                1.0
+              ]
+            ],
+            "transition": null,
+            "note": "Final punchline delivery by Banti, ending the episode smoothly."
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "BQACAgUAAxkBAAP4atkEySHrcHN8uPfI00oRQq5hZqkAAmAiAALE1slWXr5rBWY_dxo9BA",
+        "2": "BQACAgUAAxkBAAP6atkEya10f1ifLhkFELOjoLWjWDMAAl8iAALE1slWGAeuuUYR8fo9BA",
+        "3": "BQACAgUAAxkBAAIBDWrZBMlZ0urXFLe7culv8yl8s6TRAAJzIgACxNbJVnpk8faggV7WPQQ",
+        "4": "BQACAgUAAxkBAAP7atkEyQ_RfUJJrVWIkAdNVpCvJEsAAoEiAALE1slWxBiFzlQCgQM9BA",
+        "5": "BQACAgUAAxkBAAIBD2rZBMmBCQaiAYhAxgr62NbhvrLYAAJ0IgACxNbJVrAlx2awJdNXPQQ",
+        "6": "BQACAgUAAxkBAAIBCWrZBMld-drsDQABigZolY6hW5IXFgACaSIAAsTWyVaajZTAXLv6kD0E"
+      },
+      "assembled": true
     }
   },
   "image_pack": {
@@ -293,8 +456,125 @@
     "received": {}
   },
   "clip_pack": {
-    "received": {},
-    "uids": {},
-    "hashes": {}
+    "received": {
+      "16": "BAACAgUAAxkDAAP2atkEYge2vB1E8S1R2Tg6yCi2iNIAAl0iAALE1slWKuyXT1Wnqq89BA",
+      "38": "BAACAgUAAxkDAAP3atkEq38BZCGANCdxOgs4muU7aKsAAl4iAALE1slWyPh7WfuP1L49BA",
+      "24": "BAACAgUAAxkDAAIBHGrZBPQ7qI32cjvVWcuK3ViJe_f8AAKDIgACxNbJVm-zoj3a75tYPQQ",
+      "21": "BAACAgUAAxkDAAIBHWrZBT1MzrfC4I_v-mnTICyKRPCkAAKEIgACxNbJVhLsGbSR6lKaPQQ",
+      "12": "BAACAgUAAxkDAAIBHmrZBYW-BYGQd-VbFXD9LI-Ic9tgAAKFIgACxNbJVsOOiAJCiSGOPQQ",
+      "5": "BQACAgUAAxkBAAP4atkEySHrcHN8uPfI00oRQq5hZqkAAmAiAALE1slWXr5rBWY_dxo9BA",
+      "13": "BQACAgUAAxkBAAP5atkEyQds7vEdsNY_700YhFyySloAAnkiAALE1slWnpZSenhX1HY9BA",
+      "6": "BQACAgUAAxkBAAP6atkEya10f1ifLhkFELOjoLWjWDMAAl8iAALE1slWGAeuuUYR8fo9BA",
+      "8": "BQACAgUAAxkBAAP7atkEyQ_RfUJJrVWIkAdNVpCvJEsAAoEiAALE1slWxBiFzlQCgQM9BA",
+      "28": "BQACAgUAAxkBAAP8atkEyZy0FUamDVR5m3cDkegR4xEAAnYiAALE1slWws6Umwp_qPU9BA",
+      "15": "BQACAgUAAxkBAAP9atkEyd-Y-Pv5mAWLNTlM16Ghsv8AAnAiAALE1slWWhi-EKA5K_o9BA",
+      "19": "BQACAgUAAxkBAAP-atkEySwo25Y7-0yP3iC_p_bigEoAAmEiAALE1slWVWXMavvff1k9BA",
+      "33": "BQACAgUAAxkBAAP_atkEyaY3832iufptQEsqCWcpmjsAAmUiAALE1slWXiNlPA8DahA9BA",
+      "34": "BQACAgUAAxkBAAIBAAFq2QTJI4krrlD4Ib_OGmK7Ek7Y_wACbiIAAsTWyVaBHBUKyG2JWj0E",
+      "39": "BQACAgUAAxkBAAIBAWrZBMk64OcAAZCqb4W6YZmiEuC6IwACfyIAAsTWyVYVMcXGJf7gUT0E",
+      "22": "BQACAgUAAxkBAAIBAmrZBMn6Bs6-iRJaWSpGIifEk-NiAAJkIgACxNbJVglEJ7AAAbdXPz0E",
+      "17": "BQACAgUAAxkBAAIBA2rZBMkw2hcvtRH-JMQ2TrhKX7D0AAJjIgACxNbJVgX0JgZmKTiLPQQ",
+      "46": "BQACAgUAAxkBAAIBBGrZBMkdAAGpoN3PvnxO0eeSwpzbpAACayIAAsTWyVb8ZU38_jjBUD0E",
+      "11": "BQACAgUAAxkBAAIBBWrZBMmjt_qpD0PBKAVYwShR_6udAAJ3IgACxNbJVqiL4VQJJvSJPQQ",
+      "44": "BQACAgUAAxkBAAIBBmrZBMnaV1u0u3dC2vYB_urelREUAAJxIgACxNbJVqxHfPW1ESMyPQQ",
+      "18": "BQACAgUAAxkBAAIBB2rZBMmN-IIzoILm8wk5IkJsec9gAAJtIgACxNbJVi6wtpOn8v8SPQQ",
+      "25": "BQACAgUAAxkBAAIBCGrZBMkmVYRgr3wNQMQK2jFZKFZSAAJvIgACxNbJVtGg6DFKavfYPQQ",
+      "10": "BQACAgUAAxkBAAIBCWrZBMld-drsDQABigZolY6hW5IXFgACaSIAAsTWyVaajZTAXLv6kD0E",
+      "35": "BQACAgUAAxkBAAIBCmrZBMnp3wI5xLIFEmw7DZhdizitAAKCIgACxNbJVpdWP9yp0SsrPQQ",
+      "20": "BQACAgUAAxkBAAIBC2rZBMmP3h7WhiWLrRt1t_NYA1TGAAJoIgACxNbJVlB0vrSnNK5_PQQ",
+      "37": "BQACAgUAAxkBAAIBDGrZBMkuVtI-jsqkBGTPR0KrPALhAAJ-IgACxNbJVohRG5VFZplyPQQ",
+      "7": "BQACAgUAAxkBAAIBDWrZBMlZ0urXFLe7culv8yl8s6TRAAJzIgACxNbJVnpk8faggV7WPQQ",
+      "42": "BQACAgUAAxkBAAIBDmrZBMk1MaRQJo6uZzNlMdJUkw4VAAJmIgACxNbJVsN1q9ijcy93PQQ",
+      "9": "BQACAgUAAxkBAAIBD2rZBMmBCQaiAYhAxgr62NbhvrLYAAJ0IgACxNbJVrAlx2awJdNXPQQ",
+      "14": "BQACAgUAAxkBAAIBEGrZBMmSMEcAAZUvg-E2lLruka4XRgACfCIAAsTWyVakxBmn5nY9HD0E",
+      "23": "BQACAgUAAxkBAAIBEWrZBMlN9mqkx4aknsZWhVRCBGzkAAKAIgACxNbJVgJAod_DI2EmPQQ",
+      "27": "BQACAgUAAxkBAAIBEmrZBMm6mhyNFLTiTwLdjFhrMzvZAAJsIgACxNbJVsRulppXjhL6PQQ",
+      "36": "BQACAgUAAxkBAAIBE2rZBMlJqiKeIx546MJfjVuiuK9TAAJ7IgACxNbJVvmN3XiaDKclPQQ",
+      "26": "BQACAgUAAxkBAAIBFGrZBMkzPdKDGVNK87TxXv_ldcAiAAJ1IgACxNbJVoVEGa9KDcWiPQQ",
+      "30": "BQACAgUAAxkBAAIBFmrZBMmPqUQnfrwbChLwYf9uRD7RAAJyIgACxNbJVpXoZIBpF_IFPQQ",
+      "40": "BQACAgUAAxkBAAIBGGrZBMnUwlrhajCjnGxK6bjP0YojAAJ4IgACxNbJVkrXsijdkB5JPQQ",
+      "45": "BQACAgUAAxkBAAIBGWrZBMksXtBcof8hCWa2Iq6IctHwAAJqIgACxNbJVvo3JiV2YsW3PQQ",
+      "41": "BQACAgUAAxkBAAIBGmrZBMn-ntnOf-3elK-HC3-bI6W5AAJ6IgACxNbJVnub-eex6gqPPQQ",
+      "31": "BQACAgUAAxkBAAIBG2rZBMkMiDl-oHbFqHvCSHYWh7ZYAAJiIgACxNbJVriVHXqVNz4mPQQ"
+    },
+    "uids": {
+      "AgADYCIAAsTWyVY": 5,
+      "AgADeSIAAsTWyVY": 13,
+      "AgADXyIAAsTWyVY": 6,
+      "AgADgSIAAsTWyVY": 8,
+      "AgADdiIAAsTWyVY": 28,
+      "AgADcCIAAsTWyVY": 15,
+      "AgADYSIAAsTWyVY": 19,
+      "AgADZSIAAsTWyVY": 33,
+      "AgADbiIAAsTWyVY": 34,
+      "AgADfyIAAsTWyVY": 39,
+      "AgADZCIAAsTWyVY": 22,
+      "AgADYyIAAsTWyVY": 17,
+      "AgADayIAAsTWyVY": 46,
+      "AgADdyIAAsTWyVY": 11,
+      "AgADcSIAAsTWyVY": 44,
+      "AgADbSIAAsTWyVY": 18,
+      "AgADbyIAAsTWyVY": 25,
+      "AgADaSIAAsTWyVY": 10,
+      "AgADgiIAAsTWyVY": 35,
+      "AgADaCIAAsTWyVY": 20,
+      "AgADfiIAAsTWyVY": 37,
+      "AgADcyIAAsTWyVY": 7,
+      "AgADZiIAAsTWyVY": 42,
+      "AgADdCIAAsTWyVY": 9,
+      "AgADfCIAAsTWyVY": 14,
+      "AgADgCIAAsTWyVY": 23,
+      "AgADbCIAAsTWyVY": 27,
+      "AgADeyIAAsTWyVY": 36,
+      "AgADdSIAAsTWyVY": 26,
+      "AgADciIAAsTWyVY": 30,
+      "AgADeCIAAsTWyVY": 40,
+      "AgADaiIAAsTWyVY": 45,
+      "AgADeiIAAsTWyVY": 41,
+      "AgADYiIAAsTWyVY": 31
+    },
+    "hashes": {
+      "ab2ae9284df9bb02e91087b391037e44a7b3676979ec8df2caf73b8dfaa0887b": 16,
+      "d33ada290ab8e43d5394851a37d95a9f27f8f93dd6eda33db3bbe9c59cca347e": 38,
+      "5219c2fa8bcedf60087ff36c6a8d41907d90688498abd34faed344ec4b45ff47": 24,
+      "9d9b4831cb34e652ca81810bea9024d79930cd7a97aa8640a2d8aa3e07816423": 21,
+      "54e12687af6799211e703f6f2760763d194df69a1e00809e6ea9110852418ef6": 12
+    }
+  },
+  "clip_msgs": {
+    "248": "BQACAgUAAxkBAAP4atkEySHrcHN8uPfI00oRQq5hZqkAAmAiAALE1slWXr5rBWY_dxo9BA",
+    "249": "BQACAgUAAxkBAAP5atkEyQds7vEdsNY_700YhFyySloAAnkiAALE1slWnpZSenhX1HY9BA",
+    "250": "BQACAgUAAxkBAAP6atkEya10f1ifLhkFELOjoLWjWDMAAl8iAALE1slWGAeuuUYR8fo9BA",
+    "251": "BQACAgUAAxkBAAP7atkEyQ_RfUJJrVWIkAdNVpCvJEsAAoEiAALE1slWxBiFzlQCgQM9BA",
+    "252": "BQACAgUAAxkBAAP8atkEyZy0FUamDVR5m3cDkegR4xEAAnYiAALE1slWws6Umwp_qPU9BA",
+    "253": "BQACAgUAAxkBAAP9atkEyd-Y-Pv5mAWLNTlM16Ghsv8AAnAiAALE1slWWhi-EKA5K_o9BA",
+    "254": "BQACAgUAAxkBAAP-atkEySwo25Y7-0yP3iC_p_bigEoAAmEiAALE1slWVWXMavvff1k9BA",
+    "255": "BQACAgUAAxkBAAP_atkEyaY3832iufptQEsqCWcpmjsAAmUiAALE1slWXiNlPA8DahA9BA",
+    "256": "BQACAgUAAxkBAAIBAAFq2QTJI4krrlD4Ib_OGmK7Ek7Y_wACbiIAAsTWyVaBHBUKyG2JWj0E",
+    "257": "BQACAgUAAxkBAAIBAWrZBMk64OcAAZCqb4W6YZmiEuC6IwACfyIAAsTWyVYVMcXGJf7gUT0E",
+    "258": "BQACAgUAAxkBAAIBAmrZBMn6Bs6-iRJaWSpGIifEk-NiAAJkIgACxNbJVglEJ7AAAbdXPz0E",
+    "259": "BQACAgUAAxkBAAIBA2rZBMkw2hcvtRH-JMQ2TrhKX7D0AAJjIgACxNbJVgX0JgZmKTiLPQQ",
+    "260": "BQACAgUAAxkBAAIBBGrZBMkdAAGpoN3PvnxO0eeSwpzbpAACayIAAsTWyVb8ZU38_jjBUD0E",
+    "261": "BQACAgUAAxkBAAIBBWrZBMmjt_qpD0PBKAVYwShR_6udAAJ3IgACxNbJVqiL4VQJJvSJPQQ",
+    "262": "BQACAgUAAxkBAAIBBmrZBMnaV1u0u3dC2vYB_urelREUAAJxIgACxNbJVqxHfPW1ESMyPQQ",
+    "263": "BQACAgUAAxkBAAIBB2rZBMmN-IIzoILm8wk5IkJsec9gAAJtIgACxNbJVi6wtpOn8v8SPQQ",
+    "264": "BQACAgUAAxkBAAIBCGrZBMkmVYRgr3wNQMQK2jFZKFZSAAJvIgACxNbJVtGg6DFKavfYPQQ",
+    "265": "BQACAgUAAxkBAAIBCWrZBMld-drsDQABigZolY6hW5IXFgACaSIAAsTWyVaajZTAXLv6kD0E",
+    "266": "BQACAgUAAxkBAAIBCmrZBMnp3wI5xLIFEmw7DZhdizitAAKCIgACxNbJVpdWP9yp0SsrPQQ",
+    "267": "BQACAgUAAxkBAAIBC2rZBMmP3h7WhiWLrRt1t_NYA1TGAAJoIgACxNbJVlB0vrSnNK5_PQQ",
+    "268": "BQACAgUAAxkBAAIBDGrZBMkuVtI-jsqkBGTPR0KrPALhAAJ-IgACxNbJVohRG5VFZplyPQQ",
+    "269": "BQACAgUAAxkBAAIBDWrZBMlZ0urXFLe7culv8yl8s6TRAAJzIgACxNbJVnpk8faggV7WPQQ",
+    "270": "BQACAgUAAxkBAAIBDmrZBMk1MaRQJo6uZzNlMdJUkw4VAAJmIgACxNbJVsN1q9ijcy93PQQ",
+    "271": "BQACAgUAAxkBAAIBD2rZBMmBCQaiAYhAxgr62NbhvrLYAAJ0IgACxNbJVrAlx2awJdNXPQQ",
+    "272": "BQACAgUAAxkBAAIBEGrZBMmSMEcAAZUvg-E2lLruka4XRgACfCIAAsTWyVakxBmn5nY9HD0E",
+    "273": "BQACAgUAAxkBAAIBEWrZBMlN9mqkx4aknsZWhVRCBGzkAAKAIgACxNbJVgJAod_DI2EmPQQ",
+    "274": "BQACAgUAAxkBAAIBEmrZBMm6mhyNFLTiTwLdjFhrMzvZAAJsIgACxNbJVsRulppXjhL6PQQ",
+    "275": "BQACAgUAAxkBAAIBE2rZBMlJqiKeIx546MJfjVuiuK9TAAJ7IgACxNbJVvmN3XiaDKclPQQ",
+    "276": "BQACAgUAAxkBAAIBFGrZBMkzPdKDGVNK87TxXv_ldcAiAAJ1IgACxNbJVoVEGa9KDcWiPQQ",
+    "278": "BQACAgUAAxkBAAIBFmrZBMmPqUQnfrwbChLwYf9uRD7RAAJyIgACxNbJVpXoZIBpF_IFPQQ",
+    "280": "BQACAgUAAxkBAAIBGGrZBMnUwlrhajCjnGxK6bjP0YojAAJ4IgACxNbJVkrXsijdkB5JPQQ",
+    "281": "BQACAgUAAxkBAAIBGWrZBMksXtBcof8hCWa2Iq6IctHwAAJqIgACxNbJVvo3JiV2YsW3PQQ",
+    "282": "BQACAgUAAxkBAAIBGmrZBMn-ntnOf-3elK-HC3-bI6W5AAJ6IgACxNbJVnub-eex6gqPPQQ",
+    "283": "BQACAgUAAxkBAAIBG2rZBMkMiDl-oHbFqHvCSHYWh7ZYAAJiIgACxNbJVriVHXqVNz4mPQQ"
   }
 }

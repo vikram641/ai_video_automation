@@ -74,10 +74,9 @@ def plan(part: dict, title: str, clips: dict[int, Path], durations: dict[int, fl
     for sc in part["scenes"]:
         contents += [f"Clip {sc['id']}:", uploaded[sc["id"]]]
 
-    resp = client.models.generate_content(
-        model=CFG["models"]["text"], contents=contents,
-        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.3),
-    )
+    from . import gemini
+    resp = gemini.generate(contents, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.3),
+                           validate=json.loads)
     for f in uploaded.values():
         try:
             client.files.delete(name=f.name)

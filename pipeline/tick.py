@@ -651,9 +651,47 @@ def _prefetch_name_hints(g: dict, updates: list[dict]) -> None:
             traceback.print_exc()
 
 
+_BULK: list[str] | None = None  # bahut saari clips ek saath → har clip ka ack nahi, aakhir mein ek summary
+
+
 def process_updates(g: dict) -> None:
+    global _BULK
     updates = tg.get_updates(g.get("telegram_offset", 0))
     _prefetch_name_hints(g, updates)
+    n_videos = sum(1 for u in updates if tg.video_file_id(u.get("message") or {}))
+    _BULK = [] if n_videos > 3 else None
+    try:
+        _process(g, updates)
+    finally:
+        if _BULK is not None:
+            _send_bulk_summary(g, _BULK)
+        _BULK = None
+
+
+def _send_bulk_summary(g: dict, results: list[str]) -> None:
+    packs = [st for st in all_stories(g) if st.state.get("clip_pack") is not None]
+    lines = [f"📦 <b>{len(results)} clips process ki</b>"]
+    skipped = [r for r in results if not r.startswith("✅")]
+    if skipped:
+        lines += ["", *[tg.esc(r) for r in skipped[:15]]]
+    if packs:
+        st = max(packs, key=lambda x: x.start)
+        items = [i for i in st.state["image_pack"]["items"] if i["kind"] == "scene"]
+        rec = st.state["clip_pack"]["received"]
+        lines.append("")
+        for part in sorted({i["part"] for i in items}):
+            row = [i for i in items if i["part"] == part]
+            miss = [f"{i['no']:02d}" for i in row if str(i["no"]) not in rec]
+            lines.append(f"Part {part}: {len(row) - len(miss)}/{len(row)}" + (f" — baaki CLIP {', '.join(miss)}" if miss else " ✅"))
+    tg.send("\n".join(lines))
+    if packs:
+        missing = [(i["part"], i["scene"]) for i in items if str(i["no"]) not in rec]
+        if 0 < len(missing) <= 8:  # thodi si baaki → unke prompts + reference IMG abhi bhej do
+            for part in sorted({p for p, _ in missing}):
+                clippack.send_missing(st, part, [sc for p, sc in missing if p == part])
+
+
+def _process(g: dict, updates: list[dict]) -> None:
     for u in updates:
         g["telegram_offset"] = u["update_id"] + 1
         if u.get("callback_query"):
@@ -698,6 +736,8 @@ def _handle_button(g: dict, cq: dict) -> None:
         if target:
             s, n = target
             s.part_state(n)["approved_post"] = True
+            if s.start + timedelta(days=n - 1) < today():  # late part → turant post, story na khiske
+                s.part_state(n)["post_now"] = True
             s.save()
         when = CFG["schedule"]["publish_time"]
         tg.answer_callback(cq["id"], f"✅ {when} par post hoga")
@@ -912,7 +952,7 @@ def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[
     for st in packs:  # same video dobara aayi → skip
         known = (st.state.get("clip_pack") or {}).get("uids", {})
         if uid and uid in known:
-            return tg.send(f"⏭ Ye video pehle aa chuki hai (CLIP {known[uid]:02d}) — skip.", reply_to=msg["message_id"])
+            return _ack(msg, f"⏭ Ye video pehle aa chuki hai (CLIP {known[uid]:02d}) — skip.")
     num = _caption_number(text)
     if num is None:  # sirf "clip 05" / "05" jaisa naam — Flow ke naam mein date-time ke number hote hain
         num = _clip_no_from_name((msg.get("video") or msg.get("document") or {}).get("file_name", ""))
@@ -925,8 +965,7 @@ def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[
         path = tg.download(file_id, WORK_DIR / newest.id / "incoming" / f"{msg['message_id']}.mp4")
         num, conf = clippack.identify(newest, path)
         if num is None or conf < 0.45:
-            return tg.send("🤔 Ye clip pehchaan nahi paya — is message ko reply karke <b>CLIP number</b> likh do.",
-                           reply_to=msg["message_id"])
+            return _ack(msg, "🤔 Ek clip pehchaan nahi paya — us video ko reply karke CLIP number likh do.", force=True)
         guessed = True
     for st in sorted(packs, key=lambda x: x.start, reverse=True):
         label = clippack.receive(st, num, file_id)
@@ -941,11 +980,19 @@ def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[
             ps["assembled"] = False
         got, total = clippack.progress(st)
         note = "\n<i>(maine dekh ke pehchana — galat ho to is message ko reply karke sahi CLIP number likho)</i>" if guessed else ""
-        m = tg.send(f"✅ CLIP {num:02d} — {tg.esc(label)} ({got}/{total}){note}", reply_to=msg["message_id"])
-        st.state.setdefault("clip_msgs", {})[str(m["message_id"])] = file_id
+        m = _ack(msg, f"✅ CLIP {num:02d} — {tg.esc(label)} ({got}/{total}){note}")
+        st.state.setdefault("clip_msgs", {})[str(m["message_id"] if m else msg["message_id"])] = file_id
         st.save()
         return
-    tg.send(f"CLIP {num} kisi Clip Pack mein nahi hai.", reply_to=msg["message_id"])
+    _ack(msg, f"CLIP {num} kisi Clip Pack mein nahi hai.")
+
+
+def _ack(msg: dict, text: str, force: bool = False) -> dict | None:
+    """Bulk mode mein ack summary mein jaata hai; warna turant reply."""
+    if _BULK is not None and not force:
+        _BULK.append(text.split("\n")[0])
+        return None
+    return tg.send(text, reply_to=msg["message_id"])
 
 
 def _redo_scene(s: Story, arg: str) -> None:
