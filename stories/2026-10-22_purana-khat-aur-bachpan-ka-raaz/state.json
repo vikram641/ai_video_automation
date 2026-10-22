@@ -181,6 +181,210 @@
         "instagram": 2
       },
       "published": true
+    },
+    "2": {
+      "clips": {
+        "1": "BQACAgUAAxkBAAIBBWrZBMmjt_qpD0PBKAVYwShR_6udAAJ3IgACxNbJVqiL4VQJJvSJPQQ",
+        "2": "BAACAgUAAxkDAAIBHmrZBYW-BYGQd-VbFXD9LI-Ic9tgAAKFIgACxNbJVsOOiAJCiSGOPQQ",
+        "3": "BQACAgUAAxkBAAP5atkEyQds7vEdsNY_700YhFyySloAAnkiAALE1slWnpZSenhX1HY9BA",
+        "4": "BQACAgUAAxkBAAIBEGrZBMmSMEcAAZUvg-E2lLruka4XRgACfCIAAsTWyVakxBmn5nY9HD0E",
+        "5": "BQACAgUAAxkBAAP9atkEyd-Y-Pv5mAWLNTlM16Ghsv8AAnAiAALE1slWWhi-EKA5K_o9BA",
+        "6": "BAACAgUAAxkDAAP2atkEYge2vB1E8S1R2Tg6yCi2iNIAAl0iAALE1slWKuyXT1Wnqq89BA"
+      },
+      "scene_msgs": {},
+      "images": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+      },
+      "prepared": true,
+      "music": null,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              0.2,
+              7.5
+            ],
+            "speech": [
+              3.1,
+              6.8
+            ],
+            "segments": [
+              [
+                0.2,
+                3.1,
+                0.8
+              ],
+              [
+                3.1,
+                7.5,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Establish tone with slight slow-mo before dialogue starts"
+          },
+          {
+            "id": 2,
+            "trim": [
+              0.2,
+              7.0
+            ],
+            "speech": [
+              2.5,
+              6.2
+            ],
+            "segments": [
+              [
+                0.2,
+                2.5,
+                0.8
+              ],
+              [
+                2.5,
+                7.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Emotional reveal of memories"
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.2,
+              7.2
+            ],
+            "speech": [
+              2.8,
+              6.0
+            ],
+            "segments": [
+              [
+                0.2,
+                2.8,
+                0.8
+              ],
+              [
+                2.8,
+                7.2,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Confrontation momentum"
+          },
+          {
+            "id": 4,
+            "trim": [
+              0.2,
+              7.0
+            ],
+            "speech": [
+              1.0,
+              6.2
+            ],
+            "segments": [
+              [
+                0.2,
+                1.0,
+                1.0
+              ],
+              [
+                1.0,
+                7.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Direct dialogue cut"
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.2,
+              7.0
+            ],
+            "speech": [
+              1.5,
+              6.0
+            ],
+            "segments": [
+              [
+                0.2,
+                1.5,
+                0.8
+              ],
+              [
+                1.5,
+                7.0,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "fadeblack",
+              "duration": 0.5
+            },
+            "note": "Building up tension towards climax"
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.2,
+              7.5
+            ],
+            "speech": [
+              1.0,
+              4.5
+            ],
+            "segments": [
+              [
+                0.2,
+                1.0,
+                1.0
+              ],
+              [
+                1.0,
+                4.5,
+                1.0
+              ],
+              [
+                4.5,
+                7.5,
+                1.2
+              ]
+            ],
+            "transition": null,
+            "note": "Quick action finish"
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "BQACAgUAAxkBAAIBBWrZBMmjt_qpD0PBKAVYwShR_6udAAJ3IgACxNbJVqiL4VQJJvSJPQQ",
+        "2": "BAACAgUAAxkDAAIBHmrZBYW-BYGQd-VbFXD9LI-Ic9tgAAKFIgACxNbJVsOOiAJCiSGOPQQ",
+        "3": "BQACAgUAAxkBAAP5atkEyQds7vEdsNY_700YhFyySloAAnkiAALE1slWnpZSenhX1HY9BA",
+        "4": "BQACAgUAAxkBAAIBEGrZBMmSMEcAAZUvg-E2lLruka4XRgACfCIAAsTWyVakxBmn5nY9HD0E",
+        "5": "BQACAgUAAxkBAAP9atkEyd-Y-Pv5mAWLNTlM16Ghsv8AAnAiAALE1slWWhi-EKA5K_o9BA",
+        "6": "BAACAgUAAxkDAAP2atkEYge2vB1E8S1R2Tg6yCi2iNIAAl0iAALE1slWKuyXT1Wnqq89BA"
+      },
+      "assembled": true
     }
   },
   "image_pack": {
