@@ -305,8 +305,17 @@ def _processed_scene(clip: Path, segments: list, out: Path, smooth: bool) -> flo
                    "scale=out_range=tv,format=yuv420p[vo]")
     run(["ffmpeg", "-y", "-i", str(clip), "-filter_complex", ";".join(filters), "-map", "[vo]", "-map", "[ac]",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", str(fps), "-c:a", "aac", "-b:a", "192k",
-         str(out)])
-    return duration_of(out)
+         "-shortest", str(out)])
+    return video_duration(out)  # VIDEO stream ki length — xfade offsets isi par (audio thoda lamba hota hai)
+
+
+def video_duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return duration_of(path)
 
 
 def _map_time(segments: list, t_src: float) -> float:
@@ -333,9 +342,9 @@ def _build_edited(part: dict, total_parts: int, clips: dict[int, Path], edl: dic
         procs.append(proc)
         tr = c.get("transition")
         if tr is not None:
-            d = max(float(tr["duration"]), 0.04)  # "cut" = ek frame ka fade
-            d = min(d, durs[-1] / 2)
-            trans.append(("fade" if tr["type"] == "cut" else tr["type"], d))
+            d = max(float(tr["duration"]), 0.1)  # "cut" = ~3 frame ka fade (xfade ko kam se kam itna chahiye)
+            d = min(d, durs[-1] / 3)
+            trans.append(("fade" if tr["type"] == "cut" else tr["type"], round(d, 3)))
 
     # video: chain of per-cut xfades
     starts, t = [], 0.0
