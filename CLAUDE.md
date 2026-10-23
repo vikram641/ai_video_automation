@@ -189,10 +189,24 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
   `sandbox-media-*` tags. Tested 2026-10-22 (dup skipped, 4/4 matched, download back OK).
 - `tools/import_clips.py` (folder) still uploads via Telegram — prefer import_zip.
 
-- **Publish retries forever (2026-10-22):** `_post_platforms` tries each platform twice per run (60 s gap), no cap
-  across runs. As soon as ONE platform posts, the part is `published` (story moves on); missing platforms are
+- **Publish retries forever (2026-10-22, tightened 2026-10-23):** `_post_platforms` tries each platform
+  `publish.retries_per_run` (6) times per run, `retry_wait_seconds` (300) apart — IG failed once on 10-22 and only went
+  up an hour later on the next cron run. Workflow timeout 90 min. No cap across runs. As soon as ONE platform posts, the part is `published` (story moves on); missing platforms are
   retried every run by `retry_pending_platforms` (up to 3 days). Final reel is saved once to GitHub storage
   (`ps.final_ref`) so retries don't re-render. Telegram: first failures + every ~6th, and a ✅ when it finally posts.
+
+## Video quality guards (2026-10-23, after Part 2 freeze + Part 3 duplicate clip)
+- RCA Part 3: same clip landed on two CLIP numbers (10=24, 12=28, 16=23, 18=21, 36=38). Script's fault: dedupe only
+  by Telegram `file_unique_id` (same video sent as video + file = different ids), per-clip filename matching with no
+  one-to-one rule, 0.6 threshold. RCA Part 2: xfade offsets used container duration (audio longer) → frozen tail.
+- `pipeline/dedupe.py`: frame fingerprint (2 tiny gray frames @1.5 s/4 s), THRESHOLD 8. Stored per clip in
+  `clip_pack.sigs`. Used by Telegram bulk intake (`_prefetch_name_hints`/`_DUP_UIDS`) and `tools/import_zip.py`.
+- `clippack.assign_batch`: all unnamed clips → ONE Gemini call (ASCII temp names, Flow names have "…"), one-to-one.
+- `pipeline/qa.py` gate before every preview: missing clip, duplicate clips, video vs audio length >0.3 s, freeze
+  >1.5 s (incl. freeze running to the end — ffmpeg logs no duration for it), black >1 s. Fail → no preview, Telegram
+  lists problems; publish blocked while `qa_problems`; `/qaok` overrides. Test: `python -m tests.test_qa`.
+- 2026-10-23: Diwali pack remapped from ~/Downloads/Diwali_ka_raaz_videos_clip (46 files → 41 unique, all 41
+  placed, verified by eye). Only CLIP 34 (Part 5 scene 6) truly missing. Part 3 reset + rebuilt via dispatch.
 
 ## Next session checklist
 - 2026-10-21 ~9:47 IST: Part 2 should arrive automatically via cron-job.org → verify run + Telegram messages
