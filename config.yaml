@@ -89,3 +89,5 @@ publish:
   youtube: false
   youtube_privacy: "public"
   graph_api_version: "v25.0"
+  retries_per_run: 6        # post fail ho to isi run mein itni baar
+  retry_wait_seconds: 300   # har koshish ke beech 5 min (phir agle run mein bhi chalu)

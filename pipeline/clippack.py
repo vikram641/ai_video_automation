@@ -229,3 +229,67 @@ def identify_names(s, entries: list[tuple[str, str]]) -> dict[str, tuple[int, fl
         if key and m.get("no") is not None and int(m["no"]) in valid:
             out[key] = (int(m["no"]), float(m.get("confidence", 0)))
     return out
+
+
+def assign_batch(s, videos: list[tuple[str, Path]]) -> dict[str, tuple[int, float]]:
+    """Saari clips EK Gemini call mein (video + awaaz) dekh ke one-to-one scenes par lagao.
+    videos = [(key, path)] → {key: (clip_no, confidence)}; ek scene par do clips kabhi nahi."""
+    from google.genai import types
+
+    from . import gemini
+
+    rec = (s.state.get("clip_pack") or {}).get("received", {})
+    pending = [i for i in _scene_items(s) if str(i["no"]) not in rec]
+    if not videos or not pending:
+        return {}
+    scenes = []
+    for it in pending:
+        sc = s.data["parts"][it["part"] - 1]["scenes"][it["scene"] - 1]
+        talk = " / ".join(f'{d["speaker"]}: {d["line"]}' for d in sc.get("dialogue", [])) or "no speech"
+        scenes.append(f"S{it['no']}: Part {it['part']} Clip {it['scene']} — on screen {', '.join(sc.get('characters', []))}; "
+                      f"{sc['image_prompt']} | action: {sc['video_prompt']} | speech: {talk}")
+    import shutil
+    import tempfile
+
+    client = gemini.client()
+    ups = []
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        for i, (_, path) in enumerate(videos, 1):  # ASCII naam — "…" jaise characters upload tod dete hain
+            safe = tmp / f"v{i}.mp4"
+            shutil.copy(path, safe)
+            ups.append(client.files.upload(file=str(safe), config={"mime_type": "video/mp4"}))
+        for i, up in enumerate(ups):
+            for _ in range(90):
+                if getattr(up.state, "name", str(up.state)) == "ACTIVE":
+                    break
+                time.sleep(2)
+                up = client.files.get(name=up.name)
+            ups[i] = up
+        contents = [f"You will see {len(videos)} short video clips (V1…V{len(videos)}) made for ONE story, and the list "
+                    "of story scenes below. Watch every clip and LISTEN to the Hindi speech. Assign each clip to exactly "
+                    "ONE scene, one-to-one (no scene gets two clips). Spoken words are the strongest evidence. If a clip "
+                    "matches no scene, give null.\n\nSCENES:\n" + "\n".join(scenes) +
+                    '\n\nReturn ONLY JSON: {"assign": [{"clip": "V1", "scene": "S5", "confidence": 0.9}]}']
+        for i, up in enumerate(ups, 1):
+            contents += [f"V{i}:", up]
+        r = gemini.generate(contents, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1),
+                            validate=json.loads)
+    finally:
+        for up in ups:
+            try:
+                client.files.delete(name=up.name)
+            except Exception:  # noqa: BLE001
+                pass
+        shutil.rmtree(tmp, ignore_errors=True)
+    valid, used, out = {i["no"] for i in pending}, set(), {}
+    for a in sorted(json.loads(r.text).get("assign", []), key=lambda x: -float(x.get("confidence") or 0)):
+        try:
+            idx = int(str(a.get("clip", "")).lstrip("Vv")) - 1
+            no = int(str(a.get("scene") or "").lstrip("Ss"))
+        except ValueError:
+            continue
+        if 0 <= idx < len(videos) and no in valid and no not in used:  # one-to-one pakka
+            used.add(no)
+            out[videos[idx][0]] = (no, float(a.get("confidence") or 0))
+    return out

@@ -305,7 +305,28 @@ def handle_today(g: dict, s: Story, n: int | None = None) -> None:
 
     if ps.get("prepared") and not ps.get("assembled") and (not missing or ps.get("post_now")):
         final = assemble(s, n, part, ps, cast)
-        note = "saari clips ke saath" if not missing else f"scene {', '.join(map(str, missing))} auto-motion se"
+        # 🔍 Quality gate — galat video kabhi preview/post tak na pahunche
+        media_dir = WORK_DIR / s.id / f"part{n}_media"
+        local = {int(k): media_dir / f"clip_{k}.mp4" for k in ps["clips"] if (media_dir / f"clip_{k}.mp4").exists()}
+        from . import qa
+        problems = [] if ps.get("qa_override") else qa.check(
+            final, local, scene_ids,
+            # /postnow = user ne jaan-boojh ke adhoori clips se post maanga → missing check skip, baaki checks chalu
+            registered=set(scene_ids) if ps.get("post_now") else {int(k) for k in ps["clips"]})
+        ps["qa_problems"] = problems
+        if problems:
+            ps["assembled"] = True  # clips badlenge to dobara banega
+            s.save()
+            tg.send(f"🛑 <b>Part {n} ka preview roka — quality check fail</b>\n"
+                    + "\n".join(f"• {tg.esc(x)}" for x in problems)
+                    + "\n\nGalat clip ki jagah sahi clip bhejo (caption mein CLIP number) — reel apne aap dobara banegi."
+                    "\nAgar ye galat alarm hai to /qaok bhejo.")
+            return
+        try:  # jo preview approve hoga wahi exact file post hogi
+            ps["final_ref"] = storage.put(final, storage.release_tag(s.id), f"part{n}_final.mp4")
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        note = "saari clips ke saath ✅ quality check pass" if not missing else f"scene {', '.join(map(str, missing))} auto-motion se"
         when = (f"✅ Pasand hai to neeche <b>Approve</b> dabao — post <b>{CFG['schedule']['publish_time']}</b> baje jayega. "
                 "Abhi turant chahiye to /postnow"
                 if CFG["publish"].get("require_approval")
@@ -321,7 +342,8 @@ def handle_today(g: dict, s: Story, n: int | None = None) -> None:
 
     # ✅ Approve → publish_time (7:30 PM) par; /postnow → turant; approval off → publish_time par
     approved = ps.get("approved_post") or not CFG["publish"].get("require_approval")
-    if ps.get("assembled") and not ps.get("published") and (ps.get("post_now") or (approved and is_past("publish_time"))):
+    qa_ok = not ps.get("qa_problems") or ps.get("qa_override")
+    if ps.get("assembled") and not ps.get("published") and qa_ok and (ps.get("post_now") or (approved and is_past("publish_time"))):
         publish(g, s, n, part, ps, cast)
 
 
@@ -650,7 +672,9 @@ def _post_platforms(s: Story, n: int, part: dict, ps: dict, final: Path) -> None
             continue
         if platform == "facebook" and thumb is None:
             thumb = _thumbnail(s, n, part, ps)
-        for attempt in range(2):  # is run mein 2 koshish
+        tries = int(pub.get("retries_per_run", 6))
+        wait = int(pub.get("retry_wait_seconds", 300))
+        for attempt in range(tries):  # is run mein har ~5 min par dobara (default 6 baar = ~30 min)
             attempts[platform] = attempts.get(platform, 0) + 1
             try:
                 posts[platform] = job()
@@ -660,11 +684,11 @@ def _post_platforms(s: Story, n: int, part: dict, ps: dict, final: Path) -> None
             except Exception as e:  # noqa: BLE001 — ek platform fail ho to baaki chalte rahein
                 traceback.print_exc()
                 k = attempts[platform]
-                if attempt == 1 and (k <= 2 or k % 6 == 0):  # pehli baar + har ~3 run mein ek baar batao
-                    tg.send(f"❌ Part {n}: {platform} fail (koshish {k}) — post hone tak har ghante try karunga.\n"
+                if attempt == 0 and k <= tries:  # pehli fail par ek baar batao
+                    tg.send(f"❌ Part {n}: {platform} fail — har {wait // 60} min par dobara try kar raha hoon.\n"
                             f"<code>{tg.esc(str(e))[:800]}</code>")
-                if attempt == 0:
-                    time.sleep(60)
+                if attempt < tries - 1:
+                    time.sleep(wait)
             finally:
                 s.save()
 
@@ -698,20 +722,45 @@ def _youtube(s: Story, part: dict, final: Path, youtube, nxt: str, ai_note: str)
 _NAME_HINTS: dict[str, tuple[int, float]] = {}  # file_unique_id → (CLIP no, confidence), naamon se ek saath
 
 
+_DUP_UIDS: dict[str, str] = {}  # file_unique_id → CLIP no jiski ye duplicate hai (batch ke andar ya pehle se)
+_LOCAL: dict[str, Path] = {}  # file_unique_id → downloaded path (dobara download na karna pade)
+
+
 def _prefetch_name_hints(g: dict, updates: list[dict]) -> None:
-    """Bina caption wali saari clips ke file naam ek Gemini call mein scenes se milao (har video dekhne se tez)."""
+    """Bina number wali saari clips: download → frame-fingerprint se duplicates hatao → saari EK Gemini call mein
+    (video + awaaz) one-to-one scenes par lagao. File ke naam par bharosa nahi (2026-10-23 wali galti)."""
+    from . import dedupe
+
     packs = [st for st in all_stories(g) if st.state.get("clip_pack") is not None]
     if not packs:
         return
-    entries = []
+    newest = max(packs, key=lambda x: x.start)
+    known = dict(newest.state["clip_pack"].get("sigs", {}))
+    batch = []
     for u in updates:
         m = u.get("message") or {}
+        fid = tg.video_file_id(m)
         media = m.get("video") or m.get("document") or {}
-        if tg.video_file_id(m) and media.get("file_name") and _caption_number(m.get("caption") or "") is None:
-            entries.append((media.get("file_unique_id"), media["file_name"]))
-    if entries:
+        if not fid or _caption_number(m.get("caption") or "") is not None:
+            continue
+        uid = media.get("file_unique_id") or fid
         try:
-            _NAME_HINTS.update(clippack.identify_names(max(packs, key=lambda x: x.start), entries))
+            path = tg.download(fid, WORK_DIR / newest.id / "incoming" / f"{m['message_id']}.mp4")
+            sig = dedupe.signature(path)
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            continue
+        _LOCAL[uid] = path
+        dup = dedupe.find_duplicate(sig, known)
+        if dup:
+            _DUP_UIDS[uid] = dup
+            continue
+        known[f"new:{uid}"] = sig
+        newest.state["clip_pack"].setdefault("pending_sigs", {})[uid] = sig
+        batch.append((uid, path))
+    if len(batch) > 1:
+        try:
+            _NAME_HINTS.update(clippack.assign_batch(newest, batch))
         except Exception:  # noqa: BLE001
             traceback.print_exc()
 
@@ -911,6 +960,14 @@ def _handle_message(g: dict, msg: dict) -> None:
         ps["skip"] = True
         s_today.save()
         tg.send("⏭ Theek hai, aaj post nahi hoga. Part kal jayega (agle run mein schedule khisak jayega).")
+    elif cmd == "/qaok":
+        target = _open_part(g)
+        if target:
+            st, n = target
+            ps = st.part_state(n)
+            ps.update({"qa_override": True, "assembled": False})
+            st.save()
+            tg.send(f"👍 Part {n}: quality check skip — agle run mein preview bhejunga.")
     elif cmd == "/missing":
         target = _open_part(g)
         if not target:
@@ -1035,16 +1092,20 @@ def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[
         known = (st.state.get("clip_pack") or {}).get("uids", {})
         if uid and uid in known:
             return _ack(msg, f"⏭ Ye video pehle aa chuki hai (CLIP {known[uid]:02d}) — skip.")
+    if uid in _DUP_UIDS:  # frame-fingerprint se pakdi (compress/rename hui copy bhi)
+        dup = _DUP_UIDS[uid]
+        return _ack(msg, "⏭ Duplicate video — " + (f"CLIP {int(dup):02d} pehle se hai" if str(dup).isdigit()
+                                                   else "isi batch mein dobara aayi") + ", skip.")
     num = _caption_number(text)
     if num is None:  # sirf "clip 05" / "05" jaisa naam — Flow ke naam mein date-time ke number hote hain
         num = _clip_no_from_name((msg.get("video") or msg.get("document") or {}).get("file_name", ""))
     newest = max(packs, key=lambda x: x.start)
     guessed = False
     hint = _NAME_HINTS.get(uid)
-    if num is None and hint and hint[1] >= 0.6 and str(hint[0]) not in newest.state["clip_pack"]["received"]:
-        num, guessed = hint[0], True  # file ke naam se pehchana
+    if num is None and hint and hint[1] >= 0.5 and str(hint[0]) not in newest.state["clip_pack"]["received"]:
+        num, guessed = hint[0], True  # batch mein saari clips dekh ke pehchana
     if num is None:
-        path = tg.download(file_id, WORK_DIR / newest.id / "incoming" / f"{msg['message_id']}.mp4")
+        path = _LOCAL.get(uid) or tg.download(file_id, WORK_DIR / newest.id / "incoming" / f"{msg['message_id']}.mp4")
         num, conf = clippack.identify(newest, path)
         if num is None or conf < 0.45:
             return _ack(msg, "🤔 Ek clip pehchaan nahi paya — us video ko reply karke CLIP number likh do.", force=True)
@@ -1055,11 +1116,18 @@ def _receive_pack_clip(g: dict, msg: dict, file_id: str, text: str, packs: list[
             continue
         if uid:
             st.state["clip_pack"].setdefault("uids", {})[uid] = num
+        sig = st.state["clip_pack"].get("pending_sigs", {}).pop(uid, None)
+        if sig is None and _LOCAL.get(uid):
+            from . import dedupe
+            sig = dedupe.signature(_LOCAL[uid])
+        if sig:
+            st.state["clip_pack"].setdefault("sigs", {})[str(num)] = sig
         part_no = int(label.split()[1])
         ps = st.state["parts"].get(str(part_no))
         if ps and ps.get("prepared") and not ps.get("published"):  # aaj/khula part → reel dobara banegi
             ps["clips"].update(clippack.clips_for_part(st, part_no))
             ps["assembled"] = False
+            ps.pop("qa_override", None)
         got, total = clippack.progress(st)
         note = "\n<i>(maine dekh ke pehchana — galat ho to is message ko reply karke sahi CLIP number likho)</i>" if guessed else ""
         m = _ack(msg, f"✅ CLIP {num:02d} — {tg.esc(label)} ({got}/{total}){note}")

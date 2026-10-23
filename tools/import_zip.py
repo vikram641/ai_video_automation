@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from pipeline import clippack, imagepack, storage  # noqa: E402
+from pipeline import clippack, dedupe, imagepack, storage  # noqa: E402
 from pipeline.config import WORK_DIR  # noqa: E402
 from pipeline.state import Story, load_global  # noqa: E402
 
@@ -75,14 +75,17 @@ def assign(kind: str, s: Story, files: list[Path], hashes: dict, replace: bool) 
     received = (s.state["image_pack"] if kind == "img" else s.state["clip_pack"])["received"]
     named = {p: number_from_name(p.name.split("_", 1)[1]) for p in files}
     unnamed = [p for p, n in named.items() if n is None]
-    hints = mod.identify_names(s, [(p.name, p.name.split("_", 1)[1]) for p in unnamed]) if unnamed else {}
+    if kind == "clip":  # clips: saari EK Gemini call mein dekh ke one-to-one (naam par bharosa nahi)
+        hints = clippack.assign_batch(s, [(p.name, p) for p in unnamed]) if len(unnamed) > 1 else {}
+    else:
+        hints = mod.identify_names(s, [(p.name, p.name.split("_", 1)[1]) for p in unnamed]) if unnamed else {}
     report, tag = [], storage.release_tag(s.id)
     for path in files:
         short = path.name.split("_", 1)[1]
         num, how = named[path], "naam"
         hint = hints.get(path.name)
-        if num is None and hint and hint[1] >= 0.6 and str(hint[0]) not in received:
-            num, how = hint[0], f"naam+AI {hint[1]:.0%}"
+        if num is None and hint and hint[1] >= 0.5 and str(hint[0]) not in received:
+            num, how = hint[0], f"AI {hint[1]:.0%}"
         if num is None:
             num, conf = mod.identify(s, path)
             how = f"AI {conf:.0%}"
@@ -98,6 +101,8 @@ def assign(kind: str, s: Story, files: list[Path], hashes: dict, replace: bool) 
             report.append(f"❌ {short[:45]} — {kind.upper()} {num} is story mein nahi")
             continue
         hashes[sha(path)] = f"{kind}:{num}"
+        if kind == "clip":
+            s.state["clip_pack"].setdefault("sigs", {})[str(num)] = dedupe.signature(path)
         s.save()
         report.append(f"✅ {short[:45]} → {kind.upper()} {num:02d} {label} ({how})")
     return report
@@ -121,14 +126,23 @@ def main() -> None:
     files = safe_extract(zip_path, WORK_DIR / "import" / zip_path.stem)
     print(f"Story: {s.data['title']} | {len(files)} media files in zip")
     unique, report = {}, []
-    for p in files:  # duplicates: zip ke andar aur pehle import ho chuki files
+    seen_sigs = dict(s.state["clip_pack"].get("sigs", {}))
+    for p in files:  # duplicates: byte-same, ya same video re-encode/rename (frame fingerprint)
         d = sha(p)
         if d in hashes:
             report.append(f"⏭ {p.name.split('_', 1)[1][:45]} — pehle se import ({hashes[d]}), skip")
-        elif d in unique:
+            continue
+        if d in unique:
             report.append(f"⏭ {p.name.split('_', 1)[1][:45]} — duplicate, skip")
-        else:
-            unique[d] = p
+            continue
+        if p.suffix.lower() in VID_EXT:
+            sg = dedupe.signature(p)
+            dup = dedupe.find_duplicate(sg, seen_sigs)
+            if dup:
+                report.append(f"⏭ {p.name.split('_', 1)[1][:45]} — same video (frames) {dup}, skip")
+                continue
+            seen_sigs[f"zip:{p.name}"] = sg
+        unique[d] = p
     imgs = [p for p in unique.values() if p.suffix.lower() in IMG_EXT]
     vids = [p for p in unique.values() if p.suffix.lower() in VID_EXT]
     print(f"unique: {len(imgs)} images, {len(vids)} clips\n")

@@ -19,7 +19,8 @@ state.STORIES_DIR = TMP / "stories"
 state.GLOBAL_PATH = TMP / "state" / "pipeline.json"
 tick.WORK_DIR = clippack.WORK_DIR = TMP / "work"
 config.CFG["story"]["clip_mode"] = "weekly"
-config.CFG["publish"].update({"youtube": False, "require_approval": True})
+config.CFG["publish"].update({"youtube": False, "require_approval": True, "retries_per_run": 2,
+                              "retry_wait_seconds": 0})
 config.CFG["schedule"].update({"story_time": "10:00", "prepare_time": "09:00", "clip_deadline": "17:00",
                                "publish_time": "19:30"})
 
