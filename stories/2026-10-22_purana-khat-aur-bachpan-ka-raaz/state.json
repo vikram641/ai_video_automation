@@ -417,7 +417,171 @@
       },
       "prepared": true,
       "music": null,
-      "assembled": false
+      "assembled": true,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              0.5,
+              7.8
+            ],
+            "speech": [
+              1.2,
+              7.5
+            ],
+            "segments": [
+              [
+                0.5,
+                7.8,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Sharp cut from the wide confrontation to Banti's startled face heightens the sense of sudden danger."
+          },
+          {
+            "id": 2,
+            "trim": [
+              0.2,
+              6.8
+            ],
+            "speech": [
+              0.4,
+              5.8
+            ],
+            "segments": [
+              [
+                0.2,
+                5.8,
+                1.0
+              ],
+              [
+                5.8,
+                6.8,
+                0.8
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Direct cut on action as Banti holds his paw to Chhotu's mouth leading directly into Chhotu batting it away."
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.8,
+              6.6
+            ],
+            "speech": [
+              3.8,
+              5.8
+            ],
+            "segments": [
+              [
+                0.8,
+                5.8,
+                1.0
+              ],
+              [
+                5.8,
+                6.6,
+                0.8
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.35
+            },
+            "note": "Atmospheric dissolve from Chhotu standing defiant to the ominous silhouette emerging under the flashlight."
+          },
+          {
+            "id": 4,
+            "trim": [
+              0.5,
+              7.8
+            ],
+            "speech": [
+              3.8,
+              7.2
+            ],
+            "segments": [
+              [
+                0.5,
+                7.2,
+                1.0
+              ],
+              [
+                7.2,
+                7.8,
+                0.85
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Fast cut captures Banti's abrupt panic as he pulls Chhotu out of sight."
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.5,
+              5.4
+            ],
+            "speech": [
+              0.8,
+              5.2
+            ],
+            "segments": [
+              [
+                0.5,
+                5.4,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Trimming at 5.4 removes the abrupt scene glitch and cuts straight to both characters crouching in hiding."
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.5,
+              7.8
+            ],
+            "speech": [
+              1.0,
+              3.2
+            ],
+            "segments": [
+              [
+                0.5,
+                7.8,
+                1.0
+              ]
+            ],
+            "transition": null,
+            "note": "Holds on the approaching dark figure with ominous footsteps echoing down the foggy park trail for a tense cliffhanger."
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_17.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_18.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_19.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_20.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_21.mp4",
+        "6": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_22.mp4"
+      },
+      "qa_problems": [],
+      "final_ref": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/part3_final.mp4"
     }
   },
   "image_pack": {
