@@ -593,6 +593,232 @@
         "instagram": 4
       },
       "published": true
+    },
+    "4": {
+      "clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_23.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_24.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_25.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_26.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_27.mp4",
+        "6": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_28.mp4"
+      },
+      "scene_msgs": {},
+      "images": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+      },
+      "prepared": true,
+      "music": null,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              1.0,
+              7.9
+            ],
+            "speech": [
+              2.8,
+              7.7
+            ],
+            "segments": [
+              [
+                1.0,
+                2.8,
+                1.15
+              ],
+              [
+                2.8,
+                7.9,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Cut directly to Banti's reaction to keep the dramatic tension sharp."
+          },
+          {
+            "id": 2,
+            "trim": [
+              1.6,
+              6.0
+            ],
+            "speech": [
+              1.8,
+              4.3
+            ],
+            "segments": [
+              [
+                1.6,
+                1.8,
+                1.0
+              ],
+              [
+                1.8,
+                4.3,
+                1.0
+              ],
+              [
+                4.3,
+                6.0,
+                0.85
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Trim past the shot jump at 1.5s for a clean close-up, slowing down Banti's worried expression."
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.5,
+              6.8
+            ],
+            "speech": [
+              1.7,
+              6.3
+            ],
+            "segments": [
+              [
+                0.5,
+                1.7,
+                1.0
+              ],
+              [
+                1.7,
+                6.3,
+                1.0
+              ],
+              [
+                6.3,
+                6.8,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Dissolve smoothly into the lantern glow as the mysterious figure steps forward."
+          },
+          {
+            "id": 4,
+            "trim": [
+              1.8,
+              7.5
+            ],
+            "speech": [
+              2.8,
+              6.8
+            ],
+            "segments": [
+              [
+                1.8,
+                2.8,
+                0.8
+              ],
+              [
+                2.8,
+                6.8,
+                1.0
+              ],
+              [
+                6.8,
+                7.5,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Trim after the source jump cut straight into the warm lantern reveal, dissolving into Chhotu's relief."
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.1,
+              6.2
+            ],
+            "speech": [
+              2.7,
+              5.7
+            ],
+            "segments": [
+              [
+                0.1,
+                2.7,
+                1.0
+              ],
+              [
+                2.7,
+                5.7,
+                1.0
+              ],
+              [
+                5.7,
+                6.2,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Captures Chhotu's relieved exhale and dialogue before cutting to Banti joining him."
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.5,
+              7.5
+            ],
+            "speech": [
+              3.9,
+              6.5
+            ],
+            "segments": [
+              [
+                0.5,
+                3.9,
+                1.2
+              ],
+              [
+                3.9,
+                6.5,
+                1.0
+              ],
+              [
+                6.5,
+                7.5,
+                0.85
+              ]
+            ],
+            "transition": null,
+            "note": "Speeds up Banti's approach, then gently slows down on his stunned expression for the episode's hook."
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_23.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_24.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_25.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_26.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_27.mp4",
+        "6": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_28.mp4"
+      },
+      "qa_problems": [],
+      "final_ref": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/part4_final.mp4",
+      "assembled": true
     }
   },
   "image_pack": {
