@@ -818,7 +818,9 @@
       },
       "qa_problems": [],
       "final_ref": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/part4_final.mp4",
-      "assembled": true
+      "assembled": true,
+      "approved_post": true,
+      "post_now": true
     }
   },
   "image_pack": {
