@@ -47,15 +47,26 @@ def instagram_reel(video: Path, caption: str, first_comment: str | None = None, 
             raise
         cid = _check(requests.post(_graph(f"{ig_user}/media"), data={**base, "video_url": fallback_url}, timeout=60))["id"]
 
-    for _ in range(60):  # up to ~10 min of processing
-        status = _check(requests.get(_graph(cid), params={"fields": "status_code,status", "access_token": token}, timeout=30))
-        if status.get("status_code") == "FINISHED":
-            break
-        if status.get("status_code") == "ERROR":
-            raise RuntimeError(f"Instagram processing error: {status.get('status')}")
-        time.sleep(10)
-    else:
+    def wait(cid: str) -> None:
+        for _ in range(60):  # up to ~10 min of processing
+            status = _check(requests.get(_graph(cid), params={"fields": "status_code,status", "access_token": token},
+                                         timeout=30))
+            if status.get("status_code") == "FINISHED":
+                return
+            if status.get("status_code") == "ERROR":
+                raise RuntimeError(f"Instagram processing error: {status.get('status')}")
+            time.sleep(10)
         raise RuntimeError("Instagram processing timeout")
+
+    try:
+        wait(cid)
+    except RuntimeError:
+        # Upload ho gaya par IG ne process nahi kiya (2207076 — 2026-10-23/24 baar baar) → FB reel ke video URL se
+        # naya container; pehle fallback sirf upload fail par chalta tha
+        if not fallback_url:
+            raise
+        cid = _check(requests.post(_graph(f"{ig_user}/media"), data={**base, "video_url": fallback_url}, timeout=60))["id"]
+        wait(cid)
 
     media_id = _check(requests.post(_graph(f"{ig_user}/media_publish"),
                                     data={"creation_id": cid, "access_token": token}, timeout=60))["id"]
