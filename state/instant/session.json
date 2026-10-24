@@ -1,11 +1,4 @@
 {
-  "collecting": true,
-  "clips": [
-    {
-      "fid": "BQACAgUAAxkBAAIBQmrcwcQHeDQSz5oWmTzGgvJFIRXHAAL5JAAC1E_oVl-nrPUReGLIPQQ",
-      "uid": "AgAD-SQAAtRP6FY",
-      "msg": 322
-    }
-  ],
-  "started": 1792852200
+  "collecting": false,
+  "clips": []
 }
