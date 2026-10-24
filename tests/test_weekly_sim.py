@@ -17,6 +17,8 @@ from pipeline import telegram as tg  # noqa: E402
 TMP = Path(tempfile.mkdtemp())
 state.STORIES_DIR = TMP / "stories"
 state.GLOBAL_PATH = TMP / "state" / "pipeline.json"
+from pipeline import instant  # noqa: E402
+instant.DIR = TMP / "state" / "instant"  # asli /instant session ko mat chhuo
 tick.WORK_DIR = clippack.WORK_DIR = TMP / "work"
 config.CFG["story"]["clip_mode"] = "weekly"
 config.CFG["publish"].update({"youtube": False, "require_approval": True, "retries_per_run": 2,

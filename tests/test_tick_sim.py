@@ -18,6 +18,8 @@ from pipeline import telegram as tg  # noqa: E402
 TMP = Path(tempfile.mkdtemp())
 state.STORIES_DIR = TMP / "stories"
 state.GLOBAL_PATH = TMP / "state" / "pipeline.json"
+from pipeline import instant  # noqa: E402
+instant.DIR = TMP / "state" / "instant"  # asli /instant session ko mat chhuo
 tick.WORK_DIR = TMP / "work"
 config.CFG["publish"]["youtube"] = True  # audit ke baad wala path test karo
 config.CFG["publish"]["require_approval"] = False

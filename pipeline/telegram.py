@@ -84,6 +84,7 @@ def get_updates(offset: int, drain: bool = True) -> list[dict]:
     out: list[dict] = []
     for _ in range(20 if drain else 1):
         batch = call("getUpdates", offset=offset, timeout=0, allowed_updates='["message","callback_query"]')
+        batch = [u for u in batch if u["update_id"] >= offset]
         if not batch:
             break
         out += batch
