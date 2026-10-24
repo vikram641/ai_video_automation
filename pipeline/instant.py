@@ -22,7 +22,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
 import time
 import traceback
 from datetime import datetime, timedelta, timezone
@@ -212,11 +211,10 @@ def dispatch(jid: str) -> None:
     _write(DIR / f"{jid}.tick.json", t)
     if os.environ.get("PIPELINE_SANDBOX") or not os.environ.get("GITHUB_ACTIONS"):
         return  # local: `python -m pipeline instant` khud chalao
-    from .storage import repo
-    r = subprocess.run(["gh", "workflow", "run", "instant.yml", "-R", repo(), "--ref", "main"],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        print("instant dispatch fail:", r.stderr)
+    # Yahin se dispatch kiya to runner tick ke state commit se PEHLE ka repo dekhta hai (job file nahi milti —
+    # 2026-10-24 ko 0.4 s mein khaali chal ke band hua). Isliye sirf marker; tick.yml commit ke BAAD dispatch karta hai.
+    WORK_DIR.mkdir(parents=True, exist_ok=True)
+    (WORK_DIR / "instant_dispatch").write_text(jid)
 
 
 def ensure_running() -> None:
