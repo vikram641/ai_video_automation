@@ -223,8 +223,11 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - Tick hourly hai → bot ka "clips bhejo" jawab / `/done` agle :47 run mein padha jata hai; due = /done message ka
   time + 60 min (kam se kam preview ke 15 min baad). Clip ≤ 20 MB (Telegram bot download limit).
 - Test: `python -m tests.test_instant`.
-- ⚠️ Open: 2026-10-22 10:28 IST se GitHub tick ko koi Telegram update nahi mil raha (offset 99711914 atka, queue
-  khaali; webhook nahi, Mac par koi consumer nahi) — Part 1 aur Part 3 ke Approve tap kho gaye. `ping` test pending.
+- Lost Approve taps (22–24 Oct, offset 99711914 atka): GitHub par getUpdates ne ek baar 7 pending mein se sirf 1
+  diya → `tg.get_updates` ab khaali aane tak drain karta hai aur `telegram: N update(s)` log karta hai. Purane 7
+  updates (99711914–20) shayad 24 h expiry se gaye. Agar phir taps khoye to log ka count dekho.
+- Instant runner tick ke state commit ke BAAD dispatch hota hai (`work/instant_dispatch` marker → tick.yml step);
+  pehle runner purana repo dekh ke 0.4 s mein khaali band hua tha.
 
 ## Exact 7:30 posting (2026-10-24, user: "7:30 best time hai, late post viral nahi hoga")
 - Pehle: cron :47 → post ~7:47+, aur IG processing/retries post time par → 20–30 min late.
