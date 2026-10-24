@@ -4,10 +4,12 @@ Telegram (hourly tick ke andar, `handle_message` / `handle_button`):
     /instant  → session shuru, "clips sequence mein bhejo"
     <video>   → session mein agli clip (aane ka order = jodne ka order)
     /done     → job bana, alag workflow `instant.yml` dispatch (story wala tick kabhi block nahi hota)
+    preview par ✅ Approve / ❌ Cancel; preview ko reply karke title → caption ki pehli line
     /cancel   → chalu session ya post-se-pehle wala job cancel
     /instantok → quality check fail hua job phir bhi post karo
 Runner (`python -m pipeline instant`, instant.yml): clips jodo → watermark cover → QA → caption (Gemini) →
-preview + ❌ Cancel button → due time tak ruko (Telegram sirf peek, offset nahi badalta) → FB + IG (retries).
+preview (Approve/Cancel + title poochho) → approval + due time tak ruko (Telegram sirf peek, offset nahi badalta)
+→ FB + IG (retries). Approval runner ke time mein na aaye → 'awaiting_approval'; baad mein Approve → tick dobara chalata.
 
 State files alag-alag owners ke (do workflows ek saath commit karein to conflict na ho):
     state/instant/session.json        tick
@@ -31,6 +33,7 @@ from .config import CFG, STATE_DIR, WORK_DIR
 
 DIR = STATE_DIR / "instant"
 FINAL = ("posted", "cancelled")
+_RUN_START = time.time()
 
 
 def _cfg() -> dict:
@@ -102,11 +105,21 @@ def handle_message(msg: dict) -> bool:
     text = (msg.get("text") or "").strip()
     c = _cmd(text) if text else ""
     s = session()
+    rep = msg.get("reply_to_message") or {}
+    if text and not c.startswith("/") and (rep.get("caption") or rep.get("text") or "").startswith("⚡ Instant video"):
+        jid = _job_for_preview(rep.get("message_id"))
+        if jid:  # preview ka reply = title (runner chal raha ho to wo pehle hi le chuka hoga)
+            t = tick_side(jid)
+            t["title"] = text[:200]
+            _write(DIR / f"{jid}.tick.json", t)
+            if run_side(jid).get("status") == "awaiting_approval":
+                tg.send(f"📝 Title save: <b>{tg.esc(text[:200])}</b>\nAb ✅ Approve dabao.")
+            return True
     if c == "/instant":
         _write(DIR / "session.json", {"collecting": True, "clips": [], "started": msg.get("date")})
         tg.send("⚡ <b>Instant video</b>\nAb clips <b>sequence mein</b> bhejo (pehli, doosri, teesri…) — jis order mein "
                 "bhejoge usi order mein judengi.\nSab bhej do to <b>/done</b> likho. Band karna ho to /cancel.\n"
-                f"Post /done ke {_delay_minutes()} min baad hoga (IG + FB).")
+                f"Phir preview aayega → title + ✅ Approve → post /done ke {_delay_minutes()} min baad (IG + FB).")
         return True
     if s.get("collecting") and tg.video_file_id(msg):
         media = msg.get("video") or msg.get("document") or msg.get("animation") or {}
@@ -115,8 +128,7 @@ def handle_message(msg: dict) -> bool:
                     "Chhoti (720p/compress) karke dobara bhejo.")
             return True
         s["clips"].append({"fid": tg.video_file_id(msg), "uid": media.get("file_unique_id"), "msg": msg["message_id"]})
-        _write(DIR / "session.json", s)
-        tg.send(f"✅ Clip {len(s['clips'])} mil gayi. Aur bhejo ya /done", reply_to=msg["message_id"])
+        _write(DIR / "session.json", s)  # har clip par message nahi — /done par ek saath
         return True
     if c == "/done" and s.get("collecting"):
         if not s["clips"]:
@@ -127,8 +139,8 @@ def handle_message(msg: dict) -> bool:
                   time.time() + int(_cfg().get("min_cancel_minutes", 15)) * 60)  # cancel ka mauka
         _write(DIR / f"{jid}.json", {"id": jid, "clips": s["clips"], "done_at": msg.get("date"), "due": due})
         _write(DIR / "session.json", {"collecting": False, "clips": []})
-        tg.send(f"🎬 {len(s['clips'])} clips mil gayi — jod raha hoon. Preview thodi der mein aayega.\n"
-                f"⏰ Post: <b>{_local(due)}</b> (IG + FB)")
+        tg.send(f"🎬 {len(s['clips'])} clips mil gayi — video bana raha hoon. Preview approval ke liye thodi der "
+                "mein aayega (saath mein title bhi poochunga).")
         dispatch(jid)
         return True
     if c == "/cancel":
@@ -152,8 +164,26 @@ def handle_message(msg: dict) -> bool:
     return False
 
 
+def _job_for_preview(msg_id) -> str | None:
+    for j in reversed(jobs()):
+        if run_side(j).get("preview_msg") == msg_id:
+            return j
+    return next((j for j in reversed(jobs()) if run_side(j).get("status") not in FINAL), None)
+
+
 def handle_button(cq: dict) -> bool:
     data = cq.get("data", "")
+    if data.startswith("instant:approve:"):
+        jid = data.split(":", 2)[2]
+        t = tick_side(jid)
+        t["approved"] = True
+        _write(DIR / f"{jid}.tick.json", t)
+        st = run_side(jid).get("status")
+        tg.answer_callback(cq["id"], "Pehle hi post ho chuka hai" if st == "posted" else "✅ Approve")
+        if st == "awaiting_approval":  # runner wait karke band ho chuka tha → ab post ke liye dobara chalao
+            tg.send("✅ Approve mil gaya — instant video post kar raha hoon.")
+            dispatch(jid)
+        return True
     if not data.startswith("instant:cancel:"):
         return False
     jid = data.split(":", 2)[2]
@@ -171,7 +201,8 @@ def cancel(jid: str) -> None:
         return
     t["cancelled"] = True
     _write(DIR / f"{jid}.tick.json", t)
-    tg.send("❌ Instant video cancel — post nahi hoga.")
+    if run_side(jid).get("status") != "cancelled":  # runner ne pehle hi bata diya ho to dobara nahi
+        tg.send("❌ Instant video cancel — post nahi hoga.")
 
 
 def dispatch(jid: str) -> None:
@@ -194,6 +225,8 @@ def ensure_running() -> None:
         if run_side(jid).get("status") in FINAL or tick_side(jid).get("cancelled"):
             continue
         if run_side(jid).get("status") == "qa_failed" and not tick_side(jid).get("force"):
+            continue
+        if run_side(jid).get("status") == "awaiting_approval" and not tick_side(jid).get("approved"):
             continue
         if time.time() - tick_side(jid).get("dispatched_at", 0) > 110 * 60:
             dispatch(jid)
@@ -296,21 +329,32 @@ def caption_for(final: Path) -> str:
         return f"Ye dekho 👀 Pasand aaya to share karo!\n\n{tags} #aivideo #reels #viral #trending\n\n🤖 AI-generated video"
 
 
-def _peek_cancel(jid: str) -> bool:
-    """Telegram updates sirf dekho (offset aage nahi badhta — tick baad mein inhe normally process karega)."""
+def _peek(jid: str, preview_msg: int | None) -> dict:
+    """Telegram updates sirf dekho (offset aage nahi badhta — tick baad mein inhe normally process karega).
+    Returns {"cancel": bool, "approve": bool, "title": str | None} + tick ki likhi flags."""
     from .state import load_global
+    t = tick_side(jid)
+    ev = {"cancel": bool(t.get("cancelled")), "approve": bool(t.get("approved")), "title": t.get("title")}
     try:
-        ups = tg.get_updates(load_global().get("telegram_offset", 0))
+        ups = tg.get_updates(load_global().get("telegram_offset", 0), drain=False)
     except Exception:  # noqa: BLE001
-        return False
+        return ev
     for u in ups:
         cq = u.get("callback_query") or {}
         m = u.get("message") or {}
         if cq.get("data") == f"instant:cancel:{jid}":
-            return True
-        if str((m.get("chat") or {}).get("id")) == str(tg.chat_id()) and _cmd(m.get("text") or "") == "/cancel":
-            return True
-    return False
+            ev["cancel"] = True
+        if cq.get("data") == f"instant:approve:{jid}":
+            ev["approve"] = True
+        if str((m.get("chat") or {}).get("id")) != str(tg.chat_id()):
+            continue
+        text = (m.get("text") or "").strip()
+        if _cmd(text) == "/cancel":
+            ev["cancel"] = True
+        elif text and not text.startswith("/") and preview_msg and \
+                (m.get("reply_to_message") or {}).get("message_id") == preview_msg:
+            ev["title"] = text[:200]
+    return ev
 
 
 def run_job(jid: str) -> None:
@@ -367,21 +411,47 @@ def run_job(jid: str) -> None:
     due = spec["due"]
     if not rs.get("previewed"):
         note = ("\n" + "\n".join(f"• {tg.esc(d)}" for d in rs.get("dups", []))) if rs.get("dups") else ""
-        tg.send_video(video.preview_copy(final),
-                      f"⚡ <b>Instant video — preview</b> ({rs.get('clips_used')} clips){note}\n"
-                      f"⏰ Post <b>{_local(due)}</b> par jayega (IG + FB). Nahi chahiye to ❌ dabao ya /cancel.\n\n"
-                      f"Caption:\n{tg.esc(rs['caption'])[:700]}",
-                      buttons=[[("❌ Cancel", f"instant:cancel:{jid}")]])
-        rs.update({"previewed": True, "status": "waiting"})
+        sent = tg.send_video(
+            video.preview_copy(final),
+            f"⚡ <b>Instant video — preview</b> ({rs.get('clips_used')} clips){note}\n\n"
+            f"📝 <b>Title kya rakhna hai?</b> Is message ko <b>reply</b> karke title likho (caption ki pehli line "
+            f"banegi). Na likho to neeche wala AI caption jayega.\n"
+            f"✅ <b>Approve</b> dabao → post <b>{_local(due)}</b> par (IG + FB). Nahi chahiye to ❌ Cancel.\n\n"
+            f"Caption:\n{tg.esc(rs['caption'])[:600]}",
+            buttons=[[("✅ Approve", f"instant:approve:{jid}"), ("❌ Cancel", f"instant:cancel:{jid}")]])
+        rs.update({"previewed": True, "status": "waiting", "preview_msg": (sent or {}).get("message_id")})
         save()
 
-    while time.time() < due:  # ruko — beech mein cancel aaya to ruk jao
-        if tick_side(jid).get("cancelled") or _peek_cancel(jid):
+    # approval + title ka intezaar, phir due time tak (beech mein cancel → ruk jao)
+    deadline = _RUN_START + int(_cfg().get("approval_wait_minutes", 100)) * 60
+    while True:
+        ev = _peek(jid, rs.get("preview_msg"))
+        if ev["cancel"]:
             rs["status"] = "cancelled"
             save()
             tg.send("❌ Instant video cancel — post nahi hoga.")
             return
-        time.sleep(min(30, max(due - time.time(), 1)))
+        if ev["title"] and ev["title"] != rs.get("title"):
+            rs["title"] = ev["title"]
+            save()
+            tg.send(f"📝 Title save: <b>{tg.esc(rs['title'])}</b>"
+                    + ("" if ev["approve"] or rs.get("approved") else "\nAb ✅ Approve dabao."))
+        if ev["approve"] and not rs.get("approved"):
+            rs.update({"approved": True, "status": "approved"})
+            save()
+            tg.send("✅ Approve mil gaya — " + (f"post <b>{_local(due)}</b> par hoga." if time.time() < due
+                                               else "abhi post kar raha hoon."))
+        if rs.get("approved") and time.time() >= due:
+            break
+        if not rs.get("approved") and time.time() > deadline:  # runner ka time khatam — Approve par tick dobara chalayega
+            rs["status"] = "awaiting_approval"
+            save()
+            tg.send("⏳ Instant video abhi approve nahi hui — jab ✅ Approve dabaoge tab post ho jayegi.")
+            return
+        time.sleep(15)
+    if rs.get("title"):
+        rs["caption"] = f"{rs['title']}\n\n{rs['caption']}" if not rs["caption"].startswith(rs["title"]) else rs["caption"]
+        save()
 
     pub = CFG["publish"]
     posts, attempts = rs.setdefault("posts", {}), rs.setdefault("attempts", {})

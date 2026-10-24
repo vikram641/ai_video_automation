@@ -1,4 +1,5 @@
-"""/instant flow offline: clips sequence mein → /done → jodna (duplicate ek baar) → preview → post; cancel; Clip Pack
+"""/instant flow offline: clips sequence mein → /done → jodna (duplicate ek baar) → preview → title + Approve → post;
+cancel; approval ka wait; Clip Pack
 intake /instant wali videos ko na chhue.
 
     .venv/bin/python -m tests.test_instant
@@ -17,7 +18,7 @@ from pipeline.publish import meta
 T = Path(tempfile.mkdtemp())
 instant.DIR = T / "state"
 instant.WORK_DIR = T / "work"
-CFG["instant"] = {"delay_minutes": 0, "min_cancel_minutes": 0, "transition_seconds": 0.3}
+CFG["instant"] = {"delay_minutes": 0, "min_cancel_minutes": 0, "transition_seconds": 0.3, "approval_wait_minutes": 0}
 CFG["publish"].update({"retries_per_run": 2, "retry_wait_seconds": 0, "facebook": True, "instagram": True})
 
 SRC = {}
@@ -30,9 +31,10 @@ for name, vf in (("a", "null"), ("b", "hue=h=120,negate")):
 
 sent, videos, posts = [], [], []
 tg.send = lambda text, reply_to=None, buttons=None: sent.append(text) or {"message_id": len(sent)}
-tg.send_video = lambda path, caption, buttons=None: videos.append((path, caption, buttons)) or {}
+tg.send_video = lambda path, caption, buttons=None: videos.append((path, caption, buttons)) or {"message_id": 900 + len(videos)}
 tg.answer_callback = lambda cid, text: None
-tg.get_updates = lambda offset: []
+PENDING = []  # updates the runner can peek at
+tg.get_updates = lambda offset, drain=True: list(PENDING)
 tg.chat_id = lambda: "1"
 tg.download = lambda fid, out: (out.parent.mkdir(parents=True, exist_ok=True), shutil.copy(SRC[fid], out))[1] and out
 storage.put = lambda path, tag, name: f"gh:{tag}/{name}"
@@ -71,10 +73,20 @@ assert instant.instant_update_ids(ups) == {1, 2}, instant.instant_update_ids(ups
 assert instant.handle_message(msg(10, "/instant"))
 for mid, v in ((11, "a"), (12, "b"), (13, "a")):  # 13 = same clip again → used once
     assert instant.handle_message(msg(mid, vid=v))
-assert "Clip 3" in sent[-1]
+assert not any("Clip" in x for x in sent[1:]), sent  # har clip par message nahi
 assert instant.handle_message(msg(14, "/done"))
 assert not instant.handle_message(msg(15, "hello"))  # normal message goes to the story flow
 (jid,) = instant.jobs()
+instant.run_all()  # approve abhi nahi → preview + awaiting_approval, post nahi
+rs = instant.run_side(jid)
+assert rs["status"] == "awaiting_approval" and not posts, rs
+assert videos[0][2][0][0][1] == f"instant:approve:{jid}" and videos[0][2][0][1][1] == f"instant:cancel:{jid}"
+assert "Title" in videos[0][1]
+# title = preview ka reply (tick ke through), phir Approve button
+title_msg = msg(16, "Karva Chauth Special 🌙")
+title_msg["reply_to_message"] = {"message_id": rs["preview_msg"], "caption": "⚡ Instant video — preview"}
+assert instant.handle_message(title_msg)
+assert instant.handle_button({"id": "y", "data": f"instant:approve:{jid}", "message": {"chat": {"id": 1}}})
 instant.run_all()
 rs = instant.run_side(jid)
 assert rs["status"] == "posted", rs
@@ -86,7 +98,8 @@ assert abs(v - 7.7) < 0.3 and abs(v - a) < 0.3, (v, a)
 w = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                     "-of", "csv=p=0", str(final)], capture_output=True, text=True).stdout.strip()
 assert w == "1080,1920", w
-assert videos and videos[0][2][0][0][1] == f"instant:cancel:{jid}", videos
+assert rs["caption"].startswith("Karva Chauth Special 🌙"), rs["caption"]
+assert len(videos) == 1  # preview dobara nahi aaya
 assert any("post ho gaya" in x for x in sent)
 instant.run_all()  # idempotent: posted job dobara post nahi hota
 assert len(posts) == 2
@@ -103,8 +116,21 @@ assert instant.handle_button({"id": "x", "data": f"instant:cancel:{jid2}", "mess
 instant.run_all()
 assert instant.run_side(jid2)["status"] == "cancelled" and not posts
 
+# runner chalte waqt Telegram par Approve (peek se pakda) → turant post
+posts.clear()
+time.sleep(1.1)
+instant.handle_message(msg(40, "/instant"))
+instant.handle_message(msg(41, vid="b"))
+instant.handle_message(msg(42, "/done"))
+jid3 = instant.jobs()[-1]
+PENDING.append({"update_id": 1, "callback_query": {"id": "z", "data": f"instant:approve:{jid3}", "message": {"chat": {"id": 1}}}})
+instant.run_all()
+assert instant.run_side(jid3)["status"] == "posted" and len(posts) == 2, instant.run_side(jid3)
+PENDING.clear()
+
 # /cancel while collecting
 instant.handle_message(msg(30, "/instant"))
 instant.handle_message(msg(31, vid="a"))
 assert instant.handle_message(msg(32, "/cancel")) and not instant.session()["collecting"]
-print(f"✅ instant test passed — {len(sent)} messages, 1-clip dedupe, FB+IG (IG retry), cancel button, /cancel")
+print(f"✅ instant test passed — {len(sent)} messages: no per-clip spam, dedupe, title + Approve, wait for approval, "
+      "live Approve, FB+IG (IG retry), cancel button, /cancel")

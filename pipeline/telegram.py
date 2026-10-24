@@ -78,8 +78,18 @@ def send_video(path: Path, caption: str, buttons: list[list[tuple[str, str]]] | 
                     **_keyboard(buttons))
 
 
-def get_updates(offset: int) -> list[dict]:
-    return call("getUpdates", offset=offset, timeout=0, allowed_updates='["message","callback_query"]')
+def get_updates(offset: int, drain: bool = True) -> list[dict]:
+    """Saare pending updates. Telegram kabhi ek call mein sab nahi deta (2026-10-24: 7 mein se 1 aaya, baaki agle
+    run tak atke) → jab tak khaali na aaye, aage ke maango. drain=False = sirf ek baar dekho (peek, kuch confirm nahi)."""
+    out: list[dict] = []
+    for _ in range(20 if drain else 1):
+        batch = call("getUpdates", offset=offset, timeout=0, allowed_updates='["message","callback_query"]')
+        if not batch:
+            break
+        out += batch
+        offset = batch[-1]["update_id"] + 1
+    print(f"telegram: {len(out)} update(s)")
+    return out
 
 
 def download(file_id: str, out: Path) -> Path:

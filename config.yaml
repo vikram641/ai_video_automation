@@ -96,4 +96,5 @@ publish:
 instant:
   delay_minutes: 60
   transition_seconds: 0.3
+  approval_wait_minutes: 100   # runner itna Approve ka wait kare; baad mein Approve = tick dobara chalata
   min_cancel_minutes: 15   # tick /done der se padhe to bhi preview ke baad itna time cancel ke liye
