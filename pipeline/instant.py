@@ -355,6 +355,25 @@ def _peek(jid: str, preview_msg: int | None) -> dict:
     return ev
 
 
+def _stage(rs: dict, final: Path, due: float) -> None:
+    """Approve ke baad, post time se pehle: FB scheduled upload + IG processing. Title baad mein aaye to staged
+    caption purana hoga — isliye title ke bina stage tabhi jab due 12 min se zyada door ho (title ka mauka)."""
+    from . import video
+    from .publish import meta
+
+    caption = f"{rs['title']}\n\n{rs['caption']}" if rs.get("title") and not rs["caption"].startswith(rs["title"]) \
+        else rs["caption"]
+    st = rs.setdefault("staged", {"caption": caption})
+    try:
+        st["facebook"] = meta.facebook_reel(final, caption, publish_at=int(due))
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+    try:
+        st["ig_container"] = meta.instagram_prepare(video.ig_safe(final), caption)
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+
+
 def run_job(jid: str) -> None:
     from . import dedupe, qa, storage, video
     from .publish import meta
@@ -431,6 +450,14 @@ def run_job(jid: str) -> None:
             return
         if ev["title"] and ev["title"] != rs.get("title"):
             rs["title"] = ev["title"]
+            if rs.get("staged"):  # purane caption ke saath scheduled tha → hatao, naye caption se dobara
+                from .publish import meta
+                if rs["staged"].get("facebook"):
+                    try:
+                        meta.delete_video(rs["staged"]["facebook"])
+                    except Exception:  # noqa: BLE001
+                        traceback.print_exc()
+                rs.pop("staged")
             save()
             tg.send(f"📝 Title save: <b>{tg.esc(rs['title'])}</b>"
                     + ("" if ev["approve"] or rs.get("approved") else "\nAb ✅ Approve dabao."))
@@ -441,6 +468,9 @@ def run_job(jid: str) -> None:
                                                else "abhi post kar raha hoon."))
         if rs.get("approved") and time.time() >= due:
             break
+        if rs.get("approved") and not rs.get("staged") and due - time.time() > 12 * 60:
+            _stage(rs, final, due)  # FB ko due par khud post karne do + IG processing abhi — due par sirf publish
+            save()
         if not rs.get("approved") and time.time() > deadline:  # runner ka time khatam — Approve par tick dobara chalayega
             rs["status"] = "awaiting_approval"
             save()
@@ -458,11 +488,24 @@ def run_job(jid: str) -> None:
 
     def instagram():
         nonlocal ig_video
+        cid = staged.pop("ig_container", None)
+        if cid:
+            try:
+                return meta.instagram_publish(cid)
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
         ig_video = ig_video or video.ig_safe(final)
         return meta.instagram_reel(ig_video, rs["caption"],
                                    fallback_url=meta.facebook_source(posts["facebook"]) if posts.get("facebook") else None)
 
-    for platform, fn in (("facebook", lambda: meta.facebook_reel(final, rs["caption"])), ("instagram", instagram)):
+    staged = rs.get("staged") or {}
+
+    def facebook():
+        if staged.get("facebook"):
+            return staged["facebook"]
+        return meta.facebook_reel(final, rs["caption"])
+
+    for platform, fn in (("facebook", facebook), ("instagram", instagram)):
         if not pub.get(platform) or platform in posts:
             continue
         for attempt in range(tries):

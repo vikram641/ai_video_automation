@@ -10,6 +10,7 @@ it looks at the clock + saved state and does whatever is due.
 from __future__ import annotations
 
 import random
+import time
 import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -347,7 +348,15 @@ def handle_today(g: dict, s: Story, n: int | None = None) -> None:
     # ✅ Approve → publish_time (7:30 PM) par; /postnow → turant; approval off → publish_time par
     approved = ps.get("approved_post") or not CFG["publish"].get("require_approval")
     qa_ok = not ps.get("qa_problems") or ps.get("qa_override")
-    if ps.get("assembled") and not ps.get("published") and qa_ok and (ps.get("post_now") or (approved and is_past("publish_time"))):
+    ready = ps.get("assembled") and not ps.get("published") and qa_ok
+    secs = _seconds_to_publish()
+    lead = int(CFG["schedule"].get("stage_minutes", 45)) * 60
+    if ready and approved and not ps.get("post_now") and 0 < secs <= lead and not ps.get("staged"):
+        stage(s, n, part, ps, cast)  # 6:47 run: FB 7:30 par schedule + IG processing pehle se — post time par sirf publish
+    # 7:28 wala run (cron-job.org) publish_time se ~2 min pehle aata hai → thoda ruk ke theek 7:30 par
+    if ready and (ps.get("post_now") or (approved and secs <= 180)):
+        if not ps.get("post_now") and secs > 0:
+            time.sleep(secs)
         publish(g, s, n, part, ps, cast)
 
 
@@ -610,6 +619,54 @@ def final_path(s: Story, n: int) -> Path:
 
 # ───────────────────────────── publishing ─────────────────────────────
 
+def _seconds_to_publish() -> float:
+    from .config import TZ, at
+    return (datetime.combine(today(), at("publish_time"), TZ) - now()).total_seconds()
+
+
+def _caption(part: dict) -> str:
+    return f"{part['instagram_caption']}\n\n🤖 AI-generated story"
+
+
+def stage(s: Story, n: int, part: dict, ps: dict, cast) -> None:
+    """Post time se pehle saara bhaari kaam: FB reel upload + Facebook ko publish_time par khud post karne ko bolo;
+    IG upload + processing (retries/fallback yahin) → container ready. Post time par IG sirf media_publish (2–3 s).
+    Kuch fail ho to koi baat nahi — publish() normal upload kar lega."""
+    from .publish import meta
+
+    staged = ps.setdefault("staged", {})
+    final = _final_video(s, n, part, ps, cast)
+    caption = _caption(part)
+    publish_at = int(now().timestamp() + _seconds_to_publish())
+    pub = CFG["publish"]
+    if pub.get("facebook") and "facebook" not in staged and _seconds_to_publish() > 11 * 60:  # FB: ≥10 min aage
+        try:
+            staged["facebook"] = meta.facebook_reel(final, caption, thumbnail=_thumbnail(s, n, part, ps),
+                                                    publish_at=publish_at)
+            staged["facebook_at"] = publish_at
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+        s.save()
+    if pub.get("instagram") and "ig_container" not in staged:
+        tries = int(pub.get("retries_per_run", 6))
+        for attempt in range(tries):
+            if _seconds_to_publish() < 4 * 60:
+                break  # time khatam — publish() normal tarike se karega
+            try:
+                staged["ig_container"] = meta.instagram_prepare(video.ig_safe(final), caption)
+                staged["ig_container_at"] = time.time()
+                break
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
+                if attempt < tries - 1:
+                    time.sleep(min(int(pub.get("retry_wait_seconds", 300)), max(_seconds_to_publish() - 5 * 60, 0)))
+            finally:
+                s.save()
+    done = [k for k in ("facebook", "ig_container") if k in staged]
+    tg.send(f"⏳ Part {n} post ke liye ready ({', '.join('FB' if k == 'facebook' else 'IG' for k in done) or 'kuch nahi'}) — "
+            f"<b>{CFG['schedule']['publish_time']}</b> par live hoga.")
+
+
 def publish(g: dict, s: Story, n: int, part: dict, ps: dict, cast) -> None:
     """Har platform par post jab tak ho na jaye: ek run mein 2 koshish, phir har run (ghante) mein dobara — koi limit nahi.
     Ek bhi platform par chala gaya to part 'published' (story aage badhe); baaki platform peeche se retry hote rahenge."""
@@ -657,14 +714,23 @@ def _post_platforms(s: Story, n: int, part: dict, ps: dict, final: Path) -> None
     nxt = (f"Part {n + 1} kal {CFG['schedule']['publish_time']} baje 🔔" if n < s.num_parts
            else "Nayi kahani kal se 🔔")
     pub = CFG["publish"]
-    caption = f"{part['instagram_caption']}\n\n{ai_note}"
+    caption = _caption(part)
     thumb = ig_video = None
+    staged = ps.get("staged") or {}
 
     def facebook():
+        if staged.get("facebook"):
+            return staged["facebook"]  # Facebook khud publish_time par post karta hai (pehle se scheduled)
         return meta.facebook_reel(final, caption, thumbnail=thumb)
 
     def instagram():
         nonlocal ig_video
+        cid = staged.pop("ig_container", None)  # ek hi baar — fail ho to agli koshish normal upload
+        if cid and time.time() - staged.get("ig_container_at", 0) < 23 * 3600:
+            try:
+                return meta.instagram_publish(cid, first_comment=f"{nxt} | Saare parts profile par 👆")
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
         ig_video = ig_video or video.ig_safe(final)
         return meta.instagram_reel(ig_video, caption, first_comment=f"{nxt} | Saare parts profile par 👆",
                                    fallback_url=meta.facebook_source(posts["facebook"]) if posts.get("facebook") else None)
@@ -674,7 +740,7 @@ def _post_platforms(s: Story, n: int, part: dict, ps: dict, final: Path) -> None
     for platform, job in jobs.items():
         if not pub.get(platform) or platform in posts:
             continue
-        if platform == "facebook" and thumb is None:
+        if platform == "facebook" and thumb is None and not staged.get("facebook"):
             thumb = _thumbnail(s, n, part, ps)
         tries = int(pub.get("retries_per_run", 6))
         wait = int(pub.get("retry_wait_seconds", 300))

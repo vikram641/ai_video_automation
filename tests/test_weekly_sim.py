@@ -79,7 +79,11 @@ tick.time = __import__("time")
 
 import pipeline.publish.meta as meta  # noqa: E402
 
-meta.facebook_reel = lambda f, d, thumbnail=None: posted.append(("fb", f.read_text())) or "fb"
+meta.facebook_reel = lambda f, d, thumbnail=None, publish_at=None: posted.append(
+    ("fb" if publish_at is None else f"fb@{publish_at}", f.read_text())) or "fb"
+meta.instagram_prepare = lambda f, cap, thumb_offset_ms=1500, fallback_url=None: posted.append(
+    ("ig-prepared", f.read_text())) or "container1"
+meta.instagram_publish = lambda cid, first_comment=None: posted.append(("ig-live", cid)) or "ig"
 meta.instagram_reel = lambda f, cap, first_comment=None, fallback_url=None: posted.append(("ig", f.read_text())) or "ig"
 meta.facebook_source = lambda url: None
 
@@ -136,8 +140,21 @@ say(callback_query={"id": "c4", "data": "post:approve", "message": {"message_id"
 run_at("2026-11-02T09:40")
 run_at("2026-11-02T15:00")
 assert len(posted) == 2, "approved part must wait for publish_time"
-run_at("2026-11-02T19:40")
-assert "part 2 clips=[1, 2]" in posted[-1][1], posted
+# 6:47 run: FB Facebook par 19:30 ke liye schedule + IG processing pehle se; abhi kuch live nahi
+tick.time.sleep = lambda s: slept.append(s)
+slept = []
+run_at("2026-11-02T18:47")
+from pipeline.config import TZ  # noqa: E402
+from datetime import datetime as _dt  # noqa: E402
+at730 = int(_dt(2026, 11, 2, 19, 30, tzinfo=TZ).timestamp())
+assert [p[0] for p in posted[2:]] == [f"fb@{at730}", "ig-prepared"], posted
+assert not state.Story(g["stories"][0]).part_state(2).get("published")
+# 7:28 run (cron-job.org): ~2 min ruk ke theek 7:30 par IG publish; FB dobara upload nahi
+run_at("2026-11-02T19:28")
+ps2 = state.Story(g["stories"][0]).part_state(2)
+assert ps2["published"] and posted[-1] == ("ig-live", "container1") and len(posted) == 5, posted
+assert slept and abs(slept[0] - 120) < 1, slept
+tick.time.sleep = __import__("time").sleep
 
 # Instagram flaky: fails all of one run → part still "published" (FB ok), IG retried next run until it works
 import time as _t  # noqa: E402

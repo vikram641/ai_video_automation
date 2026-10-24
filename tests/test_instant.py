@@ -116,6 +116,33 @@ assert instant.handle_button({"id": "x", "data": f"instant:cancel:{jid2}", "mess
 instant.run_all()
 assert instant.run_side(jid2)["status"] == "cancelled" and not posts
 
+# Approve jaldi aaya (due 15 min door) → FB scheduled + IG pehle se ready; due par sirf publish
+posts.clear()
+staged_calls = []
+meta.facebook_reel = lambda path, caption, thumbnail=None, publish_at=None: staged_calls.append(("fb", publish_at)) or "https://fb.com/reel/s1"
+meta.instagram_prepare = lambda path, caption, thumb_offset_ms=1500, fallback_url=None: staged_calls.append(("igp", caption)) or "c1"
+meta.instagram_publish = lambda cid, first_comment=None: staged_calls.append(("igl", cid)) or "https://instagram.com/reel/s1"
+CFG["instant"]["delay_minutes"] = 15
+time.sleep(1.1)
+instant.handle_message(msg(50, "/instant"))
+instant.handle_message(msg(51, vid="a"))
+instant.handle_message(msg(52, "/done"))
+jid4 = instant.jobs()[-1]
+PENDING.append({"update_id": 2, "callback_query": {"id": "w", "data": f"instant:approve:{jid4}", "message": {"chat": {"id": 1}}}})
+_real_sleep, _real_time = time.sleep, time.time
+clock = {"t": _real_time()}
+time.time = lambda: clock["t"]
+time.sleep = lambda sec: clock.__setitem__("t", clock["t"] + sec)
+instant.run_all()
+time.sleep, time.time = _real_sleep, _real_time
+r4 = instant.run_side(jid4)
+assert r4["status"] == "posted", r4
+assert [c[0] for c in staged_calls] == ["fb", "igp", "igl"] and staged_calls[0][1], staged_calls
+PENDING.clear()
+CFG["instant"]["delay_minutes"] = 0
+meta.facebook_reel = lambda path, caption, thumbnail=None, publish_at=None: posts.append(("facebook", path)) or "https://fb.com/reel/test"
+meta.instagram_reel = flaky_ig
+
 # runner chalte waqt Telegram par Approve (peek se pakda) → turant post
 posts.clear()
 time.sleep(1.1)

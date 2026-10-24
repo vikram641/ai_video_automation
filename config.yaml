@@ -12,6 +12,7 @@ schedule:
   prepare_time: "09:00"   # aaj ke scenes + prompts Telegram par kab aayenge
   clip_deadline: "18:00"  # tab tak saari clips nahi aayi → aaj post nahi, part kal (story 1 din khisakti hai)
   publish_time: "19:30"   # ✅ Approve ke baad post isi time (research: India mein Reels ke liye 7–9 PM)
+  stage_minutes: 45        # itna pehle (6:47 run) FB schedule + IG processing; 19:28 cron run theek 7:30 par IG publish
 
 story:
   parts: 7

@@ -226,6 +226,22 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - ⚠️ Open: 2026-10-22 10:28 IST se GitHub tick ko koi Telegram update nahi mil raha (offset 99711914 atka, queue
   khaali; webhook nahi, Mac par koi consumer nahi) — Part 1 aur Part 3 ke Approve tap kho gaye. `ping` test pending.
 
+## Exact 7:30 posting (2026-10-24, user: "7:30 best time hai, late post viral nahi hoga")
+- Pehle: cron :47 → post ~7:47+, aur IG processing/retries post time par → 20–30 min late.
+- Ab: `tick.stage()` — publish_time se ≤ `schedule.stage_minutes` (45) pehle wale run (6:47) mein, agar approved:
+  FB reel upload with `video_state=SCHEDULED, scheduled_publish_time=19:30` (Facebook khud theek time par post karta
+  hai; ≥10 min aage hona chahiye) + `meta.instagram_prepare` (upload + processing FINISHED, retries/fallback yahin) →
+  `ps.staged = {facebook, facebook_at, ig_container, ig_container_at}`.
+- Publish gate: `secs_to_publish <= 180` → `time.sleep(secs)` → `publish()`; `_post_platforms` staged FB URL lauta
+  deta hai, IG `meta.instagram_publish(container)` (2–3 s, fail → normal upload).
+- **Needs a 2nd cron-job.org job at 19:28 IST** (same POST as the hourly one). Bina uske 7:47 run publish karega
+  (FB phir bhi 7:30 par, Facebook ke schedule se).
+- Approve 6:47 ke baad aaya → 19:28 run normal upload theek 7:30 par shuru karta hai.
+- Instant: Approve ke baad due 12+ min door ho to `_stage` (FB scheduled at due + IG prepare). Title staging ke baad
+  badla → scheduled FB reel `meta.delete_video` se hatao, dobara stage.
+- `meta.instagram_reel` = `instagram_prepare` + `instagram_publish`. Processing error (2207076) par ab FB reel ke
+  `source` URL se naya container (pehle fallback sirf upload fail par chalta tha).
+
 ## Next session checklist
 - 2026-10-21 ~9:47 IST: Part 2 should arrive automatically via cron-job.org → verify run + Telegram messages
   (first part using locations/bg-refs, narrator VOICEOVER in Flow prompt, pronunciation rules).

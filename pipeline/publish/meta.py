@@ -31,7 +31,14 @@ def _upload_bytes(url: str, token: str, video: Path) -> None:
 
 def instagram_reel(video: Path, caption: str, first_comment: str | None = None, thumb_offset_ms: int = 1500,
                    fallback_url: str | None = None) -> str:
-    """Binary (resumable) upload; agar Instagram use process na kare to fallback_url (jaise FB reel ka source)."""
+    """Upload + process + turant publish."""
+    cid = instagram_prepare(video, caption, thumb_offset_ms, fallback_url)
+    return instagram_publish(cid, first_comment)
+
+
+def instagram_prepare(video: Path, caption: str, thumb_offset_ms: int = 1500, fallback_url: str | None = None) -> str:
+    """Upload + Instagram processing poora (FINISHED) — publish nahi. Returns container id (24 ghante valid).
+    Binary (resumable) upload; agar Instagram use process na kare to fallback_url (jaise FB reel ka source)."""
     token = secret("META_PAGE_ACCESS_TOKEN")
     ig_user = secret("INSTAGRAM_USER_ID")
     base = {"media_type": "REELS", "caption": caption, "share_to_feed": "true",
@@ -67,7 +74,13 @@ def instagram_reel(video: Path, caption: str, first_comment: str | None = None, 
             raise
         cid = _check(requests.post(_graph(f"{ig_user}/media"), data={**base, "video_url": fallback_url}, timeout=60))["id"]
         wait(cid)
+    return cid
 
+
+def instagram_publish(cid: str, first_comment: str | None = None) -> str:
+    """Pehle se processed container ko live karo (2–3 sec) → permalink."""
+    token = secret("META_PAGE_ACCESS_TOKEN")
+    ig_user = secret("INSTAGRAM_USER_ID")
     media_id = _check(requests.post(_graph(f"{ig_user}/media_publish"),
                                     data={"creation_id": cid, "access_token": token}, timeout=60))["id"]
     if first_comment:
@@ -95,7 +108,8 @@ def facebook_source(reel_url: str) -> str | None:
     return None
 
 
-def facebook_reel(video: Path, description: str, thumbnail: Path | None = None) -> str:
+def facebook_reel(video: Path, description: str, thumbnail: Path | None = None, publish_at: int | None = None) -> str:
+    """publish_at (unix time, ≥10 min aage) → Facebook khud us waqt post karta hai (SCHEDULED); warna turant."""
     token = secret("META_PAGE_ACCESS_TOKEN")
     page = secret("FACEBOOK_PAGE_ID")
     start = _check(requests.post(_graph(f"{page}/video_reels"),
@@ -105,8 +119,9 @@ def facebook_reel(video: Path, description: str, thumbnail: Path | None = None) 
     _check(requests.post(_graph(f"{page}/video_reels"), data={
         "upload_phase": "finish",
         "video_id": video_id,
-        "video_state": "PUBLISHED",
         "description": description,
+        **({"video_state": "SCHEDULED", "scheduled_publish_time": str(int(publish_at))} if publish_at
+           else {"video_state": "PUBLISHED"}),
         "access_token": token,
     }, timeout=60))
     if thumbnail and thumbnail.exists():
@@ -117,3 +132,9 @@ def facebook_reel(video: Path, description: str, thumbnail: Path | None = None) 
         except RuntimeError:
             pass
     return f"https://www.facebook.com/reel/{video_id}"
+
+
+def delete_video(reel_url: str) -> None:
+    """Scheduled (abhi live nahi) FB reel hatao — jaise caption badal gaya."""
+    vid = reel_url.rstrip("/").split("/")[-1]
+    _check(requests.delete(_graph(vid), params={"access_token": secret("META_PAGE_ACCESS_TOKEN")}, timeout=30))
