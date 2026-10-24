@@ -1,6 +1,7 @@
 """CLI:
     python -m pipeline tick     # scheduler (GitHub Actions / launchd ise har ghante chalate hain)
     python -m pipeline demo     # bina API keys ke test reel banao (placeholder images + edge-tts)
+    python -m pipeline instant  # /instant videos: jodo → preview → 1 ghante baad post (instant.yml)
 """
 from __future__ import annotations
 
@@ -45,6 +46,9 @@ def main() -> None:
         tick()
     elif cmd == "demo":
         demo()
+    elif cmd == "instant":  # instant.yml: /instant wali videos jodo + 1 ghante baad post
+        from .instant import run_all
+        run_all()
     else:
         sys.exit(__doc__)
 

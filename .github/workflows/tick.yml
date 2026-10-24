@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # /instant → instant.yml dispatch
 
 jobs:
   tick:

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from . import characters, clippack, imagepack, images, storage, story as story_mod, telegram as tg, video
+from . import characters, clippack, imagepack, images, instant, storage, story as story_mod, telegram as tg, video
 from .config import ASSETS_DIR, CFG, CHARACTERS_DIR, WORK_DIR, is_past, now, today
 from .state import Story, all_stories, latest_story, load_global, save_global, story_for
 
@@ -42,6 +42,10 @@ def tick() -> None:
     try:
         process_updates(g)
         save_global(g)
+        try:
+            instant.ensure_running()  # /instant job adhoora + runner nahi chala → dobara chalao
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
         ensure_stories(g)
         save_global(g)
         for st, pn in _overdue_post_now(g):  # tareekh nikal gayi par user ne /postnow kiya → abhi post
@@ -771,8 +775,10 @@ _BULK: list[str] | None = None  # bahut saari clips ek saath → har clip ka ack
 def process_updates(g: dict) -> None:
     global _BULK
     updates = tg.get_updates(g.get("telegram_offset", 0))
-    _prefetch_name_hints(g, updates)
-    n_videos = sum(1 for u in updates if tg.video_file_id(u.get("message") or {}))
+    inst = instant.instant_update_ids(updates)  # /instant wali clips Clip Pack mein nahi jaati
+    story_updates = [u for u in updates if u["update_id"] not in inst]
+    _prefetch_name_hints(g, story_updates)
+    n_videos = sum(1 for u in story_updates if tg.video_file_id(u.get("message") or {}))
     _BULK = [] if n_videos > 3 else None
     try:
         _process(g, updates)
@@ -825,7 +831,8 @@ def _process(g: dict, updates: list[dict]) -> None:
         if not msg or str(msg["chat"]["id"]) != str(tg.chat_id()):
             continue  # sirf tumhari chat ki baat sunega
         try:
-            _handle_message(g, msg)
+            if not instant.handle_message(msg):
+                _handle_message(g, msg)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             tg.send(f"⚠️ {tg.esc(str(e))[:1000]}", reply_to=msg["message_id"])
@@ -833,6 +840,8 @@ def _process(g: dict, updates: list[dict]) -> None:
 
 def _handle_button(g: dict, cq: dict) -> None:
     if str(((cq.get("message") or {}).get("chat") or {}).get("id")) != str(tg.chat_id()):
+        return
+    if instant.handle_button(cq):
         return
     data = cq.get("data", "")
     if data.startswith("idea:"):

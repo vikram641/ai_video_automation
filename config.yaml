@@ -91,3 +91,9 @@ publish:
   graph_api_version: "v25.0"
   retries_per_run: 6        # post fail ho to isi run mein itni baar
   retry_wait_seconds: 300   # har koshish ke beech 5 min (phir agle run mein bhi chalu)
+
+# /instant — story se alag ek reel: clips bhejo → /done → jodke delay_minutes baad IG + FB
+instant:
+  delay_minutes: 60
+  transition_seconds: 0.3
+  min_cancel_minutes: 15   # tick /done der se padhe to bhi preview ke baad itna time cancel ke liye

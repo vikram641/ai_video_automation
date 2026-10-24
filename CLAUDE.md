@@ -208,6 +208,24 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - 2026-10-23: Diwali pack remapped from ~/Downloads/Diwali_ka_raaz_videos_clip (46 files → 41 unique, all 41
   placed, verified by eye). Only CLIP 34 (Part 5 scene 6) truly missing. Part 3 reset + rebuilt via dispatch.
 
+## /instant video (2026-10-24, user request)
+- Story se bilkul alag: `/instant` → clips sequence mein (aane ka order = jodne ka order) → `/done` → 1 ghante baad
+  IG + FB. `/cancel` (session ya pending job), preview par ❌ Cancel button, `/instantok` = QA fail ke bawajood post.
+- `pipeline/instant.py`. Tick sirf inbox handle karta hai (`instant.handle_message/handle_button`,
+  `instant_update_ids` → ye videos Clip Pack intake se bahar) aur `.github/workflows/instant.yml` dispatch karta hai
+  (tick.yml ko `actions: write`). Runner `python -m pipeline instant`: download → fingerprint dedupe → normalize
+  1080x1920/30fps (silent audio agar nahi) → 0.3 s crossfade → Flow ✦ delogo + pokopeai mark → `qa.check` →
+  Gemini caption (5 hashtags, #pokopeai) → preview → due tak wait (Telegram sirf peek, offset nahi badalta) → FB → IG
+  (same retries). Alag workflow = 60 min wait story ke daily runs block nahi karta (~60–90 Actions min per video).
+- State: `state/instant/session.json`, `<id>.json` (spec), `<id>.tick.json` (tick: cancel/force/dispatched_at),
+  `<id>.run.json` (runner) — alag owners, dono workflows ke commits conflict nahi karte. Tick 110 min baad adhoora
+  job dobara dispatch karta hai. Config `instant: delay_minutes 60, transition_seconds 0.3, min_cancel_minutes 15`.
+- Tick hourly hai → bot ka "clips bhejo" jawab / `/done` agle :47 run mein padha jata hai; due = /done message ka
+  time + 60 min (kam se kam preview ke 15 min baad). Clip ≤ 20 MB (Telegram bot download limit).
+- Test: `python -m tests.test_instant`.
+- ⚠️ Open: 2026-10-22 10:28 IST se GitHub tick ko koi Telegram update nahi mil raha (offset 99711914 atka, queue
+  khaali; webhook nahi, Mac par koi consumer nahi) — Part 1 aur Part 3 ke Approve tap kho gaye. `ping` test pending.
+
 ## Next session checklist
 - 2026-10-21 ~9:47 IST: Part 2 should arrive automatically via cron-job.org → verify run + Telegram messages
   (first part using locations/bg-refs, narrator VOICEOVER in Flow prompt, pronunciation rules).
