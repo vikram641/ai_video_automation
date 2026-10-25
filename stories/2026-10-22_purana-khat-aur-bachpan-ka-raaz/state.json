@@ -830,6 +830,25 @@
         "instagram": 1
       },
       "published": true
+    },
+    "5": {
+      "clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_29.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_30.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_31.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_32.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_33.mp4"
+      },
+      "scene_msgs": {},
+      "images": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+      },
+      "prepared": true
     }
   },
   "image_pack": {
