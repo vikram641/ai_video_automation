@@ -16,7 +16,8 @@ schedule:
 
 story:
   parts: 7
-  scenes_per_part: 6
+  scenes_per_part: 9      # 9 × 8 sec clips ≈ 72 sec → edit ke baad bhi 60+ sec (user: har video kam se kam 60 sec)
+  min_seconds: 60         # story writer + AI editor dono isse chhota reel nahi banayenge
   language: "Hindi"       # dialogue Devanagari mein, captions bhi
   # Khaali chhodo to Gemini khud theme chunega. Telegram par /theme se bhi badal sakte ho.
   default_theme: ""

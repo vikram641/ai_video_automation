@@ -268,3 +268,9 @@ Learned from a manual Flow session; now in story.py / images.py / imagepack.py /
 - Romance max = forehead kiss / arm around the shoulder; `soften()` rewrites lip kisses.
 - Ritual/multi-step actions in video_prompt as ordered steps (max 3).
 - No Flow background music: music is added in editing (music_mood).
+- 2026-10-25: reels ≥ 60 s — `story.scenes_per_part: 9` (9×8 s ≈ 72 s raw) + `story.min_seconds: 60`; editor prompt
+  says ≥ 60 s and `editor._keep_min_length` undoes speed-ups/trims if the EDL comes out shorter. Old 6-scene stories
+  stay ~45 s (their clips are fixed).
+- Each dialogue line has `delivery` (acting direction); `prompts.say()` renders `Name (delivery): "line"` + `TIMING`
+  (1 s lead-in, pause between lines, done by 7 s). Story prompt has an "easy to understand" block (names early,
+  recap, set up twists, Narrator bridges time jumps, ≤ 4 speakers/part).

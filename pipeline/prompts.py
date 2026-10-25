@@ -14,6 +14,16 @@ def _looks(scene: dict, cast: list[Character]) -> str:
     return "\n".join(out)
 
 
+def say(d: dict) -> str:
+    """Speaker (acting direction): "line" — Flow ko batata hai kaise bolna hai."""
+    how = (d.get("delivery") or "").strip()
+    return f'{d["speaker"]}{f" ({how})" if how else ""}: "{d["line"]}"'
+
+
+TIMING = ("TIMING: ~1 s of action before the first word, a short natural pause between lines, last word finished "
+          "by ~7 s, then hold the reaction until the end — never cut a word.")
+
+
 RULES = """RULES:
 - Photorealistic, cinematic, natural real-world motion and physics.
 - Keep every character's face, fur, body, clothes and colors exactly the same for the whole clip.
@@ -52,12 +62,12 @@ def flow_prompt(scene: dict, cast: list[Character], from_image: bool = True, ctx
     if not from_image:
         body = f"SCENE: {soften(scene['image_prompt']).split(chr(10))[0]}\n" + body
     parts = ["\n".join(spec), body]
-    lines = [f'{d["speaker"]}: "{d["line"]}"' for d in scene.get("dialogue", []) if d.get("speaker") != "Narrator"]
+    lines = [say(d) for d in scene.get("dialogue", []) if d.get("speaker") != "Narrator"]
     narr = [d["line"] for d in scene.get("dialogue", []) if d.get("speaker") == "Narrator"]
     if lines:
         parts.append("DIALOGUE (Hindi, natural acting, clear voice, accurate lip-sync, finish all lines within the clip, "
                      f"tone: {scene.get('emotion') or 'natural'}; speak EVERY line in full, none dropped or cut):\n"
-                     + "\n".join(lines))
+                     + "\n".join(lines) + "\n" + TIMING)
     if narr:
         parts.append("VOICEOVER (off-screen narrator — warm, emotional female voice, Hindi, no lip movement):\n"
                      + "\n".join(f'"{x}"' for x in narr))
@@ -112,11 +122,11 @@ def part_prompt(story_title: str, part: dict, total_parts: int, cast: list[Chara
             block.append(f"SCENE: {sc['image_prompt']}")
         block.append(f"ON SCREEN: {', '.join(sc.get('characters', [])) or 'no main characters'}")
         block.append(f"ACTION & CAMERA: {sc['video_prompt']}")
-        talk = [f'{d["speaker"]}: "{d["line"]}"' for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
+        talk = [say(d) for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
         narr = [d["line"] for d in sc.get("dialogue", []) if d.get("speaker") == "Narrator"]
         if talk:
             block.append(f"DIALOGUE (lip-sync, tone: {sc.get('emotion') or 'natural'}). Speak EVERY line in full, "
-                         "word for word, none dropped or cut:\n" + "\n".join(talk))
+                         "word for word, none dropped or cut:\n" + "\n".join(talk) + "\n" + TIMING)
         if narr:
             block.append("VOICEOVER (off-screen warm female narrator, Hindi):\n" + "\n".join(f'"{x}"' for x in narr))
         if not talk and not narr:

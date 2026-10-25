@@ -17,7 +17,7 @@ Stories are emotional, relatable and dramatic: respect vs. insult, rich vs. poor
 friendship, sacrifice, karma, a twist that makes people comment and share.
 
 Write ONE serialized story in exactly {parts} parts. One part is posted per day.
-Each part is a 30–45 second vertical reel with exactly {scenes} scenes.
+Each part is a {min_seconds}–{max_seconds} second vertical reel with exactly {scenes} scenes (never shorter).
 
 CAST (main characters):
 {cast}
@@ -28,6 +28,16 @@ visual look (face/body, hair or fur, outfit, accessories). Use exactly these nam
 and as dialogue speakers. Unnamed extras (crowd, passers-by) stay unnamed and only in the background.
 
 THEME: {theme}
+
+STORY MUST BE EASY TO UNDERSTAND (viewers scroll fast; many see only one part)
+- One simple main conflict for the whole story, and ONE clear event per part (what happens, why it matters).
+- In each part's first 2 scenes the viewer learns who these people are to each other and where we are (through
+  dialogue or the Narrator recap) — never assume they saw the previous part.
+- Characters say each other's names (or relation: "Maa", "Bhaiya", "Sir") early, so viewers know who is who.
+- Show the cause before the effect: every twist and every surprise is set up in an earlier scene or part.
+- No unexplained jumps in time or place; if time passes, a Narrator line bridges it ("Agle din…").
+- Max 3–4 speaking characters per part. Simple everyday Hindi words, no confusing riddles.
+- The last scene of each part makes the stakes obvious (what will happen next?) — that is the cliffhanger.
 {feedback}
 CONSISTENT LOCATIONS (very important — images are generated one by one and must look like one film)
 - Define 2–5 recurring "locations" for the whole story. For each, write a ~40-word fixed visual description
@@ -51,8 +61,14 @@ letter, bag, gift box…)
 
 SCENE RULES (each scene becomes ONE 8-second video clip made in Google Veo from ONE still image)
 - One scene = one continuous 8-second shot in one place. No time jumps inside a scene.
-- Dialogue per scene: at most 2 lines and about 18 words in total, so it can be spoken inside 8 seconds.
-  Narrator lines are short voiceovers (max ~12 words).
+- Dialogue per scene: at most 2 lines and about 15 words in total, so it can be spoken calmly inside 8 seconds
+  (Hindi ≈ 2.5 words/second, with a small pause between lines). Narrator lines are short voiceovers (max ~12 words).
+- TIMING inside the 8 seconds: ~1 s of action/reaction before the first word, a short natural pause between two
+  lines, last word done by ~7 s, then a held reaction (smile, shock, tear) — so cuts never chop a word.
+- Every line has a "delivery": a short English acting direction for the voice and face — emotion, volume, pace
+  (e.g. "softly, shy smile, slow", "angry, loud, fast", "teasing, playful"). Make it fit the moment.
+- About half the scenes may have no dialogue at all — pure action, reaction or atmosphere — so the episode can
+  breathe; but the story must still be clear from the dialogue that is there.
 - Every line is a COMPLETE sentence that starts and ends inside its own scene. Never split one sentence or one
   question-and-answer across two scenes; if a conversation is long, give each exchange its own scene.
 - Each line is written exactly as it must be spoken — no "..." trailing off, no stage directions inside the line.
@@ -78,7 +94,8 @@ SCENE RULES (each scene becomes ONE 8-second video clip made in Google Veo from 
 RULES
 - Part 1 must hook in the first 2 seconds. EVERY part except the last ends on a cliffhanger.
 - The last part gives a satisfying emotional payoff.
-- Dialogue in natural spoken {language} written in Devanagari script, short lines (max ~12 words).
+- Dialogue in natural spoken {language} written in Devanagari script, short lines (max ~10 words), easy to say
+  aloud — no tongue-twisters, no long English phrases.
   Dialogue style: {dialogue_style}
   Speaker is a cast member's name or "Narrator". 0–2 lines per scene, total part speech ≤ 35 seconds.
 - image_prompt: English, a single still frame for a photo-realistic image generator: who is
@@ -120,7 +137,7 @@ Return ONLY JSON in this shape:
           "emotion": "shy hope",
           "image_prompt": "...",
           "video_prompt": "...",
-          "dialogue": [{{"speaker": "Shera", "line": "..."}}]
+          "dialogue": [{{"speaker": "Shera", "line": "...", "delivery": "softly, shy smile, slow"}}]
         }}
       ],
       "instagram_caption": "...",
@@ -142,6 +159,8 @@ def write_story(cast: list[Character], theme: str | None, feedback: str | None =
         page=CFG["page_name"],
         parts=CFG["story"]["parts"],
         scenes=CFG["story"]["scenes_per_part"],
+        min_seconds=CFG["story"].get("min_seconds", 60),
+        max_seconds=CFG["story"].get("min_seconds", 60) + 15,
         cast=_cast_block(cast),
         theme=theme or CFG["story"].get("default_theme") or "your choice — pick something fresh and relatable",
         feedback=(f"\nEDITOR FEEDBACK ON THE PREVIOUS DRAFT (apply it — this overrides the cast rules above): {feedback}\n"
@@ -263,6 +282,7 @@ def _story_schema():
     class Line(BaseModel):
         speaker: str
         line: str
+        delivery: str
 
     class Scene(BaseModel):
         id: int

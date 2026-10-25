@@ -38,7 +38,8 @@ For each clip return:
   * "smoothleft"/"smoothright"/"slideleft"/"slideright" 0.25–0.4 when there is strong sideways movement,
   * "zoomin"/"circleopen" 0.3–0.5 for a dramatic reveal.
   Allowed types: {allowed}.
-Keep the whole episode between 30 and 60 seconds.
+The whole episode must be AT LEAST {min_seconds} seconds — trim only real junk (glitches, frozen frames), never
+good acting or reactions; speed up only when it is truly boring, so the final length stays above {min_seconds} s.
 
 Return ONLY JSON:
 {{"clips": [{{"id": 1, "trim_start": 0.2, "trim_end": 7.8, "speech_start": 1.0, "speech_end": 6.5,
@@ -69,7 +70,8 @@ def plan(part: dict, title: str, clips: dict[int, Path], durations: dict[int, fl
         scene_lines.append(f"Clip {sid} ({durations[sid]:.1f}s, location: {sc.get('location', '?')}, "
                            f"emotion: {sc.get('emotion', '?')}): {sc.get('video_prompt', '')} | Speech: {talk}")
     prompt = PROMPT.format(n=len(clips), title=title, part=part["part"], part_title=part.get("title", ""),
-                           scenes="\n".join(scene_lines), allowed=", ".join(sorted(TRANSITIONS)))
+                           scenes="\n".join(scene_lines), allowed=", ".join(sorted(TRANSITIONS)),
+                           min_seconds=_min_seconds())
     contents.append(prompt)
     for sc in part["scenes"]:
         contents += [f"Clip {sc['id']}:", uploaded[sc["id"]]]
@@ -128,7 +130,33 @@ def sanitize(edl: dict, part: dict, durations: dict[int, float]) -> dict:
                     "segments": clean or [[ts, te, 1.0]],
                     "transition": None if i == len(ids) - 1 else {"type": ttype, "duration": tdur},
                     "note": str(c.get("note", ""))[:200]})
-    return {"clips": out}
+    return {"clips": _keep_min_length(out, durations, _min_seconds())}
+
+
+def _min_seconds() -> float:
+    return float(CFG["story"].get("min_seconds", 60))
+
+
+def _length(clips: list[dict]) -> float:
+    body = sum((b - a) / sp for c in clips for a, b, sp in c["segments"])
+    return body - sum((c["transition"] or {}).get("duration", 0) for c in clips)
+
+
+def _keep_min_length(clips: list[dict], durations: dict[int, float], floor: float) -> list[dict]:
+    """Editor ne zyada kaat diya to reel {floor} sec se chhoti na ho: pehle speed-up hatao, phir trims wapas."""
+    if _length(clips) >= floor:
+        return clips
+    for c in clips:
+        c["segments"] = [[a, b, min(sp, 1.0)] for a, b, sp in c["segments"]]
+    for c in clips:
+        if _length(clips) >= floor:
+            break
+        ts, te = c["trim"]
+        full = durations[c["id"]]
+        c["segments"] = ([[0.0, ts, 1.0]] if ts > 0.05 else []) + c["segments"] + (
+            [[te, full, 1.0]] if full - te > 0.05 else [])
+        c["trim"] = [0.0, full]
+    return clips
 
 
 def simple(part: dict, durations: dict[int, float], fade: float, transition_for) -> dict:

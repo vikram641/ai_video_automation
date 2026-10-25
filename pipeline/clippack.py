@@ -91,12 +91,14 @@ def clip_block(s, part_no: int, scene_id: int) -> tuple[str, dict]:
     if sc.get("emotion"):
         block.append(f"EMOTION: {sc['emotion']}")
     block.append(f"ACTION & CAMERA: {sc['video_prompt']}")
-    talk = [f'{d["speaker"]}: "{d["line"]}"' for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
+    from .prompts import TIMING, say
+
+    talk = [say(d) for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
     narr = [d["line"] for d in sc.get("dialogue", []) if d.get("speaker") == "Narrator"]
     if talk:
         block.append(f"DIALOGUE (lip-sync, tone: {sc.get('emotion') or 'natural'}). Speak EVERY line in full, word "
                      "for word — do not drop, shorten or cut any part; all lines finish before the clip ends:\n"
-                     + "\n".join(talk))
+                     + "\n".join(talk) + "\n" + TIMING)
     if narr:
         block.append("VOICEOVER (off-screen warm female narrator, Hindi):\n" + "\n".join(f'"{x}"' for x in narr))
     if not talk and not narr:
