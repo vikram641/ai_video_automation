@@ -274,3 +274,6 @@ Learned from a manual Flow session; now in story.py / images.py / imagepack.py /
 - Each dialogue line has `delivery` (acting direction); `prompts.say()` renders `Name (delivery): "line"` + `TIMING`
   (1 s lead-in, pause between lines, done by 7 s). Story prompt has an "easy to understand" block (names early,
   recap, set up twists, Narrator bridges time jumps, ≤ 4 speakers/part).
+- **Dedupe (2026-10-25):** `dedupe.signature` = frames at 1.5/4/6.5/9 s; duplicate only if EVERY frame differs < 4.0
+  (per-frame max). Flow clips from the same start image scored ~10 and the old 2-frame mean (< 8) dropped instant clip 5
+  as "copy of clip 3". Re-encoded same clip ≈ 0.3. Old stored 2-frame signatures still compare (common prefix).
