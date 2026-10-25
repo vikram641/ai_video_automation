@@ -492,7 +492,8 @@ def _send_scene(s: Story, n: int, sc: dict, total: int, ps: dict, cast) -> None:
 
 
 def _setting(s: Story, n: int) -> dict:
-    return {"locations": s.data.get("locations") or {}, "time_weather": s.part(n).get("time_weather", "")}
+    return {"locations": s.data.get("locations") or {}, "time_weather": s.part(n).get("time_weather", ""),
+            "props": s.data.get("props") or {}}
 
 
 def _ctx(s: Story, n: int) -> dict:

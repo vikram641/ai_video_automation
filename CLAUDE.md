@@ -254,3 +254,17 @@ User ka faisla (2026-10-20): image-motion fallback **nahi** chahiye — clips na
 - Optional: user may regenerate the cron GitHub PAT (it was pasted in chat once; scope = Actions RW on this repo).
 - YouTube: wait for API audit email (gomechg@gmail.com) → set publish.youtube: true.
 - Music folders still empty (assets/music/<mood>/).
+
+## Flow prompt lessons (Flow chat, 2026-10-24)
+Learned from a manual Flow session; now in story.py / images.py / imagepack.py / clippack.py / prompts.py:
+- Every dialogue line is a complete sentence inside its own clip (never split across clips); max 2 lines/scene;
+  clip prompts say "speak EVERY line in full" + tone from the scene emotion (Flow dropped half a line).
+- Never put the word "subtitles" in an image prompt as a layout hint: models draw text/speech bubbles. AVOID lists
+  speech/thought bubbles explicitly.
+- Physical staging: inside rooftop railings, cinema seats facing the screen, no screens/posters behind characters
+  unless needed; over-the-shoulder shot when a character looks AT something (moon through a chalni).
+- Recurring props (bike, thali…): story JSON `props` {key: look} + scene `props` keys → prop images in the
+  Image Pack (after locations; old stories without props keep their numbering) and in every prompt.
+- Romance max = forehead kiss / arm around the shoulder; `soften()` rewrites lip kisses.
+- Ritual/multi-step actions in video_prompt as ordered steps (max 3).
+- No Flow background music: music is added in editing (music_mood).

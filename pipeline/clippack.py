@@ -62,16 +62,19 @@ def clip_block(s, part_no: int, scene_id: int) -> tuple[str, dict]:
     items = (s.state.get("image_pack") or {}).get("items", [])
     char_no = {it["name"]: it["no"] for it in items if it["kind"] == "character"}
     loc_no = {it["key"]: it["no"] for it in items if it["kind"] == "location"}
+    prop_no = {it["key"]: it["no"] for it in items if it["kind"] == "prop"}
     received = (s.state.get("image_pack") or {}).get("received", {})
     p = s.data["parts"][part_no - 1]
     sc = p["scenes"][scene_id - 1]
-    setting = {"locations": s.data.get("locations") or {}, "time_weather": p.get("time_weather", "")}
+    setting = {"locations": s.data.get("locations") or {}, "time_weather": p.get("time_weather", ""),
+               "props": s.data.get("props") or {}}
     it = next((i for i in _scene_items(s) if i["part"] == part_no and i["scene"] == scene_id), None)
     no = it["no"] if it else None
     refs = [f"{n} = IMG {char_no[n]:02d}" for n in sc.get("characters", []) if n in char_no]
     loc = sc.get("location", "")
     if loc in loc_no:
         refs.append(f"location {loc} = IMG {loc_no[loc]:02d}")
+    refs += [f"{k} = IMG {prop_no[k]:02d}" for k in sc.get("props") or [] if k in prop_no]
     block = [f"━━━ CLIP {no:02d} — Part {part_no} · Clip {scene_id} ━━━" if no else f"━━━ Part {part_no} · Clip {scene_id} ━━━",
              (f"FIRST FRAME: IMG {no:02d}" + (" (already made)" if str(no) in received else "")) if no else "FIRST FRAME: —"]
     if refs:
@@ -81,7 +84,7 @@ def clip_block(s, part_no: int, scene_id: int) -> tuple[str, dict]:
         block.append(where.replace("Location (must look exactly the same in every scene):", "LOCATION:")
                      .replace("Time and weather:", "TIME & WEATHER:"))
     block.append("FORMAT: vertical 9:16, 8 seconds, one continuous shot, photorealistic; Hindi speech with native "
-                 "North Indian pronunciation; no text/subtitles/logos; keep characters and background identical "
+                 "North Indian pronunciation; no text/subtitles/speech bubbles/logos; keep characters and background identical "
                  "to the reference images.")
     block.append(f"SCENE: {sc['image_prompt']}")
     block.append(f"ON SCREEN: {', '.join(sc.get('characters', [])) or 'no main characters'}")
@@ -91,7 +94,9 @@ def clip_block(s, part_no: int, scene_id: int) -> tuple[str, dict]:
     talk = [f'{d["speaker"]}: "{d["line"]}"' for d in sc.get("dialogue", []) if d.get("speaker") != "Narrator"]
     narr = [d["line"] for d in sc.get("dialogue", []) if d.get("speaker") == "Narrator"]
     if talk:
-        block.append("DIALOGUE (lip-sync):\n" + "\n".join(talk))
+        block.append(f"DIALOGUE (lip-sync, tone: {sc.get('emotion') or 'natural'}). Speak EVERY line in full, word "
+                     "for word — do not drop, shorten or cut any part; all lines finish before the clip ends:\n"
+                     + "\n".join(talk))
     if narr:
         block.append("VOICEOVER (off-screen warm female narrator, Hindi):\n" + "\n".join(f'"{x}"' for x in narr))
     if not talk and not narr:

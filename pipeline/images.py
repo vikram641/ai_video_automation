@@ -26,7 +26,7 @@ class QuotaExceeded(RuntimeError):
 
 
 def setting_text(scene: dict, setting: dict | None) -> str:
-    """setting = {"locations": {...}, "time_weather": "..."} from the story/part."""
+    """setting = {"locations": {...}, "time_weather": "...", "props": {...}} from the story/part."""
     if not setting:
         return ""
     loc = (setting.get("locations") or {}).get(scene.get("location", ""), "")
@@ -36,6 +36,10 @@ def setting_text(scene: dict, setting: dict | None) -> str:
         out.append(f"Location (must look exactly the same in every scene): {loc}")
     if tw:
         out.append(f"Time and weather: {tw}")
+    props = setting.get("props") or {}
+    seen = [f"{k} — {props[k]}" for k in scene.get("props") or [] if k in props]
+    if seen:
+        out.append("Props (must look exactly the same in every scene): " + "; ".join(seen))
     return "\n".join(out)
 
 
@@ -58,10 +62,12 @@ def build_prompt(scene: dict, cast: list[Character], setting: dict | None = None
         parts.append("CHARACTERS: " + " ".join(looks))
     if where:
         parts.append(where)
-    parts.append("COMPOSITION: vertical 9:16, faces and action in the upper two-thirds, keep the bottom quarter "
-                 "uncluttered for subtitles.")
-    parts.append("AVOID: captions, watermarks, logos or random text (names on helmets/boards are fine), extra "
-                 "limbs, duplicated characters, cartoon style.")
+    # "subtitles" shabd prompt mein ho to model khud text/bubble bana deta hai (Flow chat 2026-10-24)
+    parts.append("COMPOSITION: vertical 9:16, faces and action in the upper two-thirds, plain ground or floor in "
+                 "the bottom quarter. Physically correct: everyone stands or sits on the floor inside the place, "
+                 "seats face forward the way they really do, nothing floating.")
+    parts.append("AVOID: speech bubbles, thought bubbles, subtitles, captions, comic panels, watermarks, logos or "
+                 "random text (names on helmets/boards are fine), extra limbs, duplicated characters, cartoon style.")
     return "\n\n".join(parts)
 
 
@@ -74,6 +80,8 @@ _SOFTEN = [
     (r"\b(intimate|sensual|seductive|passionate|sexy)\b", "gentle"),
     (r"\bextreme close-up\b|\bclose-up( two-shot)?\b", "medium shot"),
     (r"\b(drenched|soaking wet|wet body)\b", "in a raincoat"),
+    (r"\blip[- ]to[- ]lip kiss(es|ing)?\b", "forehead kiss"),
+    (r"\bon the lips\b", "on the forehead"),
     (r"\bstanding over\b", "standing beside"),
     (r"\b(blood|bloody|gore|weapon|gun|knife)\b", ""),
 ]

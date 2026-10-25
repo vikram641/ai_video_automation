@@ -40,19 +40,36 @@ CONSISTENT LOCATIONS (very important — images are generated one by one and mus
 - image_prompt must NOT re-describe the location or weather (added automatically) — only who, action,
   expression, camera angle.
 - LANGUAGE OF DESCRIPTIONS: every visual field — location descriptions, time_weather, side character "look",
-  image_prompt, video_prompt, emotion — must be in ENGLISH (image/video models need English). Only dialogue
+  image_prompt, video_prompt, emotion, prop descriptions — must be in ENGLISH (image/video models need English). Only dialogue
   lines are Hindi (Devanagari), and captions/titles/hooks are Hinglish.
+
+RECURRING PROPS (a vehicle or object that appears in 2+ scenes — bike, car, auto-rickshaw, puja thali, phone,
+letter, bag, gift box…)
+- Define each once in "props" with a unique key and a ~25-word fixed look (model, color, details) — e.g. "bike":
+  "black Royal Enfield Classic 350, chrome tank badge, round headlight, brown leather seat, small dent on the left
+  fuel tank". Every scene lists in "props" the keys visible in it. Never change a prop's look between scenes.
 
 SCENE RULES (each scene becomes ONE 8-second video clip made in Google Veo from ONE still image)
 - One scene = one continuous 8-second shot in one place. No time jumps inside a scene.
 - Dialogue per scene: at most 2 lines and about 18 words in total, so it can be spoken inside 8 seconds.
   Narrator lines are short voiceovers (max ~12 words).
+- Every line is a COMPLETE sentence that starts and ends inside its own scene. Never split one sentence or one
+  question-and-answer across two scenes; if a conversation is long, give each exchange its own scene.
+- Each line is written exactly as it must be spoken — no "..." trailing off, no stage directions inside the line.
 - "characters" lists EVERY character visible in the shot, including every speaker (except Narrator).
 - image_prompt = the exact frozen moment when the dialogue starts: shot type first (wide/medium/close),
   who stands where, who faces whom, hands and props, facial emotion. It must match the dialogue and the
   previous scene (no contradictions).
+- Physical logic in every frame: characters stand/sit on the floor inside the place (on a rooftop: inside the
+  railing, never beyond it); chairs and cinema seats face the screen/table, side by side; riders sit on the
+  vehicle facing forward; nobody floats or stands inside a wall.
+- Camera angle with purpose: when a character looks AT something (moon, a gift, a letter, through a chalni or
+  window), use an over-the-shoulder or from-behind shot so the viewer sees what they see.
+- Frame the characters, not distractions: no TV/cinema screen, poster or crowd behind them unless the story
+  needs it (in a cinema hall, shoot them from the front/side in the dim seats, screen not visible).
 - video_prompt = what physically happens during those 8 seconds, starting from that image: body movement,
   acting of the speakers, one simple camera move. Never introduce new characters or change location.
+  A ritual or multi-step action is written as ordered steps ("first …, then …, finally …"), max 3 steps.
 - "emotion" = one or two words for the main feeling of the scene (e.g. "shy hope", "anger").
 - Continuity across scenes and parts: wet clothes, injuries, props, money, vehicles carry over; the same
   location must look the same; a character can't be in two places at once.
@@ -63,15 +80,16 @@ RULES
 - The last part gives a satisfying emotional payoff.
 - Dialogue in natural spoken {language} written in Devanagari script, short lines (max ~12 words).
   Dialogue style: {dialogue_style}
-  Speaker is a cast member's name or "Narrator". 1–3 lines per scene, total part speech ≤ 35 seconds.
+  Speaker is a cast member's name or "Narrator". 0–2 lines per scene, total part speech ≤ 35 seconds.
 - image_prompt: English, a single still frame for a photo-realistic image generator: who is
   where, doing what, expression, camera angle, lighting. Do NOT describe a character's
   clothes/looks (they are added automatically) — just name them. Images must pass a strict
   family-friendly safety filter: show romance only through gestures (sharing an umbrella, a shy
-  smile, holding hands at most), never words like intimate, sensual, passionate, "romantic tension";
+  smile, holding hands, an arm around the shoulder, a kiss on the forehead at most — never a lip kiss),
+  never words like intimate, sensual, passionate, "romantic tension";
   prefer medium/wide shots over close-ups between a couple; no blood, weapons or injuries on screen.
-- video_prompt: English, 1–2 sentences for an image-to-video model (Kling): the motion only,
-  plus camera move. 5 seconds.
+- video_prompt: English, 1–3 sentences for the image-to-video model (Google Veo): the motion only,
+  plus camera move. 8 seconds.
 - Captions must be written for Indian audience, Hinglish allowed.
 - instagram_caption: hook line + "Part N/{parts}" + CTA for next part; max 5 hashtags at the
   end, always include {series_tag}.
@@ -85,6 +103,7 @@ Return ONLY JSON in this shape:
   "locations": {{"garage": "fixed ~40-word visual description", "...": "..."}},
   "side_characters": [{{"name": "Sharma", "kind": "human", "gender": "male", "role": "greedy builder",
                        "look": "~30-word fixed visual description"}}],
+  "props": [{{"key": "bike", "description": "~25-word fixed look"}}],
   "parts": [
     {{
       "part": 1,
@@ -97,6 +116,7 @@ Return ONLY JSON in this shape:
           "id": 1,
           "characters": ["Shera"],
           "location": "garage",
+          "props": ["bike"],
           "emotion": "shy hope",
           "image_prompt": "...",
           "video_prompt": "...",
@@ -135,6 +155,8 @@ def write_story(cast: list[Character], theme: str | None, feedback: str | None =
     data = json.loads(_generate_json(client, prompt, 1.0, _story_schema()))
     if isinstance(data.get("locations"), list):  # schema list → purana dict format
         data["locations"] = {loc["key"]: loc["description"] for loc in data["locations"] if loc.get("key")}
+    if isinstance(data.get("props"), list):
+        data["props"] = {pr["key"]: pr["description"] for pr in data["props"] if pr.get("key")}
     _validate(data)
     return data
 
@@ -246,6 +268,7 @@ def _story_schema():
         id: int
         characters: list[str]
         location: str
+        props: list[str]
         emotion: str
         image_prompt: str
         video_prompt: str
@@ -267,6 +290,10 @@ def _story_schema():
         key: str
         description: str
 
+    class Prop(BaseModel):
+        key: str
+        description: str
+
     class Side(BaseModel):
         name: str
         kind: str
@@ -279,6 +306,7 @@ def _story_schema():
         logline: str
         locations: list[Location]
         side_characters: list[Side]
+        props: list[Prop]
         parts: list[Part]
 
     return StoryOut
@@ -334,6 +362,7 @@ def _validate(data: dict) -> None:
             s["id"] = j
             s.setdefault("dialogue", [])
             s.setdefault("characters", [])
+            s["props"] = [k for k in s.get("props") or [] if k in (data.get("props") or {})]
             for d in s["dialogue"]:  # jo bol raha hai wo screen par hona chahiye
                 sp = d.get("speaker", "")
                 if sp and sp != "Narrator" and sp not in s["characters"]:

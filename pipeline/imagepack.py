@@ -16,6 +16,8 @@ def build_items(data: dict, cast) -> list[dict]:
         items.append({"kind": "character", "slug": c.slug, "name": c.name, "look": c.look})
     for key, desc in (data.get("locations") or {}).items():
         items.append({"kind": "location", "key": key, "desc": desc})
+    for key, desc in (data.get("props") or {}).items():  # bike/car jaisi cheez har scene mein same dikhe
+        items.append({"kind": "prop", "key": key, "desc": desc})
     for p in data["parts"]:
         for sc in p["scenes"]:
             items.append({"kind": "scene", "part": p["part"], "scene": sc["id"]})
@@ -29,6 +31,8 @@ def _label(it: dict) -> str:
         return f"Character: {it['name']}"
     if it["kind"] == "location":
         return f"Location: {it['key']}"
+    if it["kind"] == "prop":
+        return f"Prop: {it['key']}"
     return f"Part {it['part']} · Clip {it['scene']}"
 
 
@@ -37,6 +41,7 @@ def pack_text(data: dict, items: list[dict], cast) -> str:
 
     char_no = {it["name"]: it["no"] for it in items if it["kind"] == "character"}
     loc_no = {it["key"]: it["no"] for it in items if it["kind"] == "location"}
+    prop_no = {it["key"]: it["no"] for it in items if it["kind"] == "prop"}
     style = " ".join(CFG["style"].split())
     out = [
         f'POKOPEAI IMAGE PACK — "{data["title"]}"',
@@ -47,8 +52,12 @@ def pack_text(data: dict, items: list[dict], cast) -> str:
         f"- Global style: {style}",
         "- Characters must look IDENTICAL in every image: first make the CHARACTER images, then attach them as "
         "reference when making locations and scenes. For scenes, also attach the listed LOCATION image so the "
-        "background stays the same.",
-        "- No text, captions, logos or watermarks in any image (names on helmets/boards are fine).",
+        "background stays the same, and every listed PROP image so vehicles/objects never change.",
+        "- No text, speech bubbles, thought bubbles, subtitles, captions, logos or watermarks in any image "
+        "(names on helmets/boards are fine).",
+        "- Physically correct: everyone stands or sits inside the place (on a rooftop inside the railing), seats "
+        "face forward, nobody floating. Don't show TV/cinema screens or posters behind the characters unless the "
+        "Shot asks for it.",
         "- Send each finished image to the Telegram bot (caption optional — the bot recognises which IMG it is; "
         "a number as caption, e.g. 7, makes it 100% sure).",
         "",
@@ -62,10 +71,15 @@ def pack_text(data: dict, items: list[dict], cast) -> str:
         elif it["kind"] == "location":
             out += [f"━━━ {n} — LOCATION: {it['key']} ━━━",
                     f"Empty establishing shot of this place, no people. {it['desc']}", ""]
+        elif it["kind"] == "prop":
+            out += [f"━━━ {n} — PROP: {it['key']} ━━━",
+                    f"Product-style reference photo of this object alone, 3/4 view, plain softly lit background, "
+                    f"no people. {it['desc']}", ""]
         else:
             part = data["parts"][it["part"] - 1]
             sc = part["scenes"][it["scene"] - 1]
             refs = [f"{name} = IMG {char_no[name]:02d}" for name in sc.get("characters", []) if name in char_no]
+            refs += [f"{k} = IMG {prop_no[k]:02d}" for k in sc.get("props") or [] if k in prop_no]
             loc = sc.get("location", "")
             looks = []
             for name in sc.get("characters", []):
@@ -94,10 +108,13 @@ def send_pack(s, cast) -> None:
     path.write_text(pack_text(s.data, items, cast), encoding="utf-8")
     nc = sum(1 for i in items if i["kind"] == "character")
     nl = sum(1 for i in items if i["kind"] == "location")
+    npr = sum(1 for i in items if i["kind"] == "prop")
     tg.send_document(path, (
         f"🖼 <b>Image Pack — {tg.esc(s.data['title'])}</b>\n"
         f"Total <b>{len(items)}</b> images: IMG 01–{nc:02d} characters, "
-        f"IMG {nc + 1:02d}–{nc + nl:02d} locations, baaki har part ke clips.\n\n"
+        f"IMG {nc + 1:02d}–{nc + nl:02d} locations, "
+        + (f"IMG {nc + nl + 1:02d}–{nc + nl + npr:02d} props (bike/gaadi jaisi cheezein), " if npr else "")
+        + "baaki har part ke clips.\n\n"
         "Flow mein ek-ek karke banao aur bot ko bhejo — caption ki zaroorat nahi, main dekh ke pehchan lunga "
         "(number likh doge to 100% pakka).\n"
         "Jo scene image na bhejo, uska din aane par main khud bana dunga."))
@@ -158,6 +175,8 @@ def _item_desc(data: dict, it: dict) -> str:
         return f"CHARACTER reference of {it['name']}: {it['look']}"
     if it["kind"] == "location":
         return f"LOCATION (empty place, no people) '{it['key']}': {it['desc']}"
+    if it["kind"] == "prop":
+        return f"PROP (object alone, no people) '{it['key']}': {it['desc']}"
     sc = data["parts"][it["part"] - 1]["scenes"][it["scene"] - 1]
     return (f"SCENE Part {it['part']} Clip {it['scene']}: characters {', '.join(sc.get('characters', [])) or 'none'}; "
             f"location {sc.get('location', '?')}; {sc['image_prompt']}")
