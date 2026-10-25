@@ -837,7 +837,8 @@
         "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_30.mp4",
         "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_31.mp4",
         "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_32.mp4",
-        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_33.mp4"
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_33.mp4",
+        "6": "BAACAgUAAxkBAAIBXGrdlgU-Ck9LQ90jRknqEpHKa5eLAAKyJgAC1E_oVoMRqBIC6I0MPQQ"
       },
       "scene_msgs": {},
       "images": {
@@ -848,7 +849,188 @@
         "5": "",
         "6": ""
       },
-      "prepared": true
+      "prepared": true,
+      "assembled": true,
+      "music": null,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              0.0,
+              7.2
+            ],
+            "speech": [
+              0.1,
+              6.8
+            ],
+            "segments": [
+              [
+                0.0,
+                6.8,
+                1.0
+              ],
+              [
+                6.8,
+                7.2,
+                0.8
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.35
+            },
+            "note": "Maintains narrator opening and Chhotu's heartfelt confession, lingering briefly on their gaze before cutting to Banti's close reaction."
+          },
+          {
+            "id": 2,
+            "trim": [
+              0.2,
+              6.8
+            ],
+            "speech": [
+              0.8,
+              5.3
+            ],
+            "segments": [
+              [
+                0.2,
+                0.8,
+                1.0
+              ],
+              [
+                0.8,
+                5.3,
+                1.0
+              ],
+              [
+                5.3,
+                6.8,
+                0.8
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Preserves Banti's touching response, applying slight slow motion as he wipes a tear to accentuate the emotional weight."
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.0,
+              6.5
+            ],
+            "speech": [
+              0.1,
+              5.2
+            ],
+            "segments": [
+              [
+                0.0,
+                5.2,
+                1.0
+              ],
+              [
+                5.2,
+                6.5,
+                0.8
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.35
+            },
+            "note": "Captures Chhotu's apology while letting the gentle hand squeeze linger in subtle slow motion after the dialogue finishes."
+          },
+          {
+            "id": 4,
+            "trim": [
+              0.2,
+              7.0
+            ],
+            "speech": [
+              0.7,
+              4.2
+            ],
+            "segments": [
+              [
+                0.2,
+                4.2,
+                1.0
+              ],
+              [
+                4.2,
+                7.0,
+                0.85
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Banti speaks his line naturally, followed by a warm, heartfelt embrace slowed down slightly to emphasize reconciliation."
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.5,
+              7.5
+            ],
+            "speech": [
+              3.8,
+              7.2
+            ],
+            "segments": [
+              [
+                0.5,
+                3.8,
+                1.2
+              ],
+              [
+                3.8,
+                7.5,
+                1.0
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Tightens the movement of Chhotu carrying the diya, playing at normal speed as the narrator delivers the poetic line about true friendship."
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.2,
+              8.5
+            ],
+            "speech": [
+              0.5,
+              4.5
+            ],
+            "segments": [
+              [
+                0.2,
+                8.5,
+                1.0
+              ]
+            ],
+            "transition": null,
+            "note": "Concludes on Chhotu's closing line as the camera gently pulls out through the window, leaving a peaceful, cinematic impression."
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_29.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_30.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_31.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_32.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_33.mp4",
+        "6": "BAACAgUAAxkBAAIBXGrdlgU-Ck9LQ90jRknqEpHKa5eLAAKyJgAC1E_oVoMRqBIC6I0MPQQ"
+      },
+      "qa_problems": [],
+      "final_ref": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/part5_final.mp4"
     }
   },
   "image_pack": {
@@ -1176,7 +1358,8 @@
       "32": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_32.mp4",
       "20": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_20.mp4",
       "26": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_26.mp4",
-      "44": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_44.mp4"
+      "44": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_44.mp4",
+      "34": "BAACAgUAAxkBAAIBXGrdlgU-Ck9LQ90jRknqEpHKa5eLAAKyJgAC1E_oVoMRqBIC6I0MPQQ"
     },
     "uids": {
       "AgADYCIAAsTWyVY": 5,
@@ -1212,7 +1395,8 @@
       "AgADeCIAAsTWyVY": 40,
       "AgADaiIAAsTWyVY": 45,
       "AgADeiIAAsTWyVY": 41,
-      "AgADYiIAAsTWyVY": 31
+      "AgADYiIAAsTWyVY": 31,
+      "AgADsiYAAtRP6FY": 34
     },
     "hashes": {
       "ab2ae9284df9bb02e91087b391037e44a7b3676979ec8df2caf73b8dfaa0887b": 16,
@@ -10487,6 +10671,232 @@
         14,
         77,
         121
+      ],
+      "34": [
+        58,
+        38,
+        10,
+        20,
+        24,
+        25,
+        9,
+        13,
+        75,
+        41,
+        0,
+        16,
+        41,
+        48,
+        23,
+        31,
+        83,
+        51,
+        5,
+        22,
+        51,
+        66,
+        38,
+        50,
+        88,
+        54,
+        8,
+        18,
+        60,
+        67,
+        53,
+        64,
+        98,
+        62,
+        77,
+        38,
+        63,
+        68,
+        48,
+        68,
+        63,
+        40,
+        78,
+        88,
+        64,
+        79,
+        41,
+        37,
+        18,
+        18,
+        52,
+        63,
+        78,
+        108,
+        59,
+        38,
+        8,
+        63,
+        85,
+        53,
+        47,
+        47,
+        49,
+        25,
+        8,
+        51,
+        74,
+        34,
+        29,
+        43,
+        31,
+        22,
+        14,
+        41,
+        66,
+        37,
+        38,
+        40,
+        35,
+        50,
+        10,
+        12,
+        34,
+        111,
+        48,
+        12,
+        31,
+        36,
+        7,
+        47,
+        106,
+        103,
+        94,
+        35,
+        9,
+        42,
+        8,
+        0,
+        11,
+        40,
+        42,
+        31,
+        46,
+        39,
+        11,
+        0,
+        0,
+        7,
+        25,
+        33,
+        43,
+        35,
+        54,
+        33,
+        18,
+        24,
+        23,
+        22,
+        9,
+        12,
+        75,
+        39,
+        0,
+        14,
+        37,
+        46,
+        21,
+        30,
+        84,
+        44,
+        5,
+        22,
+        51,
+        65,
+        34,
+        49,
+        84,
+        44,
+        6,
+        15,
+        44,
+        77,
+        43,
+        63,
+        91,
+        55,
+        69,
+        30,
+        39,
+        74,
+        54,
+        68,
+        67,
+        38,
+        88,
+        81,
+        64,
+        87,
+        43,
+        39,
+        23,
+        15,
+        58,
+        63,
+        74,
+        95,
+        56,
+        38,
+        12,
+        63,
+        102,
+        61,
+        44,
+        45,
+        46,
+        26,
+        18,
+        62,
+        110,
+        38,
+        29,
+        46,
+        32,
+        21,
+        20,
+        33,
+        85,
+        40,
+        39,
+        39,
+        35,
+        47,
+        12,
+        11,
+        36,
+        107,
+        50,
+        14,
+        33,
+        35,
+        5,
+        35,
+        103,
+        102,
+        91,
+        33,
+        12,
+        43,
+        13,
+        0,
+        1,
+        31,
+        39,
+        32,
+        47,
+        36,
+        15,
+        0,
+        0,
+        8,
+        25,
+        37,
+        42,
+        34
       ]
     }
   },
@@ -10524,6 +10934,7 @@
     "280": "BQACAgUAAxkBAAIBGGrZBMnUwlrhajCjnGxK6bjP0YojAAJ4IgACxNbJVkrXsijdkB5JPQQ",
     "281": "BQACAgUAAxkBAAIBGWrZBMksXtBcof8hCWa2Iq6IctHwAAJqIgACxNbJVvo3JiV2YsW3PQQ",
     "282": "BQACAgUAAxkBAAIBGmrZBMn-ntnOf-3elK-HC3-bI6W5AAJ6IgACxNbJVnub-eex6gqPPQQ",
-    "283": "BQACAgUAAxkBAAIBG2rZBMkMiDl-oHbFqHvCSHYWh7ZYAAJiIgACxNbJVriVHXqVNz4mPQQ"
+    "283": "BQACAgUAAxkBAAIBG2rZBMkMiDl-oHbFqHvCSHYWh7ZYAAJiIgACxNbJVriVHXqVNz4mPQQ",
+    "349": "BAACAgUAAxkBAAIBXGrdlgU-Ck9LQ90jRknqEpHKa5eLAAKyJgAC1E_oVoMRqBIC6I0MPQQ"
   }
 }
