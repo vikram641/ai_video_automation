@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 99711944,
+  "telegram_offset": 99711945,
   "cast": null,
   "theme": null,
   "stories": [
@@ -164,6 +164,6 @@
         ]
       }
     ],
-    "answer": null
+    "answer": "Ok"
   }
 }
