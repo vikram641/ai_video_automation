@@ -1,0 +1,1487 @@
+{
+  "title": "Shera Ki Izzat",
+  "logline": "An honest lion mechanic and his fiercely loyal friends fight to save their roadside workshop from a ruthless moneylender.",
+  "locations": {
+    "garage": "Shera's roadside garage, rusty tin shed, faded yellow 'SHERA MOTORS' signboard, stacked black tyres on left, exposed brick counter, grease-stained concrete floor under bare hanging bulb, dusty street outside.",
+    "courtyard": "Rani's humble two-storey mohalla house courtyard, peeling turquoise lime-washed walls, tulsi plant on raised brick plinth, metal clothesline, wooden study table with stack of competitive exam books.",
+    "tea_stall": "Ramesh roadside chai tapri beside garage, wooden bench, blue tarp canopy, boiling brass kettle on charcoal stove, glass tea cups in wire caddy, asphalt road backdrop."
+  },
+  "side_characters": [
+    {
+      "name": "Jaggu",
+      "kind": "spotted hyena",
+      "gender": "male",
+      "role": "greedy moneylender",
+      "look": "hunched muscular hyena with slicked-back greasy crest, gold chain, maroon silk kurta over white pajama, silver rings, arrogant sneer"
+    },
+    {
+      "name": "Singhania",
+      "kind": "human",
+      "gender": "male",
+      "role": "wealthy industrialist",
+      "look": "distinguished elderly human gentleman with silver hair, neat grey safari suit, rimless gold glasses, luxury wristwatch, calm respectful demeanor"
+    }
+  ],
+  "props": {
+    "vintage_car": "maroon 1968 Ambassador Mark II, polished chrome grill, rounded headlights, whitewall tyres, gleaming chrome bumpers, pristine vintage finish",
+    "steel_gullak": "cylindrical silver stainless-steel savings box, rusted coin slot on top lid, red swastika mark painted on front",
+    "smartphone": "black smartphone with cracked corner screen protector, clear silicone case, flashing caller display screen",
+    "wrench": "heavy steel adjustable wrench, blackened grease smudges on jaw, etched workshop serial number along handle"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "title": "Shera Ka Khwab",
+      "hook": "गैराज पर आया ख़तरा!",
+      "music_mood": "tense",
+      "time_weather": "dusty afternoon, harsh golden sunlight, dry breeze",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "content pride",
+          "image_prompt": "Medium shot of Shera tightening a bolt under the tin roof, wiping his brow with an oily rag, warm sunlight across his fur.",
+          "video_prompt": "Shera turns the wrench twice, pauses to wipe his forehead with forearm, and smiles gently as camera pushes in slightly.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "शेरा की ईमानदारी ही उसकी सबसे बड़ी पूँजी थी।",
+              "delivery": "warm, respectful voiceover"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "friendly humor",
+          "image_prompt": "Wide shot of Tiger leaning against a stack of tyres holding two hot glasses of tea, grinning at Shera who holds the wrench.",
+          "video_prompt": "Tiger hands a steaming tea glass toward Shera with a playful chuckle while Shera sets his tool down and reaches for it.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "शेरा भाई, थोड़ा दम ले, मशीन बन गया क्या?",
+              "delivery": "teasing, playful, relaxed"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "hopeful secrecy",
+          "image_prompt": "Medium close-up of Shera sliding the steel gullak from under a wooden shelf, Tiger leaning forward curious.",
+          "video_prompt": "Shera pulls out the metal box with gentle care, dusting the lid with his thumb as camera tilts down to the coin slot.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "अरे, इस पुरानी गुल्लक में क्या छुपा रखा है?",
+              "delivery": "curious, friendly whisper"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "shy affection",
+          "image_prompt": "Medium shot of Shera holding the gullak close to his chest, smiling softly with glowing eyes, Tiger watching him with respect.",
+          "video_prompt": "Shera looks down at the box with deep affection, nodding slowly before answering his friend.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "रानी की कोचिंग फ़ीस है, उसका अफ़सर बनने का सपना।",
+              "delivery": "softly, heartfelt, sincere"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Shera",
+            "Tiger",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "sudden shock",
+          "image_prompt": "Wide shot from garage entrance as Jaggu strides in aggressively, hands on his waist, casting a dark long shadow.",
+          "video_prompt": "Jaggu stomps his polished shoe inside the threshold, scowling with head held high as camera dollies backward.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "सपने देखना बंद कर शेरा!",
+              "delivery": "harsh, booming, arrogant"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera",
+            "Tiger",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "defiant tension",
+          "image_prompt": "Medium two-shot of Tiger stepping forward with bared teeth, Shera placing a firm palm on Tiger's chest to hold him back.",
+          "video_prompt": "Tiger grits his teeth and takes a threatening step, but Shera immediately grips his shoulder to maintain peace.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "ज़बान संभाल कर बात कर जग्गू!",
+              "delivery": "angry, growling, defensive"
+            },
+            {
+              "speaker": "Shera",
+              "line": "टाइगर रुक। जग्गू, क्या चाहिए तुझे?",
+              "delivery": "calm, firm, measured"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "characters": [
+            "Shera",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "cruel arrogance",
+          "image_prompt": "Over-the-shoulder shot behind Shera, showing Jaggu's sneering hyena face waving a legal stamped paper.",
+          "video_prompt": "Jaggu taps the legal paper aggressively with his ring-laden fingers and leans into Shera's space.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "पाँच लाख का कर्ज़ा चुका, या गैराज ख़ाली कर!",
+              "delivery": "taunting, loud, menacing"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "characters": [
+            "Shera",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "dread",
+          "image_prompt": "Close-up of Shera's wide tense eyes as Jaggu holds out seven open fingers inches from his face.",
+          "video_prompt": "Jaggu shakes his open hand menacingly, then turns abruptly on his heel while Shera swallows hard in silence.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "सिर्फ़ सात दिन हैं तेरे पास, उल्लू के पट्ठे!",
+              "delivery": "spiteful, sneering, dismissive"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "despair",
+          "image_prompt": "Wide shot of Shera standing motionless in the dimly lit workshop, clutching the tiny steel gullak, Tiger staring in panic.",
+          "video_prompt": "Camera slowly tracks backward leaving Shera solitary in the center of the dust-filled room clutching the box.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "पाँच लाख सात दिन में कहाँ से लाएँगे भाई?",
+              "delivery": "trembling, anxious, panicked"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Shera ke sar par aaya 5 lakh ka karza! Kya bachega garage? Part 1/7. Follow for Part 2! #pokopeai #reelsindia #drama #dosti #shikari",
+      "youtube_title": "Shera Ka Khwab Tootega? | Part 1 #shorts",
+      "youtube_description": "Shera saves every rupee for Rani's dreams, but moneylender Jaggu arrives with a devastating deadline.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera",
+        "rani",
+        "tiger",
+        "emotional",
+        "hindi",
+        "shorts",
+        "drama"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Rani Ka Faisla",
+      "hook": "रानी ने जाना शेरा का सच!",
+      "music_mood": "emotional",
+      "time_weather": "warm evening, fading orange twilight, gentle breeze",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Rani"
+          ],
+          "location": "courtyard",
+          "props": [],
+          "emotion": "quiet focus",
+          "image_prompt": "Medium shot of Rani sitting at her wooden study desk under the courtyard sky, flipping a thick textbook page thoughtfully.",
+          "video_prompt": "Rani writes a quick note in her notebook, pauses thoughtfully with her pen, and gazes toward the courtyard gate.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "जग्गू ने गैराज छीनने के लिए सात दिन दिए थे।",
+              "delivery": "serious, concise recap voiceover"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "courtyard",
+          "props": [],
+          "emotion": "concealed pain",
+          "image_prompt": "Wide shot of Shera entering the courtyard slowly with tired shoulders, Rani turning around from her chair with a warm smile.",
+          "video_prompt": "Shera steps inside attempting to stand upright, while Rani stands up from her wooden chair to greet him.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "शेरा? आज चेहरा इतना उतरा हुआ क्यों है?",
+              "delivery": "caring, perceptive, soft"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "courtyard",
+          "props": [],
+          "emotion": "gentle deceit",
+          "image_prompt": "Medium two-shot of Shera looking down with a forced gentle smile, Rani inspecting his troubled eyes carefully.",
+          "video_prompt": "Shera rubs the back of his neck and forces a faint smile, avoiding her direct gaze.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "कुछ नहीं रानी, बस काम की थकान है।",
+              "delivery": "softly, evasive, tired"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Rani",
+            "Tiger"
+          ],
+          "location": "tea_stall",
+          "props": [],
+          "emotion": "agitated worry",
+          "image_prompt": "Medium shot of Rani confronting Tiger at the roadside stall counter, Tiger looking away nervously.",
+          "video_prompt": "Rani steps firmly in front of Tiger, demanding answers with a sharp gaze while Tiger fidgets.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "टाइगर भइया, सच बताओ, शेरा क्या छुपा रहा है?",
+              "delivery": "firm, urgent, demanding"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Rani",
+            "Tiger"
+          ],
+          "location": "tea_stall",
+          "props": [],
+          "emotion": "spilled truth",
+          "image_prompt": "Close-up of Tiger clenching his fist against the wooden stall counter, eyes blazing with frustration.",
+          "video_prompt": "Tiger shakes his head angrily and slams an open palm on the counter before speaking.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "कमीना जग्गू पाँच लाख माँग रहा है, गैराज छीनेगा!",
+              "delivery": "angry, distressed, loud whisper"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Rani"
+          ],
+          "location": "tea_stall",
+          "props": [],
+          "emotion": "heartbreak",
+          "image_prompt": "Close-up of Rani's shocked face, eyes wide and glistening as the terrible truth sinks in.",
+          "video_prompt": "Rani's breath catches in her throat; she turns her face away slowly as her eyes well with tears.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "और उसने मुझे एक लफ़्ज़ नहीं बताया?",
+              "delivery": "heartbroken, soft, stunned"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "courtyard",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "righteous anger",
+          "image_prompt": "Medium two-shot in the courtyard as Rani places the steel gullak firmly on the study table in front of Shera.",
+          "video_prompt": "Rani thuds the box down onto the wooden surface, standing tall and locking eyes with a guilty Shera.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "मेरी पढ़ाई के लिए अपना स्वाभिमान बेच दोगे?",
+              "delivery": "piercing, emotional, fierce"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "courtyard",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "deep dignity",
+          "image_prompt": "Medium close-up of Shera looking at her with quiet pride and tears shining in his eyes.",
+          "video_prompt": "Shera extends a gentle paw toward the box, his voice cracking with emotional restraint.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "तेरी इज़्ज़त ही मेरी ज़िंदगी का मक़सद है रानी।",
+              "delivery": "choked with emotion, honest, solemn"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "courtyard",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "resolute unity",
+          "image_prompt": "Wide shot of Rani placing her hand firmly over Shera's paw on top of the steel box, chin held high.",
+          "video_prompt": "Rani tightens her grip on his hand, nodding with steely resolve as camera zooms slowly toward their joined hands.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "यह लड़ाई हम दोनों साथ मिलकर लड़ेंगे!",
+              "delivery": "unshakable, bold, determined"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Rani ne liya Shera ka saath! Kya bachegi dosti aur izzat? Part 2/7. Next part out tomorrow! #pokopeai #swabhimaan #hindidrama #sherarani",
+      "youtube_title": "Rani Ka Faisla | Shera Ki Izzat Part 2 #shorts",
+      "youtube_description": "Rani discovers the massive debt threatening Shera's workshop and refuses to let him fight alone.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera",
+        "rani",
+        "courage",
+        "emotional",
+        "hindi",
+        "shorts",
+        "respect"
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Dushmani Ka Hamla",
+      "hook": "शेरा की रोज़ी-रोटी पर हमला!",
+      "music_mood": "action",
+      "time_weather": "scorching noon, blinding white sun, heat waves on asphalt",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "relentless hustle",
+          "image_prompt": "Medium shot of Shera and Tiger working side-by-side on two separate motorcycle engines, sweat glistening on fur.",
+          "video_prompt": "Both friends rapidly turn tools against engine blocks in synced rhythm under the intense heat.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "रानी के साथ से दोनों ने दिन-रात एक कर दिया।",
+              "delivery": "energetic, dramatic voiceover"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "brotherly bond",
+          "image_prompt": "Medium two-shot of Tiger grinning wiping grease onto his jeans while Shera checks an engine dial.",
+          "video_prompt": "Tiger bumps his shoulder against Shera's shoulder encouragement, smiling broadly.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "आज छह गाड़ियाँ निपटा दी भाई, रफ़्तार देख!",
+              "delivery": "proud, boisterous, cheerful"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "menace",
+          "image_prompt": "Wide shot of Jaggu walking into the workshop holding an iron rod carelessly on his shoulder, sneering.",
+          "video_prompt": "Jaggu saunters into the frame with heavy stomps, swinging the metal bar nonchalantly.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "बड़ी मेहनत चल रही है रीछ के बच्चों?",
+              "delivery": "mocking, coarse, sarcastic"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera",
+            "Tiger",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "furious spark",
+          "image_prompt": "Medium shot of Tiger jumping forward raising his fists, Shera stepping in front with arms outstretched.",
+          "video_prompt": "Tiger snarls aggressively trying to push past, while Shera forcefully blocks him with his back.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "साले कमीने, बाहर निकल यहाँ से!",
+              "delivery": "furious, roaring, hostile"
+            },
+            {
+              "speaker": "Shera",
+              "line": "टाइगर पीछे हट, यह साज़िश कर रहा है!",
+              "delivery": "urgent, commanding, alert"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Shera",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "malice",
+          "image_prompt": "Medium shot of Jaggu violently kicking over a heavy metal toolbox, scattering sockets and screwdrivers across the floor.",
+          "video_prompt": "Jaggu kicks the metal box with full force; it clatters loudly across the concrete as tools scatter.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "यह गैराज अब मेरा है, समझ आया?",
+              "delivery": "spiteful, sneering, aggressive"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "cruelty",
+          "image_prompt": "Close-up of Jaggu's boot stomping down on the master wrench, cracking its calibration dial.",
+          "video_prompt": "Jaggu grinds his heavy boot down onto the metal tool on the concrete, grinning cruelly.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "न औज़ार रहेंगे, न चलेगा तेरा धंधा!",
+              "delivery": "mocking, wicked chuckle"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "characters": [
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "silent fury",
+          "image_prompt": "Extreme close-up of Shera's clenched jaw and trembling claws picking up the scuffed wrench from the dust.",
+          "video_prompt": "Shera's fingers curl tightly around the handle, lifting it slowly as a muscle twitches in his cheek.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "औज़ार तोड़े हैं, मेरी हिम्मत नहीं जग्गू।",
+              "delivery": "low, menacing whisper, steady"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "characters": [
+            "Shera",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "unshakable pride",
+          "image_prompt": "Medium two-shot of Shera standing at his full towering height staring directly down into Jaggu's eyes.",
+          "video_prompt": "Shera straightens his spine towering over Jaggu, who slightly flinches backward under his gaze.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "सातवें दिन तेरा एक-एक पैसा फेंकूँगा मुँह पर!",
+              "delivery": "thunderous, cold, commanding"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "helpless resolve",
+          "image_prompt": "Wide shot of Tiger kneeling amid the ruined tools while Shera stands looking at the damaged shop floor.",
+          "video_prompt": "Tiger punches the floor in grief while Shera stares out into the street, chest heaving.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "सारे मुख्य औज़ार टूट गए भाई, काम कैसे होगा?",
+              "delivery": "despairing, breathless, choked"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Jaggu ne todi Shera ki rozi-roti! Kaise bachayenge garage? Part 3/7. Drop a comment for Shera! #pokopeai #badla #viralreels #dramashorts",
+      "youtube_title": "Jaggu Ka Khaufnaak Hamla | Part 3 #shorts",
+      "youtube_description": "Moneylender Jaggu smashes Shera's critical workshop tools to ensure he can't repay the loan.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera",
+        "jaggu",
+        "fight",
+        "action",
+        "hindi",
+        "shorts",
+        "revenge"
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Umeed Ki Kiran",
+      "hook": "48 घंटे में आख़िरी उम्मीद!",
+      "music_mood": "hopeful",
+      "time_weather": "cloudy afternoon, cool pre-rain breeze, overcast grey sky",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "community warmth",
+          "image_prompt": "Wide shot of Rani leading three neighborhood auto drivers carrying toolbox kits into Shera's garage.",
+          "video_prompt": "Rani directs the local helpers inside with encouraging hand waves as Shera looks up in surprise.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "मोहल्ले ने शेरा के पुराने एहसानों का कर्ज़ चुकाया।",
+              "delivery": "uplifting, emotional voiceover"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [
+            "wrench"
+          ],
+          "emotion": "gratitude",
+          "image_prompt": "Medium two-shot of Rani handing a clean shiny wrench to Shera, smiling with pure faith.",
+          "video_prompt": "Rani places the tool directly into Shera's palm, holding his fingers for a supportive beat.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "तुम्हारी भलाई कभी खाली नहीं जा सकती शेरा।",
+              "delivery": "tender, proud, encouraging"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera",
+            "Singhania"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "sudden opportunity",
+          "image_prompt": "Wide shot of a smoking maroon vintage Ambassador stalled right in front of the garage entrance.",
+          "video_prompt": "The car's radiator emits a puff of white steam as Singhania opens the driver door and steps out worriedly.",
+          "dialogue": [
+            {
+              "speaker": "Singhania",
+              "line": "कोई मैकेनिक है यहाँ? गाड़ी अचानक बंद पड़ गई!",
+              "delivery": "anxious, refined, urgent"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Shera",
+            "Singhania"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "keen expertise",
+          "image_prompt": "Medium shot of Shera leaning over the open hood of the vintage car, peering inside with sharp professional eyes.",
+          "video_prompt": "Shera touches the distributor cap gently, listens to the engine hiss, and nods knowingly.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "विंटेज 1968 मॉडल है सर, बहुत नाज़ुक इंजन है।",
+              "delivery": "respectful, knowledgeable, calm"
+            },
+            {
+              "speaker": "Singhania",
+              "line": "शहर के बड़े शोरूम भी इसे ठीक नहीं कर पाए।",
+              "delivery": "hopeless, tired sigh"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Shera",
+            "Singhania"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "high stakes",
+          "image_prompt": "Medium close-up of Singhania looking intensely into Shera's sincere eyes, holding up a business card.",
+          "video_prompt": "Singhania steps closer, his gaze hardening with seriousness as he proposes the offer.",
+          "dialogue": [
+            {
+              "speaker": "Singhania",
+              "line": "परसों रैली है। ठीक कर दी तो पाँच लाख इनाम!",
+              "delivery": "authoritative, serious, promising"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Tiger",
+            "Rani"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "stunned hope",
+          "image_prompt": "Medium two-shot of Tiger gasping with eyes wide open and Rani clutching her dupatta in joy.",
+          "video_prompt": "Tiger clutches his head in disbelief while Rani lets out an ecstatic quiet gasp.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "पूरे पाँच लाख? भाई, किस्मत का दरवाज़ा खुल गया!",
+              "delivery": "excited, thrilled, loud whisper"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "characters": [
+            "Shera",
+            "Singhania"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car",
+            "wrench"
+          ],
+          "emotion": "solemn promise",
+          "image_prompt": "Medium shot of Shera holding the wrench across his chest, bowing his head respectfully to Singhania.",
+          "video_prompt": "Shera bows slightly with absolute confidence, placing one hand over his heart.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "मेरी जान लग जाएगी, पर यह गाड़ी दौड़ेगी सर!",
+              "delivery": "unshakable, humble, committed"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "characters": [
+            "Singhania"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "trust",
+          "image_prompt": "Close-up of Singhania smiling admiringly at Shera's humble determination.",
+          "video_prompt": "Singhania pats Shera's shoulder twice with deep respect, turning back to his seat.",
+          "dialogue": [
+            {
+              "speaker": "Singhania",
+              "line": "तुम्हारी आँखों की सच्चाई पर भरोसा करता हूँ।",
+              "delivery": "warm, dignified, soft"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "characters": [
+            "Jaggu"
+          ],
+          "location": "tea_stall",
+          "props": [],
+          "emotion": "scheming malice",
+          "image_prompt": "Over-the-shoulder shot from behind Jaggu hiding behind the tea stall tarp, glaring evilly at the vintage car.",
+          "video_prompt": "Jaggu scowls darkly from the shadows, cracking his knuckles with a malicious grin.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "पाँच लाख जीतना तो दूर, यह गाड़ी कबाड़ बनेगी!",
+              "delivery": "sinister, hushed, vicious"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Kya 48 ghante mein badlegi Shera ki kismat? Ya Jaggu karega saazish? Part 4/7. Stay tuned! #pokopeai #carlovers #motivational #jigra",
+      "youtube_title": "48 Ghante Ka Challenge! | Part 4 #shorts",
+      "youtube_description": "A wealthy collector offers Shera five lakh rupees if he can restore a rare vintage car in just 48 hours.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera",
+        "challenge",
+        "vintagecar",
+        "hope",
+        "hindi",
+        "shorts",
+        "success"
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Aadhi Raat Ki Saazish",
+      "hook": "रात के अंधेरे में साज़िश!",
+      "music_mood": "tense",
+      "time_weather": "midnight downpour, heavy rain, thunderclaps, puddles reflecting streetlamps",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car",
+            "wrench"
+          ],
+          "emotion": "exhausted grit",
+          "image_prompt": "Wide shot inside the garage under the swinging single bulb, rain pouring outside as Shera and Tiger assemble engine parts.",
+          "video_prompt": "Rain streaks down outside while Shera meticulously tightens a carburetor screw under the bulb.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "तूफ़ानी रात में शेरा अपनी क़िस्मत तराश रहा था।",
+              "delivery": "atmospheric, tense voiceover"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "brotherly care",
+          "image_prompt": "Medium two-shot of Shera putting a gentle hand on Tiger's drooping head as Tiger nods off sitting on a tyre.",
+          "video_prompt": "Shera pats Tiger's back gently, whispering affectionately while wiping sweat from his own face.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "टाइगर, तू चाय की दुकान से गरम पानी ले आ।",
+              "delivery": "gentle, considerate, quiet"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Tiger"
+          ],
+          "location": "tea_stall",
+          "props": [],
+          "emotion": "weary stroll",
+          "image_prompt": "Wide shot of Tiger running through the rain under a black umbrella toward the covered tea stall.",
+          "video_prompt": "Tiger rushes through water splashes into the shelter of the tea tapri, shaking off rainwater.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "बस दो घूंट चाय मिल जाए, फिर पूरी रात जागेंगे!",
+              "delivery": "muttering to himself, shivering"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "stealthy intrusion",
+          "image_prompt": "Medium shot of Jaggu sneaking through the side door of the garage, rain-soaked clothes, carrying metal wire clippers.",
+          "video_prompt": "Jaggu creeps silently past the stacks of tyres, staying low in the dark corners.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "आज तेरी सारी कारीगरी का ख़ात्मा होगा!",
+              "delivery": "wicked, hushed whisper"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "sabotage",
+          "image_prompt": "Close-up of Jaggu crouching under the vintage car's front left wheel, snipping the thick black brake fluid cable.",
+          "video_prompt": "Jaggu snaps the clipper shut with a sharp click; dark fluid begins dripping onto the concrete.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "ब्रेक फ़ेल होंगे, और तू जेल जाएगा शेरा!",
+              "delivery": "cruel, hushed gloating"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "guilty flight",
+          "image_prompt": "Wide shot of Jaggu scampering out through the back tin sheet as lightning flashes bright in the night.",
+          "video_prompt": "A sudden flash of lightning illuminates Jaggu's escaping silhouette slipping into the darkness.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "अंधेरे का चोर अपना ज़हर घोलकर भाग चुका था।",
+              "delivery": "ominous, dark voiceover"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "content relief",
+          "image_prompt": "Medium shot of Tiger handing a steaming metal glass to Shera beside the car, smiling in relief.",
+          "video_prompt": "Shera takes a warm sip, smiling affectionately at the gleaming vintage maroon bonnet.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "इंजन बिल्कुल तैयार है, सुबह टेस्ट ड्राइव लेंगे।",
+              "delivery": "relieved, proud, quiet"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "characters": [
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "sudden suspicion",
+          "image_prompt": "Low-angle close-up of Shera's eyes darting down to the floor, noticing fresh dark fluid pooling near the tire.",
+          "video_prompt": "Shera kneels down abruptly, dipping two fingers into the fresh puddle and sniffing it.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "यह इंजन ऑयल नहीं है... यह तो ब्रेक ऑयल है!",
+              "delivery": "sudden dread, gasping, alarmed"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "horrified discovery",
+          "image_prompt": "Medium close-up of Shera holding up the severed brake cable wire end, Tiger looking in horror.",
+          "video_prompt": "Shera holds up the clean-cut wire into the single bulb light, fury burning in his eyes.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "किसी ने जानबूझकर ब्रेक की तार काटी है!",
+              "delivery": "chilling, furious, intense"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Gaddi ki brake kaat di gayi! Kya Shera bacha payega gaadi? Part 5/7. Drop a red heart for Shera! #pokopeai #thriller #twist #sabotage",
+      "youtube_title": "Vintage Car Ki Brake Cut Gayi! | Part 5 #shorts",
+      "youtube_description": "In the dead of night, Jaggu sabotages the vintage car's brakes to destroy Shera's reputation forever.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera",
+        "sabotage",
+        "crime",
+        "betrayal",
+        "hindi",
+        "shorts",
+        "thriller"
+      ]
+    },
+    {
+      "part": 6,
+      "title": "Saboot Aur Sach",
+      "hook": "जग्गू का पर्दाफ़ाश!",
+      "music_mood": "tense",
+      "time_weather": "bright fresh morning, clear blue sky, wet shimmering roads",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car",
+            "wrench"
+          ],
+          "emotion": "frantic precision",
+          "image_prompt": "Medium shot of Shera under the car rapidly threading a brand new copper brake line, Tiger handing him tools.",
+          "video_prompt": "Shera tightens the bolt with fierce speed, wiping sweat before crawling out from under the chassis.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "शेरा ने सुबह होने से पहले नई ब्रेक लाइन लगा दी।",
+              "delivery": "fast, dramatic recap voiceover"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Shera",
+            "Singhania"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "tense evaluation",
+          "image_prompt": "Wide shot of Singhania arriving in his fine suit, inspecting the pristine polished maroon Ambassador.",
+          "video_prompt": "Singhania walks around the vehicle running his fingers smoothly along the polished fender.",
+          "dialogue": [
+            {
+              "speaker": "Singhania",
+              "line": "शानदार काम शेरा, लेकिन क्या यह चलने के लिए सुरक्षित है?",
+              "delivery": "evaluating, polite, curious"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Shera",
+            "Singhania",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "arrogant intrusion",
+          "image_prompt": "Wide shot of Jaggu swaggering in loudly with two local police constables behind him, pointing at Shera.",
+          "video_prompt": "Jaggu bursts through the opening, dramatically shouting and waving his arms.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "रुकिए सिंघानिया साहब! यह चोर आपको धोखा दे रहा है!",
+              "delivery": "loud, dramatic, accusing"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Jaggu",
+            "Singhania"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "hypocritical slander",
+          "image_prompt": "Medium shot of Jaggu pointing accusingly at the front wheel while Singhania frowns deeply.",
+          "video_prompt": "Jaggu leans toward Singhania gesturing frantically at the wheels.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "इसने आपकी गाड़ी की ब्रेक ख़राब कर दी है!",
+              "delivery": "confident, malicious, loud"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Shera",
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "sharp trap",
+          "image_prompt": "Medium close-up of Shera crossing his muscular arms with an icy calm smile, staring at Jaggu.",
+          "video_prompt": "Shera takes one slow, deliberate step forward, raising an eyebrow with total composure.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "तुझे कैसे पता चला जग्गू कि ब्रेक में ख़राबी थी?",
+              "delivery": "sharp, calm, trapping"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Jaggu"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "caught red-handed",
+          "image_prompt": "Close-up of Jaggu stammering, eyes bulging in panic as he realizes his massive slip of tongue.",
+          "video_prompt": "Jaggu blinks rapidly, backing away two inches while stammering silently.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "मैं... मुझे किसी ने बताया था बस!",
+              "delivery": "fumbling, stuttering, terrified"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "characters": [
+            "Rani"
+          ],
+          "location": "garage",
+          "props": [
+            "smartphone"
+          ],
+          "emotion": "triumphant justice",
+          "image_prompt": "Medium shot of Rani entering the garage holding up her smartphone playing clear high-contrast video footage.",
+          "video_prompt": "Rani strides in with absolute confidence, turning the bright smartphone screen directly toward Singhania.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "किसी ने नहीं, यह ख़ुद रात को तार काट रहा था!",
+              "delivery": "loud, clear, ringing with justice"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "characters": [
+            "Singhania",
+            "Rani"
+          ],
+          "location": "garage",
+          "props": [
+            "smartphone"
+          ],
+          "emotion": "righteous outrage",
+          "image_prompt": "Close-up of Singhania staring at the smartphone video of Jaggu cutting the wire, eyes blazing with fury.",
+          "video_prompt": "Singhania's jaw tightens with severe anger as he turns his fiery gaze straight onto Jaggu.",
+          "dialogue": [
+            {
+              "speaker": "Singhania",
+              "line": "मेरी जान लेने की साज़िश? इंस्पेक्टर, हथकड़ी लगाओ इसे!",
+              "delivery": "thundering, furious, commanding"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "characters": [
+            "Jaggu",
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "cornered beast",
+          "image_prompt": "Wide shot of police constables grabbing Jaggu's arms as Jaggu thrashes, spitting threats at Shera.",
+          "video_prompt": "The constables pin Jaggu's arms behind his back while Jaggu thrashes violently toward Shera.",
+          "dialogue": [
+            {
+              "speaker": "Jaggu",
+              "line": "शेरा, मैं तुझे बर्बाद करके छोड़ूँगा!",
+              "delivery": "shrieking, desperate, snarling"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Rani ne dikhaya saboot! Jaggu ka khel khatam! Part 6/7. Final episode tomorrow! #pokopeai #justice #insaf #badla #reelsviral",
+      "youtube_title": "Jaggu Ka Parda Fash! | Part 6 #shorts",
+      "youtube_description": "Rani reveals street camera footage exposing Jaggu's sabotage right in front of industrialist Singhania.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera",
+        "rani",
+        "caught",
+        "justice",
+        "karma",
+        "shorts",
+        "hindi"
+      ]
+    },
+    {
+      "part": 7,
+      "title": "Mehanat Ki Jeet",
+      "hook": "मेहनत की जीत, घमंड की हार!",
+      "music_mood": "happy",
+      "time_weather": "golden late afternoon, gentle warm sunlight, festively fluttering bunting",
+      "scenes": [
+        {
+          "id": 1,
+          "characters": [
+            "Shera",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "pure relief",
+          "image_prompt": "Wide shot of the garage entrance as police drive Jaggu away in the police jeep, crowd clapping in background.",
+          "video_prompt": "The police jeep rolls away into the distance while Shera and Tiger watch side by side.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "जग्गू अपने ही बुने जाल में फँसकर जेल पहुँच गया।",
+              "delivery": "victorious, satisfying voiceover"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "characters": [
+            "Singhania",
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "thrill of success",
+          "image_prompt": "Medium shot of Singhania turning the vintage ignition key inside the maroon Ambassador, engine humming smoothly.",
+          "video_prompt": "The vintage car engine purrs into a rich, deep harmonic rhythm; Singhania smiles broadly.",
+          "dialogue": [
+            {
+              "speaker": "Singhania",
+              "line": "वाह शेरा! पचास साल पुरानी कार मक्खन जैसी दौड़ रही है!",
+              "delivery": "delighted, impressed, joyful"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "characters": [
+            "Singhania",
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [
+            "vintage_car"
+          ],
+          "emotion": "honor rewarded",
+          "image_prompt": "Medium two-shot of Singhania handing a crisp bank cheque to Shera along with a golden handshake.",
+          "video_prompt": "Singhania firmly clasps Shera's grease-stained paw with both hands, handing over the cheque.",
+          "dialogue": [
+            {
+              "speaker": "Singhania",
+              "line": "यह पाँच लाख तुम्हारा हक़ है, और मेरी कंपनी का सारा काम तुम्हारा!",
+              "delivery": "warm, respectful, honorable"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "characters": [
+            "Tiger",
+            "Shera"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "unbridled joy",
+          "image_prompt": "Medium shot of Tiger jumping high and lifting Shera up in a gigantic bear hug of celebration.",
+          "video_prompt": "Tiger hoists Shera slightly off the ground, spinning with immense laughter and triumph.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "हम जीत गए भाई! अपनी मेहनत से जीत गए!",
+              "delivery": "ecstatic, laughing, roaring with pride"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "location": "courtyard",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "tender gratitude",
+          "image_prompt": "Wide shot of Shera walking slowly into Rani's serene courtyard, holding the steel gullak topped with an envelope.",
+          "video_prompt": "Shera walks in with dignified grace; Rani turns from her tulsi plant with glistening, proud eyes.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "सच्ची मोहब्बत वही जो मुश्किलों में ढाल बन जाए।",
+              "delivery": "deep, touching, poetic voiceover"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "characters": [
+            "Shera",
+            "Rani"
+          ],
+          "location": "courtyard",
+          "props": [
+            "steel_gullak"
+          ],
+          "emotion": "profound reverence",
+          "image_prompt": "Medium two-shot of Shera offering the official academy coaching admission receipt to Rani on top of the gullak.",
+          "video_prompt": "Shera hands her the paper with both paws, his eyes brimming with quiet devotion.",
+          "dialogue": [
+            {
+              "speaker": "Shera",
+              "line": "यह तेरी अफ़सर बनने की रसीद है रानी, अब तू राज करेगी।",
+              "delivery": "soft, trembling with joy, sincere"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "characters": [
+            "Rani",
+            "Shera"
+          ],
+          "location": "courtyard",
+          "props": [],
+          "emotion": "mutual respect",
+          "image_prompt": "Medium close-up of Rani touching the paper to her forehead, then looking into Shera's eyes with deep love.",
+          "video_prompt": "A single joyful tear rolls down Rani's cheek as she gently clasps Shera's wrist.",
+          "dialogue": [
+            {
+              "speaker": "Rani",
+              "line": "अफ़सर बनूँ या कुछ भी, तेरी इज़्ज़त ही मेरा ताज रहेगी।",
+              "delivery": "choked with emotion, deeply loving, resolute"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "characters": [
+            "Shera",
+            "Rani",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "triumphant pride",
+          "image_prompt": "Wide shot outside Shera Motors as Tiger proudly paints a fresh bright coat of yellow paint on the signboard.",
+          "video_prompt": "Tiger finishes painting the letter 'S' in yellow, turning to give a big thumbs-up to Shera and Rani.",
+          "dialogue": [
+            {
+              "speaker": "Tiger",
+              "line": "शेरा मोटर्स की चमक अब कोई नहीं मिटा सकता!",
+              "delivery": "boastful, celebratory, proud"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "characters": [
+            "Shera",
+            "Rani",
+            "Tiger"
+          ],
+          "location": "garage",
+          "props": [],
+          "emotion": "supreme victory",
+          "image_prompt": "Medium wide shot of Shera in the center, Rani on his right holding books, Tiger on his left with wrench raised high, all smiling at camera under the bright sun.",
+          "video_prompt": "Camera slowly cranes up as all three stand tall with confident smiles, bathed in golden sunlight.",
+          "dialogue": [
+            {
+              "speaker": "Narrator",
+              "line": "ईमानदारी की राह कठिन सही, पर मंज़िल हमेशा इज़्ज़त होती है।",
+              "delivery": "inspirational, grand, final voiceover"
+            }
+          ]
+        }
+      ],
+      "instagram_caption": "Shera aur Rani ki jeet! Sacche dil aur mehanat ki hamesha jeet hoti hai. End of Series (7/7). Follow @pokopeai for more stories! #pokopeai #happyending #jeet #karmareels #viralindia",
+      "youtube_title": "Shera Ki Jeet, Jaggu Ka Anth! | Part 7 Finale #shorts",
+      "youtube_description": "Watch the grand finale as Shera and Rani triumph over all odds through honesty, love, and hard work.",
+      "youtube_tags": [
+        "pokopeai",
+        "shera",
+        "rani",
+        "finale",
+        "victory",
+        "emotional",
+        "shorts",
+        "inspiration"
+      ]
+    }
+  ],
+  "cast": [
+    "rani",
+    "shera",
+    "tiger"
+  ],
+  "idea": "Ok",
+  "side_cast": [
+    "jaggu",
+    "singhania"
+  ]
+}
