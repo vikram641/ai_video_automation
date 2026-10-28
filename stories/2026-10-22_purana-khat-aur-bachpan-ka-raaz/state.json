@@ -1042,6 +1042,237 @@
         "instagram": 5
       },
       "published": true
+    },
+    "6": {
+      "clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_35.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_36.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_37.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_38.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_39.mp4",
+        "6": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_40.mp4"
+      },
+      "scene_msgs": {},
+      "images": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+      },
+      "prepared": true,
+      "music": null,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              0.9,
+              7.6
+            ],
+            "segments": [
+              [
+                0.0,
+                0.9,
+                0.7
+              ],
+              [
+                0.9,
+                7.6,
+                1.0
+              ],
+              [
+                7.6,
+                8.0,
+                0.7
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Cut directly to Chhotu's enthusiastic close-up response."
+          },
+          {
+            "id": 2,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              0.7,
+              5.4
+            ],
+            "segments": [
+              [
+                0.0,
+                0.7,
+                0.7
+              ],
+              [
+                0.7,
+                5.4,
+                1.0
+              ],
+              [
+                5.4,
+                8.0,
+                0.6
+              ]
+            ],
+            "transition": {
+              "type": "cut",
+              "duration": 0.0
+            },
+            "note": "Hard cut matching the sudden burst of energy as they start running."
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.0,
+              7.979
+            ],
+            "speech": [
+              1.7,
+              5.2
+            ],
+            "segments": [
+              [
+                0.0,
+                1.7,
+                0.65
+              ],
+              [
+                1.7,
+                5.2,
+                1.0
+              ],
+              [
+                5.2,
+                7.979,
+                0.6
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.3
+            },
+            "note": "Soft dissolve into Banti's cheerful jogging medium shot."
+          },
+          {
+            "id": 4,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              0.8,
+              3.6
+            ],
+            "segments": [
+              [
+                0.0,
+                0.8,
+                0.7
+              ],
+              [
+                0.8,
+                3.6,
+                1.0
+              ],
+              [
+                3.6,
+                8.0,
+                0.6
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.5
+            },
+            "note": "Gentle dissolve transitioning from the active run to a peaceful rest on the bench."
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              0.7,
+              5.1
+            ],
+            "segments": [
+              [
+                0.0,
+                0.7,
+                0.7
+              ],
+              [
+                0.7,
+                5.1,
+                1.0
+              ],
+              [
+                5.1,
+                8.0,
+                0.6
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Smooth dissolve from watching the birds to the climactic fist bump."
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              2.4,
+              6.2
+            ],
+            "segments": [
+              [
+                0.0,
+                2.4,
+                0.6
+              ],
+              [
+                2.4,
+                6.2,
+                1.0
+              ],
+              [
+                6.2,
+                8.0,
+                0.6
+              ]
+            ],
+            "transition": null,
+            "note": "Slow motion enhances the glowing fist bump and the final affectionate gaze."
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_35.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_36.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_37.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_38.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_39.mp4",
+        "6": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_40.mp4"
+      },
+      "qa_problems": [],
+      "final_ref": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/part6_final.mp4",
+      "assembled": true
     }
   },
   "image_pack": {
