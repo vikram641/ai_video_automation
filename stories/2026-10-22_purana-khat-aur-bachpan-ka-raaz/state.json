@@ -1275,11 +1275,12 @@
       "assembled": true,
       "post_now": true,
       "posts": {
-        "facebook": "https://www.facebook.com/reel/1149020717634990"
+        "facebook": "https://www.facebook.com/reel/1149020717634990",
+        "instagram": "https://www.instagram.com/reel/DfERlvpCXi0/"
       },
       "attempts": {
         "facebook": 1,
-        "instagram": 18
+        "instagram": 22
       },
       "published": true
     },
