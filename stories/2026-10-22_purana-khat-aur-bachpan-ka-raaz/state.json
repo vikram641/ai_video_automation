@@ -1279,7 +1279,7 @@
       },
       "attempts": {
         "facebook": 1,
-        "instagram": 12
+        "instagram": 18
       },
       "published": true
     },
@@ -1502,7 +1502,8 @@
       },
       "qa_problems": [],
       "final_ref": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/part7_final.mp4",
-      "assembled": true
+      "assembled": true,
+      "approved_post": true
     }
   },
   "image_pack": {
