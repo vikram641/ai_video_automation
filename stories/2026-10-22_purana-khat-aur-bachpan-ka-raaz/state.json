@@ -1279,9 +1279,230 @@
       },
       "attempts": {
         "facebook": 1,
-        "instagram": 6
+        "instagram": 12
       },
       "published": true
+    },
+    "7": {
+      "clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_41.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_42.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_43.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_44.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_45.mp4",
+        "6": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_46.mp4"
+      },
+      "scene_msgs": {},
+      "images": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+      },
+      "prepared": true,
+      "music": null,
+      "edl": {
+        "clips": [
+          {
+            "id": 1,
+            "trim": [
+              0.0,
+              7.979
+            ],
+            "speech": [
+              3.3,
+              7.4
+            ],
+            "segments": [
+              [
+                0.0,
+                3.3,
+                0.7
+              ],
+              [
+                3.3,
+                7.4,
+                1.0
+              ],
+              [
+                7.4,
+                7.979,
+                0.75
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.3
+            },
+            "note": "Slow motion highlights the meticulous hanging of the framed letter before dialogue begins, flowing seamlessly into the close-up."
+          },
+          {
+            "id": 2,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              2.4,
+              5.4
+            ],
+            "segments": [
+              [
+                0.0,
+                2.4,
+                0.65
+              ],
+              [
+                2.4,
+                5.4,
+                1.0
+              ],
+              [
+                5.4,
+                8.0,
+                0.65
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Gentle slow motion captures Banti admiring the garlanded frame with pride and affectionate contentment."
+          },
+          {
+            "id": 3,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              0.2,
+              2.3
+            ],
+            "segments": [
+              [
+                0.0,
+                6.5,
+                1.0
+              ],
+              [
+                6.5,
+                8.0,
+                0.65
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Keeps natural speed during the festive greeting and joyful laughter, slowing slightly as they embrace with sweets."
+          },
+          {
+            "id": 4,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              1.8,
+              5.0
+            ],
+            "segments": [
+              [
+                0.0,
+                1.8,
+                0.65
+              ],
+              [
+                1.8,
+                5.0,
+                1.0
+              ],
+              [
+                5.0,
+                8.0,
+                0.6
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Slow motion amplifies the emotional resonance of the embrace at the narrative peak of their friendship."
+          },
+          {
+            "id": 5,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              1.8,
+              5.5
+            ],
+            "segments": [
+              [
+                0.0,
+                1.8,
+                0.65
+              ],
+              [
+                1.8,
+                5.5,
+                1.0
+              ],
+              [
+                5.5,
+                8.0,
+                0.65
+              ]
+            ],
+            "transition": {
+              "type": "dissolve",
+              "duration": 0.4
+            },
+            "note": "Slowing down the pause and smile deepens the sincere Fourth Wall message directed to the viewer."
+          },
+          {
+            "id": 6,
+            "trim": [
+              0.0,
+              8.0
+            ],
+            "speech": [
+              0.0,
+              3.8
+            ],
+            "segments": [
+              [
+                0.0,
+                3.8,
+                1.0
+              ],
+              [
+                3.8,
+                8.0,
+                0.65
+              ]
+            ],
+            "transition": null,
+            "note": "Keeps dialogue clear, then slows down the cheerful farewell wave into the warm glowing Diwali bokeh outro."
+          }
+        ]
+      },
+      "edl_clips": {
+        "1": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_41.mp4",
+        "2": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_42.mp4",
+        "3": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_43.mp4",
+        "4": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_44.mp4",
+        "5": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_45.mp4",
+        "6": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/clip_46.mp4"
+      },
+      "qa_problems": [],
+      "final_ref": "gh:media-2026-10-22_purana-khat-aur-bachpan-ka-raaz/part7_final.mp4",
+      "assembled": true
     }
   },
   "image_pack": {
