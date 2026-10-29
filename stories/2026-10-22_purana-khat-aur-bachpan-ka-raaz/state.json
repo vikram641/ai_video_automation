@@ -1508,7 +1508,15 @@
       "staged": {
         "facebook": "https://www.facebook.com/reel/2191224868099043",
         "facebook_at": 1793282399
-      }
+      },
+      "posts": {
+        "facebook": "https://www.facebook.com/reel/2191224868099043"
+      },
+      "attempts": {
+        "facebook": 1,
+        "instagram": 6
+      },
+      "published": true
     }
   },
   "image_pack": {
