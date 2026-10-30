@@ -1,5 +1,485 @@
 {
   "start_date": "2026-10-30",
-  "approved": false,
-  "parts": {}
+  "approved": true,
+  "parts": {
+    "1": {
+      "clips": {},
+      "scene_msgs": {},
+      "images": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": ""
+      },
+      "prepared": true
+    }
+  },
+  "image_pack": {
+    "items": [
+      {
+        "kind": "character",
+        "slug": "rani",
+        "name": "Rani",
+        "look": "Anthropomorphic young lioness with a human body, soft golden-tan fur, big expressive amber eyes, graceful slim build, long braided hair decorated with a small jasmine gajra, pastel pink cotton kurti with white embroidered dupatta, light blue jeans, silver jhumka earrings",
+        "no": 1
+      },
+      {
+        "kind": "character",
+        "slug": "shera",
+        "name": "Shera",
+        "look": "Anthropomorphic male lion with a human body, thick golden mane, muscular build, warm brown eyes, yellow hard hat with the name \"Shera\" written on it, orange reflective safety vest over a blue work shirt, muddy jeans, brown work boots",
+        "no": 2
+      },
+      {
+        "kind": "character",
+        "slug": "tiger",
+        "name": "Tiger",
+        "look": "Anthropomorphic male Bengal tiger with a human body, orange fur with black stripes, green eyes, lean build, yellow hard hat with the name \"Tiger\" written on it, orange reflective safety vest, grey t-shirt, dusty cargo pants, black boots",
+        "no": 3
+      },
+      {
+        "kind": "character",
+        "slug": "jaggu",
+        "name": "Jaggu",
+        "look": "Anthropomorphic spotted hyena with a human body. hunched muscular hyena with slicked-back greasy crest, gold chain, maroon silk kurta over white pajama, silver rings, arrogant sneer",
+        "no": 4
+      },
+      {
+        "kind": "character",
+        "slug": "singhania",
+        "name": "Singhania",
+        "look": "distinguished elderly human gentleman with silver hair, neat grey safari suit, rimless gold glasses, luxury wristwatch, calm respectful demeanor",
+        "no": 5
+      },
+      {
+        "kind": "location",
+        "key": "garage",
+        "desc": "Shera's roadside garage, rusty tin shed, faded yellow 'SHERA MOTORS' signboard, stacked black tyres on left, exposed brick counter, grease-stained concrete floor under bare hanging bulb, dusty street outside.",
+        "no": 6
+      },
+      {
+        "kind": "location",
+        "key": "courtyard",
+        "desc": "Rani's humble two-storey mohalla house courtyard, peeling turquoise lime-washed walls, tulsi plant on raised brick plinth, metal clothesline, wooden study table with stack of competitive exam books.",
+        "no": 7
+      },
+      {
+        "kind": "location",
+        "key": "tea_stall",
+        "desc": "Ramesh roadside chai tapri beside garage, wooden bench, blue tarp canopy, boiling brass kettle on charcoal stove, glass tea cups in wire caddy, asphalt road backdrop.",
+        "no": 8
+      },
+      {
+        "kind": "prop",
+        "key": "vintage_car",
+        "desc": "maroon 1968 Ambassador Mark II, polished chrome grill, rounded headlights, whitewall tyres, gleaming chrome bumpers, pristine vintage finish",
+        "no": 9
+      },
+      {
+        "kind": "prop",
+        "key": "steel_gullak",
+        "desc": "cylindrical silver stainless-steel savings box, rusted coin slot on top lid, red swastika mark painted on front",
+        "no": 10
+      },
+      {
+        "kind": "prop",
+        "key": "smartphone",
+        "desc": "black smartphone with cracked corner screen protector, clear silicone case, flashing caller display screen",
+        "no": 11
+      },
+      {
+        "kind": "prop",
+        "key": "wrench",
+        "desc": "heavy steel adjustable wrench, blackened grease smudges on jaw, etched workshop serial number along handle",
+        "no": 12
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 1,
+        "no": 13
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 2,
+        "no": 14
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 3,
+        "no": 15
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 4,
+        "no": 16
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 5,
+        "no": 17
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 6,
+        "no": 18
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 7,
+        "no": 19
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 8,
+        "no": 20
+      },
+      {
+        "kind": "scene",
+        "part": 1,
+        "scene": 9,
+        "no": 21
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 1,
+        "no": 22
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 2,
+        "no": 23
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 3,
+        "no": 24
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 4,
+        "no": 25
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 5,
+        "no": 26
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 6,
+        "no": 27
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 7,
+        "no": 28
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 8,
+        "no": 29
+      },
+      {
+        "kind": "scene",
+        "part": 2,
+        "scene": 9,
+        "no": 30
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 1,
+        "no": 31
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 2,
+        "no": 32
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 3,
+        "no": 33
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 4,
+        "no": 34
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 5,
+        "no": 35
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 6,
+        "no": 36
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 7,
+        "no": 37
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 8,
+        "no": 38
+      },
+      {
+        "kind": "scene",
+        "part": 3,
+        "scene": 9,
+        "no": 39
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 1,
+        "no": 40
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 2,
+        "no": 41
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 3,
+        "no": 42
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 4,
+        "no": 43
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 5,
+        "no": 44
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 6,
+        "no": 45
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 7,
+        "no": 46
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 8,
+        "no": 47
+      },
+      {
+        "kind": "scene",
+        "part": 4,
+        "scene": 9,
+        "no": 48
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 1,
+        "no": 49
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 2,
+        "no": 50
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 3,
+        "no": 51
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 4,
+        "no": 52
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 5,
+        "no": 53
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 6,
+        "no": 54
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 7,
+        "no": 55
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 8,
+        "no": 56
+      },
+      {
+        "kind": "scene",
+        "part": 5,
+        "scene": 9,
+        "no": 57
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 1,
+        "no": 58
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 2,
+        "no": 59
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 3,
+        "no": 60
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 4,
+        "no": 61
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 5,
+        "no": 62
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 6,
+        "no": 63
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 7,
+        "no": 64
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 8,
+        "no": 65
+      },
+      {
+        "kind": "scene",
+        "part": 6,
+        "scene": 9,
+        "no": 66
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 1,
+        "no": 67
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 2,
+        "no": 68
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 3,
+        "no": 69
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 4,
+        "no": 70
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 5,
+        "no": 71
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 6,
+        "no": 72
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 7,
+        "no": 73
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 8,
+        "no": 74
+      },
+      {
+        "kind": "scene",
+        "part": 7,
+        "scene": 9,
+        "no": 75
+      }
+    ],
+    "received": {}
+  },
+  "clip_pack": {
+    "received": {}
+  }
 }
