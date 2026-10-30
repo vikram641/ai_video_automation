@@ -1,5 +1,5 @@
 {
-  "start_date": "2026-10-30",
+  "start_date": "2026-10-31",
   "approved": true,
   "parts": {
     "1": {
@@ -16,7 +16,9 @@
         "8": "",
         "9": ""
       },
-      "prepared": true
+      "prepared": true,
+      "skip": false,
+      "remind": true
     }
   },
   "image_pack": {
