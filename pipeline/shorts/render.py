@@ -56,8 +56,17 @@ def substitute(script: dict, lib: dict) -> tuple[dict, list[str]]:
     return out, sorted(set(notes))
 
 
-def build_props(script: dict, words: list[dict], audio_rel: str, total: float, music_rel: str | None) -> dict:
+def pick_designs(script: dict, seed: str) -> dict[str, str]:
+    """Har video mein har object ka ek design (random, par poori video mein wahi → location continuity)."""
+    lib = library.load()
+    rnd = random.Random(seed)
+    names = {sc["set"] for sc in script["scenes"] if sc.get("set")} | {p["name"] for sc in script["scenes"] for p in sc.get("props", [])}
+    return {n: rnd.choice(lib[n]["designs"]) for n in sorted(names) if n in lib}
+
+
+def build_props(script: dict, words: list[dict], audio_rel: str, total: float, music_rel: str | None, seed: str = "") -> dict:
     scenes = script["scenes"]
+    designs = pick_designs(script, seed)
     starts = {}
     for w in words:
         starts.setdefault(w["scene"], w["start"])
@@ -74,13 +83,35 @@ def build_props(script: dict, words: list[dict], audio_rel: str, total: float, m
         cast = script.get("cast", {})
         out_scenes.append({
             "id": sc["id"], "from": f0, "duration": f1 - f0,
-            "set": {"name": sc["set"]} if sc.get("set") else None,
-            "props": [{k: v for k, v in p.items() if v} for p in sc.get("props", [])],
+            "set": {"name": sc["set"], "design": designs.get(sc["set"])} if sc.get("set") else None,
+            "props": [{**{k: v for k, v in p.items() if v}, "design": designs.get(p["name"])} for p in sc.get("props", [])],
+            "focus": int(sc.get("focus") or 0),
             "characters": [{"look": cast.get(c["who"], {}), "expression": c["expression"], "action": c["action"]}
                            for c in sc.get("characters", [])],
             "screen_text": sc.get("screen_text") or None, "stat": sc.get("stat") or None,
             "camera": sc.get("camera") or "static", "mood": sc.get("mood") or None, "accent": sc.get("accent") or None,
         })
+    # background dikhna chahiye: close shots max ~25% aur kabhi 2 se zyada lagataar nahi → baaki wide variants
+    close = {"close_up", "extreme_close_up", "medium", "over_shoulder"}
+    wides = ["static", "wide", "dolly_left", "push_in", "dolly_right", "pan_left", "orbit"]
+    run_len, n_close = 0, 0
+    for k, sc in enumerate(out_scenes):
+        if sc["camera"] in close:
+            if run_len >= 1 or n_close >= max(2, len(out_scenes) // 4):
+                sc["camera"] = wides[k % len(wides)]
+                run_len = 0
+            else:
+                run_len, n_close = run_len + 1, n_close + 1
+        else:
+            run_len = 0
+    # stat cards kam: kam se kam 3 shots ka gap, max 8 (2026-11-29: lagbhag har shot mein card tha)
+    last, count = -9, 0
+    for k, sc in enumerate(out_scenes):
+        if sc.get("stat"):
+            if k - last < 4 or count >= 7:
+                sc["stat"] = None
+            else:
+                last, count = k, count + 1
     # fix gaps / overlaps so scenes tile exactly
     for a, b in zip(out_scenes, out_scenes[1:]):
         a["duration"] = b["from"] - a["from"]
@@ -116,7 +147,7 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
     if music:
         shutil.copy(music, pub / "music.mp3")
         m_rel = f"run/{run_id}/music.mp3"
-    props = build_props(script, words, f"run/{run_id}/{a_dst.name}", duration(audio), m_rel)
+    props = build_props(script, words, f"run/{run_id}/{a_dst.name}", duration(audio), m_rel, seed=run_id + script.get("title", ""))
     props_file = pub / "props.json"
     props_file.write_text(json.dumps(props, indent=1))
     out.parent.mkdir(parents=True, exist_ok=True)

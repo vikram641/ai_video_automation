@@ -7,13 +7,19 @@ import {Box, Capsule, Cone, Cyl, Glow, Mat, palette, Shadow, Sphere, Stick, Toru
 
 export type Expression = 'neutral' | 'happy' | 'sad' | 'shocked' | 'angry' | 'worried' | 'smug' | 'excited';
 export type Action = 'idle' | 'talk' | 'point' | 'wave' | 'walk' | 'run' | 'jump' | 'panic' | 'think' | 'celebrate' | 'shrug' | 'sit';
+export type Extra = 'none' | 'tie' | 'glasses' | 'sunglasses' | 'labcoat' | 'badge' | 'mustache' | 'beard' | 'scarf' | 'stethoscope' | 'backpack' | 'medal' | 'bowtie' | 'goggles';
 export type Look = {
   body?: string; // body colour
-  hair?: 'none' | 'short' | 'spiky' | 'bun' | 'long' | 'bald';
+  hair?: 'none' | 'short' | 'spiky' | 'bun' | 'long' | 'bald' | 'curly' | 'ponytail';
   hairColor?: string;
-  hat?: 'none' | 'cap' | 'helmet' | 'hardhat' | 'chef' | 'crown' | 'headset' | 'police' | 'cowboy' | 'grad';
-  extra?: 'none' | 'tie' | 'glasses' | 'labcoat' | 'badge' | 'mustache' | 'beard' | 'scarf';
-  extra2?: 'none' | 'tie' | 'glasses' | 'labcoat' | 'badge' | 'mustache' | 'beard' | 'scarf';
+  hat?: 'none' | 'cap' | 'helmet' | 'hardhat' | 'chef' | 'crown' | 'headset' | 'police' | 'cowboy' | 'grad' | 'firefighter' | 'pilot' | 'nurse' | 'beanie' | 'straw' | 'ranger' | 'sailor' | 'military' | 'hood';
+  outfit?: 'none' | 'suit' | 'labcoat' | 'robe' | 'scrubs' | 'overalls' | 'hiviz' | 'apron' | 'uniform' | 'hoodie' | 'camo' | 'dress' | 'spacesuit';
+  outfitColor?: string; // jacket / overalls / robe colour
+  extra?: Extra;
+  extra2?: Extra;
+  hold?: 'none' | 'clipboard' | 'mic' | 'briefcase' | 'gavel' | 'phone' | 'book' | 'wrench' | 'sign' | 'coffee' | 'pointer' | 'ballot' | 'cane' | 'flag' | 'laptop';
+  holdText?: string; // text on a sign / ballot
+  size?: 'kid' | 'adult' | 'big';
   tag?: string; // name tag text on the chest, e.g. "NEW GUY"
 };
 
@@ -34,7 +40,8 @@ const HEAD_R = 0.56;
 export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral', action = 'idle', t, position = [0, 0, 0], facing = 0, seed = 0, walkFrom}) => {
   const body = look.body ?? palette.yellow;
   const ph = seed * 1.7;
-  const extras = [look.extra, look.extra2];
+  const extras = [look.extra, look.extra2, look.outfit === 'labcoat' ? 'labcoat' : 'none'];
+  const sizeScale = look.size === 'kid' ? 0.72 : look.size === 'big' ? 1.12 : 1;
 
   // ── pose ──
   let bob = wave(t, 0.5, 0.02, ph);
@@ -116,11 +123,13 @@ export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral'
   }
 
   const sit = action === 'sit';
+  // chalte waqt chalne ki disha mein mudo, pahunch ke camera ki taraf
+  const walkTurn = (action === 'walk' || action === 'run') && walkFrom ? (walkFrom < 0 ? 1 : -1) * 1.2 * (1 - ease(t, 1.8, 2.6)) : 0;
   const y0 = (sit ? -0.45 : 0) + bob + jumpY;
   const hipY = 0.78;
 
   return (
-    <group position={[position[0] + x, position[1], position[2]]} rotation={[0, facing, 0]}>
+    <group position={[position[0] + x, position[1], position[2]]} rotation={[0, facing + walkTurn, 0]} scale={sizeScale}>
       <Shadow r={0.55} opacity={0.3 - jumpY * 0.2} />
       <group position={[0, y0, 0]} rotation={[lean, 0, 0]}>
         {/* legs */}
@@ -153,11 +162,31 @@ export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral'
         {extras.includes('scarf') && <Torus r={0.26} tube={0.07} rotation={[Math.PI / 2, 0, 0]} position={[0, 1.55, 0]} color={palette.red} />}
         {look.tag && <Label text={look.tag} w={0.5} h={0.14} position={[0.05, 1.12, 0.37]} color={palette.ink} bg={palette.white} glow={false} />}
 
+        <Outfit look={look} t={t} />
+        {extras.includes('stethoscope') && (
+          <group position={[0, 1.5, 0.3]}>
+            <Torus r={0.2} tube={0.02} rotation={[0.3, 0, 0]} position={[0, -0.12, 0]} arc={Math.PI} color={palette.ink} />
+            <Cyl r={0.06} h={0.03} rotation={[Math.PI / 2, 0, 0]} position={[0.12, -0.42, 0.08]} color={palette.steel} metal />
+          </group>
+        )}
+        {extras.includes('backpack') && <Box size={[0.55, 0.65, 0.3]} position={[0, 1.2, -0.42]} color={look.outfitColor ?? palette.red} radius={0.12} />}
+        {extras.includes('medal') && (
+          <group position={[0, 1.25, 0.37]}>
+            <Cyl r={0.09} h={0.03} rotation={[Math.PI / 2, 0, 0]} color={palette.yellow} metal />
+            <Box size={[0.06, 0.2, 0.01]} position={[0, 0.13, -0.01]} color={palette.blue} radius={0} />
+          </group>
+        )}
+        {extras.includes('bowtie') && <Box size={[0.2, 0.08, 0.04]} position={[0, 1.5, 0.33]} color={palette.red} radius={0.03} />}
         {/* arms */}
         <Stick from={shL} to={handL} r={0.04} />
         <Stick from={shR} to={handR} r={0.04} />
         <Sphere r={0.075} position={handL} color={palette.white} />
         <Sphere r={0.075} position={handR} color={palette.white} />
+        {look.hold && look.hold !== 'none' && (
+          <group position={handR}>
+            <Held kind={look.hold} text={look.holdText} t={t} />
+          </group>
+        )}
 
         {/* head */}
         <group position={[0, HEAD_Y, 0]} rotation={[0, 0, headTilt]}>
@@ -165,6 +194,12 @@ export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral'
           <Face expression={expression} t={t} talking={action === 'talk'} seed={seed} />
           <Hair look={look} />
           <Hat look={look} t={t} />
+          {(extras.includes('sunglasses') || extras.includes('goggles')) && (
+            <group position={[0, 0.07, HEAD_R - 0.03]}>
+              <Box size={[0.62, 0.16, 0.06]} color={extras.includes('goggles') ? '#8fd3ff' : palette.ink} radius={0.07} opacity={extras.includes('goggles') ? 0.75 : undefined} />
+              {extras.includes('goggles') && <Torus r={HEAD_R * 1.0} tube={0.025} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -HEAD_R + 0.03]} color={palette.ink} />}
+            </group>
+          )}
           {extras.includes('glasses') && (
             <group position={[0, 0.06, HEAD_R - 0.02]}>
               <Torus r={0.11} tube={0.018} position={[-0.17, 0, 0.02]} color={palette.ink} />
@@ -260,6 +295,22 @@ const Hair: React.FC<{look: Look}> = ({look}) => {
           {!hat && <Sphere r={0.2} position={[0, 0.62, -0.1]} color={c} />}
         </group>
       );
+    case 'curly':
+      return (
+        <group position={[0, 0.25, -0.05]}>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <Sphere key={i} r={0.2} position={[Math.cos(i * 0.8) * 0.42, 0.1 + Math.sin(i * 1.7) * 0.06, Math.sin(i * 0.8) * 0.42 - 0.05]} color={c} />
+          ))}
+          <Sphere r={0.4} position={[0, 0.15, -0.05]} color={c} />
+        </group>
+      );
+    case 'ponytail':
+      return (
+        <group>
+          <Sphere r={HEAD_R * 1.02} position={[0, 0.08, -0.06]} scale={[1, 0.78, 0.95]} color={c} />
+          <Capsule r={0.12} h={0.35} position={[0, -0.05, -0.62]} rotation={[0.35, 0, 0]} color={c} />
+        </group>
+      );
     case 'long':
       return (
         <group>
@@ -336,12 +387,249 @@ const Hat: React.FC<{look: Look; t: number}> = ({look, t}) => {
           <Cyl r={0.85} h={0.04} position={[0, -0.14, 0]} color={palette.brown} />
         </group>
       );
+    case 'firefighter':
+      return (
+        <group position={[0, 0.3, 0]}>
+          <Sphere r={HEAD_R * 1.07} scale={[1, 0.6, 1]} color={palette.red} />
+          <Cyl r={0.62} rTop={0.7} h={0.05} position={[0, -0.08, -0.1]} color={palette.red} />
+          <Box size={[0.22, 0.2, 0.04]} position={[0, 0.12, 0.56]} color={palette.yellow} metal radius={0.03} />
+        </group>
+      );
+    case 'pilot':
+      return (
+        <group position={[0, 0.42, 0]}>
+          <Cyl r={0.5} rBottom={0.45} h={0.16} color={palette.navy} />
+          <Box size={[0.55, 0.04, 0.3]} position={[0, -0.08, 0.45]} color={palette.ink} radius={0.02} />
+          <Box size={[0.22, 0.08, 0.02]} position={[0, 0.02, 0.5]} color={palette.yellow} metal radius={0.02} />
+        </group>
+      );
+    case 'nurse':
+      return (
+        <group position={[0, 0.48, 0.05]}>
+          <Box size={[0.5, 0.2, 0.25]} color={palette.white} radius={0.05} />
+          <Box size={[0.12, 0.04, 0.02]} position={[0, 0.02, 0.13]} color={palette.red} radius={0} />
+          <Box size={[0.04, 0.12, 0.02]} position={[0, 0.02, 0.13]} color={palette.red} radius={0} />
+        </group>
+      );
+    case 'beanie':
+      return (
+        <group position={[0, 0.25, 0]}>
+          <Sphere r={HEAD_R * 1.04} scale={[1, 0.7, 1]} color={look.outfitColor ?? palette.teal} />
+          <Sphere r={0.12} position={[0, 0.42, 0]} color={palette.white} />
+        </group>
+      );
+    case 'straw':
+      return (
+        <group position={[0, 0.42, 0]}>
+          <Cyl r={0.36} rBottom={0.42} h={0.28} color={'#e8c36a'} />
+          <Cyl r={0.9} h={0.04} position={[0, -0.12, 0]} color={'#e8c36a'} />
+          <Cyl r={0.43} h={0.07} position={[0, -0.06, 0]} color={palette.red} />
+        </group>
+      );
+    case 'ranger':
+      return (
+        <group position={[0, 0.42, 0]}>
+          <Cone r={0.42} h={0.38} sides={4} rotation={[0, Math.PI / 4, 0]} color={'#a88a55'} />
+          <Cyl r={0.85} h={0.04} position={[0, -0.14, 0]} color={'#a88a55'} />
+        </group>
+      );
+    case 'sailor':
+      return (
+        <group position={[0, 0.42, 0]}>
+          <Cyl r={0.45} rBottom={0.5} h={0.18} color={palette.white} />
+          <Cyl r={0.5} h={0.05} position={[0, -0.09, 0]} color={palette.navy} />
+        </group>
+      );
+    case 'military':
+      return (
+        <group position={[0, 0.27, 0]}>
+          <Sphere r={HEAD_R * 1.08} scale={[1, 0.62, 1]} color={'#5b6b3a'} />
+          <Cyl r={0.64} h={0.04} position={[0, -0.08, 0]} color={'#5b6b3a'} />
+        </group>
+      );
+    case 'hood':
+      return <Sphere r={HEAD_R * 1.18} position={[0, 0.05, -0.12]} scale={[1, 1, 0.9]} color={look.outfitColor ?? palette.dark} />;
     case 'grad':
       return (
         <group position={[0, 0.48, 0]}>
           <Cyl r={0.4} h={0.15} color={palette.ink} />
           <Box size={[0.95, 0.04, 0.95]} position={[0, 0.1, 0]} rotation={[0, Math.PI / 4, 0]} color={palette.ink} radius={0} />
           <Stick from={[0, 0.13, 0]} to={[0.4 + Math.sin(t * 2) * 0.03, -0.15, 0.2]} r={0.012} color={palette.yellow} />
+        </group>
+      );
+    default:
+      return null;
+  }
+};
+
+/** Clothes over the pill body. */
+const Outfit: React.FC<{look: Look; t: number}> = ({look}) => {
+  const oc = look.outfitColor;
+  switch (look.outfit) {
+    case 'suit':
+      return (
+        <group>
+          <Capsule r={0.375} h={0.5} position={[0, 1.17, -0.01]} color={oc ?? palette.navy} />
+          <Box size={[0.22, 0.42, 0.05]} position={[0, 1.33, 0.35]} rotation={[0, 0, 0]} color={palette.white} radius={0.04} />
+          <Box size={[0.07, 0.3, 0.04]} position={[0, 1.3, 0.38]} color={look.body ?? palette.red} radius={0.02} />
+        </group>
+      );
+    case 'robe':
+    case 'dress':
+      return (
+        <group>
+          <Capsule r={0.375} h={0.5} position={[0, 1.17, -0.01]} color={oc ?? (look.outfit === 'robe' ? palette.ink : palette.pink)} />
+          <Cone r={0.55} h={0.95} position={[0, 0.62, 0]} color={oc ?? (look.outfit === 'robe' ? palette.ink : palette.pink)} />
+          {look.outfit === 'robe' && <Box size={[0.2, 0.12, 0.04]} position={[0, 1.52, 0.33]} color={palette.white} radius={0.03} />}
+        </group>
+      );
+    case 'scrubs':
+      return (
+        <group>
+          <Capsule r={0.372} h={0.5} position={[0, 1.17, -0.005]} color={oc ?? palette.teal} />
+          <Cone r={0.12} h={0.2} position={[0, 1.46, 0.33]} rotation={[Math.PI, 0, 0]} sides={3} color={palette.white} />
+        </group>
+      );
+    case 'overalls':
+      return (
+        <group>
+          <Box size={[0.62, 0.55, 0.74]} position={[0, 0.98, 0]} color={oc ?? palette.blue} radius={0.2} />
+          <Box size={[0.36, 0.3, 0.05]} position={[0, 1.3, 0.34]} color={oc ?? palette.blue} radius={0.04} />
+          <Box size={[0.06, 0.4, 0.05]} position={[-0.17, 1.5, 0.3]} rotation={[0.3, 0, 0]} color={oc ?? palette.blue} radius={0.02} />
+          <Box size={[0.06, 0.4, 0.05]} position={[0.17, 1.5, 0.3]} rotation={[0.3, 0, 0]} color={oc ?? palette.blue} radius={0.02} />
+        </group>
+      );
+    case 'hiviz':
+      return (
+        <group>
+          <Capsule r={0.38} h={0.42} position={[0, 1.2, -0.01]} color={oc ?? palette.orange} />
+          <Box size={[0.8, 0.07, 0.8]} position={[0, 1.05, 0]} color={palette.yellow} emissive={palette.yellow} emissiveIntensity={0.4} radius={0.03} />
+          <Box size={[0.8, 0.07, 0.8]} position={[0, 1.3, 0]} color={palette.yellow} emissive={palette.yellow} emissiveIntensity={0.4} radius={0.03} />
+        </group>
+      );
+    case 'apron':
+      return <Box size={[0.5, 0.7, 0.05]} position={[0, 1.08, 0.36]} color={oc ?? palette.white} radius={0.08} />;
+    case 'uniform':
+      return (
+        <group>
+          <Box size={[0.76, 0.08, 0.76]} position={[0, 0.98, 0]} color={palette.ink} radius={0.04} />
+          <Box size={[0.12, 0.08, 0.05]} position={[0, 0.98, 0.37]} color={palette.yellow} metal radius={0.02} />
+          <Box size={[0.22, 0.05, 0.3]} position={[-0.36, 1.52, 0]} color={palette.yellow} radius={0.02} />
+          <Box size={[0.22, 0.05, 0.3]} position={[0.36, 1.52, 0]} color={palette.yellow} radius={0.02} />
+          <Box size={[0.14, 0.17, 0.02]} position={[0.18, 1.32, 0.35]} color={palette.yellow} metal radius={0.03} />
+        </group>
+      );
+    case 'hoodie':
+      return (
+        <group>
+          <Capsule r={0.385} h={0.5} position={[0, 1.15, -0.01]} color={oc ?? palette.dark} />
+          <Torus r={0.3} tube={0.1} rotation={[Math.PI / 2.4, 0, 0]} position={[0, 1.58, -0.08]} color={oc ?? palette.dark} />
+          <Box size={[0.42, 0.18, 0.05]} position={[0, 0.98, 0.36]} color={oc ?? palette.dark} radius={0.06} />
+        </group>
+      );
+    case 'camo':
+      return (
+        <group>
+          <Capsule r={0.375} h={0.5} position={[0, 1.17, -0.01]} color={'#6b7a45'} />
+          {[[-0.2, 1.3], [0.15, 1.05], [0.05, 1.45], [-0.12, 0.95], [0.22, 1.32]].map(([x, y], i) => (
+            <Sphere key={i} r={0.1} position={[x, y, 0.33]} scale={[1.4, 0.8, 0.3]} color={i % 2 ? '#4a5530' : '#8a8a5a'} />
+          ))}
+        </group>
+      );
+    case 'spacesuit':
+      return (
+        <group>
+          <Capsule r={0.42} h={0.5} position={[0, 1.15, 0]} color={palette.white} />
+          <Box size={[0.3, 0.2, 0.06]} position={[0, 1.28, 0.4]} color={palette.steel} radius={0.04} />
+          <Box size={[0.55, 0.65, 0.3]} position={[0, 1.2, -0.45]} color={palette.offWhite} radius={0.1} />
+          <Box size={[0.12, 0.08, 0.02]} position={[-0.25, 1.4, 0.37]} color={palette.blue} radius={0} />
+        </group>
+      );
+    default:
+      return null;
+  }
+};
+
+/** Thing held in the right hand. */
+const Held: React.FC<{kind: NonNullable<Look['hold']>; text?: string; t: number}> = ({kind, text, t}) => {
+  switch (kind) {
+    case 'clipboard':
+      return (
+        <group rotation={[-0.3, -0.3, 0]} position={[0, 0.05, 0.1]}>
+          <Box size={[0.36, 0.48, 0.03]} color={palette.wood} radius={0.02} />
+          <Box size={[0.3, 0.38, 0.01]} position={[0, -0.02, 0.02]} color={palette.white} radius={0} />
+        </group>
+      );
+    case 'mic':
+      return (
+        <group rotation={[0.5, 0, 0]}>
+          <Cyl r={0.035} h={0.3} position={[0, 0.1, 0]} color={palette.ink} />
+          <Sphere r={0.08} position={[0, 0.28, 0]} color={palette.gray} metal />
+          <Box size={[0.14, 0.08, 0.14]} position={[0, 0.15, 0]} color={palette.red} radius={0.02} />
+        </group>
+      );
+    case 'briefcase':
+      return (
+        <group position={[0, -0.25, 0]}>
+          <Box size={[0.5, 0.36, 0.14]} color={palette.brown} radius={0.04} />
+          <Torus r={0.07} tube={0.02} arc={Math.PI} position={[0, 0.18, 0]} color={palette.ink} />
+        </group>
+      );
+    case 'gavel':
+      return (
+        <group rotation={[0, 0, 0.6 + Math.max(0, Math.sin(t * 5)) * 0.5]}>
+          <Cyl r={0.025} h={0.4} position={[0, 0.15, 0]} color={palette.wood} />
+          <Cyl r={0.07} h={0.24} rotation={[0, 0, Math.PI / 2]} position={[0, 0.36, 0]} color={palette.brown} />
+        </group>
+      );
+    case 'phone':
+      return (
+        <group rotation={[-0.2, -0.4, 0]} position={[0, 0.08, 0.05]}>
+          <Box size={[0.17, 0.32, 0.03]} color={palette.ink} radius={0.03} />
+          <Box size={[0.14, 0.27, 0.01]} position={[0, 0, 0.018]} color={palette.glow} emissive={palette.glow} emissiveIntensity={0.6} radius={0} />
+        </group>
+      );
+    case 'book':
+      return <Box size={[0.3, 0.4, 0.08]} position={[0, 0.05, 0.08]} rotation={[-0.3, -0.3, 0]} color={palette.red} radius={0.02} />;
+    case 'wrench':
+      return (
+        <group rotation={[0, 0, 0.4]}>
+          <Box size={[0.06, 0.45, 0.03]} position={[0, 0.15, 0]} color={palette.steel} metal radius={0.01} />
+          <Torus r={0.07} tube={0.025} arc={Math.PI * 1.5} position={[0, 0.4, 0]} color={palette.steel} metal />
+        </group>
+      );
+    case 'sign':
+    case 'ballot':
+      return (
+        <group position={[0, kind === 'sign' ? 0.55 : 0.1, 0.05]}>
+          {kind === 'sign' && <Cyl r={0.025} h={0.8} position={[0, -0.35, 0]} color={palette.wood} />}
+          <Box size={kind === 'sign' ? [0.8, 0.5, 0.03] : [0.3, 0.4, 0.01]} color={palette.white} radius={0.02} />
+          <Label text={text || (kind === 'sign' ? 'YES!' : 'VOTE')} w={kind === 'sign' ? 0.72 : 0.26} h={kind === 'sign' ? 0.4 : 0.14} position={[0, 0, 0.03]} color={palette.red} glow={false} />
+        </group>
+      );
+    case 'coffee':
+      return (
+        <group position={[0, 0.05, 0.05]}>
+          <Cyl rTop={0.08} rBottom={0.065} h={0.2} color={palette.white} />
+          <Cyl r={0.083} h={0.04} position={[0, 0.1, 0]} color={palette.brown} />
+        </group>
+      );
+    case 'pointer':
+      return <Cyl r={0.015} h={0.9} rotation={[0, 0, -0.9]} position={[0.32, 0.25, 0]} color={palette.wood} />;
+    case 'cane':
+      return <Cyl r={0.03} h={0.85} position={[0.05, -0.42, 0]} color={palette.brown} />;
+    case 'flag':
+      return (
+        <group>
+          <Cyl r={0.02} h={0.9} position={[0, 0.3, 0]} color={palette.steel} />
+          <Box size={[0.5, 0.32, 0.02]} position={[0.26, 0.6, 0]} rotation={[0, Math.sin(t * 3) * 0.2, 0]} color={text || palette.red} radius={0} />
+        </group>
+      );
+    case 'laptop':
+      return (
+        <group position={[-0.25, -0.05, 0.25]}>
+          <Box size={[0.55, 0.03, 0.38]} color={palette.steel} metal radius={0.01} />
+          <Box size={[0.55, 0.36, 0.02]} position={[0, 0.18, -0.19]} rotation={[-0.2, 0, 0]} color={palette.screen} radius={0.01} />
         </group>
       );
     default:

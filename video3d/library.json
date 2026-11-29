@@ -1,4 +1,20 @@
 {
+  "a_frame_sign": {
+    "kind": "prop",
+    "description": "Sidewalk A-frame sandwich board with a wooden frame and a big chalkboard showing the headline in bold letters",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Sidewalk A-frame sandwich board with a wooden frame and a big chalkboard showing the headline in bold letters"
+    },
+    "aliases": [
+      "board_sign",
+      "notice",
+      "sidewalk_sign",
+      "sign"
+    ]
+  },
   "airplane": {
     "kind": "hero",
     "description": "Passenger jet flying across the frame with a blue stripe and windows (travel, airlines, flights)",
@@ -11,9 +27,189 @@
     "aliases": [
       "aircraft",
       "airline",
+      "airliner",
       "flight",
       "jet",
+      "passenger_jet",
       "plane"
+    ]
+  },
+  "airport_tarmac": {
+    "kind": "set",
+    "description": "Sunny airport apron: runway with stripes and edge lights, glass terminal with control tower behind, a parked jet at the side",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Sunny airport apron: runway with stripes and edge lights, glass terminal with control tower behind, a parked jet at the side"
+    },
+    "aliases": [
+      "airport",
+      "runway",
+      "tarmac"
+    ]
+  },
+  "arcade_hall": {
+    "kind": "set",
+    "description": "Long arcade aisle: two rows of glowing game machines with red stools facing the aisle, patterned red carpet, bright ceiling light strips receding far into the distance",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Long arcade aisle: two rows of glowing game machines with red stools facing the aisle, patterned red carpet, bright ceiling light strips receding far into the distance",
+      "v2": "Glitzy casino floor in red and gold: clusters of blinking slot machines, green card table with chips, crystal chandeliers, gold columns and a JACKPOT sign"
+    },
+    "aliases": [
+      "arcade",
+      "casino",
+      "gambling_hall",
+      "game_hall",
+      "pachinko",
+      "slot_machines"
+    ]
+  },
+  "asteroid": {
+    "kind": "hero",
+    "description": "Big lumpy grey-brown cratered space rock tumbling slowly with a glowing blue trail behind it (floats)",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Big lumpy grey-brown cratered space rock tumbling slowly with a glowing blue trail behind it (floats)",
+      "v2": "Flaming meteor diving diagonally through the atmosphere: glowing hot rock with a long orange fire tail and sparks"
+    },
+    "aliases": [
+      "comet",
+      "meteor",
+      "meteorite",
+      "space_rock"
+    ]
+  },
+  "back_alley": {
+    "kind": "set",
+    "description": "Dark narrow brick alley at night: pipes, AC units, hanging wires with a red paper lantern, crates and bottles, dumpster with a cat, puddles, one warm glowing window at the back",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Dark narrow brick alley at night: pipes, AC units, hanging wires with a red paper lantern, crates and bottles, dumpster with a cat, puddles, one warm glowing window at the back"
+    },
+    "aliases": [
+      "alley",
+      "alleyway",
+      "backstreet"
+    ]
+  },
+  "ballot_box": {
+    "kind": "prop",
+    "description": "Clear voting box with blue lid and frame, VOTE label, ballots inside and one sliding into the slot",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Clear voting box with blue lid and frame, VOTE label, ballots inside and one sliding into the slot"
+    },
+    "aliases": [
+      "ballot",
+      "election",
+      "votes"
+    ]
+  },
+  "bank": {
+    "kind": "set",
+    "description": "Grand bank lobby: giant round steel vault door, gold BANK sign, teller counters with glass, marble floor and columns",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Grand bank lobby: giant round steel vault door, gold BANK sign, teller counters with glass, marble floor and columns"
+    },
+    "aliases": [
+      "bank_lobby",
+      "federal_reserve",
+      "vault"
+    ]
+  },
+  "beach": {
+    "kind": "set",
+    "description": "Sunny tropical beach: warm sand, turquoise sea with a gently moving waterline, palm trees, striped umbrella",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Sunny tropical beach: warm sand, turquoise sea with a gently moving waterline, palm trees, striped umbrella"
+    },
+    "aliases": [
+      "coast",
+      "seaside",
+      "shore"
+    ]
+  },
+  "blackboard": {
+    "kind": "prop",
+    "description": "Green chalkboard on a wooden easel with hand-written chalk text, chalk and eraser on the tray",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Green chalkboard on a wooden easel with hand-written chalk text, chalk and eraser on the tray"
+    },
+    "aliases": [
+      "chalkboard",
+      "equation",
+      "whiteboard"
+    ]
+  },
+  "briefcase": {
+    "kind": "prop",
+    "description": "Brown leather briefcase standing upright, slightly open at the top with papers and a folder sticking out, gold clasps",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Brown leather briefcase standing upright, slightly open at the top with papers and a folder sticking out, gold clasps"
+    },
+    "aliases": [
+      "documents",
+      "papers",
+      "suitcase_documents"
+    ]
+  },
+  "bucket": {
+    "kind": "prop",
+    "description": "Bright plastic bucket overflowing with shiny silver balls and gold coins, a few spilled on the floor, sparkles",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Bright plastic bucket overflowing with shiny silver balls and gold coins, a few spilled on the floor, sparkles"
+    },
+    "aliases": [
+      "pail",
+      "winnings"
+    ]
+  },
+  "capitol_building": {
+    "kind": "set",
+    "description": "Sunny plaza in front of a big white domed capitol with columns, wide steps, flags and trees",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Sunny plaza in front of a big white domed capitol with columns, wide steps, flags and trees",
+      "v2": "Congressional hearing room: marble columns, raised wooden dais with name plates and mics, seal and flags"
+    },
+    "aliases": [
+      "capitol",
+      "congress",
+      "government",
+      "hearing_room",
+      "parliament",
+      "senate",
+      "white_house"
     ]
   },
   "car": {
@@ -31,6 +227,52 @@
       "taxi",
       "tesla",
       "vehicle"
+    ]
+  },
+  "cargo_ship": {
+    "kind": "hero",
+    "description": "Big container ship on blue water, deck stacked with colourful shipping containers, white bridge tower and funnel, gently rocking",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big container ship on blue water, deck stacked with colourful shipping containers, white bridge tower and funnel, gently rocking"
+    },
+    "aliases": [
+      "boat",
+      "container_ship",
+      "oil_tanker",
+      "ship",
+      "tanker"
+    ]
+  },
+  "cash_register": {
+    "kind": "prop",
+    "description": "Chunky shop cash register on a counter block: key pad, customer screen showing the headline, drawer pops open full of cash",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Chunky shop cash register on a counter block: key pad, customer screen showing the headline, drawer pops open full of cash"
+    },
+    "aliases": [
+      "checkout",
+      "register",
+      "till"
+    ]
+  },
+  "cat": {
+    "kind": "prop",
+    "description": "Cute sitting calico cat (orange, white, dark patches), big eyes that blink, swishing tail, red collar with gold bell — lucky-cat feel",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Cute sitting calico cat (orange, white, dark patches), big eyes that blink, swishing tail, red collar with gold bell — lucky-cat feel"
+    },
+    "aliases": [
+      "kitten",
+      "lucky_cat"
     ]
   },
   "chart": {
@@ -67,6 +309,197 @@
       "town"
     ]
   },
+  "conference_room": {
+    "kind": "set",
+    "description": "International summit room: big oval table with mini country flags, wall screen with headline, row of flags",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "International summit room: big oval table with mini country flags, wall screen with headline, row of flags"
+    },
+    "aliases": [
+      "meeting_room",
+      "negotiation",
+      "summit",
+      "un",
+      "united_nations"
+    ]
+  },
+  "courtroom": {
+    "kind": "set",
+    "description": "Classic wood-paneled courtroom: high judge bench with gold seal, flags, witness stand and jury box",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Classic wood-paneled courtroom: high judge bench with gold seal, flags, witness stand and jury box",
+      "v2": "Modern marble courtroom: white stone bench with glowing seal ring, glass rails, teal jury seats, wall display"
+    },
+    "aliases": [
+      "court",
+      "courthouse",
+      "lawsuit",
+      "supreme_court",
+      "trial"
+    ]
+  },
+  "crates_bottles": {
+    "kind": "prop",
+    "description": "Stack of chunky plastic bottle crates (yellow, red, green) filled with brown and green glass bottles — alley/street dressing",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Stack of chunky plastic bottle crates (yellow, red, green) filled with brown and green glass bottles — alley/street dressing"
+    },
+    "aliases": [
+      "beer_crates",
+      "bottles",
+      "crates"
+    ]
+  },
+  "dining_table": {
+    "kind": "prop",
+    "description": "Family holiday dinner table: red tablecloth, roast turkey on a platter, plates, glasses, candles and four wooden chairs",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Family holiday dinner table: red tablecloth, roast turkey on a platter, plates, glasses, candles and four wooden chairs"
+    },
+    "aliases": [
+      "dinner",
+      "family_dinner",
+      "food",
+      "table",
+      "thanksgiving"
+    ]
+  },
+  "dog": {
+    "kind": "prop",
+    "description": "Friendly cartoon puppy sitting up: tan fur, white chest, floppy ears, wagging tail, pink tongue, red collar with tag",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Friendly cartoon puppy sitting up: tan fur, white chest, floppy ears, wagging tail, pink tongue, red collar with tag"
+    },
+    "aliases": [
+      "animal",
+      "pet",
+      "puppy"
+    ]
+  },
+  "drone": {
+    "kind": "prop",
+    "description": "White quadcopter hovering and gently tilting, spinning propellers, red/green LEDs, camera gimbal",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "White quadcopter hovering and gently tilting, spinning propellers, red/green LEDs, camera gimbal"
+    },
+    "aliases": [
+      "drones",
+      "quadcopter"
+    ]
+  },
+  "factory": {
+    "kind": "set",
+    "description": "Factory floor: conveyor belt moving boxes, orange robot arm, yellow-black safety stripes, tall bright windows",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Factory floor: conveyor belt moving boxes, orange robot arm, yellow-black safety stripes, tall bright windows"
+    },
+    "aliases": [
+      "assembly_line",
+      "manufacturing",
+      "plant",
+      "warehouse"
+    ]
+  },
+  "farm": {
+    "kind": "set",
+    "description": "Sunny farm: big red barn, wooden fence, striped green fields, hay bales and a little green tractor",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Sunny farm: big red barn, wooden fence, striped green fields, hay bales and a little green tractor"
+    },
+    "aliases": [
+      "barn",
+      "countryside",
+      "farmland",
+      "ranch"
+    ]
+  },
+  "flooded_street": {
+    "kind": "set",
+    "description": "Flooded neighbourhood: houses half under muddy brown water, floating debris, heavy rain, grey storm sky",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Flooded neighbourhood: houses half under muddy brown water, floating debris, heavy rain, grey storm sky"
+    },
+    "aliases": [
+      "flood",
+      "flooding",
+      "hurricane",
+      "storm_surge"
+    ]
+  },
+  "forest_fire": {
+    "kind": "set",
+    "description": "Wildfire: pine forest burning with flickering flames and glow, rising smoke, orange sky and floating embers",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Wildfire: pine forest burning with flickering flames and glow, rising smoke, orange sky and floating embers"
+    },
+    "aliases": [
+      "burning_forest",
+      "fire",
+      "forest",
+      "wildfire"
+    ]
+  },
+  "game_machine": {
+    "kind": "prop",
+    "description": "Tall glowing pachinko/arcade cabinet: flashing 777 screen, chasing marquee lights, pin board with balls, ball tray at the front",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Tall glowing pachinko/arcade cabinet: flashing 777 screen, chasing marquee lights, pin board with balls, ball tray at the front"
+    },
+    "aliases": [
+      "arcade_machine",
+      "pachinko_machine",
+      "slot_machine"
+    ]
+  },
+  "gas_pump": {
+    "kind": "prop",
+    "description": "Red-and-white gas station pump on a concrete island, glowing price display, black hose and nozzle",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Red-and-white gas station pump on a concrete island, glowing price display, black hose and nozzle"
+    },
+    "aliases": [
+      "fuel",
+      "gas_prices",
+      "gas_station"
+    ]
+  },
   "globe": {
     "kind": "prop",
     "description": "Spinning desk globe on a stand (world / international news)",
@@ -82,6 +515,40 @@
       "world"
     ]
   },
+  "hallway": {
+    "kind": "set",
+    "description": "Long government office corridor receding into the distance: numbered doors on both sides, fluorescent ceiling panels (one flickering), polished floor, benches, end door glowing with a headline sign",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Long government office corridor receding into the distance: numbered doors on both sides, fluorescent ceiling panels (one flickering), polished floor, benches, end door glowing with a headline sign"
+    },
+    "aliases": [
+      "corridor",
+      "government_hallway",
+      "office_hallway"
+    ]
+  },
+  "hospital": {
+    "kind": "set",
+    "description": "Hospital room: bed with rails, heart monitor with beeping green ECG line, IV stand, blue curtain",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Hospital room: bed with rails, heart monitor with beeping green ECG line, IV stand, blue curtain",
+      "v2": "ER corridor and reception: glowing red-cross EMERGENCY sign, reception desk, gurney, hanging direction signs"
+    },
+    "aliases": [
+      "clinic",
+      "emergency_room",
+      "er",
+      "hospital_room",
+      "medical_center"
+    ]
+  },
   "house": {
     "kind": "hero",
     "description": "Suburban American house with porch, red roof, lit windows, little lawn and a \"FOR SALE\" sign",
@@ -95,6 +562,23 @@
       "home_exterior",
       "real_estate",
       "suburb"
+    ]
+  },
+  "kiosk_window": {
+    "kind": "set",
+    "description": "Hole-in-the-wall kiosk at night: a small window booth glowing warmly from inside (counter, lucky cat figurine, neon OPEN sign) in a shadowy wall with pipes, potted plant and a parked bicycle",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Hole-in-the-wall kiosk at night: a small window booth glowing warmly from inside (counter, lucky cat figurine, neon OPEN sign) in a shadowy wall with pipes, potted plant and a parked bicycle"
+    },
+    "aliases": [
+      "booth",
+      "hole_in_the_wall",
+      "kiosk",
+      "ticket_window",
+      "window_shop"
     ]
   },
   "lab": {
@@ -144,6 +628,54 @@
       "room"
     ]
   },
+  "luggage": {
+    "kind": "prop",
+    "description": "Wheeled hard-shell suitcase with extended handle and colourful travel stickers, plus a backpack leaning beside it",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Wheeled hard-shell suitcase with extended handle and colourful travel stickers, plus a backpack leaning beside it"
+    },
+    "aliases": [
+      "bags",
+      "suitcase",
+      "travel"
+    ]
+  },
+  "medicine": {
+    "kind": "prop",
+    "description": "Giant syringe standing tilted next to an orange pill bottle with spilled two-tone capsules",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Giant syringe standing tilted next to an orange pill bottle with spilled two-tone capsules"
+    },
+    "aliases": [
+      "drug",
+      "pharmacy",
+      "pills",
+      "syringe",
+      "vaccine"
+    ]
+  },
+  "microphone": {
+    "kind": "prop",
+    "description": "Broadcast mic in a shock mount on a floor stand with boom arm, pop filter and glowing red ON AIR light",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Broadcast mic in a shock mount on a floor stand with boom arm, pop filter and glowing red ON AIR light"
+    },
+    "aliases": [
+      "mic",
+      "on_air",
+      "podcast",
+      "radio"
+    ]
+  },
   "mission_control": {
     "kind": "set",
     "description": "Space-agency mission control: wall of big screens (main screen shows the headline), consoles with blinking buttons",
@@ -175,6 +707,22 @@
       "dollars"
     ]
   },
+  "moon_surface": {
+    "kind": "set",
+    "description": "Grey cratered moon surface under a black starry sky with Earth hanging overhead, a gold lunar lander and a planted flag",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Grey cratered moon surface under a black starry sky with Earth hanging overhead, a gold lunar lander and a planted flag"
+    },
+    "aliases": [
+      "lunar_surface",
+      "mars",
+      "moon",
+      "planet_surface"
+    ]
+  },
   "news_studio": {
     "kind": "set",
     "description": "TV news studio: anchor desk, giant headline screen, blue light panels",
@@ -194,6 +742,41 @@
       "tv_studio"
     ]
   },
+  "night_street": {
+    "kind": "set",
+    "description": "Narrow neon city street at night: glowing vertical signs and lit windows on both sides, wet reflective road, street lamps, vending machine, receding deep into the distance",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Narrow neon city street at night: glowing vertical signs and lit windows on both sides, wet reflective road, street lamps, vending machine, receding deep into the distance",
+      "v2": "Wide downtown avenue at night: glass towers with lit office windows, glowing billboards (headline on the big one), crosswalk, traffic lights, tail-lights receding"
+    },
+    "aliases": [
+      "avenue",
+      "city_night",
+      "downtown_night",
+      "neon_street",
+      "night_city",
+      "tokyo_street"
+    ]
+  },
+  "ocean": {
+    "kind": "set",
+    "description": "Open sea: animated low-poly blue waves to the horizon, foam caps, puffy clouds and seagulls (for ships, whales, storms)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Open sea: animated low-poly blue waves to the horizon, foam caps, puffy clouds and seagulls (for ships, whales, storms)"
+    },
+    "aliases": [
+      "open_sea",
+      "sea",
+      "water"
+    ]
+  },
   "office": {
     "kind": "set",
     "description": "Corporate office: big window with city skyline, desk with monitor, plant, wall chart",
@@ -208,6 +791,51 @@
       "company",
       "corporate_office",
       "workplace"
+    ]
+  },
+  "oil_barrel": {
+    "kind": "prop",
+    "description": "Three steel oil drums (blue, red and one grey tipped over) leaking a glossy black oil spill (oil prices, energy)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Three steel oil drums (blue, red and one grey tipped over) leaking a glossy black oil spill (oil prices, energy)"
+    },
+    "aliases": [
+      "barrel",
+      "crude_oil",
+      "oil",
+      "oil_drum"
+    ]
+  },
+  "parade_balloon": {
+    "kind": "hero",
+    "description": "Giant inflatable cartoon bear-pup balloon with a star on its belly floating over the street, held down by handlers with ropes, bobbing",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Giant inflatable cartoon bear-pup balloon with a star on its belly floating over the street, held down by handlers with ropes, bobbing"
+    },
+    "aliases": [
+      "balloon",
+      "inflatable"
+    ]
+  },
+  "parade_route": {
+    "kind": "set",
+    "description": "Festive city boulevard on parade day: blue barricades, cheering crowd, bunting flags overhead, colourful buildings, falling confetti",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Festive city boulevard on parade day: blue barricades, cheering crowd, bunting flags overhead, colourful buildings, falling confetti"
+    },
+    "aliases": [
+      "celebration",
+      "festival",
+      "parade"
     ]
   },
   "phone": {
@@ -240,6 +868,22 @@
       "lectern",
       "press_conference",
       "speech"
+    ]
+  },
+  "police_car": {
+    "kind": "prop",
+    "description": "Chunky toy-style black-and-white police car with a flashing red/blue light bar and POLICE on the door",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Chunky toy-style black-and-white police car with a flashing red/blue light bar and POLICE on the door"
+    },
+    "aliases": [
+      "cop_car",
+      "patrol_car",
+      "police",
+      "squad_car"
     ]
   },
   "robot": {
@@ -291,6 +935,120 @@
       "space_station"
     ]
   },
+  "school": {
+    "kind": "set",
+    "description": "Bright classroom: big chalkboard with the headline, student desks, sunny windows, clock and globe",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Bright classroom: big chalkboard with the headline, student desks, sunny windows, clock and globe",
+      "v2": "Red-brick school exterior with bell tower, sign and flag, yellow school bus parked in front, sunny lawn"
+    },
+    "aliases": [
+      "campus",
+      "classroom",
+      "college",
+      "school_bus",
+      "university"
+    ]
+  },
+  "security_camera": {
+    "kind": "prop",
+    "description": "CCTV camera on a grey pole: white boxy camera with sun hood and dark lens, slowly panning left-right, blinking red record light",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "CCTV camera on a grey pole: white boxy camera with sun hood and dark lens, slowly panning left-right, blinking red record light"
+    },
+    "aliases": [
+      "camera",
+      "cctv",
+      "surveillance"
+    ]
+  },
+  "semi_truck": {
+    "kind": "hero",
+    "description": "Big red 18-wheeler: chunky cab with chrome stacks pulling a long white trailer with a headline on its side",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big red 18-wheeler: chunky cab with chrome stacks pulling a long white trailer with a headline on its side"
+    },
+    "aliases": [
+      "18_wheeler",
+      "lorry",
+      "truck",
+      "trucking"
+    ]
+  },
+  "server_room": {
+    "kind": "set",
+    "description": "Data center: rows of tall black server racks with blinking LEDs, overhead cables, cool blue light, raised floor tiles",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Data center: rows of tall black server racks with blinking LEDs, overhead cables, cool blue light, raised floor tiles"
+    },
+    "aliases": [
+      "cloud",
+      "data_center",
+      "datacenter",
+      "servers"
+    ]
+  },
+  "shop_counter": {
+    "kind": "set",
+    "description": "Bright prize shop: glass display counter with clerk area and register, wall shelves packed with colourful prizes and plushies, big headline sign, THANK YOU sign over the side door",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Bright prize shop: glass display counter with clerk area and register, wall shelves packed with colourful prizes and plushies, big headline sign, THANK YOU sign over the side door"
+    },
+    "aliases": [
+      "checkout_counter",
+      "counter",
+      "pawn_shop",
+      "prize_counter",
+      "shop",
+      "store_counter"
+    ]
+  },
+  "shopping_cart": {
+    "kind": "prop",
+    "description": "Chrome shopping cart with red handle, full of groceries: baguette, milk, cereal box, apples, bananas",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Chrome shopping cart with red handle, full of groceries: baguette, milk, cereal box, apples, bananas"
+    },
+    "aliases": [
+      "cart",
+      "shopping"
+    ]
+  },
+  "snowy_town": {
+    "kind": "set",
+    "description": "Winter storm street: snow-covered houses and parked cars, glowing street lamp, snowdrifts and falling snow",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Winter storm street: snow-covered houses and parked cars, glowing street lamp, snowdrifts and falling snow"
+    },
+    "aliases": [
+      "blizzard",
+      "snow",
+      "winter",
+      "winter_storm"
+    ]
+  },
   "space": {
     "kind": "set",
     "description": "Outer space: big Earth curving below, stars, distant moon. Characters float in front.",
@@ -307,6 +1065,59 @@
       "outer_space"
     ]
   },
+  "stack_documents": {
+    "kind": "prop",
+    "description": "Tall wobbly stacks of paper and manila folders, a big red stamped label (TOP SECRET) on the front folder",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Tall wobbly stacks of paper and manila folders, a big red stamped label (TOP SECRET) on the front folder"
+    },
+    "aliases": [
+      "classified",
+      "documents_stack",
+      "files",
+      "paperwork"
+    ]
+  },
+  "stadium": {
+    "kind": "set",
+    "description": "Sports stadium at dusk: striped green pitch with white lines, packed stands of colourful crowd dots, floodlights, big scoreboard showing the headline",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Sports stadium at dusk: striped green pitch with white lines, packed stands of colourful crowd dots, floodlights, big scoreboard showing the headline"
+    },
+    "aliases": [
+      "arena",
+      "football_field",
+      "game",
+      "soccer_stadium",
+      "sports"
+    ]
+  },
+  "supermarket": {
+    "kind": "set",
+    "description": "Supermarket aisle: tall shelves packed with colourful products on both sides, hanging price sign with the headline",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Supermarket aisle: tall shelves packed with colourful products on both sides, hanging price sign with the headline",
+      "v2": "Supermarket checkout: lanes with cash registers, moving conveyor belts, glowing lane numbers, big store sign"
+    },
+    "aliases": [
+      "groceries",
+      "grocery_store",
+      "mall",
+      "retail",
+      "shop",
+      "store"
+    ]
+  },
   "toilet": {
     "kind": "prop",
     "description": "White porcelain toilet with tank and seat (bathroom / plumbing / funny moments)",
@@ -320,6 +1131,96 @@
       "bathroom",
       "restroom",
       "wc"
+    ]
+  },
+  "tokens": {
+    "kind": "prop",
+    "description": "Wooden tray with colourful stacks of plastic prize tokens/chips plus a little pyramid of shiny gold bars",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Wooden tray with colourful stacks of plastic prize tokens/chips plus a little pyramid of shiny gold bars"
+    },
+    "aliases": [
+      "casino_chips",
+      "chips",
+      "gold_bars",
+      "prize_tokens"
+    ]
+  },
+  "tornado": {
+    "kind": "hero",
+    "description": "Swirling grey tornado funnel of stacked spinning rings with dust at its base and debris (boards, a roof bit, a cow-coloured box) flying around",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Swirling grey tornado funnel of stacked spinning rings with dust at its base and debris (boards, a roof bit, a cow-coloured box) flying around"
+    },
+    "aliases": [
+      "storm",
+      "twister"
+    ]
+  },
+  "trophy": {
+    "kind": "prop",
+    "description": "Big golden trophy cup with handles on a wooden pedestal with name plate, twinkling sparkles",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big golden trophy cup with handles on a wooden pedestal with name plate, twinkling sparkles"
+    },
+    "aliases": [
+      "award",
+      "championship",
+      "cup",
+      "prize"
+    ]
+  },
+  "vending_machine": {
+    "kind": "prop",
+    "description": "Glowing red drink vending machine: lit window with rows of colourful bottles, button column, coin slot, pickup flap",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Glowing red drink vending machine: lit window with rows of colourful bottles, button column, coin slot, pickup flap"
+    },
+    "aliases": [
+      "soda_machine",
+      "vending"
+    ]
+  },
+  "voting_booth": {
+    "kind": "prop",
+    "description": "Voting booth with red-white striped curtain pulled aside, small counter inside, blue starry header with VOTE",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Voting booth with red-white striped curtain pulled aside, small counter inside, blue starry header with VOTE"
+    },
+    "aliases": [
+      "polling_station",
+      "polls"
+    ]
+  },
+  "weather_center": {
+    "kind": "set",
+    "description": "TV weather studio: giant radar map screen with a swirling storm, temperature numbers, headline banner",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "TV weather studio: giant radar map screen with a swirling storm, temperature numbers, headline banner"
+    },
+    "aliases": [
+      "forecast",
+      "radar",
+      "weather",
+      "weather_studio"
     ]
   }
 }

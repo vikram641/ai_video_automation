@@ -110,7 +110,7 @@ shorts:
   enabled: true
   script_time: "15:00"      # tick :47 par chalta hai → ~15:47 script + missing object prompts
   render_time: "18:45"      # ~18:47 render shuru → ~19:30–20:00 Telegram par video
-  target_seconds: 110       # 100–120 sec story
+  target_seconds: 110       # 100–120 sec story (shots 1.5–3 sec, ~3.2 words/sec)
   designs_per_object: 3
   watermark: ""             # video ke neeche chhota text (channel naam), khaali = kuch nahi
   music_mood: "happy"       # assets/music/<mood>/*.mp3 (khaali folder = no music)
@@ -120,6 +120,6 @@ shorts:
     # ELEVENLABS_API_KEY secret ho to ElevenLabs (timestamps ke saath); warna edge-tts (local) / Gemini TTS (Actions)
     elevenlabs_voice: "pNInz6obpgDQGcFmaJgB"
     edge_voice: "en-US-AndrewNeural"
-    rate: "+6%"
+    rate: "+16%"             # reference shorts ~3.3 words/sec — tez
     gemini_voice: "Puck"      # upbeat; aur: Charon, Kore, Fenrir, Aoede
     whisper_model: "base.en"  # Gemini TTS ki awaaz se word timing nikalne ke liye (faster-whisper)

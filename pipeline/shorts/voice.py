@@ -93,7 +93,7 @@ def _gemini(text: str, out: Path) -> tuple[Path, list[dict]]:
 
     from .. import gemini
 
-    style = cfg().get("gemini_style", "Read this like an energetic, friendly YouTube Shorts storyteller, clear and fast-paced:")
+    style = cfg().get("gemini_style", "Read this like a smooth, confident YouTube Shorts storyteller — fast-paced (about 3.3 words per second), curious, dry humour, no long pauses:")
     last = None
     for attempt in range(5):
         try:
@@ -132,9 +132,15 @@ def _whisper_words(audio: Path) -> list[dict] | None:
         from faster_whisper import WhisperModel
     except ImportError:
         return None
+    import numpy as np
+
+    # audio khud ffmpeg se decode (faster-whisper ka `av` decoder naye av versions par toota hai — 2026-11-29)
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    samples = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
     model = WhisperModel(cfg().get("whisper_model", "base.en"), device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(audio), word_timestamps=True, language="en", vad_filter=False)
-    return [{"text": w.word.strip(), "start": w.start, "end": w.end} for s in segs for w in (s.words or [])]
+    segs, _ = model.transcribe(samples, word_timestamps=True, language="en", vad_filter=False)
+    return [{"text": w.word.strip(), "start": float(w.start), "end": float(w.end)} for s in segs for w in (s.words or [])]
 
 
 def align(script_words: list[str], heard: list[dict], total: float) -> list[dict]:

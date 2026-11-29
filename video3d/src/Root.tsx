@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Short} from './Short';
 import {ObjectPreview} from './ObjectPreview';
+import {Lineup} from './Lineup';
 import type {PreviewProps, ShortProps} from './types';
 
 const demo: ShortProps = {
@@ -37,5 +38,6 @@ export const Root: React.FC = () => (
       durationInFrames={60}
       defaultProps={{object: 'rocket', design: 'v1'} as PreviewProps}
     />
+    <Composition id="Lineup" component={Lineup} width={1600} height={900} fps={30} durationInFrames={30} defaultProps={{start: 0}} />
   </>
 );

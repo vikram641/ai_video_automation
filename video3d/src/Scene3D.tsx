@@ -10,8 +10,8 @@ import {resolveObject} from './objects/lookup';
 import type {CameraMove, Scene, Slot} from './types';
 
 const SLOT: Record<Slot, {pos: V3; scale: number}> = {
-  left: {pos: [-1.55, 0, 0.5], scale: 1},
-  right: {pos: [1.55, 0, 0.5], scale: 1},
+  left: {pos: [-1.2, 0, 0.6], scale: 0.85},
+  right: {pos: [1.2, 0, 0.6], scale: 0.85},
   center: {pos: [0, 0, 0.9], scale: 1},
   table: {pos: [0, 0, 1.3], scale: 0.8},
   back: {pos: [0, 0, -2.4], scale: 1.4},
@@ -22,27 +22,43 @@ const SLOT: Record<Slot, {pos: V3; scale: number}> = {
 const charX = (n: number, i: number, hasSide: {left: boolean; right: boolean}) => {
   const layouts: Record<number, number[]> = {1: [0], 2: [-0.8, 0.8], 3: [-1.3, 0, 1.3], 4: [-1.6, -0.55, 0.55, 1.6]};
   let xs = layouts[Math.min(4, n)] ?? [0];
-  if (n === 1 && hasSide.left && !hasSide.right) xs = [0.6];
-  if (n === 1 && hasSide.right && !hasSide.left) xs = [-0.6];
+  if (n === 1 && hasSide.left && !hasSide.right) xs = [0.75];
+  if (n === 1 && hasSide.right && !hasSide.left) xs = [-0.75];
+  if (n === 2 && (hasSide.left || hasSide.right)) xs = hasSide.left ? [0.1, 1.2] : [-1.2, -0.1];
   return xs[i] ?? 0;
 };
 
-const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: boolean}> = ({move, t, dur, heroOnly}) => {
+type Focus = {x: number; headY: number};
+
+/** Shot grammar (from reference videos): establishing (wide/corridor/street_low) → medium → close_up /
+ *  over_shoulder → reaction (extreme_close_up). Every move drifts a little so no shot is ever frozen. */
+const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: boolean; focus: Focus; other?: Focus}> = ({move, t, dur, heroOnly, focus, other}) => {
   const {camera} = useThree();
   useLayoutEffect(() => {
     const p = ease(t, 0, dur);
-    let pos = new THREE.Vector3(0, heroOnly ? 2.8 : 2.3, heroOnly ? 14 : 9.2);
-    let look = new THREE.Vector3(0, heroOnly ? 2.6 : 1.55, 0);
+    const lin = Math.min(1, t / Math.max(0.1, dur));
+    let fov = 42;
+    // character frame ke neeche-beech mein, upar ka ~55% background (user feedback 2026-11-29: character bahut bada tha)
+    let pos = new THREE.Vector3(0, heroOnly ? 2.8 : 2.9, heroOnly ? 14 : 12.5);
+    let look = new THREE.Vector3(0, heroOnly ? 2.6 : 2.6, -1);
+    const fx = focus.x;
+    const hy = focus.headY;
     switch (move) {
+      case 'static':
+        pos.x += Math.sin(t * 0.4) * 0.15;
+        pos.z -= lin * 0.35;
+        break;
       case 'push_in':
-        pos.z -= 2.2 * p;
-        pos.y -= 0.2 * p;
+        pos.z -= 3.2 * p;
+        pos.y -= 0.3 * p;
+        look.x = fx * p;
+        look.y += (hy - 0.5 - look.y) * p * 0.5;
         break;
       case 'pull_out':
         pos.z += 2.5 * p - 0.8;
         break;
       case 'orbit': {
-        const a = (p - 0.5) * 0.7;
+        const a = (p - 0.5) * 0.8;
         const r = pos.z;
         pos = new THREE.Vector3(Math.sin(a) * r, pos.y, Math.cos(a) * r);
         break;
@@ -55,6 +71,14 @@ const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: b
         pos.x += -1.2 + 2.4 * p;
         look.x += -0.8 + 1.6 * p;
         break;
+      case 'dolly_left':
+      case 'dolly_right': {
+        const d = move === 'dolly_left' ? -1 : 1;
+        pos = new THREE.Vector3(d * (-2.2 + 4.4 * lin), 2.4, 9.5);
+        look = new THREE.Vector3(fx + d * (-0.5 + 1.0 * lin), 2.2, -2);
+        fov = 44;
+        break;
+      }
       case 'low_angle':
         pos.y = 0.5;
         pos.z -= (heroOnly ? 0.5 : 1.2) + 0.6 * p;
@@ -70,23 +94,66 @@ const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: b
         pos.y += Math.cos(t * 29) * 0.06;
         pos.z -= 1;
         break;
-      case 'close_up':
-        pos.z = 4.6 - p * 0.5;
-        pos.y = 2.15;
-        look.y = 1.95;
-        break;
       case 'wide':
         pos.z += 3.5 - p * 0.6;
         pos.y += 1.2;
         look.y += 0.6;
+        fov = 46;
         break;
-    }
+      case 'medium':
+        // rule of thirds: character ek side, doosri side background
+        pos = new THREE.Vector3(fx + 0.9 + Math.sin(t * 0.5) * 0.1, hy + 0.35, 8.4 - 0.6 * lin);
+        look = new THREE.Vector3(fx + 0.9, hy + 0.1, -2);
+        fov = 40;
+        break;
+      case 'close_up':
+        pos = new THREE.Vector3(fx + 0.6, hy + 0.3, 7.2 - 0.5 * lin);
+        look = new THREE.Vector3(fx + 0.5, hy - 0.05, -1);
+        fov = 36;
+        break;
+      case 'extreme_close_up':
+        pos = new THREE.Vector3(fx + 0.25, hy + 0.1, 3.6 - 0.3 * lin);
+        look = new THREE.Vector3(fx + 0.15, hy - 0.05, 0);
+        fov = 32;
+        break;
+      case 'over_shoulder':
+        if (other) {
+          const sd = other.x < fx ? -1 : 1;
+          pos = new THREE.Vector3(other.x + sd * 1.5, other.headY + 0.9, 6.8 - 0.3 * lin);
+          look = new THREE.Vector3(fx, hy - 0.2, 0);
+        } else {
+          pos = new THREE.Vector3(fx + 1.4, hy + 0.9, 5.2 - 0.25 * lin);
+          look = new THREE.Vector3(fx - 0.7, 1.7, -6);
+        }
+        fov = 40;
+        break;
+      case 'corridor':
+        pos = new THREE.Vector3(Math.sin(t * 0.3) * 0.1, 1.75, 7.8 - 1.4 * lin);
+        look = new THREE.Vector3(0, 1.6, -25);
+        fov = 52;
+        break;
+      case 'street_low':
+        pos = new THREE.Vector3(1.3 - 0.3 * lin, 0.35, 7.6 - 0.9 * lin);
+        look = new THREE.Vector3(-0.3, 2.9, -6);
+        fov = 56;
+        break;
+      case 'follow':
+        pos = new THREE.Vector3(fx * 0.9, 2.6, 9.0);
+        look = new THREE.Vector3(fx, 2.0, -3);
+        fov = 46;
+        break;
+          }
+    const cam = camera as THREE.PerspectiveCamera;
+    cam.fov = fov;
     camera.position.copy(pos);
     camera.lookAt(look);
-    camera.updateProjectionMatrix();
-  }, [camera, move, t, dur, heroOnly]);
+    cam.updateProjectionMatrix();
+  }, [camera, move, t, dur, heroOnly, focus.x, focus.headY, other?.x, other?.headY]);
   return null;
 };
+
+const SIZE: Record<string, number> = {kid: 0.72, big: 1.12};
+const walkX = (from: number | undefined, t: number) => (from ?? 0) * (1 - ease(t, 0, 2.5));
 
 export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = ({scene, width, height}) => {
   const frame = useCurrentFrame();
@@ -103,10 +170,19 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = 
   const side = {left: props.some((p, i) => sideOf(p, i) === 'left'), right: props.some((p, i) => sideOf(p, i) === 'right')};
   const heroOnly = chars.length === 0 && props.some((p) => p.slot === 'hero');
   const mood = scene.mood ?? (Set ? undefined : 'space');
+  const placed = chars.map((c, i) => {
+    const walkFrom = c.action === 'walk' || c.action === 'run' ? (i % 2 ? 3 : -3) : undefined;
+    const x0 = charX(chars.length, i, side);
+    const sc = SIZE[c.look?.size ?? ''] ?? 1;
+    return {walkFrom, x0, focus: {x: x0 + walkX(walkFrom, t), headY: 2.05 * sc}};
+  });
+  const fi = Math.min(Math.max(0, scene.focus ?? 0), Math.max(0, chars.length - 1));
+  const focus = placed[fi]?.focus ?? {x: 0, headY: 2.05};
+  const other = placed.length > 1 ? placed[fi === 0 ? 1 : 0].focus : undefined;
 
   return (
     <ThreeCanvas width={width} height={height} camera={{fov: 42, near: 0.1, far: 200, position: [0, 2.3, 9.2]}} gl={{antialias: true, preserveDrawingBuffer: true}}>
-      <CameraRig move={scene.camera ?? 'static'} t={t} dur={dur} heroOnly={heroOnly} />
+      <CameraRig move={scene.camera ?? 'static'} t={t} dur={dur} heroOnly={heroOnly} focus={focus} other={other} />
       {!Set && (
         <>
           <color attach="background" args={[scene.background ?? '#070b1d']} />
@@ -147,8 +223,8 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = 
           expression={c.expression}
           action={c.action}
           facing={c.facing ?? (chars.length > 1 ? (i < chars.length / 2 ? 0.25 : -0.25) : 0)}
-          position={[charX(chars.length, i, side), 0, 0]}
-          walkFrom={c.action === 'walk' || c.action === 'run' ? (i % 2 ? 3 : -3) : undefined}
+          position={[placed[i].x0, 0, 0]}
+          walkFrom={placed[i].walkFrom}
         />
       ))}
     </ThreeCanvas>

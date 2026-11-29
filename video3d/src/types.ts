@@ -1,7 +1,8 @@
 import type {Action, Expression, Look} from './characters/Person';
 
 export type Slot = 'left' | 'right' | 'center' | 'back' | 'hero' | 'sky' | 'table';
-export type CameraMove = 'static' | 'push_in' | 'pull_out' | 'orbit' | 'pan_left' | 'pan_right' | 'low_angle' | 'high_angle' | 'shake' | 'close_up' | 'wide';
+export type CameraMove = 'static' | 'push_in' | 'pull_out' | 'orbit' | 'pan_left' | 'pan_right' | 'low_angle' | 'high_angle' | 'shake' | 'close_up' | 'wide'
+  | 'medium' | 'extreme_close_up' | 'over_shoulder' | 'corridor' | 'street_low' | 'follow' | 'dolly_left' | 'dolly_right';
 
 export type SceneProp = {name: string; design?: string; slot?: Slot; text?: string};
 export type SceneCharacter = {look?: Look; expression?: Expression; action?: Action; facing?: number};
@@ -16,6 +17,7 @@ export type Scene = {
   screen_text?: string; // headline shown on screens/signs of the set or props
   stat?: string; // big fact card, e.g. "$2.4 BILLION"
   camera?: CameraMove;
+  focus?: number; // which character the camera frames (index in characters)
   mood?: 'day' | 'night' | 'space' | 'studio' | 'alarm';
   background?: string; // used when there is no set
   accent?: string;

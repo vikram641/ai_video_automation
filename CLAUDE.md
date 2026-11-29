@@ -292,10 +292,22 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - Runner = `.github/workflows/shorts.yml` (`python -m pipeline shorts`), tick.yml commit ke baad marker
   `work/shorts_dispatch` se dispatch. State: `state/shorts/tick.json` + `scripts/<date>.json` (tick),
   `state/shorts/run.json` (runner). tick.yml ab `video3d/src/objects*` + `video3d/library.json` bhi commit karta hai.
-- Library: `video3d/library.json` + auto `src/objects/registry.ts` (`library.sync()`); 20 objects / 22 designs
-  (sets: news_studio×2, city_street, space, mission_control, office, lab, living_room; props: phone, money, car,
-  globe, chart, podium, robot, laptop, toilet; heroes: rocket×2, satellite, house, airplane). Kit = `src/kit/index.tsx`
-  (world rules in its header), character = `src/characters/Person.tsx` (looks/expressions/actions).
+- Library: `video3d/library.json` + auto `src/objects/registry.ts` (`library.sync()`); **76 objects / 86 designs**
+  (33 sets, 34 props, 9 heroes). Cinematic sets from reference #2: night_street×2, back_alley, arcade_hall×2,
+  shop_counter, kiosk_window, hallway; props vending_machine, cat, bucket, tokens, a_frame_sign, cash_register,
+  crates_bottles, game_machine, security_camera, stack_documents. 2026-11-29 "training": Gemini read 127 real headlines (RSS, 7 days) → needs list
+  (`sandbox/train/needs.json`) → 40 new objects built (courtroom×2, capitol_building×2, school×2, hospital×2,
+  supermarket×2, asteroid×2, conference_room, bank, server_room, factory, weather_center, farm, beach, ocean,
+  flooded_street, forest_fire, snowy_town, moon_surface, stadium, airport_tarmac, parade_route, ballot_box,
+  voting_booth, blackboard, microphone, briefcase, medicine, shopping_cart, gas_pump, drone, trophy, dog, luggage,
+  oil_barrel, dining_table, police_car, tornado, semi_truck, cargo_ship, parade_balloon) + aliases in `library.py`.
+  Check looks: `tools/shorts_preview.py OUT names…|--all` (square stills + sheet). Side slots ±1.2 (9:16 frame narrow).
+  Kit = `src/kit/index.tsx` (world rules in its header), character = `src/characters/Person.tsx`.
+- Characters: Person has outfit (suit/labcoat/robe/scrubs/overalls/hiviz/apron/uniform/hoodie/camo/dress/spacesuit),
+  hold (clipboard/mic/briefcase/gavel/phone/sign/ballot/cane/flag/laptop…), size (kid/adult/big), more hats/hair.
+  **41 role presets** in `video3d/characters.json` (anchor, politician, judge, doctor, astronaut, police, farmer, kid,
+  grandma…); Gemini cast = `{"preset": "judge", "tag": "...", "body": "#hex"}` (writer merges). Lineup check
+  composition `Lineup` (`--props '{"start":0}'`).
 - Voice (`voice.py`): ELEVENLABS_API_KEY ho to ElevenLabs (timestamps) → edge-tts `en-US-AndrewNeural` (local; Actions
   par blocked) → Gemini TTS `Puck` + faster-whisper word alignment (`requirements-shorts.txt`; py3.14 par `av` build
   nahi hota → local test ke liye `.venv312`). Fallback: text-length estimate.
@@ -305,3 +317,14 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - Measured (Mac): 86 sec short = 7.7 min render, 27 MB. Actions (swangle CPU) abhi measure nahi — 2000 free
   min/mahina, story ~600–900 use; zyada lage to `shorts.render_scale: 0.6667`.
 - First test video (Riemann/Claude NPR story) Telegram par bheji 2026-11-29. Pushed to main 2026-11-29 (live).
+
+### Reference-video learnings (2026-11-29, user ne 2 reference shorts diye — "astronaut flush", "Japan pachinko")
+- `writer.STYLE_GUIDE`: paradox hook ("X is illegal, yet…"), **second-person POV** (cast key "you" = hero in most
+  shots), journey through 3–6 locations → hidden-mechanism reveal (~70%) → visual punchline (sign/stat), ~3.2 words/s.
+- Scenes are now SHOTS (4–11 words, 1.5–3 s; n = seconds/3.2…/2.2), 3–6 shots per location with camera grammar:
+  establish (wide/corridor/street_low/dolly) → medium → close_up/over_shoulder → extreme_close_up reaction;
+  walk + follow between places. `focus` = character index the camera frames (`Scene3D.CameraRig`, target-aware).
+- Look: CSS contrast/saturate grade + vignette (stronger for night/alarm/space) in `Short.tsx`; walking characters
+  turn toward walk direction. One random design per object per video (`render.pick_designs`, seeded by run id).
+- edge-tts rate +16% (~3.7 w/s measured). faster-whisper: audio decoded via ffmpeg → numpy (its `av` decoder breaks
+  with new av versions: `open() got an unexpected keyword argument 'metadata_errors'`).

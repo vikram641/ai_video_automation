@@ -13,12 +13,24 @@ from . import library
 
 ACTIONS = ["idle", "talk", "point", "wave", "walk", "run", "jump", "panic", "think", "celebrate", "shrug", "sit"]
 EXPRESSIONS = ["neutral", "happy", "sad", "shocked", "angry", "worried", "smug", "excited"]
-CAMERAS = ["static", "push_in", "pull_out", "orbit", "pan_left", "pan_right", "low_angle", "high_angle", "shake", "close_up", "wide"]
+CAMERAS = ["static", "push_in", "pull_out", "orbit", "pan_left", "pan_right", "low_angle", "high_angle", "shake", "close_up", "wide",
+           "medium", "extreme_close_up", "over_shoulder", "corridor", "street_low", "follow", "dolly_left", "dolly_right"]
 SLOTS = ["left", "right", "center", "back", "hero", "sky", "table"]
 MOODS = ["day", "night", "space", "studio", "alarm"]
-HATS = ["none", "cap", "helmet", "hardhat", "chef", "crown", "headset", "police", "cowboy", "grad"]
-HAIRS = ["none", "short", "spiky", "bun", "long", "bald"]
-EXTRAS = ["none", "tie", "glasses", "labcoat", "badge", "mustache", "beard", "scarf"]
+HATS = ["none", "cap", "helmet", "hardhat", "chef", "crown", "headset", "police", "cowboy", "grad", "firefighter", "pilot",
+        "nurse", "beanie", "straw", "ranger", "sailor", "military", "hood"]
+HAIRS = ["none", "short", "spiky", "bun", "long", "bald", "curly", "ponytail"]
+EXTRAS = ["none", "tie", "glasses", "sunglasses", "labcoat", "badge", "mustache", "beard", "scarf", "stethoscope",
+          "backpack", "medal", "bowtie", "goggles"]
+OUTFITS = ["none", "suit", "labcoat", "robe", "scrubs", "overalls", "hiviz", "apron", "uniform", "hoodie", "camo", "dress",
+           "spacesuit"]
+HOLDS = ["none", "clipboard", "mic", "briefcase", "gavel", "phone", "book", "wrench", "sign", "coffee", "pointer", "ballot",
+         "cane", "flag", "laptop"]
+
+
+def presets() -> dict:
+    d = json.loads((library.V3D / "characters.json").read_text(encoding="utf-8"))
+    return {k: v for k, v in d.items() if not k.startswith("_")}
 
 
 def cfg() -> dict:
@@ -56,14 +68,13 @@ this news as a fun STORY with characters — like a mini cartoon — while every
 RESEARCH:
 {research}
 
-STYLE:
-- Hook in the first sentence (a surprising question or fact). Simple words, short punchy sentences, a bit of humour,
-  tension → payoff. End with a twist/insight and a short follow call ("Follow for tomorrow's news.").
+{style_guide}
+
 - Skip boilerplate trivia (funding disclosures, "X is a sponsor of Y", author bios) — only story facts.
-- Characters are simple cartoon people (big round white head, stick limbs). Give each a role (e.g. "NASA engineer",
-  "the new guy", "news anchor", "CEO"), a fixed look and short name tag. Never draw or name a real private person;
-  public figures may be described by their role only (e.g. "the CEO", "the President") — no likeness.
-- {n_min}–{n_max} scenes. Each scene's narration is 1–2 sentences (8–22 words). The narration is the ONLY audio.
+- Characters are simple cartoon people (big round white head, stick limbs). Never draw or name a real private
+  person; public figures only by role ("the CEO", "the President") — no likeness.
+- {n_min}–{n_max} SHOTS (each shot = one "scene" object). Each shot's narration is 4–11 words (one clause / short
+  sentence); consecutive shots read as one flowing voiceover. The narration is the ONLY audio.
 
 3D OBJECT LIBRARY (use these names exactly — prefer them!):
 {catalog}
@@ -80,20 +91,28 @@ SCENE RULES:
   expression ∈ {expressions}; action ∈ {actions}.
 - `screen_text`: ≤ 3 words for screens/signs in the set (e.g. "GO", "OFF COURSE", "$2.1B").
 - `stat`: optional big fact card for numbers (≤ 4 words, e.g. "408 KM UP", "+12% IN A DAY"). Use in ~1/3 of scenes.
-- `camera` ∈ {cameras}; `mood` ∈ {moods} (optional lighting override; "alarm" = flashing red for drama).
+- `camera` ∈ {cameras}; `focus` = index of the character the camera frames (for medium / close_up /
+  extreme_close_up / over_shoulder / follow); `mood` ∈ {moods} ("night" = dark moody, "alarm" = flashing red).
+  CAMERA GRAMMAR: the BACKGROUND tells the story — at least 70% of shots must show the whole set (static / wide /
+  corridor / street_low / dolly_left / dolly_right / push_in / follow). Per location: establish wide → maybe ONE
+  medium or over_shoulder → back to wide. close_up / extreme_close_up only for a big reaction (max 3 per video).
+  Use action "walk" + camera "follow" to move "you" between places. Never repeat the same camera twice in a row.
 - `accent`: optional hex colour for highlights.
 
-CAST LOOK FIELDS: body (hex colour), hair ∈ {hairs}, hairColor (hex), hat ∈ {hats}, extra ∈ {extras},
-extra2 ∈ {extras}, tag (≤ 10 chars name tag, e.g. "NEW GUY", "CEO").
+CAST: pick a PRESET for every character (ready-made role looks):
+{presets}
+Optional overrides per cast member: body (hex shirt colour, to tell two same-role people apart), tag (≤ 10 chars name
+tag, e.g. "NEW GUY", "CEO"), holdText (text on a held sign/ballot). Only if no preset fits, give a custom look with
+outfit ∈ {outfits}, hat ∈ {hats}, hair ∈ {hairs}, extra ∈ {extras}, hold ∈ {holds}.
 
 Return ONLY JSON:
 {{"title": "≤ 70 chars, curiosity title for YouTube Shorts, no clickbait lies",
   "description": "2–3 sentences + 'Sources:' line with outlet names + 4–6 hashtags incl. #shorts #news",
   "tags": ["8–12 YouTube tags"],
   "topic": "short topic key, e.g. 'nasa artemis delay'",
-  "cast": {{"key": {{"body": "#hex", "hair": "...", "hairColor": "#hex", "hat": "...", "extra": "...", "extra2": "...", "tag": "..."}}}},
+  "cast": {{"key": {{"preset": "doctor", "tag": "DR. LEE", "body": "#hex (optional)"}}}},
   "scenes": [{{"narration": "...", "set": "name or null", "props": [{{"name": "...", "slot": "...", "text": "..."}}],
-               "characters": [{{"who": "key", "expression": "...", "action": "..."}}],
+               "characters": [{{"who": "key", "expression": "...", "action": "..."}}], "focus": 0,
                "screen_text": "...", "stat": "...", "camera": "...", "mood": "...", "accent": "#hex"}}],
   "new_objects": [{{"name": "snake_case", "kind": "set|prop|hero", "description": "visual description", "fallback": "existing name"}}]
 }}"""
@@ -102,6 +121,23 @@ Return ONLY JSON:
 def _has_facts(t: str) -> None:
     if not t or "FACTS" not in t.upper():
         raise ValueError("no facts")
+
+
+STYLE_GUIDE = """STYLE (learned from the reference shorts we copy the FEEL of — not their content):
+- HOOK = a paradox in the first sentence: "X is illegal, yet there's one on every street." / "This costs $0, yet
+  everyone pays for it." The viewer must think "wait, how?" in 3 seconds.
+- POV = SECOND PERSON. The viewer is the hero: "You walk in…", "you try to cash it in…", "you follow him…".
+  Cast key "you" (preset new_guy or everyday_person, give a bright body colour) appears in most shots. Other
+  characters (clerk, cop, CEO, scientist…) react to "you".
+- STRUCTURE = a JOURNEY through 3–6 locations that explains HOW something really works, step by step:
+  setup (the situation) → you try something → obstacle/surprise → you follow a clue → REVEAL of the hidden mechanism
+  (~70% in) → punchline shot (a sign/screen/stat that sums it up, e.g. a board reading "GAMBLING: NONE ✓")
+  → optional 1-line follow call.
+- Each location gets 3–6 consecutive shots (same `set`), then move on (show "you" walking: action walk + camera
+  follow, or a street_low establishing shot of the next place).
+- PACE = fast: ~3.2 words per second, shots 1.5–3 seconds, no filler. Concrete visual details (what's on the sign,
+  what's in the bucket) — every sentence must be drawable with the library.
+- Tone: curious, dry humour, smug reveal. Short sentences. Facts exactly as in the research."""
 
 
 def research(done_topics: list[str], topic: str | None = None) -> str:
@@ -205,9 +241,16 @@ ARTICLE TEXT:
 
 
 def research_rss(done_topics: list[str], topic: str | None = None) -> str:
+    import re
+
     items = fetch_feeds()
     if not items:
         raise RuntimeError("News research fail: Google Search quota khatam aur RSS feeds bhi nahi mile")
+    # pehle ho chuki khabrein code mein hi hatao (Gemini "done" list ignore kar deta tha — 2026-11-29 California 2 baar)
+    stop = {"the", "a", "an", "of", "and", "in", "on", "for", "to", "is", "why", "how", "but", "with", "its", "after"}
+    keys = lambda txt: {w[:5] for w in re.findall(r"[a-z0-9$]+", txt.lower()) if len(w) > 2 and w not in stop}  # noqa: E731  (5-letter stem)
+    done_keys = [keys(d) for d in done_topics[-60:]]
+    items = [i for i in items if not any(len(keys(i["title"]) & dk) >= 2 for dk in done_keys)]
     items = sorted(items, key=lambda i: i["age_h"])[:60]
     listing = "\n".join(f"[{k}] ({i['source']}, {i['age_h']}h ago) {i['title']} — {i['desc'][:200]}" for k, i in enumerate(items))
     today_s = date.today().strftime("%d %B %Y")
@@ -255,12 +298,24 @@ def _clean(script: dict, lib: dict) -> dict:
         return n
 
     cast = {}
+    pres = presets()
     for key, lk in (script.get("cast") or {}).items():
         lk = lk if isinstance(lk, dict) else {}
-        cast[str(key)] = {"body": str(lk.get("body") or "#ffd23f"), "hair": pick(lk.get("hair"), HAIRS, "none"),
-                          "hairColor": str(lk.get("hairColor") or "#8a5a3b"), "hat": pick(lk.get("hat"), HATS, "none"),
-                          "extra": pick(lk.get("extra"), EXTRAS, "none"), "extra2": pick(lk.get("extra2"), EXTRAS, "none"),
-                          "tag": str(lk.get("tag") or "")[:10].upper()}
+        p = library.slug(str(lk.get("preset") or ""))
+        base = dict(pres.get(p) or pres.get(p.rstrip("s")) or {})
+        if not base:  # custom look
+            base = {"body": "#ffd23f", "hair": pick(lk.get("hair"), HAIRS, "none"), "hairColor": str(lk.get("hairColor") or "#8a5a3b"),
+                    "hat": pick(lk.get("hat"), HATS, "none"), "outfit": pick(lk.get("outfit"), OUTFITS, "none"),
+                    "extra": pick(lk.get("extra"), EXTRAS, "none"), "extra2": pick(lk.get("extra2"), EXTRAS, "none"),
+                    "hold": pick(lk.get("hold"), HOLDS, "none")}
+        if isinstance(lk.get("body"), str) and lk["body"].startswith("#"):
+            base["body"] = lk["body"]
+        if lk.get("tag"):
+            base["tag"] = str(lk["tag"])[:10].upper()
+        if lk.get("holdText"):
+            base["holdText"] = str(lk["holdText"])[:12]
+        base["preset"] = p if p in pres else "custom"
+        cast[str(key)] = base
     scenes = []
     for i, sc in enumerate(script.get("scenes") or [], 1):
         narration = str(sc.get("narration") or "").strip()
@@ -283,6 +338,7 @@ def _clean(script: dict, lib: dict) -> dict:
         scenes.append({"id": i, "narration": narration, "set": obj(sc.get("set"), "set"), "props": props,
                        "characters": chars, "screen_text": str(sc.get("screen_text") or "")[:24],
                        "stat": str(sc.get("stat") or "")[:28], "camera": pick(sc.get("camera"), CAMERAS, "static"),
+                       "focus": int(sc["focus"]) if str(sc.get("focus", "")).isdigit() else 0,
                        "mood": pick(sc.get("mood"), MOODS, None), "accent": sc.get("accent") or None})
     for o in new_objects.values():  # fallback zaroor ho
         if not o["fallback"]:
@@ -297,16 +353,26 @@ def write_script(research_text: str, feedback: str = "") -> dict:
     seconds = int(c.get("target_seconds", 110))
     lib = library.load()
     prompt = SCRIPT_PROMPT.format(
-        seconds=seconds, words=int(seconds * 2.75), research=research_text, catalog=library.catalog_text(lib),
-        n_min=max(8, seconds // 8), n_max=max(10, seconds // 5), slots=SLOTS, expressions=EXPRESSIONS,
-        actions=ACTIONS, cameras=CAMERAS, moods=MOODS, hairs=HAIRS, hats=HATS, extras=EXTRAS)
+        seconds=seconds, words=int(seconds * 3.1), research=research_text, catalog=library.catalog_text(lib),
+        n_min=max(10, int(seconds / 3.2)), n_max=max(14, int(seconds / 2.2)), slots=SLOTS, expressions=EXPRESSIONS,
+        style_guide=STYLE_GUIDE,
+        actions=ACTIONS, cameras=CAMERAS, moods=MOODS, hairs=HAIRS, hats=HATS, extras=EXTRAS,
+        presets=", ".join(presets()), outfits=OUTFITS, holds=HOLDS)
     if feedback:
         prompt += f"\n\nOWNER FEEDBACK on the previous version (apply it): {feedback}"
 
+    min_words = int(seconds * 3.1 * 0.8)
+    min_shots = max(10, int(seconds / 3.2))
+    prompt += (f"\n\nLENGTH IS MANDATORY: at least {min_words} narration words in total and at least {min_shots} shots. "
+               f"Count them before answering — a shorter script is rejected.")
+
     def ok(text: str) -> None:
         d = json.loads(text[text.find("{"): text.rfind("}") + 1])
-        if len(d.get("scenes") or []) < 5:
-            raise ValueError("too few scenes")
+        sc = d.get("scenes") or []
+        words = sum(len(str(x.get("narration", "")).split()) for x in sc)
+        if len(sc) < min_shots * 0.85 or words < min_words:  # chhota script → dobara (2026-11-29: 163 words / 15 shots aaya tha)
+            print(f"script too short ({words} words, {len(sc)} shots) → retry", flush=True)
+            raise ValueError("too short")
 
     r = gemini.generate(prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.9), validate=ok)
     raw = r.text

@@ -83,7 +83,14 @@ export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicV
     <AbsoluteFill style={{backgroundColor: '#070b1d'}}>
       {scenes.map((s) => (
         <Sequence key={s.id} from={s.from} durationInFrames={s.duration} name={`scene ${s.id}`}>
-          <Scene3D scene={s} width={width} height={height} />
+          <AbsoluteFill style={{filter: 'contrast(1.07) saturate(1.15)'}}>
+            <Scene3D scene={s} width={width} height={height} />
+          </AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,${s.mood === 'night' || s.mood === 'alarm' || s.mood === 'space' ? 0.55 : 0.32}) 100%)`,
+            }}
+          />
           {s.stat && <StatCard text={s.stat} accent={s.accent} />}
         </Sequence>
       ))}
