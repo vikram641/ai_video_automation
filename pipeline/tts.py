@@ -10,6 +10,7 @@ from pathlib import Path
 import edge_tts
 
 from .config import CFG, secret
+from .gemini import make_client
 
 _edge_ok = True  # ek baar fail hua to is run mein dobara try nahi
 
@@ -37,7 +38,7 @@ def _gemini(text: str, voice: str, out: Path) -> Path:
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = make_client()
     style = CFG["voice"].get("gemini_style", "Say this in natural, expressive Hindi:")
     for attempt in range(6):
         try:

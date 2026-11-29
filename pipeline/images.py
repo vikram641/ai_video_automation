@@ -19,6 +19,7 @@ from PIL import Image, ImageFilter
 
 from .characters import Character
 from .config import CFG, secret
+from .gemini import make_client
 
 
 class QuotaExceeded(RuntimeError):
@@ -191,7 +192,7 @@ def _gemini(prompt: str, scene: dict, cast: list[Character]) -> Image.Image:
         if c and c.ref_images:
             refs.append(Image.open(c.ref_images[0]))
             prompt += f"\nKeep {c.name} looking exactly like the attached reference image of {c.name}."
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = make_client()
     resp = client.models.generate_content(
         model=CFG["models"]["gemini_image"],
         contents=[*refs, prompt],

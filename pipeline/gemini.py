@@ -10,13 +10,24 @@ _exhausted: set[str] = set()
 _client = None
 
 
+def make_client(timeout: int | None = None):
+    """Gemini client hamesha v1beta par: `gemini-flash-latest` jaise alias sirf v1beta mein hain. Naya google-genai
+    default v1 leta hai → GitHub par 404 'models/gemini-flash-latest is not found for API version v1' (2026-11-29)."""
+    from google import genai
+    from google.genai import types
+    opts = {"api_version": "v1beta"}
+    if timeout:
+        opts["timeout"] = timeout
+    return genai.Client(api_key=secret("GEMINI_API_KEY"), http_options=types.HttpOptions(**opts))
+
+
 def client():
     global _client
     if _client is None:
         from google import genai
         from google.genai import types
         # timeout: ek atki hui call poora run na roke (2026-11-29: 16 min hang hua)
-        _client = genai.Client(api_key=secret("GEMINI_API_KEY"), http_options=types.HttpOptions(timeout=180_000))
+        _client = make_client(timeout=180_000)
     return _client
 
 

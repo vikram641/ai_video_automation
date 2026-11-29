@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import telegram as tg
 from .config import CFG, WORK_DIR
+from .gemini import make_client
 
 
 def _scene_items(s) -> list[dict]:
@@ -176,7 +177,7 @@ def identify(s, video: Path) -> tuple[int | None, float]:
     prompt = ("This short video clip was made for one scene of an AI story. Watch it (and listen to the speech) and say "
               "which ONE numbered scene below it is.\n\n" + "\n".join(lines) +
               '\n\nReturn ONLY JSON: {"no": <number>, "confidence": <0..1>}')
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = make_client()
     f = client.files.upload(file=str(video), config={"mime_type": "video/mp4"})
     for _ in range(60):
         if f.state is None or getattr(f.state, "name", str(f.state)) == "ACTIVE":

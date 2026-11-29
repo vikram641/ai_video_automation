@@ -1,4 +1,4 @@
-google-genai>=1.30
+google-genai==2.31.0  # pinned: tested version (v1beta aliases)
 edge-tts>=7.0
 pyyaml>=6.0
 requests>=2.32

@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from .config import CFG, secret
+from .gemini import make_client
 
 TRANSITIONS = {"cut", "dissolve", "fade", "fadeblack", "fadewhite", "slideleft", "slideright",
                "smoothleft", "smoothright", "circleopen", "zoomin", "wipeleft", "wiperight"}
@@ -51,7 +52,7 @@ def plan(part: dict, title: str, clips: dict[int, Path], durations: dict[int, fl
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = make_client()
     uploaded = {}
     for sid, path in clips.items():
         f = client.files.upload(file=str(path), config={"mime_type": "video/mp4"})

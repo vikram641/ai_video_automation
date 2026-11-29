@@ -9,6 +9,7 @@ from google.genai import types
 
 from .characters import Character
 from .config import CFG, secret
+from .gemini import make_client
 
 PROMPT = """You are the head writer of a viral Indian Instagram Reels / YouTube Shorts page
 "{page}". The page posts hyper-realistic AI stories where animals with human bodies
@@ -154,7 +155,7 @@ def _cast_block(cast: list[Character]) -> str:
 
 
 def write_story(cast: list[Character], theme: str | None, feedback: str | None = None) -> dict:
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = make_client()
     prompt = PROMPT.format(
         page=CFG["page_name"],
         parts=CFG["story"]["parts"],
@@ -207,7 +208,7 @@ def suggest_ideas(cast: list[Character], done_titles: list[str], n: int = 5) -> 
     """[{"idea": ..., "trend": ...}] — Google Search grounded; falls back to a plain call if search fails."""
     import datetime
 
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = make_client()
     prompt = IDEAS_PROMPT.format(page=CFG["page_name"], cast=_cast_block(cast), n=n,
                                  done="; ".join(done_titles) or "nothing yet",
                                  today=datetime.date.today().strftime("%d %B %Y"))
@@ -258,7 +259,7 @@ def add_locations(data: dict) -> dict:
         {"part": p["part"], "title": p.get("title"),
          "scenes": [{"id": s["id"], "image_prompt": s.get("image_prompt", "")} for s in p["scenes"]]}
         for p in data["parts"]]}
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = make_client()
     resp = client.models.generate_content(
         model=CFG["models"]["text"],
         contents=LOCATIONS_PROMPT.format(story=json.dumps(slim, ensure_ascii=False)),

@@ -316,7 +316,7 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
   normal calls ko skip na karaye. 2026-11-29: gemini-flash-latest 503/hang, search grounding quota 429 on all models.
 - Measured (Mac): 86 sec short = 7.7 min render, 27 MB. Actions (swangle CPU) abhi measure nahi — 2000 free
   min/mahina, story ~600–900 use; zyada lage to `shorts.render_scale: 0.6667`.
-- First test video (Riemann/Claude NPR story) Telegram par bheji 2026-11-29. Pushed to main 2026-11-29 (live).
+- Test videos Telegram par bheji 2026-11-29 (Riemann, elevators, California ×2, Africa sinking cities). Pushed to main.
 
 ### Reference-video learnings (2026-11-29, user ne 2 reference shorts diye — "astronaut flush", "Japan pachinko")
 - `writer.STYLE_GUIDE`: paradox hook ("X is illegal, yet…"), **second-person POV** (cast key "you" = hero in most
@@ -328,3 +328,24 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
   turn toward walk direction. One random design per object per video (`render.pick_designs`, seeded by run id).
 - edge-tts rate +16% (~3.7 w/s measured). faster-whisper: audio decoded via ffmpeg → numpy (its `av` decoder breaks
   with new av versions: `open() got an unexpected keyword argument 'metadata_errors'`).
+
+### Framing + quality fixes (2026-11-29, user feedback "character bahut bada, background nahi dikhta")
+- Default camera (0,2.9,12.5)→(0,2.6,-1): character lower-middle, ~half frame background. medium = rule of thirds
+  (character to one side), close_up/over_shoulder pulled back. `render.build_props` caps close shots (close_up,
+  extreme_close_up, medium, over_shoulder) to ~25% and never 2 in a row → replaced by wide variants; stat cards
+  max 7, ≥4 shots apart. Writer: ≥70% shots must show the whole set; close-ups only for big reactions (max 3).
+- Writer rejects scripts shorter than 80% of target words / 85% of target shots (Gemini wrote 163 words once).
+- RSS research: already-covered stories removed in code (5-letter stem overlap ≥2 with `history`) — Gemini ignored
+  the "done" list and picked the same California story twice.
+- Known nit: lab set screen always shows sub-line "RESULTS 99.7% MATCH".
+
+### Live infra fixes (2026-11-29 evening)
+- **Why the pipeline stopped on 2026-11-19:** cron-job.org's GitHub fine-grained PAT ("pokopeai-cronn") expired →
+  dispatch HTTP error → cron-job.org auto-disabled the job (history was empty — "Save responses" was off).
+  User made a new PAT (Actions read/write, only this repo, expires 2027-11-28), updated the Authorization header,
+  re-enabled, test run 204. (User pasted the token in chat once → advised to regenerate it.)
+- **Gemini 404 on GitHub:** `models/gemini-flash-latest is not found for API version v1` — fresh installs of
+  google-genai default to API v1, where `-latest` aliases don't exist (local 2.31.0 worked). Fix: every client via
+  `gemini.make_client()` with `api_version="v1beta"` (story, tts, images, editor, clippack, gemini) +
+  `google-genai==2.31.0` pinned in requirements.txt. The 2026-11-29 15:18Z tick failed on this (news script +
+  pokopeai ideas); next tick should work.
