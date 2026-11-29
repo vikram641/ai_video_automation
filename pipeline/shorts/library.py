@@ -103,6 +103,16 @@ DEFAULT_ALIASES = {
     "game_machine": ["slot_machine", "arcade_machine", "pachinko_machine"],
     "security_camera": ["cctv", "surveillance", "camera"],
     "stack_documents": ["files", "paperwork", "documents_stack", "classified"],
+    "red_carpet": ["premiere", "movie_premiere", "awards", "oscars", "hollywood", "celebrity"],
+    "movie_theater": ["cinema", "theater", "theatre", "box_office", "movie_hall", "screening"],
+    "concert_stage": ["concert", "stage", "music_festival", "tour", "live_music", "festival_stage"],
+    "basketball_court": ["basketball", "nba", "court", "arena_court"],
+    "football_field": ["football", "nfl", "american_football", "super_bowl", "gridiron"],
+    "tv_set_studio": ["talk_show", "tv_show", "late_night", "award_show", "studio_set"],
+    "film_camera": ["movie_camera", "camera_rig", "filming", "film"],
+    "popcorn": ["snacks", "movie_snacks"],
+    "clapperboard": ["clapper", "slate", "movie_set"],
+    "sports_ball_set": ["balls", "sports_equipment", "baseball", "soccer_ball"],
 }
 
 _META_RE = re.compile(r"export\s+const\s+meta[^=]*=\s*\{(?P<body>.*?)\};", re.S)

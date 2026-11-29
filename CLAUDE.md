@@ -366,3 +366,10 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - `writer.CATEGORY_FEEDS` (BBC sport, CBS Sports, Variety, Hollywood Reporter, BBC business, NPR, Space.com,
   ScienceDaily, The Verge [Atom], TechCrunch…; ESPN + UPI odd-news feeds were broken) — category feeds ranked first,
   `_general` as backup; Google-Search path also gets the category. Day state stores `category`.
+
+### Sports/entertainment objects + branding (2026-11-29)
+- +10 objects (86 objects / 96 designs): red_carpet, movie_theater, concert_stage, basketball_court, football_field,
+  tv_set_studio, film_camera, popcorn, clapperboard, sports_ball_set (+ aliases).
+- YouTube channel **Newsbit Toons** (@NewsbitToons, US). Brand stills = Remotion comps `Logo` (800²) and `Banner`
+  (2560×1440, text inside the 1546×423 safe area) in `video3d/src/Brand.tsx`; rendered to ~/Downloads/NewsbitToons/
+  (logo.png, banner.png, description.txt). Re-render: `npx remotion still Logo|Banner out.png --frame=0`.

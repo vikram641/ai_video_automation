@@ -132,6 +132,22 @@
       "vault"
     ]
   },
+  "basketball_court": {
+    "kind": "set",
+    "description": "Indoor basketball arena: glossy wooden court with painted key and three-point arc, hoop with glass backboard at the back, packed stands of colourful crowd, hanging four-sided scoreboard showing the headline, bright ceiling lights",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Indoor basketball arena: glossy wooden court with painted key and three-point arc, hoop with glass backboard at the back, packed stands of colourful crowd, hanging four-sided scoreboard showing the headline, bright ceiling lights"
+    },
+    "aliases": [
+      "arena_court",
+      "basketball",
+      "court",
+      "nba"
+    ]
+  },
   "beach": {
     "kind": "set",
     "description": "Sunny tropical beach: warm sand, turquoise sea with a gently moving waterline, palm trees, striped umbrella",
@@ -309,6 +325,39 @@
       "town"
     ]
   },
+  "clapperboard": {
+    "kind": "prop",
+    "description": "Big movie clapperboard on a stand: black chalk slate with the headline, SCENE / TAKE boxes, striped clapper stick that slowly opens and snaps shut with a little flash",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big movie clapperboard on a stand: black chalk slate with the headline, SCENE / TAKE boxes, striped clapper stick that slowly opens and snaps shut with a little flash"
+    },
+    "aliases": [
+      "clapper",
+      "movie_set",
+      "slate"
+    ]
+  },
+  "concert_stage": {
+    "kind": "set",
+    "description": "Big music concert at night: raised stage with a giant LED wall showing the headline, lighting truss with coloured moving spotlights sweeping, speaker stacks, bouncing crowd silhouettes with raised hands, falling confetti",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big music concert at night: raised stage with a giant LED wall showing the headline, lighting truss with coloured moving spotlights sweeping, speaker stacks, bouncing crowd silhouettes with raised hands, falling confetti"
+    },
+    "aliases": [
+      "concert",
+      "festival_stage",
+      "live_music",
+      "music_festival",
+      "stage",
+      "tour"
+    ]
+  },
   "conference_room": {
     "kind": "set",
     "description": "International summit room: big oval table with mini country flags, wall screen with headline, row of flags",
@@ -438,6 +487,22 @@
       "ranch"
     ]
   },
+  "film_camera": {
+    "kind": "prop",
+    "description": "Classic movie camera on a wooden tripod: boxy body with two spinning film reels on top, long lens with matte box, hand crank and blinking red REC light",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Classic movie camera on a wooden tripod: boxy body with two spinning film reels on top, long lens with matte box, hand crank and blinking red REC light"
+    },
+    "aliases": [
+      "camera_rig",
+      "film",
+      "filming",
+      "movie_camera"
+    ]
+  },
   "flooded_street": {
     "kind": "set",
     "description": "Flooded neighbourhood: houses half under muddy brown water, floating debris, heavy rain, grey storm sky",
@@ -452,6 +517,23 @@
       "flooding",
       "hurricane",
       "storm_surge"
+    ]
+  },
+  "football_field": {
+    "kind": "set",
+    "description": "American football stadium at night: striped green field with white yard lines and numbers leading to a coloured end zone, yellow goal post, packed stands of crowd, tall floodlights, big scoreboard showing the headline",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "American football stadium at night: striped green field with white yard lines and numbers leading to a coloured end zone, yellow goal post, packed stands of crowd, tall floodlights, big scoreboard showing the headline"
+    },
+    "aliases": [
+      "american_football",
+      "football",
+      "gridiron",
+      "nfl",
+      "super_bowl"
     ]
   },
   "forest_fire": {
@@ -723,6 +805,24 @@
       "planet_surface"
     ]
   },
+  "movie_theater": {
+    "kind": "set",
+    "description": "Cosy cinema hall in the dark: huge glowing screen with the headline framed by red velvet curtains, rows of plush red seats (backs to camera) with a few audience heads, aisle lights, dusty projector beam overhead, starry ceiling",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Cosy cinema hall in the dark: huge glowing screen with the headline framed by red velvet curtains, rows of plush red seats (backs to camera) with a few audience heads, aisle lights, dusty projector beam overhead, starry ceiling"
+    },
+    "aliases": [
+      "box_office",
+      "cinema",
+      "movie_hall",
+      "screening",
+      "theater",
+      "theatre"
+    ]
+  },
   "news_studio": {
     "kind": "set",
     "description": "TV news studio: anchor desk, giant headline screen, blue light panels",
@@ -884,6 +984,38 @@
       "patrol_car",
       "police",
       "squad_car"
+    ]
+  },
+  "popcorn": {
+    "kind": "prop",
+    "description": "Big red-and-white striped popcorn bucket overflowing with fluffy popcorn (kernels popping out), next to a tall soda cup with lid and striped straw",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big red-and-white striped popcorn bucket overflowing with fluffy popcorn (kernels popping out), next to a tall soda cup with lid and striped straw"
+    },
+    "aliases": [
+      "movie_snacks",
+      "snacks"
+    ]
+  },
+  "red_carpet": {
+    "kind": "set",
+    "description": "Movie premiere at night: red carpet runway between velvet ropes to a glowing theatre entrance with a bulb marquee showing the headline, star photo wall, flashing paparazzi cameras, searchlights sweeping the sky",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Movie premiere at night: red carpet runway between velvet ropes to a glowing theatre entrance with a bulb marquee showing the headline, star photo wall, flashing paparazzi cameras, searchlights sweeping the sky"
+    },
+    "aliases": [
+      "awards",
+      "celebrity",
+      "hollywood",
+      "movie_premiere",
+      "oscars",
+      "premiere"
     ]
   },
   "robot": {
@@ -1065,6 +1197,22 @@
       "outer_space"
     ]
   },
+  "sports_ball_set": {
+    "kind": "prop",
+    "description": "Group of sports balls: orange basketball with black seams, brown American football with white laces, black-and-white soccer ball, baseball with red stitches and a wooden bat leaning beside them",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Group of sports balls: orange basketball with black seams, brown American football with white laces, black-and-white soccer ball, baseball with red stitches and a wooden bat leaning beside them"
+    },
+    "aliases": [
+      "balls",
+      "baseball",
+      "soccer_ball",
+      "sports_equipment"
+    ]
+  },
   "stack_documents": {
     "kind": "prop",
     "description": "Tall wobbly stacks of paper and manila folders, a big red stamped label (TOP SECRET) on the front folder",
@@ -1177,6 +1325,23 @@
       "championship",
       "cup",
       "prize"
+    ]
+  },
+  "tv_set_studio": {
+    "kind": "set",
+    "description": "Late-night talk-show stage: round riser with host desk and guest couch, giant night city-skyline backdrop with the show title in neon, lighting truss with stage lamps and soft beams, blinking APPLAUSE sign",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Late-night talk-show stage: round riser with host desk and guest couch, giant night city-skyline backdrop with the show title in neon, lighting truss with stage lamps and soft beams, blinking APPLAUSE sign"
+    },
+    "aliases": [
+      "award_show",
+      "late_night",
+      "studio_set",
+      "talk_show",
+      "tv_show"
     ]
   },
   "vending_machine": {
