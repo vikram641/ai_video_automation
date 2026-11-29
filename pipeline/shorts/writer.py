@@ -140,10 +140,12 @@ STYLE_GUIDE = """STYLE (learned from the reference shorts we copy the FEEL of �
 - Tone: curious, dry humour, smug reveal. Short sentences. Facts exactly as in the research."""
 
 
-def research(done_topics: list[str], topic: str | None = None) -> str:
+def research(done_topics: list[str], topic: str | None = None, category: str | None = None) -> str:
     """Google Search grounding first; its free quota is small → fallback: free RSS feeds + the article's own text."""
+    cat = CATEGORY_DESC.get(category or "", "")
     task = (f"Research this topic the owner asked for and find its LATEST verified news angle: {topic}" if topic
-            else "Find the single most interesting, trending US news story right now for a general audience.")
+            else f"Today's category is {cat.upper()}. Find the single most interesting, trending US story in this category."
+            if cat else "Find the single most interesting, trending US news story right now for a general audience.")
     prompt = RESEARCH_PROMPT.format(today=date.today().strftime("%d %B %Y"), task=task,
                                     done="; ".join(done_topics[-30:]) or "nothing yet")
     try:
@@ -152,23 +154,40 @@ def research(done_topics: list[str], topic: str | None = None) -> str:
         return r.text.strip()
     except Exception as e:  # noqa: BLE001
         print(f"research: Google Search unavailable ({str(e)[:120]}) → RSS", flush=True)
-    return research_rss(done_topics, topic)
+    return research_rss(done_topics, topic, category)
 
 
-FEEDS = [
-    "https://feeds.npr.org/1001/rss.xml",            # NPR news
-    "https://feeds.npr.org/1007/rss.xml",            # NPR science
-    "https://feeds.npr.org/1019/rss.xml",            # NPR technology
-    "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
-    "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-    "https://feeds.bbci.co.uk/news/technology/rss.xml",
-    "https://techcrunch.com/feed/",
-    "https://www.nasa.gov/news-release/feed/",
-]
+# category → RSS feeds (2026-11-29 checked). "_general" = always mixed in as backup.
+CATEGORY_FEEDS = {
+    "tech": ["https://feeds.npr.org/1019/rss.xml", "https://feeds.bbci.co.uk/news/technology/rss.xml",
+             "https://techcrunch.com/feed/", "https://www.theverge.com/rss/index.xml"],
+    "sports": ["https://feeds.bbci.co.uk/sport/rss.xml", "https://www.cbssports.com/rss/headlines/"],
+    "entertainment": ["https://variety.com/feed/", "https://www.hollywoodreporter.com/feed/",
+                      "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", "https://feeds.npr.org/1008/rss.xml"],
+    "money": ["https://feeds.bbci.co.uk/news/business/rss.xml", "https://feeds.npr.org/1006/rss.xml"],
+    "science": ["https://feeds.npr.org/1007/rss.xml", "https://www.space.com/feeds/all",
+                "https://www.sciencedaily.com/rss/top/science.xml", "https://www.nasa.gov/news-release/feed/",
+                "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"],
+    "weird": ["https://feeds.npr.org/1001/rss.xml", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+              "https://www.sciencedaily.com/rss/top/science.xml"],
+    "health": ["https://feeds.npr.org/1128/rss.xml", "https://feeds.bbci.co.uk/news/health/rss.xml",
+               "https://feeds.npr.org/1004/rss.xml"],
+    "_general": ["https://feeds.npr.org/1001/rss.xml", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"],
+}
+CATEGORY_DESC = {
+    "tech": "technology, AI, gadgets, apps, internet, big tech companies",
+    "sports": "sports — NFL, NBA, MLB, soccer, Olympics, records, transfers, big games (fun angle, no injuries focus)",
+    "entertainment": "movies, TV, streaming, music, celebrities' projects, box office, awards (no gossip about private lives)",
+    "money": "money, business, economy, prices, jobs, companies, markets explained simply",
+    "science": "science and space — discoveries, NASA/space launches, nature, climate science",
+    "weird": "weird, surprising or viral news — strange-but-true stories, odd laws, unusual records",
+    "health": "health, food, medicine, world events explained simply",
+}
+FEEDS = sorted({u for v in CATEGORY_FEEDS.values() for u in v})
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
 
 
-def fetch_feeds(max_age_hours: int = 72) -> list[dict]:
+def fetch_feeds(max_age_hours: int = 72, feeds: list[str] | None = None) -> list[dict]:
     import email.utils
     import time as _t
     import xml.etree.ElementTree as ET
@@ -176,17 +195,26 @@ def fetch_feeds(max_age_hours: int = 72) -> list[dict]:
     import requests
 
     items = []
-    for url in FEEDS:
+    atom = "{http://www.w3.org/2005/Atom}"
+    for url in feeds or FEEDS:
         try:
             root = ET.fromstring(requests.get(url, headers=UA, timeout=20).content)
         except Exception as e:  # noqa: BLE001
             print(f"rss: {url} fail {e}", flush=True)
             continue
-        for it in root.iter("item"):
-            title = (it.findtext("title") or "").strip()
-            link = (it.findtext("link") or "").strip()
-            desc = re_sub_tags(it.findtext("description") or "")[:400]
+        entries = list(root.iter("item")) or list(root.iter(f"{atom}entry"))  # RSS ya Atom (The Verge)
+        for it in entries:
+            title = (it.findtext("title") or it.findtext(f"{atom}title") or "").strip()
+            link_el = it.find(f"{atom}link")
+            link = (it.findtext("link") or (link_el.get("href") if link_el is not None else "") or "").strip()
+            desc = re_sub_tags(it.findtext("description") or it.findtext(f"{atom}summary") or "")[:400]
             pub = it.findtext("pubDate")
+            if not pub and it.findtext(f"{atom}updated"):
+                import datetime as _dt
+                try:
+                    pub = email.utils.format_datetime(_dt.datetime.fromisoformat(it.findtext(f"{atom}updated").replace("Z", "+00:00")))
+                except ValueError:
+                    pub = None
             try:
                 age_h = (_t.time() - email.utils.parsedate_to_datetime(pub).timestamp()) / 3600 if pub else 0
             except Exception:  # noqa: BLE001
@@ -240,10 +268,14 @@ ARTICLE TEXT:
 {text}"""
 
 
-def research_rss(done_topics: list[str], topic: str | None = None) -> str:
+def research_rss(done_topics: list[str], topic: str | None = None, category: str | None = None) -> str:
     import re
 
-    items = fetch_feeds()
+    feeds = CATEGORY_FEEDS.get(category or "", []) + CATEGORY_FEEDS["_general"] if category in CATEGORY_FEEDS else None
+    items = fetch_feeds(feeds=feeds)
+    if category in CATEGORY_FEEDS:  # pehle category ki feeds ki khabrein, general sirf backup
+        cat_hosts = {u.split("/")[2] for u in CATEGORY_FEEDS[category]}
+        items.sort(key=lambda i: (0 if any(h.replace("www.", "").replace("feeds.", "") in i["source"] for h in cat_hosts) else 1))
     if not items:
         raise RuntimeError("News research fail: Google Search quota khatam aur RSS feeds bhi nahi mile")
     # pehle ho chuki khabrein code mein hi hatao (Gemini "done" list ignore kar deta tha — 2026-11-29 California 2 baar)
@@ -251,11 +283,12 @@ def research_rss(done_topics: list[str], topic: str | None = None) -> str:
     keys = lambda txt: {w[:5] for w in re.findall(r"[a-z0-9$]+", txt.lower()) if len(w) > 2 and w not in stop}  # noqa: E731  (5-letter stem)
     done_keys = [keys(d) for d in done_topics[-60:]]
     items = [i for i in items if not any(len(keys(i["title"]) & dk) >= 2 for dk in done_keys)]
-    items = sorted(items, key=lambda i: i["age_h"])[:60]
+    items = items[:80] if category else sorted(items, key=lambda i: i["age_h"])[:60]
     listing = "\n".join(f"[{k}] ({i['source']}, {i['age_h']}h ago) {i['title']} — {i['desc'][:200]}" for k, i in enumerate(items))
     today_s = date.today().strftime("%d %B %Y")
     r = gemini.generate(PICK_PROMPT.format(today=today_s, done="; ".join(done_topics[-30:]) or "nothing yet", items=listing,
-                                           topic=f"The owner wants this topic if any story matches it: {topic}" if topic else ""),
+                                           topic=(f"The owner wants this topic if any story matches it: {topic}" if topic else
+                                                  f"Today's category: {CATEGORY_DESC[category]} — pick a story from this category." if category in CATEGORY_DESC else "")),
                         types.GenerateContentConfig(response_mime_type="application/json", temperature=0.6),
                         validate=lambda t: json.loads(t[t.find("{"): t.rfind("}") + 1])["pick"])
     order = [int(json.loads(r.text[r.text.find("{"): r.text.rfind("}") + 1])["pick"])]

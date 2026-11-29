@@ -359,3 +359,10 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
   (emails gomechg@gmail.com + tech.claude@gomechanic.in in tools/*), and the 2 GitHub Releases used as media storage
   (Diwali story clips, instant videos). User said keep the emails.
 - `render_time` 17:45. `render._render_streaming` prints progress every 10% to the Actions log; flow logs voice time.
+
+### Daily categories (2026-11-29)
+- `shorts.categories` rotation by weekday: Mon tech, Tue sports, Wed entertainment, Thu money, Fri science, Sat weird,
+  Sun health (`flow.category_for`). `/shortcat <cat>` forces the next one; `/shorttopic` overrides both.
+- `writer.CATEGORY_FEEDS` (BBC sport, CBS Sports, Variety, Hollywood Reporter, BBC business, NPR, Space.com,
+  ScienceDaily, The Verge [Atom], TechCrunch…; ESPN + UPI odd-news feeds were broken) — category feeds ranked first,
+  `_general` as backup; Google-Search path also gets the category. Day state stores `category`.

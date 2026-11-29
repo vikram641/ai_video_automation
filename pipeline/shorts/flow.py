@@ -143,20 +143,37 @@ def still_missing(script: dict) -> list[dict]:
     return [o for o in script.get("new_objects", []) if o["name"] not in lib and o["name"] in used]
 
 
+def category_for(t: dict, d: str) -> str | None:
+    """User ka /shortcat > config rotation (din ke hisaab se: Mon tech, Tue sports, …)."""
+    if t.get("category"):
+        return t["category"]
+    rot = cfg().get("categories") or []
+    if not rot:
+        return None
+    from datetime import date as _date
+    return rot[_date.fromisoformat(d).weekday() % len(rot)]
+
+
 def make_script(t: dict, d: str, feedback: str = "") -> None:
     from . import writer
 
     topic = t.pop("topic", None)
-    tg.send("📰 <b>Aaj ka news short</b> — Gemini latest US news research kar raha hai…")
-    research = (t["days"].get(d) or {}).get("research") if feedback else None
-    research = research or writer.research(t.get("history", []), topic)
+    day = t["days"].get(d) or {}
+    category = day.get("category") if feedback else None
+    category = category or (None if topic else category_for(t, d))
+    t.pop("category", None)
+    tg.send(f"📰 <b>Aaj ka news short</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
+            f"Gemini latest US news research kar raha hai…")
+    research = day.get("research") if feedback else None
+    research = research or writer.research(t.get("history", []), topic, category)
     script = writer.write_script(research, feedback)
     _write(script_path(d), script)
-    t["days"][d] = {"status": "scripted", "title": script["title"], "research": research, "force": t.get("force_today") == d}
+    t["days"][d] = {"status": "scripted", "title": script["title"], "research": research, "force": t.get("force_today") == d,
+                    "category": category}
     t["history"] = (t.get("history", []) + [script.get("topic") or script["title"]])[-60:]
     words = writer.word_count(script)
     missing = still_missing(script)
-    lines = [f"📝 <b>{tg.esc(script['title'])}</b>",
+    lines = [f"📝 <b>{tg.esc(script['title'])}</b>" + (f"  [{category}]" if category else ""),
              f"{len(script['scenes'])} scenes · ~{words} words (~{round(words / 2.45)} sec)", ""]
     for sc in script["scenes"][:30]:
         lines.append(f"{sc['id']}. {tg.esc(sc['narration'][:110])}")
@@ -256,6 +273,17 @@ def handle_message(msg: dict) -> bool:
         t["topic"] = arg or None
         save_tick(t)
         tg.send(f"📰 Agle short ka topic: <b>{tg.esc(arg) or 'Gemini ki marzi (trending)'}</b>")
+        return True
+    if cmd == "/shortcat":
+        t = load_tick()
+        cats = list(cfg().get("categories") or [])
+        c = arg.lower().strip()
+        if c and c not in cats:
+            tg.send(f"Category ye ho sakti hai: {', '.join(cats)}")
+            return True
+        t["category"] = c or None
+        save_tick(t)
+        tg.send(f"🗂 Agle short ki category: <b>{c or 'rotation (din ke hisaab se)'}</b>")
         return True
     if cmd == "/shortredo":
         t = load_tick()
@@ -371,6 +399,7 @@ HELP = """
 <b>News short (3D)</b>
 /short — aaj ka short abhi banao
 /shorttopic &lt;topic&gt; — agle short ka topic
+/shortcat &lt;tech|sports|entertainment|money|science|weird|health&gt; — agle short ki category
 /shortredo &lt;feedback&gt; — aaj ka script dobara
 /shortrender — abhi render (missing objects → fallback)
 /objects — 3D library · /object naam [set|prop|hero] desc — naya object ka prompt
