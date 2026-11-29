@@ -14,20 +14,23 @@ def client():
     global _client
     if _client is None:
         from google import genai
-        _client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+        from google.genai import types
+        # timeout: ek atki hui call poora run na roke (2026-11-29: 16 min hang hua)
+        _client = genai.Client(api_key=secret("GEMINI_API_KEY"), http_options=types.HttpOptions(timeout=180_000))
     return _client
 
 
-def models() -> list[str]:
+def models(quota: str = "") -> list[str]:
     chain = [CFG["models"]["text"], *CFG["models"].get("text_backups", []),
              CFG["models"].get("text_fallback", "gemini-flash-lite-latest")]
-    return [m for m in dict.fromkeys(chain) if m not in _exhausted]
+    return [m for m in dict.fromkeys(chain) if quota + m not in _exhausted]
 
 
-def generate(contents, config, validate=None):
-    """Try each model; returns the first response whose text passes validate(text) (if given)."""
+def generate(contents, config, validate=None, quota: str = ""):
+    """Try each model; returns the first response whose text passes validate(text) (if given).
+    quota = alag limit wali calls ka tag (jaise "search:") — search ki limit khatam ho to normal calls na rukein."""
     last = None
-    for model in models():
+    for model in models(quota):
         for attempt in range(2):
             try:
                 r = client().models.generate_content(model=model, contents=contents, config=config)
@@ -38,7 +41,10 @@ def generate(contents, config, validate=None):
                 last = e
                 msg = str(e)
                 if "RESOURCE_EXHAUSTED" in msg or "429" in msg:
-                    _exhausted.add(model)  # aaj ki limit khatam → is run mein skip
+                    _exhausted.add(quota + model)  # aaj ki limit khatam → is run mein skip
+                    break
+                if "timed out" in msg.lower() or type(e).__name__.endswith("Timeout") or "504" in msg or "DEADLINE" in msg:
+                    _exhausted.add(quota + model)  # model atka hua hai → is run mein agla model
                     break
                 if any(c in msg for c in ("503", "UNAVAILABLE", "500")):
                     time.sleep(6 * (attempt + 1))

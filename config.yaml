@@ -100,3 +100,26 @@ instant:
   transition_seconds: 0.3
   approval_wait_minutes: 100   # runner itna Approve ka wait kare; baad mein Approve = tick dobara chalata
   min_cancel_minutes: 15   # tick /done der se padhe to bhi preview ke baad itna time cancel ke liye
+
+# ─────────────────────────────────────────────────────────────
+#  3D News Short (YouTube Shorts, US audience) — pipeline/shorts, video3d/
+#  Roz: script_time par Gemini latest US news research karke story script likhta hai; naye 3D objects chahiye to
+#  Telegram par Claude prompt .txt aata hai. render_time par video banke Telegram par (title/description/tags ke saath).
+# ─────────────────────────────────────────────────────────────
+shorts:
+  enabled: true
+  script_time: "15:00"      # tick :47 par chalta hai → ~15:47 script + missing object prompts
+  render_time: "18:45"      # ~18:47 render shuru → ~19:30–20:00 Telegram par video
+  target_seconds: 110       # 100–120 sec story
+  designs_per_object: 3
+  watermark: ""             # video ke neeche chhota text (channel naam), khaali = kuch nahi
+  music_mood: "happy"       # assets/music/<mood>/*.mp3 (khaali folder = no music)
+  music_volume: 0.08
+  render_scale: 1           # 1 = 1080x1920; 0.6667 = 720x1280 (render ~2x tez, Actions minutes bachte hain)
+  voice:
+    # ELEVENLABS_API_KEY secret ho to ElevenLabs (timestamps ke saath); warna edge-tts (local) / Gemini TTS (Actions)
+    elevenlabs_voice: "pNInz6obpgDQGcFmaJgB"
+    edge_voice: "en-US-AndrewNeural"
+    rate: "+6%"
+    gemini_voice: "Puck"      # upbeat; aur: Charon, Kore, Fenrir, Aoede
+    whisper_model: "base.en"  # Gemini TTS ki awaaz se word timing nikalne ke liye (faster-whisper)

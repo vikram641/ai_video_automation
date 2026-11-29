@@ -19,6 +19,7 @@ import yaml
 
 from . import characters, clippack, imagepack, images, instant, storage, story as story_mod, telegram as tg, video
 from .config import ASSETS_DIR, CFG, CHARACTERS_DIR, WORK_DIR, is_past, now, today
+from .shorts import flow as shorts
 from .state import Story, all_stories, latest_story, load_global, save_global, story_for
 
 HELP = """<b>Commands</b>
@@ -43,6 +44,12 @@ def tick() -> None:
     try:
         process_updates(g)
         save_global(g)
+        for step in (shorts.pre_tick, shorts.tick_step):  # 3D news short — story flow ko kabhi block na kare
+            try:
+                step()
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                tg.send(f"⚠️ News short error:\n<code>{tg.esc(str(e))[:2000]}</code>")
         try:
             instant.ensure_running()  # /instant job adhoora + runner nahi chala → dobara chalao
         except Exception:  # noqa: BLE001
@@ -898,7 +905,7 @@ def _process(g: dict, updates: list[dict]) -> None:
         if not msg or str(msg["chat"]["id"]) != str(tg.chat_id()):
             continue  # sirf tumhari chat ki baat sunega
         try:
-            if not instant.handle_message(msg):
+            if not instant.handle_message(msg) and not shorts.handle_message(msg):
                 _handle_message(g, msg)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
@@ -908,7 +915,7 @@ def _process(g: dict, updates: list[dict]) -> None:
 def _handle_button(g: dict, cq: dict) -> None:
     if str(((cq.get("message") or {}).get("chat") or {}).get("id")) != str(tg.chat_id()):
         return
-    if instant.handle_button(cq):
+    if instant.handle_button(cq) or shorts.handle_button(cq):
         return
     data = cq.get("data", "")
     if data.startswith("idea:"):
@@ -1001,7 +1008,7 @@ def _handle_message(g: dict, msg: dict) -> None:
 
     s_today = story_for(g, today())
     if cmd in ("/start", "/help"):
-        tg.send(HELP + f"\n\nTumhara chat id: <code>{msg['chat']['id']}</code>")
+        tg.send(HELP + (shorts.HELP if shorts.enabled() else "") + f"\n\nTumhara chat id: <code>{msg['chat']['id']}</code>")
     elif cmd == "/status":
         tg.send(_status(g))
     elif cmd == "/ok":

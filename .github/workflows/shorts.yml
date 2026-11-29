@@ -1,0 +1,67 @@
+name: news-short
+
+on:
+  # tick.yml dispatches this after its state commit (render / object check requested).
+  workflow_dispatch: {}
+
+concurrency:
+  group: news-short
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Latest state
+        run: git pull -q --rebase origin main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video3d/package-lock.json
+
+      - name: ffmpeg + fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 > /dev/null
+
+      - run: pip install -q -r requirements.txt -r requirements-shorts.txt
+
+      - name: npm ci
+        working-directory: video3d
+        run: npm ci --no-audit --no-fund
+
+      - name: Cache Remotion browser + whisper model
+        uses: actions/cache@v4
+        with:
+          path: |
+            video3d/node_modules/.remotion
+            ~/.cache/huggingface
+          key: shorts-cache-v1
+
+      - name: Shorts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          REMOTION_GL: swangle
+        run: python -m pipeline shorts
+
+      - name: State commit
+        if: always()
+        run: |
+          git config user.name "story-bot"
+          git config user.email "story-bot@users.noreply.github.com"
+          git add state/shorts/run.json
+          git diff --cached --quiet || (git commit -q -m "bot: shorts $(date -u +%FT%H:%MZ)" && git pull -q --rebase && git push -q)

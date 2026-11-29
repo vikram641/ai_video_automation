@@ -277,3 +277,31 @@ Learned from a manual Flow session; now in story.py / images.py / imagepack.py /
 - **Dedupe (2026-10-25):** `dedupe.signature` = frames at 1.5/4/6.5/9 s; duplicate only if EVERY frame differs < 4.0
   (per-frame max). Flow clips from the same start image scored ~10 and the old 2-frame mean (< 8) dropped instant clip 5
   as "copy of clip 3". Re-encoded same clip ≈ 0.3. Old stored 2-frame signatures still compare (common prefix).
+
+## 3D News Short module (2026-11-29, user request) — `pipeline/shorts/`, `video3d/`
+US YouTube Shorts channel: roz latest US news → ~100–120 sec funny 3D story (round-white-head stick characters),
+English, word-by-word captions. **Visuals = code** (Remotion 4.0.547 + React Three Fiber + three), no image/video AI.
+Video Telegram par aati hai (title/description/tags ke saath); YouTube upload user khud karta hai.
+- Flow (`flow.py`): `shorts.script_time` 15:00 → tick mein `writer.research` (Gemini + Google Search; search ka free
+  quota khatam ho to **RSS fallback**: NPR/BBC/TechCrunch/NASA feeds → Gemini ek story chunta hai → article text se hi
+  facts) → `writer.write_script` (JSON scenes, sirf library ke objects; naye objects `new_objects` + `fallback`).
+  Missing object → Telegram par Claude prompt `.txt` (`library.prompt_text`); user Claude se code banwa ke **usi
+  message ko reply** karke .tsx/.zip bhejta hai → `video3d/src/objects_pending/<name>/vN.tsx` → runner checks
+  (rules + esbuild syntax + real still render) → previews + ✅ Save / ❌ Reject → ✅ = `library.approve` → objects/.
+  `render_time` 18:45 → runner: voice + render → Telegram. Missing objects us waqt tak na aaye → fallback.
+- Runner = `.github/workflows/shorts.yml` (`python -m pipeline shorts`), tick.yml commit ke baad marker
+  `work/shorts_dispatch` se dispatch. State: `state/shorts/tick.json` + `scripts/<date>.json` (tick),
+  `state/shorts/run.json` (runner). tick.yml ab `video3d/src/objects*` + `video3d/library.json` bhi commit karta hai.
+- Library: `video3d/library.json` + auto `src/objects/registry.ts` (`library.sync()`); 20 objects / 22 designs
+  (sets: news_studio×2, city_street, space, mission_control, office, lab, living_room; props: phone, money, car,
+  globe, chart, podium, robot, laptop, toilet; heroes: rocket×2, satellite, house, airplane). Kit = `src/kit/index.tsx`
+  (world rules in its header), character = `src/characters/Person.tsx` (looks/expressions/actions).
+- Voice (`voice.py`): ELEVENLABS_API_KEY ho to ElevenLabs (timestamps) → edge-tts `en-US-AndrewNeural` (local; Actions
+  par blocked) → Gemini TTS `Puck` + faster-whisper word alignment (`requirements-shorts.txt`; py3.14 par `av` build
+  nahi hota → local test ke liye `.venv312`). Fallback: text-length estimate.
+- Commands: /short /shorttopic /shortredo /shortrender /objects /object /shortstatus. `PIPELINE_NO_SHORTS=1` (tests).
+- Gemini fixes (shared `gemini.py`): client timeout 180 s; timeout/504 → agla model; `quota=` tag taaki search ka 429
+  normal calls ko skip na karaye. 2026-11-29: gemini-flash-latest 503/hang, search grounding quota 429 on all models.
+- Measured (Mac): 86 sec short = 7.7 min render, 27 MB. Actions (swangle CPU) abhi measure nahi — 2000 free
+  min/mahina, story ~600–900 use; zyada lage to `shorts.render_scale: 0.6667`.
+- First test video (Riemann/Claude NPR story) Telegram par bheji 2026-11-29. Pushed to main 2026-11-29 (live).

@@ -1,0 +1,41 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {Short} from './Short';
+import {ObjectPreview} from './ObjectPreview';
+import type {PreviewProps, ShortProps} from './types';
+
+const demo: ShortProps = {
+  durationInFrames: 150,
+  scenes: [
+    {id: 1, from: 0, duration: 75, set: {name: 'news_studio'}, characters: [{action: 'talk', expression: 'happy', look: {body: '#2f6fe0', extra: 'tie', hair: 'short'}}], screen_text: 'BREAKING', camera: 'push_in'},
+    {id: 2, from: 75, duration: 75, props: [{name: 'rocket', slot: 'hero'}], camera: 'low_angle', mood: 'space', stat: '3… 2… 1…'},
+  ],
+  words: [
+    {text: 'Breaking', start: 0.1, end: 0.6},
+    {text: 'news!', start: 0.6, end: 1.2},
+  ],
+};
+
+export const Root: React.FC = () => (
+  <>
+    <Composition
+      id="Short"
+      component={Short}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={150}
+      defaultProps={demo}
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(30, props.durationInFrames)})}
+    />
+    <Composition
+      id="ObjectPreview"
+      component={ObjectPreview}
+      width={1080}
+      height={1080}
+      fps={30}
+      durationInFrames={60}
+      defaultProps={{object: 'rocket', design: 'v1'} as PreviewProps}
+    />
+  </>
+);

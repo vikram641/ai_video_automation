@@ -2,6 +2,7 @@
     python -m pipeline tick     # scheduler (GitHub Actions / launchd ise har ghante chalate hain)
     python -m pipeline demo     # bina API keys ke test reel banao (placeholder images + edge-tts)
     python -m pipeline instant  # /instant videos: jodo → preview → 1 ghante baad post (instant.yml)
+    python -m pipeline shorts   # 3D news short runner: object checks + renders (shorts.yml)
 """
 from __future__ import annotations
 
@@ -49,6 +50,9 @@ def main() -> None:
     elif cmd == "instant":  # instant.yml: /instant wali videos jodo + 1 ghante baad post
         from .instant import run_all
         run_all()
+    elif cmd == "shorts":
+        from .shorts.flow import run_all as shorts_run
+        shorts_run()
     else:
         sys.exit(__doc__)
 

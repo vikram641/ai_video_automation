@@ -1,0 +1,325 @@
+{
+  "airplane": {
+    "kind": "hero",
+    "description": "Passenger jet flying across the frame with a blue stripe and windows (travel, airlines, flights)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Passenger jet flying across the frame with a blue stripe and windows (travel, airlines, flights)"
+    },
+    "aliases": [
+      "aircraft",
+      "airline",
+      "flight",
+      "jet",
+      "plane"
+    ]
+  },
+  "car": {
+    "kind": "prop",
+    "description": "Chunky toy-style car (side view), rolling slightly, glowing headlights",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Chunky toy-style car (side view), rolling slightly, glowing headlights"
+    },
+    "aliases": [
+      "auto",
+      "electric_car",
+      "taxi",
+      "tesla",
+      "vehicle"
+    ]
+  },
+  "chart": {
+    "kind": "prop",
+    "description": "Big 3D bar chart on a board with an arrow. If text contains \"down\"/\"-\"/\"crash\" the bars fall and arrow is red, else they grow green.",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big 3D bar chart on a board with an arrow. If text contains \"down\"/\"-\"/\"crash\" the bars fall and arrow is red, else they grow green."
+    },
+    "aliases": [
+      "bar_chart",
+      "graph",
+      "stock_chart",
+      "stock_market",
+      "stocks"
+    ]
+  },
+  "city_street": {
+    "kind": "set",
+    "description": "Daytime downtown street: road, sidewalks, colourful buildings with windows, street lamps, billboard",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Daytime downtown street: road, sidewalks, colourful buildings with windows, street lamps, billboard"
+    },
+    "aliases": [
+      "city",
+      "downtown",
+      "road",
+      "street",
+      "town"
+    ]
+  },
+  "globe": {
+    "kind": "prop",
+    "description": "Spinning desk globe on a stand (world / international news)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Spinning desk globe on a stand (world / international news)"
+    },
+    "aliases": [
+      "earth_globe",
+      "map",
+      "world"
+    ]
+  },
+  "house": {
+    "kind": "hero",
+    "description": "Suburban American house with porch, red roof, lit windows, little lawn and a \"FOR SALE\" sign",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Suburban American house with porch, red roof, lit windows, little lawn and a \"FOR SALE\" sign"
+    },
+    "aliases": [
+      "home_exterior",
+      "real_estate",
+      "suburb"
+    ]
+  },
+  "lab": {
+    "kind": "set",
+    "description": "Science lab: white benches, glowing flasks and beakers, DNA/data screen, shelves",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Science lab: white benches, glowing flasks and beakers, DNA/data screen, shelves"
+    },
+    "aliases": [
+      "laboratory",
+      "research_lab",
+      "science_lab"
+    ]
+  },
+  "laptop": {
+    "kind": "prop",
+    "description": "Laptop on a small table, screen shows the headline (internet, hacking, software, apps)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Laptop on a small table, screen shows the headline (internet, hacking, software, apps)"
+    },
+    "aliases": [
+      "computer",
+      "hacker",
+      "internet",
+      "pc"
+    ]
+  },
+  "living_room": {
+    "kind": "set",
+    "description": "Cozy home living room: sofa, TV showing the headline, lamp, rug, window at night",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Cozy home living room: sofa, TV showing the headline, lamp, rug, window at night"
+    },
+    "aliases": [
+      "apartment",
+      "home",
+      "house_interior",
+      "room"
+    ]
+  },
+  "mission_control": {
+    "kind": "set",
+    "description": "Space-agency mission control: wall of big screens (main screen shows the headline), consoles with blinking buttons",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Space-agency mission control: wall of big screens (main screen shows the headline), consoles with blinking buttons"
+    },
+    "aliases": [
+      "control_room",
+      "launch_control",
+      "nasa_control"
+    ]
+  },
+  "money": {
+    "kind": "prop",
+    "description": "Stacks of green cash and gold coins, a few bills fluttering down",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Stacks of green cash and gold coins, a few bills fluttering down"
+    },
+    "aliases": [
+      "bills",
+      "cash",
+      "coins",
+      "dollars"
+    ]
+  },
+  "news_studio": {
+    "kind": "set",
+    "description": "TV news studio: anchor desk, giant headline screen, blue light panels",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "TV news studio: anchor desk, giant headline screen, blue light panels",
+      "v2": "Red \"breaking alert\" studio with three screens and a pulsing ticker"
+    },
+    "aliases": [
+      "broadcast",
+      "news_desk",
+      "newsroom",
+      "studio",
+      "tv_studio"
+    ]
+  },
+  "office": {
+    "kind": "set",
+    "description": "Corporate office: big window with city skyline, desk with monitor, plant, wall chart",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Corporate office: big window with city skyline, desk with monitor, plant, wall chart"
+    },
+    "aliases": [
+      "boardroom",
+      "company",
+      "corporate_office",
+      "workplace"
+    ]
+  },
+  "phone": {
+    "kind": "prop",
+    "description": "Giant smartphone standing up, screen shows the headline / notification, gently bobbing",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Giant smartphone standing up, screen shows the headline / notification, gently bobbing"
+    },
+    "aliases": [
+      "app",
+      "cellphone",
+      "iphone",
+      "mobile",
+      "smartphone"
+    ]
+  },
+  "podium": {
+    "kind": "prop",
+    "description": "Press-conference lectern with microphones and a seal/label on the front",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Press-conference lectern with microphones and a seal/label on the front"
+    },
+    "aliases": [
+      "lectern",
+      "press_conference",
+      "speech"
+    ]
+  },
+  "robot": {
+    "kind": "prop",
+    "description": "Friendly AI robot: boxy head with glowing eyes and antenna, waving arm (AI / tech news)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Friendly AI robot: boxy head with glowing eyes and antenna, waving arm (AI / tech news)"
+    },
+    "aliases": [
+      "ai",
+      "android",
+      "artificial_intelligence",
+      "chatbot"
+    ]
+  },
+  "rocket": {
+    "kind": "hero",
+    "description": "Classic white-and-orange rocket with fins, round window and a flickering engine flame (launching)",
+    "designs": [
+      "v1",
+      "v2"
+    ],
+    "design_notes": {
+      "v1": "Classic white-and-orange rocket with fins, round window and a flickering engine flame (launching)",
+      "v2": "Modern tall stainless-steel rocket on a launch tower (standing on the pad, steam venting)"
+    },
+    "aliases": [
+      "launch",
+      "spacecraft",
+      "spaceship",
+      "starship"
+    ]
+  },
+  "satellite": {
+    "kind": "hero",
+    "description": "Satellite / space station module with blue solar panels and a dish, slowly rotating (floats, no ground)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Satellite / space station module with blue solar panels and a dish, slowly rotating (floats, no ground)"
+    },
+    "aliases": [
+      "iss",
+      "probe",
+      "space_station"
+    ]
+  },
+  "space": {
+    "kind": "set",
+    "description": "Outer space: big Earth curving below, stars, distant moon. Characters float in front.",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Outer space: big Earth curving below, stars, distant moon. Characters float in front."
+    },
+    "aliases": [
+      "cosmos",
+      "earth_orbit",
+      "orbit",
+      "outer_space"
+    ]
+  },
+  "toilet": {
+    "kind": "prop",
+    "description": "White porcelain toilet with tank and seat (bathroom / plumbing / funny moments)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "White porcelain toilet with tank and seat (bathroom / plumbing / funny moments)"
+    },
+    "aliases": [
+      "bathroom",
+      "restroom",
+      "wc"
+    ]
+  }
+}

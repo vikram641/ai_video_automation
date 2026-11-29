@@ -1,0 +1,36 @@
+import type {Action, Expression, Look} from './characters/Person';
+
+export type Slot = 'left' | 'right' | 'center' | 'back' | 'hero' | 'sky' | 'table';
+export type CameraMove = 'static' | 'push_in' | 'pull_out' | 'orbit' | 'pan_left' | 'pan_right' | 'low_angle' | 'high_angle' | 'shake' | 'close_up' | 'wide';
+
+export type SceneProp = {name: string; design?: string; slot?: Slot; text?: string};
+export type SceneCharacter = {look?: Look; expression?: Expression; action?: Action; facing?: number};
+
+export type Scene = {
+  id: number;
+  from: number; // frame
+  duration: number; // frames
+  set?: {name: string; design?: string} | null;
+  props?: SceneProp[];
+  characters?: SceneCharacter[];
+  screen_text?: string; // headline shown on screens/signs of the set or props
+  stat?: string; // big fact card, e.g. "$2.4 BILLION"
+  camera?: CameraMove;
+  mood?: 'day' | 'night' | 'space' | 'studio' | 'alarm';
+  background?: string; // used when there is no set
+  accent?: string;
+};
+
+export type Word = {text: string; start: number; end: number};
+
+export type ShortProps = {
+  durationInFrames: number;
+  audio?: string; // path under public/
+  music?: string;
+  musicVolume?: number;
+  scenes: Scene[];
+  words: Word[];
+  watermark?: string;
+};
+
+export type PreviewProps = {object: string; design: string; pending?: boolean; text?: string};

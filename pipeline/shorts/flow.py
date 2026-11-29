@@ -1,0 +1,468 @@
+"""Daily 3D news short — Telegram flow.
+
+Tick side (hourly story tick, `tick_step` / `handle_message` / `handle_button`):
+    shorts.script_time   Gemini researches today's US news → story script (state/shorts/scripts/<date>.json)
+                         Missing 3D objects → bot sends a Claude prompt .txt per object; user replies with code files
+    code files arrive    saved to video3d/src/objects_pending/<name>/ → runner checks + renders previews → ✅/❌ buttons
+    ✅                    pending → library (video3d/src/objects/<name>/vN.tsx), committed by tick.yml
+    shorts.render_time   runner renders the video (missing objects → fallback) → Telegram with title/description/tags
+Runner side (`python -m pipeline shorts`, shorts.yml — needs Node + Chrome): validations + renders.
+
+State (separate owners so the two workflows never conflict):
+    state/shorts/tick.json, state/shorts/scripts/*.json   tick
+    state/shorts/run.json                                runner
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import tempfile
+import time
+import traceback
+from pathlib import Path
+
+from .. import telegram as tg
+from ..config import CFG, STATE_DIR, WORK_DIR, at, now, today
+from . import library
+
+DIR = STATE_DIR / "shorts"
+TICK = DIR / "tick.json"
+RUN = DIR / "run.json"
+SCRIPTS = DIR / "scripts"
+CODE_EXT = (".tsx", ".ts", ".jsx", ".js", ".zip", ".txt")
+
+
+def cfg() -> dict:
+    return CFG.get("shorts") or {}
+
+
+def enabled() -> bool:
+    return bool(cfg().get("enabled")) and not os.environ.get("PIPELINE_NO_SHORTS")  # tests mein band
+
+
+def _read(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def _write(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_tick() -> dict:
+    return _read(TICK, {"history": [], "topic": None, "days": {}, "prompt_msgs": {}, "awaiting": {}, "intake": {}})
+
+
+def save_tick(t: dict) -> None:
+    _write(TICK, t)
+
+
+def load_run() -> dict:
+    return _read(RUN, {"renders": {}, "validations": {}})
+
+
+def save_run(r: dict) -> None:
+    _write(RUN, r)
+
+
+def script_path(d: str) -> Path:
+    return SCRIPTS / f"{d}.json"
+
+
+def _past(key: str, default: str) -> bool:
+    hh, mm = (cfg().get(key) or default).split(":")
+    return now().time() >= now().time().replace(hour=int(hh), minute=int(mm), second=0, microsecond=0)
+
+
+def request_dispatch() -> None:
+    """Runner workflow chalao — tick.yml state commit ke BAAD (instant.py jaisa marker)."""
+    if not os.environ.get("GITHUB_ACTIONS") or os.environ.get("PIPELINE_SANDBOX"):
+        print("shorts: local — run `python -m pipeline shorts` yourself", flush=True)
+        return
+    WORK_DIR.mkdir(parents=True, exist_ok=True)
+    (WORK_DIR / "shorts_dispatch").write_text(str(time.time()))
+
+
+# ───────────────────────────── tick side ─────────────────────────────
+
+def tick_step() -> None:
+    if not enabled():
+        return
+    t = load_tick()
+    d = today().isoformat()
+    try:
+        day = t["days"].get(d)
+        if day is None and (_past("script_time", "15:00") or t.get("force_today") == d):
+            make_script(t, d)
+            day = t["days"].get(d)
+        if day and day.get("status") == "scripted":
+            script = _read(script_path(d), {})
+            missing = still_missing(script)
+            due = _past("render_time", "18:45")
+            if due or (day.get("force") and not missing):
+                day.update({"status": "render_requested", "requested_at": time.time(), "attempts": 0})
+                request_dispatch()
+        _maybe_validate(t)
+        _ensure_running(t, d)
+    finally:
+        save_tick(t)
+
+
+def _ensure_running(t: dict, d: str) -> None:
+    r = load_run()
+    for dd, day in t["days"].items():
+        if day.get("status") != "render_requested":
+            continue
+        rs = r["renders"].get(dd, {})
+        if rs.get("status") in ("sent", "failed"):
+            day["status"] = rs["status"]
+            continue
+        if time.time() - day.get("requested_at", 0) > 100 * 60 and day.get("attempts", 0) < 2:
+            day["attempts"] = day.get("attempts", 0) + 1
+            day["requested_at"] = time.time()
+            request_dispatch()
+
+
+def _maybe_validate(t: dict) -> None:
+    r = load_run()
+    for name in library.pending():
+        h = library.pending_hash(name)
+        it = t["intake"].setdefault(name, {})
+        if r["validations"].get(name, {}).get("hash") == h:
+            continue
+        if it.get("requested_hash") == h and time.time() - it.get("requested_at", 0) < 100 * 60:
+            continue
+        it.update({"requested_hash": h, "requested_at": time.time()})
+        request_dispatch()
+
+
+def still_missing(script: dict) -> list[dict]:
+    lib = library.load()
+    used = {sc.get("set") for sc in script.get("scenes", [])} | {p["name"] for sc in script.get("scenes", []) for p in sc.get("props", [])}
+    return [o for o in script.get("new_objects", []) if o["name"] not in lib and o["name"] in used]
+
+
+def make_script(t: dict, d: str, feedback: str = "") -> None:
+    from . import writer
+
+    topic = t.pop("topic", None)
+    tg.send("📰 <b>Aaj ka news short</b> — Gemini latest US news research kar raha hai…")
+    research = (t["days"].get(d) or {}).get("research") if feedback else None
+    research = research or writer.research(t.get("history", []), topic)
+    script = writer.write_script(research, feedback)
+    _write(script_path(d), script)
+    t["days"][d] = {"status": "scripted", "title": script["title"], "research": research, "force": t.get("force_today") == d}
+    t["history"] = (t.get("history", []) + [script.get("topic") or script["title"]])[-60:]
+    words = writer.word_count(script)
+    missing = still_missing(script)
+    lines = [f"📝 <b>{tg.esc(script['title'])}</b>",
+             f"{len(script['scenes'])} scenes · ~{words} words (~{round(words / 2.45)} sec)", ""]
+    for sc in script["scenes"][:30]:
+        lines.append(f"{sc['id']}. {tg.esc(sc['narration'][:110])}")
+    lines.append("")
+    if missing:
+        lines.append(f"🧩 <b>{len(missing)} naye 3D object chahiye</b> — prompt files neeche 👇 (Claude se banwa ke "
+                     f"code files <b>usi message ke reply</b> mein bhejo). Na aaye to fallback lagega.")
+    when = cfg().get("render_time", "18:45")
+    lines.append(f"🎬 Video {when} ke baad banegi" + (" (force: objects aate hi)" if t["days"][d]["force"] else "")
+                 + ". Badlav chahiye to <code>/shortredo feedback</code>")
+    tg.send("\n".join(lines))
+    for o in missing:
+        ask_object(t, o["name"], o["kind"], o["description"], f"{script['title']} — fallback: {o.get('fallback')}")
+
+
+def ask_object(t: dict, name: str, kind: str, description: str, context: str = "") -> None:
+    txt = library.prompt_text(name, kind, description, context, n_designs=int(cfg().get("designs_per_object", 3)))
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / f"{name}_prompt.txt"
+        p.write_text(txt, encoding="utf-8")
+        m = tg.send_document(p, f"🧩 <b>{tg.esc(name)}</b> ({kind}) chahiye\n{tg.esc(description[:300])}\n\n"
+                                f"1. Ye file Claude ko do\n2. Jo .tsx files (ya .zip) bane, <b>is message ko reply</b> karke bhejo")
+    t["prompt_msgs"][str(m["message_id"])] = name
+    t["awaiting"][name] = {"kind": kind, "description": description, "asked": today().isoformat()}
+
+
+def _object_for(t: dict, msg: dict, filename: str) -> str | None:
+    reply = str((msg.get("reply_to_message") or {}).get("message_id", ""))
+    if reply in t["prompt_msgs"]:
+        return t["prompt_msgs"][reply]
+    cap = (msg.get("caption") or "").strip().lower()
+    if cap.startswith("/obj "):
+        return library.slug(cap[5:].split()[0])
+    grp = msg.get("media_group_id")
+    if grp and grp in t.get("groups", {}):
+        return t["groups"][grp]
+    stem = library.slug(Path(filename).stem)
+    for name in sorted(t["awaiting"], key=len, reverse=True):
+        if stem.startswith(name):
+            return name
+    if len(t["awaiting"]) == 1:
+        return next(iter(t["awaiting"]))
+    return None
+
+
+def handle_message(msg: dict) -> bool:
+    """True = shorts ne message sambhal liya."""
+    if not enabled():
+        return False
+    text = (msg.get("text") or msg.get("caption") or "").strip()
+    cmd, _, arg = text.partition(" ")
+    cmd = cmd.split("@")[0].lower()
+    arg = arg.strip()
+    doc = msg.get("document") or {}
+    fname = doc.get("file_name") or ""
+    if doc and fname.lower().endswith(CODE_EXT):
+        t = load_tick()
+        name = _object_for(t, msg, fname)
+        if not name:
+            if (msg.get("reply_to_message") or cmd == "/obj"):
+                tg.send("🤔 Ye code kis object ka hai? Bot ke prompt message ko reply karke bhejo, ya caption "
+                        "<code>/obj naam</code> likho.", reply_to=msg["message_id"])
+                return True
+            return False
+        if msg.get("media_group_id"):
+            t.setdefault("groups", {})[msg["media_group_id"]] = name
+        with tempfile.TemporaryDirectory() as tmp:
+            p = tg.download(doc["file_id"], Path(tmp) / fname)
+            files = library.extract_files(fname, p.read_bytes())
+        if not files:
+            tg.send("⚠️ Is file mein code nahi mila (.tsx/.ts/.js ya .zip bhejo).", reply_to=msg["message_id"])
+            return True
+        r = load_run()
+        fresh = r["validations"].get(name, {}).get("hash") == library.pending_hash(name)  # pichhla batch check ho chuka
+        written = library.add_pending(name, files, replace=fresh or name not in library.pending())
+        save_tick(t)
+        if written:
+            tg.send(f"📥 <b>{tg.esc(name)}</b>: {len(written)} design mile ({', '.join(written)}). "
+                    f"Check + preview ban raha hai (~10 min)…", reply_to=msg["message_id"])
+        else:
+            tg.send("⚠️ File mein `export` wala component nahi mila.", reply_to=msg["message_id"])
+        return True
+
+    if cmd == "/short":
+        t = load_tick()
+        d = today().isoformat()
+        t["force_today"] = d
+        if d in t["days"]:
+            t["days"][d]["force"] = True
+            if t["days"][d].get("status") in ("sent", "failed"):
+                t["days"][d]["status"] = "scripted"
+        save_tick(t)
+        tg.send("🎬 Theek hai — aaj ka short abhi: script agle run mein (ya pehle se hai), objects ready hote hi video.")
+        return True
+    if cmd == "/shorttopic":
+        t = load_tick()
+        t["topic"] = arg or None
+        save_tick(t)
+        tg.send(f"📰 Agle short ka topic: <b>{tg.esc(arg) or 'Gemini ki marzi (trending)'}</b>")
+        return True
+    if cmd == "/shortredo":
+        t = load_tick()
+        d = today().isoformat()
+        day = t["days"].get(d)
+        if not day or day.get("status") not in ("scripted",):
+            tg.send("Aaj ka script abhi redo nahi ho sakta (bana nahi ya video ban rahi/ban gayi).")
+            return True
+        t["pending_redo"] = arg or "Make it funnier and more surprising"
+        save_tick(t)
+        tg.send("🔄 Agle run mein script dobara likhunga.")
+        return True
+    if cmd == "/shortrender":
+        t = load_tick()
+        d = today().isoformat()
+        if d in t["days"]:
+            t["days"][d].update({"status": "render_requested", "requested_at": time.time(), "attempts": 0})
+            r = load_run()
+            r["renders"].pop(d, None)
+            save_run(r)
+            save_tick(t)
+            request_dispatch()
+            tg.send("🎬 Render shuru ho raha hai (missing objects → fallback).")
+        else:
+            tg.send("Aaj ka script abhi bana nahi. Pehle /short bhejo.")
+        return True
+    if cmd == "/objects":
+        lib = library.load()
+        rows = [f"🧱 <b>3D library: {len(lib)} objects</b>"]
+        for kind in library.KINDS:
+            names = [f"{n} ({len(v['designs'])})" for n, v in sorted(lib.items()) if v["kind"] == kind]
+            rows.append(f"<b>{kind}</b>: {', '.join(names) or '-'}")
+        pend = library.pending()
+        if pend:
+            rows.append("⏳ pending: " + ", ".join(pend))
+        tg.send("\n".join(rows))
+        return True
+    if cmd == "/object":
+        parts = arg.split(" ", 2)
+        if not parts or not parts[0]:
+            tg.send("Use: <code>/object naam [set|prop|hero] description</code>\nJaise: <code>/object volcano hero erupting volcano with lava</code>")
+            return True
+        name = library.slug(parts[0])
+        kind = parts[1] if len(parts) > 1 and parts[1] in library.KINDS else "prop"
+        desc = parts[2] if len(parts) > 2 else (parts[1] if len(parts) > 1 and parts[1] not in library.KINDS else name)
+        t = load_tick()
+        ask_object(t, name, kind, desc)
+        save_tick(t)
+        return True
+    if cmd == "/shortstatus":
+        tg.send(status())
+        return True
+    return False
+
+
+def handle_button(cq: dict) -> bool:
+    data = cq.get("data", "")
+    if not data.startswith("sobj:"):
+        return False
+    _, action, name = data.split(":", 2)
+    r = load_run()
+    v = r["validations"].get(name, {})
+    if action == "ok":
+        designs = v.get("ok") or []
+        if not designs or v.get("hash") != library.pending_hash(name):
+            tg.answer_callback(cq["id"], "Purana preview — naya check chal raha hai")
+            return True
+        new = library.approve(name, designs)
+        t = load_tick()
+        t["awaiting"].pop(name, None)
+        save_tick(t)
+        tg.answer_callback(cq["id"], "✅ Library mein save")
+        tg.send(f"✅ <b>{tg.esc(name)}</b> library mein save: {', '.join(new)}. Ab har video mein use hoga.")
+    elif action == "no":
+        library.discard(name)
+        tg.answer_callback(cq["id"], "❌ Hata diya")
+        tg.send(f"❌ <b>{tg.esc(name)}</b> ke designs hata diye. Naye files prompt message ko reply karke bhejo.")
+    return True
+
+
+def pre_tick() -> None:
+    """Redo request (Telegram se) → script dobara."""
+    if not enabled():
+        return
+    t = load_tick()
+    fb = t.pop("pending_redo", None)
+    if fb:
+        d = today().isoformat()
+        try:
+            make_script(t, d, fb)
+        finally:
+            save_tick(t)
+        return
+    save_tick(t)
+
+
+def status() -> str:
+    t, r = load_tick(), load_run()
+    d = today().isoformat()
+    day = t["days"].get(d) or {}
+    rs = r["renders"].get(d) or {}
+    lines = ["🎬 <b>News short</b>", f"Aaj: {tg.esc(day.get('title', '—'))} · {day.get('status', 'abhi script nahi')}"
+             + (f" · render: {rs.get('status')}" if rs else ""),
+             f"Script {cfg().get('script_time')} · video {cfg().get('render_time')} · library {len(library.load())} objects"]
+    if t["awaiting"]:
+        lines.append("🧩 Objects ka wait: " + ", ".join(t["awaiting"]))
+    if t.get("topic"):
+        lines.append(f"Agla topic: {tg.esc(t['topic'])}")
+    return "\n".join(lines)
+
+
+HELP = """
+<b>News short (3D)</b>
+/short — aaj ka short abhi banao
+/shorttopic &lt;topic&gt; — agle short ka topic
+/shortredo &lt;feedback&gt; — aaj ka script dobara
+/shortrender — abhi render (missing objects → fallback)
+/objects — 3D library · /object naam [set|prop|hero] desc — naya object ka prompt
+/shortstatus — status"""
+
+
+# ───────────────────────────── runner side ─────────────────────────────
+
+def run_all() -> None:
+    """shorts.yml: pending object checks + requested renders."""
+    t = load_tick()
+    r = load_run()
+    work = WORK_DIR / "shorts"
+    for name in library.pending():
+        h = library.pending_hash(name)
+        if r["validations"].get(name, {}).get("hash") == h:
+            continue
+        try:
+            _validate(name, h, r, work / f"val_{name}")
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            r["validations"][name] = {"hash": h, "ok": [], "errors": {"all": str(e)[:1500]}, "at": time.time()}
+            tg.send(f"⚠️ <b>{tg.esc(name)}</b> check fail: <code>{tg.esc(str(e))[:1500]}</code>")
+        save_run(r)
+    for d, day in sorted(t["days"].items()):
+        if day.get("status") != "render_requested" or r["renders"].get(d, {}).get("status") in ("sent", "failed"):
+            continue
+        rs = r["renders"].setdefault(d, {"tries": 0})
+        rs["tries"] = rs.get("tries", 0) + 1
+        rs["status"] = "rendering"
+        save_run(r)
+        try:
+            render_day(d, rs, work / d)
+            rs["status"] = "sent"
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            rs["error"] = str(e)[:2000]
+            rs["status"] = "failed" if rs["tries"] >= 2 else "retry"
+            tg.send(f"⚠️ News short render fail (try {rs['tries']}):\n<code>{tg.esc(str(e))[:2500]}</code>")
+        save_run(r)
+
+
+def _validate(name: str, h: str, r: dict, work: Path) -> None:
+    from . import render
+
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    res = render.validate_pending(name, work)
+    r["validations"][name] = {"hash": h, "ok": res["ok"], "errors": res["errors"], "at": time.time()}
+    for dsg, png in res["previews"].items():
+        tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(name)}</b> · {dsg} ✅")
+    lines = [f"🧩 <b>{tg.esc(name)}</b>: {len(res['ok'])} design theek"]
+    for dsg, err in res["errors"].items():
+        lines.append(f"❌ {dsg}: <code>{tg.esc(err)[:700]}</code>")
+    if res["errors"]:
+        lines.append("Error wali files ka text Claude ko dikhao aur theek files prompt message ko reply karke bhejo.")
+    buttons = [[(f"✅ Save {len(res['ok'])} design", f"sobj:ok:{name}"), ("❌ Reject", f"sobj:no:{name}")]] if res["ok"] else None
+    tg.send("\n".join(lines), buttons=buttons)
+
+
+def render_day(d: str, rs: dict, work: Path) -> None:
+    from . import render, voice
+
+    script = _read(script_path(d), None)
+    if not script:
+        raise RuntimeError(f"script {d} nahi mila")
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    lib = library.sync()
+    script2, notes = render.substitute(script, lib)
+    t0 = time.time()
+    audio, words, engine = voice.synthesize(script2["scenes"], work)
+    out = render.render_short(script2, audio, words, d, work / f"short_{d}.mp4")
+    rs.update({"voice": engine, "seconds": round(voice.duration(out), 1), "render_min": round((time.time() - t0) / 60, 1),
+               "notes": notes})
+    send_video(script2, out, notes)
+
+
+def send_video(script: dict, out: Path, notes: list[str]) -> None:
+    from .voice import duration
+
+    path = out
+    if out.stat().st_size > 48 * 1024 * 1024:  # Telegram bot limit 50 MB
+        path = out.with_name(out.stem + "_tg.mp4")
+        import subprocess
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-vf", "scale=720:-2", "-c:v", "libx264",
+                        "-crf", "26", "-c:a", "aac", "-b:a", "128k", str(path)], check=True)
+    secs = round(duration(out))
+    cap = f"🎬 <b>{tg.esc(script['title'])}</b>\n{secs} sec · YouTube Shorts ready"
+    if notes:
+        cap += "\n🔁 Fallback: " + tg.esc(", ".join(notes))[:400]
+    tg.send_video(path, cap)
+    tags = ", ".join(script.get("tags", []))
+    tg.send(f"<b>Title</b>\n<code>{tg.esc(script['title'])}</code>\n\n<b>Description</b>\n<code>{tg.esc(script['description'])}</code>"
+            f"\n\n<b>Tags</b>\n<code>{tg.esc(tags)}</code>")

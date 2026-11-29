@@ -9,7 +9,7 @@ import os
 import tempfile
 from pathlib import Path
 
-os.environ.update({"TELEGRAM_CHAT_ID": "42", "TELEGRAM_BOT_TOKEN": "x"})
+os.environ.update({"PIPELINE_NO_SHORTS": "1", "TELEGRAM_CHAT_ID": "42", "TELEGRAM_BOT_TOKEN": "x"})
 
 from pipeline import clippack, config, state, tick  # noqa: E402
 from pipeline import telegram as tg  # noqa: E402

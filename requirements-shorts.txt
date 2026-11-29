@@ -1,0 +1,2 @@
+# shorts.yml runner (3D news short): voice alignment for Gemini TTS audio
+faster-whisper>=1.1

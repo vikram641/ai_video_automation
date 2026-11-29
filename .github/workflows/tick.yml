@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "story-bot"
           git config user.email "story-bot@users.noreply.github.com"
-          git add state stories characters
+          git add state stories characters video3d/src/objects video3d/src/objects_pending video3d/library.json
           git diff --cached --quiet || (git commit -q -m "bot: tick $(date -u +%FT%H:%MZ)" && git pull -q --rebase && git push -q)
 
       - name: Instant dispatch   # state commit ke baad — runner ko job file mile
@@ -59,3 +59,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: if [ -f work/instant_dispatch ]; then gh workflow run instant.yml --ref main; fi
+
+      - name: Shorts dispatch   # 3D news short: render / object check (state commit ke baad)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -f work/shorts_dispatch ]; then gh workflow run shorts.yml --ref main; fi
