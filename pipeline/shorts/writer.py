@@ -361,21 +361,32 @@ def write_script(research_text: str, feedback: str = "") -> dict:
     if feedback:
         prompt += f"\n\nOWNER FEEDBACK on the previous version (apply it): {feedback}"
 
-    min_words = int(seconds * 3.1 * 0.8)
+    min_words = int(seconds * 3.1 * 0.7)
     min_shots = max(10, int(seconds / 3.2))
     prompt += (f"\n\nLENGTH IS MANDATORY: at least {min_words} narration words in total and at least {min_shots} shots. "
                f"Count them before answering — a shorter script is rejected.")
+
+    best: dict = {"words": 0, "text": ""}
 
     def ok(text: str) -> None:
         d = json.loads(text[text.find("{"): text.rfind("}") + 1])
         sc = d.get("scenes") or []
         words = sum(len(str(x.get("narration", "")).split()) for x in sc)
+        if words > best["words"] and len(sc) >= 5:
+            best.update(words=words, text=text)
         if len(sc) < min_shots * 0.85 or words < min_words:  # chhota script → dobara (2026-11-29: 163 words / 15 shots aaya tha)
             print(f"script too short ({words} words, {len(sc)} shots) → retry", flush=True)
             raise ValueError("too short")
 
-    r = gemini.generate(prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.9), validate=ok)
-    raw = r.text
+    try:
+        raw = gemini.generate(prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.9),
+                              validate=ok).text
+    except RuntimeError:
+        if not best["text"]:
+            raise
+        # saari koshishein chhoti → sabse lamba wala (fail se behtar; 2026-11-29 GitHub run 250/225 words par ruk gaya)
+        print(f"script: using longest attempt ({best['words']} words)", flush=True)
+        raw = best["text"]
     script = _clean(json.loads(raw[raw.find("{"): raw.rfind("}") + 1]), lib)
     script["research"] = research_text
     return script
