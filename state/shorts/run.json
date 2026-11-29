@@ -1,0 +1,13 @@
+{
+  "renders": {
+    "2026-11-29": {
+      "tries": 1,
+      "status": "sent",
+      "voice": "gemini+whisper",
+      "seconds": 116.9,
+      "render_min": 90.7,
+      "notes": []
+    }
+  },
+  "validations": {}
+}
