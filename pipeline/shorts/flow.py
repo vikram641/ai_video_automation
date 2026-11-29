@@ -99,7 +99,7 @@ def tick_step() -> None:
         if day and day.get("status") == "scripted":
             script = _read(script_path(d), {})
             missing = still_missing(script)
-            due = _past("render_time", "18:45")
+            due = _past("render_time", "17:45")
             if due or (day.get("force") and not missing):
                 day.update({"status": "render_requested", "requested_at": time.time(), "attempts": 0})
                 request_dispatch()
@@ -164,7 +164,7 @@ def make_script(t: dict, d: str, feedback: str = "") -> None:
     if missing:
         lines.append(f"🧩 <b>{len(missing)} naye 3D object chahiye</b> — prompt files neeche 👇 (Claude se banwa ke "
                      f"code files <b>usi message ke reply</b> mein bhejo). Na aaye to fallback lagega.")
-    when = cfg().get("render_time", "18:45")
+    when = cfg().get("render_time", "17:45")
     lines.append(f"🎬 Video {when} ke baad banegi" + (" (force: objects aate hi)" if t["days"][d]["force"] else "")
                  + ". Badlav chahiye to <code>/shortredo feedback</code>")
     tg.send("\n".join(lines))
@@ -443,6 +443,7 @@ def render_day(d: str, rs: dict, work: Path) -> None:
     script2, notes = render.substitute(script, lib)
     t0 = time.time()
     audio, words, engine = voice.synthesize(script2["scenes"], work)
+    print(f"voice: {engine}, {round(voice.duration(audio), 1)} s audio, {round((time.time() - t0) / 60, 1)} min", flush=True)
     out = render.render_short(script2, audio, words, d, work / f"short_{d}.mp4")
     rs.update({"voice": engine, "seconds": round(voice.duration(out), 1), "render_min": round((time.time() - t0) / 60, 1),
                "notes": notes})

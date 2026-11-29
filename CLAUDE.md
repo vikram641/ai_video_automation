@@ -288,7 +288,7 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
   Missing object → Telegram par Claude prompt `.txt` (`library.prompt_text`); user Claude se code banwa ke **usi
   message ko reply** karke .tsx/.zip bhejta hai → `video3d/src/objects_pending/<name>/vN.tsx` → runner checks
   (rules + esbuild syntax + real still render) → previews + ✅ Save / ❌ Reject → ✅ = `library.approve` → objects/.
-  `render_time` 18:45 → runner: voice + render → Telegram. Missing objects us waqt tak na aaye → fallback.
+  `render_time` 17:45 (tick 17:47) → runner: voice + render → Telegram (~18:35 on public 4-core runner). Missing objects us waqt tak na aaye → fallback.
 - Runner = `.github/workflows/shorts.yml` (`python -m pipeline shorts`), tick.yml commit ke baad marker
   `work/shorts_dispatch` se dispatch. State: `state/shorts/tick.json` + `scripts/<date>.json` (tick),
   `state/shorts/run.json` (runner). tick.yml ab `video3d/src/objects*` + `video3d/library.json` bhi commit karta hai.
@@ -349,3 +349,13 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
   `gemini.make_client()` with `api_version="v1beta"` (story, tts, images, editor, clippack, gemini) +
   `google-genai==2.31.0` pinned in requirements.txt. The 2026-11-29 15:18Z tick failed on this (news script +
   pokopeai ideas); next tick should work.
+
+### First live run + repo public (2026-11-29 night)
+- Manual ticks 15:27Z/15:30Z: 1st failed (writer rejected 250/225-word scripts → now keeps the longest attempt),
+  2nd OK → shorts.yml run 46279445054: **video sent**, 116.9 s, voice `gemini+whisper` (GitHub path works),
+  voice+render **90.7 min on the private 2-core runner** — too slow / too many Actions minutes.
+- User decided: **repo made PUBLIC** (unlimited Actions minutes + 4-core/16 GB standard runners for public repos).
+  Before that, full history scanned: no secrets (keys are GitHub Secrets). Public now: code, stories/state, CLAUDE.md
+  (emails gomechg@gmail.com + tech.claude@gomechanic.in in tools/*), and the 2 GitHub Releases used as media storage
+  (Diwali story clips, instant videos). User said keep the emails.
+- `render_time` 17:45. `render._render_streaming` prints progress every 10% to the Actions log; flow logs voice time.

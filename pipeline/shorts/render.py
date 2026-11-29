@@ -28,6 +28,31 @@ def _npx(*args: str, timeout: int = 7200) -> subprocess.CompletedProcess:
                           timeout=timeout, env=env)
 
 
+def _render_streaming(*args: str) -> tuple[int, str]:
+    """Remotion render with live progress in the Actions log (every ~10%) — a running job showed nothing for 90 min."""
+    import time
+
+    env = dict(os.environ)
+    if os.environ.get("GITHUB_ACTIONS"):
+        env.setdefault("REMOTION_GL", "swangle")
+    p = subprocess.Popen(["npx", "--no-install", "remotion", *args], cwd=V3D, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, env=env)
+    tail: list[str] = []
+    last_pct, t0 = -10, time.time()
+    for line in p.stdout:  # type: ignore[union-attr]
+        line = line.rstrip()
+        tail = (tail + [line])[-60:]
+        m = re.search(r"Rendered (\d+)/(\d+)", line)
+        if m:
+            pct = int(m.group(1)) * 100 // max(1, int(m.group(2)))
+            if pct >= last_pct + 10:
+                last_pct = pct
+                print(f"render: {pct}% ({m.group(1)}/{m.group(2)} frames, {round((time.time() - t0) / 60, 1)} min)", flush=True)
+        elif "Encoded" in line or "Bundling done" in line:
+            print(f"render: {line[:120]} ({round((time.time() - t0) / 60, 1)} min)", flush=True)
+    return p.wait(), "\n".join(tail)
+
+
 def ensure_node_modules() -> None:
     if not (V3D / "node_modules" / "remotion").exists():
         subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=V3D, check=True)
@@ -153,10 +178,10 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
     out.parent.mkdir(parents=True, exist_ok=True)
     scale = str(cfg().get("render_scale", 1))
     conc = str(cfg().get("concurrency", os.cpu_count() or 2))
-    r = _npx("render", "Short", str(out.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}",
-             f"--concurrency={conc}", "--codec=h264", "--crf=20", "--audio-codec=aac", "--log=info")
-    if r.returncode != 0 or not out.exists():
-        raise RuntimeError("Remotion render fail:\n" + (r.stderr or r.stdout)[-2500:])
+    code, tail = _render_streaming("render", "Short", str(out.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}",
+                                   f"--concurrency={conc}", "--codec=h264", "--crf=20", "--audio-codec=aac", "--log=info")
+    if code != 0 or not out.exists():
+        raise RuntimeError("Remotion render fail:\n" + tail[-2500:])
     shutil.rmtree(pub, ignore_errors=True)
     return out
 
