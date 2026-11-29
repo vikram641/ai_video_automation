@@ -1,0 +1,734 @@
+{
+  "title": "AI Solved a Century-Old Math Problem—But Nobody Knows Why",
+  "description": "An AI company used Claude to prove the 167-year-old Riemann hypothesis, leaving mathematicians confident the computer-checked proof is correct but unable to understand why. Sources: npr.org. #shorts #news #ai #math #science #technology",
+  "tags": [
+    "AI",
+    "math",
+    "Riemann hypothesis",
+    "Anthropic",
+    "Claude",
+    "science news",
+    "prime numbers",
+    "technology",
+    "news"
+  ],
+  "topic": "ai riemann hypothesis solved",
+  "cast": {
+    "you": {
+      "body": "#ff5555",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "phone",
+      "tag": "YOU",
+      "preset": "everyday_person"
+    },
+    "nerd": {
+      "body": "#3366ff",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "goggles",
+      "hold": "clipboard",
+      "tag": "SCHOLAR",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Did artificial intelligence just solve a century-old math problem?",
+      "set": "news_studio",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "center",
+          "text": "MATH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "AI MATH",
+      "stat": "167 YEARS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 2,
+      "narration": "Mathematicians are racing to find out if the computer is right.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "right",
+          "text": "PROOF"
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "worried",
+          "action": "point"
+        }
+      ],
+      "screen_text": "CHECK",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 3,
+      "narration": "You walk into a bustling international conference in China.",
+      "set": "conference_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "SUMMIT",
+      "stat": "200 YEARS",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 4,
+      "narration": "Experts are celebrating the two hundredth birthday of Bernhard Riemann.",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "globe",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "RIEMANN",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 5,
+      "narration": "Suddenly, breaking news ripples through the crowded auditorium.",
+      "set": "conference_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "ALERT",
+      "stat": "",
+      "camera": "close_up",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ff3333"
+    },
+    {
+      "id": 6,
+      "narration": "An AI company named Anthropic just dropped a massive announcement.",
+      "set": "office",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "center",
+          "text": "SOLVED"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "AI NEWS",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 7,
+      "narration": "They used Claude to tackle a puzzle one hundred and fifty years old.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "robot",
+          "slot": "hero",
+          "text": "CLAUDE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "excited",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "CLAUDE",
+      "stat": "150 YRS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 8,
+      "narration": "You lean closer to the screen to see what was solved.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "CODE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "PRIME",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 9,
+      "narration": "It is the legendary Riemann hypothesis about prime numbers.",
+      "set": "school",
+      "props": [
+        {
+          "name": "blackboard",
+          "slot": "back",
+          "text": "2, 3, 5, 7"
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PRIMES",
+      "stat": "2, 3, 5",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 10,
+      "narration": "Primes like two, three, five, seven, and seven thousand nine thirty-seven.",
+      "set": "school",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "MATH",
+      "stat": "7937",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 11,
+      "narration": "You watch as Claude outputs a massive string of computer code.",
+      "set": "server_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CODE",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#00ffcc"
+    },
+    {
+      "id": 12,
+      "narration": "The artificial intelligence successfully shows that Riemann was right all along.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "table",
+          "text": "PROOF"
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "RIGHT",
+      "stat": "CORRECT",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#00ffcc"
+    },
+    {
+      "id": 13,
+      "narration": "You follow a curious researcher over to a standard computer terminal.",
+      "set": "hallway",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        },
+        {
+          "who": "nerd",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "TEST",
+      "stat": "",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 14,
+      "narration": "A traditional non-AI computer runs checks on the generated code.",
+      "set": "server_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "VERIFY",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#00ffcc"
+    },
+    {
+      "id": 15,
+      "narration": "The machine verifies that every single logical step is completely right.",
+      "set": "server_room",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "center",
+          "text": "PASS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "PASS",
+      "stat": "100%",
+      "camera": "close_up",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#00ffcc"
+    },
+    {
+      "id": 16,
+      "narration": "So humans decided to check the code by hand.",
+      "set": "office",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "table",
+          "text": "PAPER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "MANUAL",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 17,
+      "narration": "You open up the document stack and immediately gasp in horror.",
+      "set": "office",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "center",
+          "text": "17M"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "LINES",
+      "stat": "17M",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ff3333"
+    },
+    {
+      "id": 18,
+      "narration": "There are seventeen million lines of code to get through.",
+      "set": "office",
+      "props": [],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "sad",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "TOO LONG",
+      "stat": "17M LINES",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 19,
+      "narration": "You travel to MIT to speak with top experts about the discovery.",
+      "set": "school",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "MIT",
+      "stat": "",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 20,
+      "narration": "Mathematician Andrew Sutherland runs checks on Claude's amazing solution.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "center",
+          "text": "CHECK"
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SUTHERLAND",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 21,
+      "narration": "He states he is more confident in this proof than any other.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "table",
+          "text": "BEST"
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CONFIDENT",
+      "stat": "HIGHEST",
+      "camera": "close_up",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#00ffcc"
+    },
+    {
+      "id": 22,
+      "narration": "Yet nobody can quite understand why the computer's steps work.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "WHY?",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 23,
+      "narration": "You browse online forums and social media to see global reactions.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "center",
+          "text": "WEB"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ONLINE",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 24,
+      "narration": "Max Lieblich from the University of Washington watches events unfold.",
+      "set": "office",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "shocked",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "WATCHING",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 25,
+      "narration": "Everyone is left staring at millions of lines of mysterious code.",
+      "set": "server_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        },
+        {
+          "who": "nerd",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "MYSTERY",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#ff3333"
+    },
+    {
+      "id": 26,
+      "narration": "The computer-checked proof is mathematically correct without any doubt.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "table",
+          "text": "VALID"
+        }
+      ],
+      "characters": [
+        {
+          "who": "nerd",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "VALID",
+      "stat": "100% TRUE",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#00ffcc"
+    },
+    {
+      "id": 27,
+      "narration": "You realize humanity just entered a brand new era of mathematics.",
+      "set": "city_street",
+      "props": [
+        {
+          "name": "a_frame_sign",
+          "slot": "center",
+          "text": "SOLVED"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "NEW ERA",
+      "stat": "AI PROOF",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 28,
+      "narration": "An artificial intelligence solved a century-old problem overnight.",
+      "set": "news_studio",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SUMMARY",
+      "stat": "SOLVED",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    },
+    {
+      "id": 29,
+      "narration": "Now scientists just need to figure out what the machine actually did.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "center",
+          "text": "WHY?"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "talk"
+        },
+        {
+          "who": "nerd",
+          "expression": "neutral",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "PENDING",
+      "stat": "? ? ?",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 30,
+      "narration": "Will human brains ever catch up to artificial intelligence?",
+      "set": "city_street",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FUTURE",
+      "stat": "NEXT",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3366ff"
+    }
+  ],
+  "new_objects": [],
+  "research": "HEADLINE: Did AI just solve a century-old math problem? Mathematicians are trying to find out\nDATE: 29 November 2026\nWHY IT'S INTERESTING: An AI company used Claude to prove the 167-year-old Riemann hypothesis, leaving mathematicians confident the computer-checked proof is correct but unable to understand why.\nFACTS:\n1. The AI company Anthropic announced it had solved a math problem that is 150/167 years old.\n2. The proof concerns the Riemann hypothesis, which describes the distribution of prime numbers (such as 2, 3, 5, 7, 7,937 and beyond).\n3. The news reached number theorist James Maynard at a conference in China celebrating the 200th birthday of mathematician Bernhard Riemann.\n4. An Anthropic mathematician used Claude to show that Riemann was right, with Claude producing the proof as a long string of computer code.\n5. A non-AI computer checked the computer code and verified that it was right.\n6. When humans tried to check the code by hand, they found 17 million lines to get through.\n7. Andrew Sutherland, a mathematician at MIT, ran checks on Claude's solution and stated he is more confident that this proof is correct than any proof he has ever encountered.\n8. Max Lieblich, a mathematician at the University of Washington in Seattle, has been watching events unfold in online forums and social media.\n9. Anthropic is a financial supporter of NPR.\nSOURCES:\n- npr.org — https://www.npr.org/2026/11/28/nx-s1-6053019/did-ai-just-solve-a-century-old-math-problem-mathematicians-are-trying-to-find-out"
+}

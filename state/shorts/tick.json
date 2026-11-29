@@ -1,6 +1,17 @@
 {
-  "history": [],
-  "days": {},
+  "history": [
+    "ai riemann hypothesis solved"
+  ],
+  "days": {
+    "2026-11-29": {
+      "status": "render_requested",
+      "title": "AI Solved a Century-Old Math Problem—But Nobody Knows Why",
+      "research": "HEADLINE: Did AI just solve a century-old math problem? Mathematicians are trying to find out\nDATE: 29 November 2026\nWHY IT'S INTERESTING: An AI company used Claude to prove the 167-year-old Riemann hypothesis, leaving mathematicians confident the computer-checked proof is correct but unable to understand why.\nFACTS:\n1. The AI company Anthropic announced it had solved a math problem that is 150/167 years old.\n2. The proof concerns the Riemann hypothesis, which describes the distribution of prime numbers (such as 2, 3, 5, 7, 7,937 and beyond).\n3. The news reached number theorist James Maynard at a conference in China celebrating the 200th birthday of mathematician Bernhard Riemann.\n4. An Anthropic mathematician used Claude to show that Riemann was right, with Claude producing the proof as a long string of computer code.\n5. A non-AI computer checked the computer code and verified that it was right.\n6. When humans tried to check the code by hand, they found 17 million lines to get through.\n7. Andrew Sutherland, a mathematician at MIT, ran checks on Claude's solution and stated he is more confident that this proof is correct than any proof he has ever encountered.\n8. Max Lieblich, a mathematician at the University of Washington in Seattle, has been watching events unfold in online forums and social media.\n9. Anthropic is a financial supporter of NPR.\nSOURCES:\n- npr.org — https://www.npr.org/2026/11/28/nx-s1-6053019/did-ai-just-solve-a-century-old-math-problem-mathematicians-are-trying-to-find-out",
+      "force": false,
+      "requested_at": 1795966637.242072,
+      "attempts": 0
+    }
+  },
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {}
