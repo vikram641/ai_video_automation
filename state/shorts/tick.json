@@ -1,6 +1,7 @@
 {
   "history": [
-    "ai riemann hypothesis solved"
+    "ai riemann hypothesis solved",
+    "xpanceo grapheal smart lenses bandages"
   ],
   "days": {
     "2026-11-29": {
@@ -10,6 +11,13 @@
       "force": false,
       "requested_at": 1795966637.242072,
       "attempts": 0
+    },
+    "2026-11-30": {
+      "status": "scripted",
+      "title": "Smart Lenses and Bandages Are Replacing Your Smartwatch",
+      "research": "HEADLINE: Startups Xpanceo and Grapheal Detail Next-Generation Smart Lenses and Bandages\nDATE: 30 November 2026\nWHY IT'S INTERESTING: Health tech startups are moving beyond external wearables to develop smart contact lenses and graphene bandages that interface directly with the human body.\n\nFACTS:\n1. Dubai-based Xpanceo and Grenoble-spun Grapheal (founded in 2019) presented their next-generation wearable technologies during a panel at Dubai Future Week.\n2. Xpanceo founder and CTO Valentyn Volkov stated the company plans to unveil and live-demonstrate an integrated smart contact lens prototype in early 2027 that combines image display, wireless power, connectivity, and health monitoring.\n3. Grapheal CEO Vincent Bouchiat detailed an NFC-operated smart bandage using graphene biosensors that transmits wound data—including pH, temperature, and infection status—to a phone without opening the dressing.\n4. Over 140 million people worldwide currently use contact lenses for corrective or cosmetic purposes, presenting an early market for smart contact lenses.\n5. Xpanceo has demonstrated more than 28 working prototypes covering augmented reality displays, biosensing, and integrated power systems.\n6. Xpanceo reached unicorn status in 2025 after securing $250 million in Series A funding at a $1.35 billion valuation.\n7. Grapheal sources its graphene material from natural gas without using critical materials and plans to establish a production facility in the Gulf region.\n8. Xpanceo targets scaling up manufacturing in late 2027, launching B2B proof-of-concept deployments in 2028, and preparing for FDA and FCC regulatory submissions between 2029 and 2030.\n\nSOURCES:\n- techcrunch.com — https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
+      "force": false,
+      "category": "tech"
     }
   },
   "prompt_msgs": {},

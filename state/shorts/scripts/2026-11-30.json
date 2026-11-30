@@ -1,0 +1,852 @@
+{
+  "title": "Smart Lenses and Bandages Are Replacing Your Smartwatch",
+  "description": "Startups Xpanceo and Grapheal revealed invisible body-interfaced technology at Dubai Future Week. From graphene bandages to smart contact lenses, healthcare tech is moving directly onto your skin.\n\nSources: TechCrunch\n\n#shorts #news #tech #healthtech #innovation #futuretech",
+  "tags": [
+    "smart contact lens",
+    "graphene bandage",
+    "xpanceo",
+    "grapheal",
+    "health tech",
+    "wearable technology",
+    "future tech",
+    "dubai future week"
+  ],
+  "topic": "xpanceo grapheal smart lenses bandages",
+  "cast": {
+    "you": {
+      "body": "#3B82F6",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "phone",
+      "tag": "YOU",
+      "preset": "everyday_person"
+    },
+    "grapheal_ceo": {
+      "body": "#8B5CF6",
+      "outfit": "suit",
+      "outfitColor": "#1b1f2a",
+      "hair": "spiky",
+      "hairColor": "#3a2a1a",
+      "hold": "phone",
+      "extra": "sunglasses",
+      "tag": "GRAPHEAL C",
+      "preset": "ceo"
+    },
+    "xpanceo_cto": {
+      "body": "#10B981",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "goggles",
+      "hold": "clipboard",
+      "tag": "XPANCEO CT",
+      "preset": "scientist"
+    },
+    "doctor": {
+      "body": "#EF4444",
+      "outfit": "labcoat",
+      "hair": "short",
+      "hairColor": "#3a2a1a",
+      "extra": "stethoscope",
+      "hold": "clipboard",
+      "tag": "DOCTOR",
+      "preset": "doctor"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You are wearing a high-tech computer monitor inside your eye,",
+      "set": "news_studio",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "right",
+          "text": "SMART TECH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SMART BODY TECH",
+      "stat": "FUTURE HEALTH",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 2,
+      "narration": "yet nobody had to cut you open to put it there.",
+      "set": "news_studio",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "INVISIBLE TECH",
+      "stat": "NO SURGERY",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 3,
+      "narration": "You walk into Dubai Future Week on November 30th, 2026.",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "podium",
+          "slot": "center",
+          "text": "DUBAI 2026"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "DUBAI FUTURE WEEK",
+      "stat": "NOV 30 2026",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 4,
+      "narration": "Two startups step up to show the future of health tech.",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "podium",
+          "slot": "center",
+          "text": "DUBAI 2026"
+        }
+      ],
+      "characters": [
+        {
+          "who": "grapheal_ceo",
+          "expression": "happy",
+          "action": "talk"
+        },
+        {
+          "who": "xpanceo_cto",
+          "expression": "smug",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "NEXT-GEN WEARABLES",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 5,
+      "narration": "Grenoble-born Grapheal and Dubai-based Xpanceo take the microphone.",
+      "set": "conference_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "grapheal_ceo",
+          "expression": "neutral",
+          "action": "point"
+        },
+        {
+          "who": "xpanceo_cto",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "GRAPHICAL & XPANCEO",
+      "stat": "",
+      "camera": "dolly_right",
+      "focus": 1,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 6,
+      "narration": "You get scraped up, but the doctor never unwraps your bandage.",
+      "set": "hospital",
+      "props": [
+        {
+          "name": "medicine",
+          "slot": "right",
+          "text": "CARE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "sit"
+        },
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SMART BANDAGE",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#EF4444"
+    },
+    {
+      "id": 7,
+      "narration": "Grapheal CEO Vincent Bouchiat taps a smartphone against your dressing.",
+      "set": "hospital",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "center",
+          "text": "NFC SCAN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "grapheal_ceo",
+          "expression": "happy",
+          "action": "point"
+        },
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "NFC CONNECTED",
+      "stat": "NFC SCANNED",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 8,
+      "narration": "An NFC-operated smart bandage immediately scans your wound.",
+      "set": "hospital",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "SMART BANDAGE",
+      "stat": "",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 9,
+      "narration": "It measures your pH, temperature, and infection status in seconds.",
+      "set": "hospital",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "right",
+          "text": "WOUND DATA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "PH & TEMP OK",
+      "stat": "PH / TEMP / INFECT",
+      "camera": "low_angle",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 10,
+      "narration": "How? The bandage uses flexible graphene biosensors inside the cloth.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "blackboard",
+          "slot": "left",
+          "text": "GRAPHENE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "grapheal_ceo",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "GRAPHENE BIOSENSORS",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 11,
+      "narration": "And they source this graphene directly from natural gas without rare materials!",
+      "set": "lab",
+      "props": [
+        {
+          "name": "oil_barrel",
+          "slot": "right",
+          "text": "NATURAL GAS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "grapheal_ceo",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "NATURAL GAS SOURCE",
+      "stat": "NO CRITICAL MATS",
+      "camera": "dolly_left",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 12,
+      "narration": "Grapheal is even building a dedicated production facility right in the Gulf.",
+      "set": "factory",
+      "props": [],
+      "characters": [
+        {
+          "who": "grapheal_ceo",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "GULF FACTORY",
+      "stat": "GULF FACILITY",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 13,
+      "narration": "You leave the clinic, but you still need an upgraded view.",
+      "set": "city_street",
+      "props": [
+        {
+          "name": "a_frame_sign",
+          "slot": "left",
+          "text": "SMART VISION"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "VISION TECH",
+      "stat": "",
+      "camera": "street_low",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 14,
+      "narration": "Over 140 million people worldwide already wear contact lenses every day.",
+      "set": "city_street",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "EARLY MARKET",
+      "stat": "140M+ USERS",
+      "camera": "pull_out",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 15,
+      "narration": "Xpanceo founder Valentyn Volkov takes the stage next.",
+      "set": "office",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "right",
+          "text": "XPANCEO"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "XPANCEO TECH",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 16,
+      "narration": "He promises an integrated smart contact lens prototype in early 2027.",
+      "set": "office",
+      "props": [
+        {
+          "name": "chart",
+          "slot": "left",
+          "text": "2027 LAUNCH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PROTOTYPE 2027",
+      "stat": "EARLY 2027",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 17,
+      "narration": "This tiny lens packs an image display and wireless power inside.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "robot",
+          "slot": "right",
+          "text": "POWER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "DISPLAY + POWER",
+      "stat": "WIRELESS POWER",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 18,
+      "narration": "Plus real-time health monitoring and seamless wireless connectivity.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "think"
+        }
+      ],
+      "screen_text": "HEALTH MONITOR",
+      "stat": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 19,
+      "narration": "You ask if this is just a rendered fantasy concept.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "talk"
+        },
+        {
+          "who": "xpanceo_cto",
+          "expression": "smug",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "REAL OR FAKE?",
+      "stat": "",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 20,
+      "narration": "Xpanceo has already built over 28 working physical prototypes!",
+      "set": "lab",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "right",
+          "text": "PROTOTYPES"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "28 PROTOTYPES",
+      "stat": "28+ PROTOTYPES",
+      "camera": "low_angle",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 21,
+      "narration": "They cover full augmented reality displays and embedded biosensors.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "AR & BIOSENSORS",
+      "stat": "AR DISPLAYS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 22,
+      "narration": "Investors saw this coming back in 2025.",
+      "set": "bank",
+      "props": [
+        {
+          "name": "money",
+          "slot": "center",
+          "text": "FUNDING"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "2025 FUNDING",
+      "stat": "SERIES A",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 23,
+      "narration": "Xpanceo raised 250 million dollars in Series A funding.",
+      "set": "bank",
+      "props": [
+        {
+          "name": "cash_register",
+          "slot": "right",
+          "text": "$250M"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "$250M RAISED",
+      "stat": "$250M SERIES A",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 24,
+      "narration": "That rocketed the startup to a 1.35 billion dollar unicorn valuation!",
+      "set": "bank",
+      "props": [],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "smug",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "UNICORN STATUS",
+      "stat": "$1.35B VALUATION",
+      "camera": "high_angle",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 25,
+      "narration": "But scaling up invisible health technology takes a precise timeline.",
+      "set": "factory",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "ROADMAP 2027-2030",
+      "stat": "",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 26,
+      "narration": "Xpanceo plans to scale up high-tech manufacturing in late 2027.",
+      "set": "factory",
+      "props": [
+        {
+          "name": "robot",
+          "slot": "left",
+          "text": "SCALE UP"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "MANUFACTURING 2027",
+      "stat": "LATE 2027",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 27,
+      "narration": "Next, B2B proof-of-concept deployments roll out in 2028.",
+      "set": "office",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "right",
+          "text": "B2B DEPLOY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "B2B POC 2028",
+      "stat": "2028 DEPLOYMENT",
+      "camera": "dolly_left",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 28,
+      "narration": "Finally, official FDA and FCC regulatory submissions hit between 2029 and 2030.",
+      "set": "hallway",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "left",
+          "text": "FDA / FCC"
+        }
+      ],
+      "characters": [
+        {
+          "who": "xpanceo_cto",
+          "expression": "smug",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "APPROVALS 2029-2030",
+      "stat": "2029-2030 FDA/FCC",
+      "camera": "corridor",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 29,
+      "narration": "You scan your bandage and glance through your lens.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "right",
+          "text": "CONNECTED"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "BODY INTERFACE",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 30,
+      "narration": "Wearable tech is no longer just strapped onto your wrist.",
+      "set": "living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "BEYOND WRIST",
+      "stat": "NO MORE WATCHES",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 31,
+      "narration": "It lives directly on your skin and right inside your eye.",
+      "set": "living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SKIN & EYE TECH",
+      "stat": "",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 32,
+      "narration": "The punchline? Your next health checkup fits inside a contact lens container.",
+      "set": "news_studio",
+      "props": [
+        {
+          "name": "a_frame_sign",
+          "slot": "center",
+          "text": "BODY TECH: READY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "BODY TECH: 100%",
+      "stat": "SMART LENS READY",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 33,
+      "narration": "Healthcare is going completely invisible!",
+      "set": "news_studio",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "INVISIBLE HEALTH",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 34,
+      "narration": "Subscribe for daily futuristic tech breakdowns!",
+      "set": "news_studio",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "SUB FOR MORE",
+      "stat": "SUBSCRIBE",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    }
+  ],
+  "new_objects": [],
+  "research": "HEADLINE: Startups Xpanceo and Grapheal Detail Next-Generation Smart Lenses and Bandages\nDATE: 30 November 2026\nWHY IT'S INTERESTING: Health tech startups are moving beyond external wearables to develop smart contact lenses and graphene bandages that interface directly with the human body.\n\nFACTS:\n1. Dubai-based Xpanceo and Grenoble-spun Grapheal (founded in 2019) presented their next-generation wearable technologies during a panel at Dubai Future Week.\n2. Xpanceo founder and CTO Valentyn Volkov stated the company plans to unveil and live-demonstrate an integrated smart contact lens prototype in early 2027 that combines image display, wireless power, connectivity, and health monitoring.\n3. Grapheal CEO Vincent Bouchiat detailed an NFC-operated smart bandage using graphene biosensors that transmits wound data—including pH, temperature, and infection status—to a phone without opening the dressing.\n4. Over 140 million people worldwide currently use contact lenses for corrective or cosmetic purposes, presenting an early market for smart contact lenses.\n5. Xpanceo has demonstrated more than 28 working prototypes covering augmented reality displays, biosensing, and integrated power systems.\n6. Xpanceo reached unicorn status in 2025 after securing $250 million in Series A funding at a $1.35 billion valuation.\n7. Grapheal sources its graphene material from natural gas without using critical materials and plans to establish a production facility in the Gulf region.\n8. Xpanceo targets scaling up manufacturing in late 2027, launching B2B proof-of-concept deployments in 2028, and preparing for FDA and FCC regulatory submissions between 2029 and 2030.\n\nSOURCES:\n- techcrunch.com — https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/"
+}
