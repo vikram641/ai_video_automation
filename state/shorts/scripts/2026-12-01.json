@@ -1,0 +1,506 @@
+{
+  "title": "Inside Man City's Crazy Limbo",
+  "description": "Manchester City's star squad navigates an intense period of limbo with contingency plans and transfer targets while maintaining innocence. Sources: BBC Sport. #mancity #premierleague #football #transfernews #shorts",
+  "tags": [
+    "Manchester City",
+    "Premier League",
+    "football news",
+    "transfer window",
+    "Erling Haaland",
+    "soccer",
+    "sports news",
+    "BBC Sport",
+    "premier league case",
+    "shorts"
+  ],
+  "topic": "mancity_limbo_january",
+  "cast": {
+    "fan": {
+      "body": "#3b82f6",
+      "outfit": "none",
+      "hair": "spiky",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "FAN",
+      "preset": "new_guy"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You sit on the edge of your seat as Manchester City tackles absolute limbo.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "CASE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "shocked",
+          "action": "sit"
+        }
+      ],
+      "screen_text": "LIMBO",
+      "stat": "2ND IN PL",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 2,
+      "narration": "On the pitch, the team sits second in the Premier League standings.",
+      "set": "stadium",
+      "props": [
+        {
+          "name": "sports_ball_set",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "TOP 2",
+      "stat": "8TH IN UCL",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 3,
+      "narration": "They also hold eighth place in the tough Champions League league phase.",
+      "set": "stadium",
+      "props": [],
+      "characters": [],
+      "screen_text": "UCL",
+      "stat": "CHAMPIONS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 4,
+      "narration": "You check the massive summer spending numbers totaling four hundred fifty eight million pounds.",
+      "set": "office",
+      "props": [
+        {
+          "name": "chart",
+          "slot": "back",
+          "text": "£458M"
+        }
+      ],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "£458M",
+      "stat": "SPENT",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 5,
+      "narration": "Before that, they dropped four hundred fourteen million on fourteen players over eighteen months.",
+      "set": "office",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "14 PLAYERS",
+      "stat": "£414M",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 6,
+      "narration": "You walk down the hallway to find out what players are discussing behind closed doors.",
+      "set": "hallway",
+      "props": [],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "HALL",
+      "stat": "EXIT PLANS",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 7,
+      "narration": "Behind the scenes, the star-studded squad discusses contingency plans should an appeal fail.",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "table",
+          "text": "PLANS"
+        }
+      ],
+      "characters": [],
+      "screen_text": "APPEAL",
+      "stat": "EXIT READY",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 8,
+      "narration": "You discover the club steadfastly asserts its total innocence to players and representatives alike.",
+      "set": "courtroom",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "INNOCENT",
+      "stat": "NO DOUBT",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 9,
+      "narration": "Crucially, they did not insist on writing relegation pay-cut clauses into player contracts.",
+      "set": "courtroom",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "table",
+          "text": "CONTRACTS"
+        }
+      ],
+      "characters": [],
+      "screen_text": "NO CUTS",
+      "stat": "SECURE",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 10,
+      "narration": "You follow another clue right into the heart of the club offices.",
+      "set": "city_street",
+      "props": [],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "excited",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "STREET",
+      "stat": "CLUB HQ",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 11,
+      "narration": "Internally and externally, insiders insist City's appeal will overturn the original guilty verdict.",
+      "set": "office",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "VERDICT"
+        }
+      ],
+      "characters": [],
+      "screen_text": "APPEAL",
+      "stat": "OVERTURN",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 12,
+      "narration": "You look at match form since the verdict dropped back in late September.",
+      "set": "sports_ball_set",
+      "props": [],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "FORM",
+      "stat": "SEPTEMBER",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 13,
+      "narration": "In their very first game after that verdict, City achieved a brilliant three nil win at Liverpool.",
+      "set": "stadium",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "center",
+          "text": "3-0"
+        }
+      ],
+      "characters": [],
+      "screen_text": "3-0 WIN",
+      "stat": "AT ANFIELD",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 14,
+      "narration": "You check the statistics and see things slowed down dramatically since then.",
+      "set": "office",
+      "props": [
+        {
+          "name": "chart",
+          "slot": "back",
+          "text": "SLOW"
+        }
+      ],
+      "characters": [],
+      "screen_text": "DIP",
+      "stat": "1 WIN",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 15,
+      "narration": "Since that Anfield match, they have only won one single Premier League game against Ipswich Town.",
+      "set": "stadium",
+      "props": [],
+      "characters": [],
+      "screen_text": "IPSWICH",
+      "stat": "ONE WIN",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 16,
+      "narration": "You admire the incredible scoring machine operating at the tip of the attack.",
+      "set": "stadium",
+      "props": [
+        {
+          "name": "sports_ball_set",
+          "slot": "center",
+          "text": "GOALS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "HAALAND",
+      "stat": "STRIKER",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 17,
+      "narration": "Erling Haaland has scored one hundred seventy seven goals for the club since signing in June twenty twenty two.",
+      "set": "stadium",
+      "props": [],
+      "characters": [],
+      "screen_text": "177 GOALS",
+      "stat": "JUNE 2022",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 18,
+      "narration": "You walk briskly toward the January transfer window preparations to see who is on the radar.",
+      "set": "hallway",
+      "props": [],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "JANUARY",
+      "stat": "WINDOW",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 19,
+      "narration": "If City are active next month, sources indicate they are targeting a new full back.",
+      "set": "office",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "TARGETS"
+        }
+      ],
+      "characters": [],
+      "screen_text": "FULL-BACK",
+      "stat": "DEFENCE",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 20,
+      "narration": "They are also hunting for a reliable alternative to centre forward Erling Haaland.",
+      "set": "office",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "table",
+          "text": "STRIKER"
+        }
+      ],
+      "characters": [],
+      "screen_text": "BACKUP",
+      "stat": "NUMBER 9",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 21,
+      "narration": "You uncover a fascinating detail regarding a potential surprise addition to the squad.",
+      "set": "news_studio",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "NEWS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "RUMOUR",
+      "stat": "TARGET",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 22,
+      "narration": "Rayan Ait-Nouri emerged as a late option for Manchester United during the summer window.",
+      "set": "news_studio",
+      "props": [],
+      "characters": [],
+      "screen_text": "AIT-NOURI",
+      "stat": "SUMMER",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 23,
+      "narration": "Now, he could potentially become available for sale next month depending on injuries and defensive options.",
+      "set": "stadium",
+      "props": [
+        {
+          "name": "sports_ball_set",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "NEXT MONTH",
+      "stat": "AVAILABLE",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 24,
+      "narration": "You stand back and look at the big picture as the January window approaches fast.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "CITY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "THE END",
+      "stat": "STAY TUNED",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    }
+  ],
+  "new_objects": [],
+  "research": "HEADLINE: Manchester City players' reactions, contingency plans, and January transfer plans amid ongoing Premier League case\nDATE: 01 December 2026\nWHY IT'S INTERESTING: Manchester City's star-studded squad is navigating a period of intense limbo, discussing contingency plans and potential exits should an appeal fail, while the club continues to maintain its innocence and prepares for the January transfer window.\nFACTS:\n1. Manchester City are second in the Premier League and eighth in the Champions League league phase.\n2. The club spent £458m last summer, and £414m on 14 players over an 18-month period before that.\n3. City have steadfastly asserted their innocence to players and their representatives, and did not insist on writing relegation pay-cut clauses into players' contracts.\n4. Internally and externally, those at the heart of the club continue to insist City are innocent and their appeal will overturn the original guilty verdict.\n5. In their first game after the verdict was dropped in late September, City achieved a 3-0 win at Liverpool, but since then have only won one Premier League game (against Ipswich Town).\n6. Erling Haaland has scored 177 goals for the club since signing in June 2022.\n7. If City are active in the January market, sources indicate they are targeting at least one new full-back and an alternative to centre-forward Erling Haaland.\n8. Rayan Ait-Nouri, who emerged as a late option for Manchester United during the summer window, could potentially become available for sale next month depending on injuries and defensive options.\nSOURCES:\n- bbci.co.uk — https://www.bbc.co.uk/sport/football/articles/cm702j22zwp3o?at_medium=RSS&at_campaign=rss"
+}
