@@ -1,0 +1,921 @@
+{
+  "title": "Jeff Goldblum & Stephen Fry Team Up for Wild YouTube Show!",
+  "description": "Jeff Goldblum and Stephen Fry are competing in a brand new YouTube series called 'Ordinary Extraordinary', pitching wild trivia about everyday objects like bananas and pineapples. Produced by Nutopia's Youtopia studio, this direct-to-consumer show brings Hollywood star power to your feed.\n\nSources: The Hollywood Reporter\n\n#shorts #news #tv #youtube #jeffgoldblum #stephenfry",
+  "tags": [
+    "Jeff Goldblum",
+    "Stephen Fry",
+    "Ordinary Extraordinary",
+    "Nutopia",
+    "Youtopia",
+    "YouTube Series",
+    "Jane Root",
+    "Will Smith Pole to Pole",
+    "Wicked",
+    "Entertainment News"
+  ],
+  "topic": "jeff goldblum stephen fry youtube show",
+  "cast": {
+    "you": {
+      "body": "#3B82F6",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "phone",
+      "tag": "YOU",
+      "preset": "everyday_person"
+    },
+    "root": {
+      "body": "#8B5CF6",
+      "outfit": "suit",
+      "outfitColor": "#1b1f2a",
+      "hair": "spiky",
+      "hairColor": "#3a2a1a",
+      "hold": "phone",
+      "extra": "sunglasses",
+      "tag": "JANE ROOT",
+      "preset": "ceo"
+    },
+    "goldblum": {
+      "body": "#10B981",
+      "hair": "none",
+      "hairColor": "#8a5a3b",
+      "hat": "none",
+      "outfit": "none",
+      "extra": "none",
+      "extra2": "none",
+      "hold": "none",
+      "tag": "GOLDBLUM",
+      "preset": "custom"
+    },
+    "fry": {
+      "body": "#F59E0B",
+      "hair": "none",
+      "hairColor": "#8a5a3b",
+      "hat": "none",
+      "outfit": "none",
+      "extra": "none",
+      "extra2": "none",
+      "hold": "none",
+      "tag": "STEPHEN FR",
+      "preset": "custom"
+    },
+    "smith": {
+      "body": "#EF4444",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#1b1f2a",
+      "extra": "medal",
+      "hold": "none",
+      "tag": "WILL SMITH",
+      "preset": "athlete"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Hollywood stars usually demand massive cinematic paydays,",
+      "set": "tv_set_studio",
+      "props": [
+        {
+          "name": "microphone",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "HOLLYWOOD",
+      "stat": "$$$",
+      "camera": "street_low",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 2,
+      "narration": "yet two giant legends are battling on your phone",
+      "set": "tv_set_studio",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "excited",
+          "action": "talk"
+        },
+        {
+          "who": "fry",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "VS",
+      "stat": "FREE SHOW",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 3,
+      "narration": "in an extraordinary show completely for free.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "vending_machine",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "sit"
+        }
+      ],
+      "screen_text": "$0 COST",
+      "stat": "100% FREE",
+      "camera": "corridor",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 4,
+      "narration": "You open up your favorite app today,",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "YOUTUBE",
+      "stat": "DEC 2 2026",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 5,
+      "narration": "and you stumble across a staggering announcement.",
+      "set": "living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "NEW SERIES",
+      "stat": "BREAKING",
+      "camera": "dolly_right",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 6,
+      "narration": "Jeff Goldblum and Stephen Fry are teaming up!",
+      "set": "tv_set_studio",
+      "props": [],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "excited",
+          "action": "wave"
+        },
+        {
+          "who": "fry",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "TEAM UP",
+      "stat": "2 LEGENDS",
+      "camera": "static",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 7,
+      "narration": "They are going head-to-head in Ordinary Extraordinary.",
+      "set": "tv_set_studio",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "smug",
+          "action": "point"
+        },
+        {
+          "who": "fry",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ORDINARY EXTRAORDINARY",
+      "stat": "HEAD TO HEAD",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 8,
+      "narration": "The massive project was just unveiled at Content London",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "podium",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "root",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CONTENT LONDON",
+      "stat": "LONDON 2026",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 9,
+      "narration": "by television veteran and former BBC boss Jane Root.",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "root",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "BBC TWO BOSS",
+      "stat": "JANE ROOT",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 10,
+      "narration": "Her production power company Nutopia created Youtopia,",
+      "set": "office",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "root",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "YOUTOPIA",
+      "stat": "NUTOPIA STUDIO",
+      "camera": "dolly_left",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 11,
+      "narration": "a brand new digital-first studio for web content.",
+      "set": "office",
+      "props": [
+        {
+          "name": "a_frame_sign",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "DIGITAL FIRST",
+      "stat": "DIRECT TO WEB",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 12,
+      "narration": "This marks their first direct-to-consumer release on YouTube,",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "1ST YOUTUBE RELEASE",
+      "stat": "DIRECT RELEASE",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 13,
+      "narration": "fully backed by dedicated brand sponsorship money.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "money",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "BRAND FUNDED",
+      "stat": "SPONSORED",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 14,
+      "narration": "So you step inside the arena to see the game.",
+      "set": "supermarket",
+      "props": [
+        {
+          "name": "shopping_cart",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "THE GAME",
+      "stat": "ROUND 1",
+      "camera": "corridor",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 15,
+      "narration": "Goldblum and Fry compete over everyday household objects.",
+      "set": "supermarket",
+      "props": [],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "excited",
+          "action": "talk"
+        },
+        {
+          "who": "fry",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "EVERYDAY ITEMS",
+      "stat": "TRIVIA DUEL",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 16,
+      "narration": "They pitch weird trivia and astonishing origin stories.",
+      "set": "supermarket",
+      "props": [
+        {
+          "name": "a_frame_sign",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SECRET TRIVIA",
+      "stat": "FUN FACTS",
+      "camera": "dolly_right",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 17,
+      "narration": "Picture the banana facing off against the pineapple.",
+      "set": "supermarket",
+      "props": [
+        {
+          "name": "shopping_cart",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "fry",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "BANANA VS PINEAPPLE",
+      "stat": "FRUIT BATTLE",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 18,
+      "narration": "You judge who brings the most mind-blowing fact.",
+      "set": "supermarket",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "YOU DECIDE",
+      "stat": "WHO WINS?",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 19,
+      "narration": "You might ask how this star duo first met.",
+      "set": "red_carpet",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "ORIGIN STORY",
+      "stat": "HISTORY",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#EF4444"
+    },
+    {
+      "id": 20,
+      "narration": "Jeff Goldblum recently starred in the blockbuster Wicked.",
+      "set": "red_carpet",
+      "props": [
+        {
+          "name": "clapperboard",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "WICKED STAR",
+      "stat": "WICKED",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#10B981"
+    },
+    {
+      "id": 21,
+      "narration": "Years earlier he was cast in The Liar,",
+      "set": "movie_theater",
+      "props": [
+        {
+          "name": "popcorn",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "THE LIAR",
+      "stat": "SPY COMEDY",
+      "camera": "corridor",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 22,
+      "narration": "a classic spy comedy adapted from Fry's original novel.",
+      "set": "movie_theater",
+      "props": [
+        {
+          "name": "film_camera",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "fry",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "WRITTEN BY FRY",
+      "stat": "FRY NOVEL",
+      "camera": "dolly_left",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 23,
+      "narration": "Nutopia is no stranger to massive Hollywood blockbusters.",
+      "set": "factory",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "NUTOPIA HITS",
+      "stat": "A-LIST TV",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 24,
+      "narration": "They created World War Two narrated by Tom Hanks.",
+      "set": "factory",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "root",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "TOM HANKS DOC",
+      "stat": "WWII SHOW",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 25,
+      "narration": "And they pushed Will Smith across extreme global limits.",
+      "set": "snowy_town",
+      "props": [
+        {
+          "name": "luggage",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "smith",
+          "expression": "excited",
+          "action": "run"
+        }
+      ],
+      "screen_text": "WILL SMITH",
+      "stat": "EXTREME SHOW",
+      "camera": "street_low",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#EF4444"
+    },
+    {
+      "id": 26,
+      "narration": "In Pole to Pole for National Geographic and Disney Plus,",
+      "set": "snowy_town",
+      "props": [],
+      "characters": [
+        {
+          "who": "smith",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "POLE TO POLE",
+      "stat": "7-PART DOCS",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#EF4444"
+    },
+    {
+      "id": 27,
+      "narration": "Smith filmed across one hundred grueling action days.",
+      "set": "snowy_town",
+      "props": [],
+      "characters": [
+        {
+          "who": "smith",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "100 DAYS FILMING",
+      "stat": "100 DAYS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#EF4444"
+    },
+    {
+      "id": 28,
+      "narration": "He traversed every single one of the seven continents.",
+      "set": "beach",
+      "props": [
+        {
+          "name": "globe",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "smith",
+          "expression": "excited",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "7 CONTINENTS",
+      "stat": "ALL 7 CONTINENTS",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 29,
+      "narration": "You follow him traveling from Africa straight to Bhutan.",
+      "set": "beach",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "walk"
+        },
+        {
+          "who": "smith",
+          "expression": "happy",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "AFRICA TO BHUTAN",
+      "stat": "GLOBAL EXPEDITION",
+      "camera": "dolly_right",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 30,
+      "narration": "He even plunged into the Arctic to swim under ice.",
+      "set": "snowy_town",
+      "props": [],
+      "characters": [
+        {
+          "who": "smith",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "ARCTIC SWIM",
+      "stat": "ICE DIVE",
+      "camera": "low_angle",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 31,
+      "narration": "Now Nutopia is bringing that epic energy to YouTube.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "EPIC TO YOUTUBE",
+      "stat": "NEW ERA",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 32,
+      "narration": "Trading frozen polar ice caps for supermarket produce.",
+      "set": "supermarket",
+      "props": [
+        {
+          "name": "shopping_cart",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "smug",
+          "action": "talk"
+        },
+        {
+          "who": "fry",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "PRODUCE DUEL",
+      "stat": "BANANA VS PINEAPPLE",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 33,
+      "narration": "You sit back as two icons duel over trivia.",
+      "set": "supermarket",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "sit"
+        }
+      ],
+      "screen_text": "TRIVIA DUEL",
+      "stat": "EPIC FUN",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 34,
+      "narration": "Every single ordinary object hides an extraordinary secret.",
+      "set": "shop_counter",
+      "props": [
+        {
+          "name": "cash_register",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "goldblum",
+          "expression": "excited",
+          "action": "point"
+        },
+        {
+          "who": "fry",
+          "expression": "smug",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "ORDINARY EXTRAORDINARY",
+      "stat": "MUST WATCH",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 35,
+      "narration": "Catch Ordinary Extraordinary streaming straight to your screen!",
+      "set": "tv_set_studio",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "SUBSCRIBE NOW",
+      "stat": "YOUTUBE 2026",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    }
+  ],
+  "new_objects": [],
+  "research": "HEADLINE: Jeff Goldblum and Stephen Fry to Team Up for YouTube Series 'Ordinary Extraordinary'\nDATE: 02 December 2026\nWHY IT'S INTERESTING: U.S. and U.K. stars Jeff Goldblum and Stephen Fry are going head-to-head in a brand-funded YouTube series competing over trivia and stories behind everyday objects.\n\nFACTS:\n1. Production company Nutopia's digital-first studio, Youtopia, is releasing a new YouTube series titled *Ordinary Extraordinary* featuring Jeff Goldblum and Stephen Fry.\n2. Jane Root, former Discovery Channel boss and BBC Two Controller, announced the project at Content London on Wednesday.\n3. *Ordinary Extraordinary* is Nutopia's first direct-to-consumer and brand-funded release on YouTube.\n4. The format features Goldblum and Fry competing to present surprising stories and trivia behind everyday objects, such as \"the banana versus the pineapple.\"\n5. Jeff Goldblum, who stars in *Wicked*, previously worked with Fry when he was cast in *The Liar*, a spy comedy film adapted from Fry's semi-autobiographical novel.\n6. Nutopia has produced other factual shows with A-list stars, including *World War II with Tom Hanks* and *Pole to Pole with Will Smith*.\n7. *Pole to Pole with Will Smith* is a seven-part docuseries made for National Geographic and Disney+.\n8. During the 100-day filming of *Pole to Pole*, Will Smith traversed all seven continents, traveling to the Arctic (where he swam under ice), Antarctica, Africa, and Bhutan.\n\nSOURCES:\n- hollywoodreporter.com — https://www.hollywoodreporter.com/tv/tv-news/jeff-goldblum-stephen-fry-nutopia-ordinary-extraordinary-tv-1236767315/"
+}
