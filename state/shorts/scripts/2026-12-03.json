@@ -1,0 +1,456 @@
+{
+  "title": "How a 96-Year-Old Investor Lived Like a Student",
+  "description": "Warren Buffett lived in the same home for decades and built a $157 billion fortune. We look at his legendary investing career and modest life. Sources: BBC News. #shorts #news #warrenbuffett #finance #investing",
+  "tags": [
+    "Warren Buffett",
+    "Berkshire Hathaway",
+    "investing",
+    "finance",
+    "billionaire",
+    "Omaha",
+    "news",
+    "shorts",
+    "business"
+  ],
+  "topic": "warren buffett passing",
+  "cast": {
+    "guy": {
+      "body": "#3498db",
+      "outfit": "none",
+      "hair": "spiky",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "new_guy"
+    },
+    "boss": {
+      "body": "#e74c3c",
+      "outfit": "suit",
+      "outfitColor": "#1b1f2a",
+      "hair": "spiky",
+      "hairColor": "#3a2a1a",
+      "hold": "phone",
+      "extra": "sunglasses",
+      "tag": "CEO",
+      "preset": "ceo"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You buy your very first shares at just eleven years old.",
+      "set": "city_street",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "SHARES"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "AGE 11",
+      "stat": "11 YEARS OLD",
+      "camera": "street_low",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3498db"
+    },
+    {
+      "id": 2,
+      "narration": "You walk down the street, keeping your life remarkably simple.",
+      "set": "city_street",
+      "props": [],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3498db"
+    },
+    {
+      "id": 3,
+      "narration": "You check your home, living in the same house you bought in nineteen fifty-eight.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "a_frame_sign",
+          "slot": "left",
+          "text": "1958"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "$31,500",
+      "stat": "BOUGHT IN 1958",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#f1c40f"
+    },
+    {
+      "id": 4,
+      "narration": "You paid just thirty-one thousand five hundred dollars for that five-bedroom place.",
+      "set": "living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "OMAHA",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#2ecc71"
+    },
+    {
+      "id": 5,
+      "narration": "You head to the corporate office to lead Berkshire Hathaway for over six decades.",
+      "set": "office",
+      "props": [
+        {
+          "name": "briefcase",
+          "slot": "table",
+          "text": "BERKSHIRE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "boss",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CEO",
+      "stat": "60+ YEARS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#e74c3c"
+    },
+    {
+      "id": 6,
+      "narration": "You grab a quick meal, famously loving fast food and Coca-Cola every single day.",
+      "set": "supermarket",
+      "props": [
+        {
+          "name": "shopping_cart",
+          "slot": "center",
+          "text": "COKE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "excited",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "FAST FOOD",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#e74c3c"
+    },
+    {
+      "id": 7,
+      "narration": "You take a major long-term stake in Coca-Cola and buy McDonald's shares too.",
+      "set": "supermarket",
+      "props": [],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "STAKE",
+      "stat": "LONG-TERM",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#e74c3c"
+    },
+    {
+      "id": 8,
+      "narration": "You deliver average annual returns of about nineteen to twenty percent to investors.",
+      "set": "office",
+      "props": [
+        {
+          "name": "chart",
+          "slot": "back",
+          "text": "+20%"
+        }
+      ],
+      "characters": [
+        {
+          "who": "boss",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "19-20%",
+      "stat": "+20% RETURNS",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#2ecc71"
+    },
+    {
+      "id": 9,
+      "narration": "You start sending famous annual letters to your shareholders beginning in nineteen sixty-five.",
+      "set": "office",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "table",
+          "text": "LETTERS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "1965",
+      "stat": "ANNUAL LETTERS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3498db"
+    },
+    {
+      "id": 10,
+      "narration": "You host an annual gathering in Omaha that attracts forty thousand devoted fans.",
+      "set": "stadium",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "table",
+          "text": "SUMMIT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "excited",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "40,000",
+      "stat": "WOODSTOCK OF CAPITALISM",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#f1c40f"
+    },
+    {
+      "id": 11,
+      "narration": "They affectionately call it the Woodstock of Capitalism due to the massive crowds.",
+      "set": "stadium",
+      "props": [],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "happy",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "FANS",
+      "stat": "",
+      "camera": "orbit",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#f1c40f"
+    },
+    {
+      "id": 12,
+      "narration": "You make a promise twenty years before your death to donate almost all your wealth.",
+      "set": "bank",
+      "props": [
+        {
+          "name": "bucket",
+          "slot": "table",
+          "text": "CHARITY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "PLEDGE",
+      "stat": "GIVING PLEDGE",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#2ecc71"
+    },
+    {
+      "id": 13,
+      "narration": "You launch the Giving Pledge alongside Bill Gates to inspire global philanthropy.",
+      "set": "bank",
+      "props": [],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "GATES",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#2ecc71"
+    },
+    {
+      "id": 14,
+      "narration": "You reach a staggering net worth estimated at one hundred fifty-seven billion dollars.",
+      "set": "bank",
+      "props": [
+        {
+          "name": "money",
+          "slot": "table",
+          "text": "$157B"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "$157B",
+      "stat": "FORBES ESTIMATE",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#f1c40f"
+    },
+    {
+      "id": 15,
+      "narration": "You sadly pass away on Tuesday at the remarkable age of ninety-six years old.",
+      "set": "hospital",
+      "props": [
+        {
+          "name": "medicine",
+          "slot": "table",
+          "text": "96"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "sad",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "AGE 96",
+      "stat": "REST IN PEACE",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#e74c3c"
+    },
+    {
+      "id": 16,
+      "narration": "Tributes pour in from leaders worldwide, honoring a true legend of finance.",
+      "set": "news_studio",
+      "props": [
+        {
+          "name": "microphone",
+          "slot": "table",
+          "text": "TRIBUTES"
+        }
+      ],
+      "characters": [
+        {
+          "who": "boss",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "TRIBUTE",
+      "stat": "GLOBAL RESPECT",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3498db"
+    },
+    {
+      "id": 17,
+      "narration": "Figures like Google CEO Sundar Pichai and Barack Obama pay their respects.",
+      "set": "news_studio",
+      "props": [],
+      "characters": [
+        {
+          "who": "boss",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "OBAMA",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3498db"
+    },
+    {
+      "id": 18,
+      "narration": "You leave behind an unmatched legacy of modesty, wisdom, and incredible generosity.",
+      "set": "city_street",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "center",
+          "text": "LEGACY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "guy",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "BUFFETT",
+      "stat": "LEGACY LIVES",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#f1c40f"
+    }
+  ],
+  "new_objects": [],
+  "research": "HEADLINE: Veteran investor Warren Buffett dies at 96\nDATE: 03 December 2026\nWHY IT'S INTERESTING: Warren Buffett, one of the world's richest men and longest-serving chief executives, was known for his modest lifestyle, plainspoken approach to investing, and a pledge to donate almost all of his wealth.\nFACTS:\n1. Warren Buffett, the former CEO of American conglomerate Berkshire Hathaway, died on Tuesday at the age of 96.\n2. He bought his first shares as an 11-year-old, more than eight decades before his death.\n3. According to Forbes, Buffett was worth an estimated $157bn (£120bn) when he died.\n4. He lived in the same five-bedroom house in Omaha, Nebraska, that he bought in 1958 for $31,500 (around $360,000 or £277,000 in today's money).\n5. Twenty years before his death, Buffett promised to gradually donate almost all of his wealth to charity and later launched the Giving Pledge with Bill Gates.\n6. His company, Berkshire Hathaway, took a major long-term stake in Coca-Cola and bought shares in McDonald's, reflecting his personal taste for fast food and Coca-Cola.\n7. During his more than six decades leading Berkshire Hathaway, Buffett helped deliver average annual returns to investors of about 19% to 20%.\n8. Buffett started sending annual letters to Berkshire Hathaway shareholders in 1965.\n9. Berkshire Hathaway's annual shareholders gathering in Omaha, Nebraska, regularly attracted crowds of around 40,000 people and became known as the \"Woodstock of Capitalism.\"\n10. Tributes were paid following his death by figures including Google CEO Sundar Pichai and former US President Barack Obama.\nSOURCES:\n- bbci.co.uk — https://www.bbc.co.uk/news/articles/c5y4jxy0lj0jo?at_medium=RSS&at_campaign=rss"
+}

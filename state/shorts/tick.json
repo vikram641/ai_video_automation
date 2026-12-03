@@ -3,7 +3,8 @@
     "ai riemann hypothesis solved",
     "xpanceo grapheal smart lenses bandages",
     "mancity_limbo_january",
-    "jeff goldblum stephen fry youtube show"
+    "jeff goldblum stephen fry youtube show",
+    "warren buffett passing"
   ],
   "days": {
     "2026-11-29": {
@@ -40,6 +41,13 @@
       "category": "entertainment",
       "requested_at": 1796213912.8048909,
       "attempts": 0
+    },
+    "2026-12-03": {
+      "status": "scripted",
+      "title": "How a 96-Year-Old Investor Lived Like a Student",
+      "research": "HEADLINE: Veteran investor Warren Buffett dies at 96\nDATE: 03 December 2026\nWHY IT'S INTERESTING: Warren Buffett, one of the world's richest men and longest-serving chief executives, was known for his modest lifestyle, plainspoken approach to investing, and a pledge to donate almost all of his wealth.\nFACTS:\n1. Warren Buffett, the former CEO of American conglomerate Berkshire Hathaway, died on Tuesday at the age of 96.\n2. He bought his first shares as an 11-year-old, more than eight decades before his death.\n3. According to Forbes, Buffett was worth an estimated $157bn (£120bn) when he died.\n4. He lived in the same five-bedroom house in Omaha, Nebraska, that he bought in 1958 for $31,500 (around $360,000 or £277,000 in today's money).\n5. Twenty years before his death, Buffett promised to gradually donate almost all of his wealth to charity and later launched the Giving Pledge with Bill Gates.\n6. His company, Berkshire Hathaway, took a major long-term stake in Coca-Cola and bought shares in McDonald's, reflecting his personal taste for fast food and Coca-Cola.\n7. During his more than six decades leading Berkshire Hathaway, Buffett helped deliver average annual returns to investors of about 19% to 20%.\n8. Buffett started sending annual letters to Berkshire Hathaway shareholders in 1965.\n9. Berkshire Hathaway's annual shareholders gathering in Omaha, Nebraska, regularly attracted crowds of around 40,000 people and became known as the \"Woodstock of Capitalism.\"\n10. Tributes were paid following his death by figures including Google CEO Sundar Pichai and former US President Barack Obama.\nSOURCES:\n- bbci.co.uk — https://www.bbc.co.uk/news/articles/c5y4jxy0lj0jo?at_medium=RSS&at_campaign=rss",
+      "force": false,
+      "category": "money"
     }
   },
   "prompt_msgs": {},
