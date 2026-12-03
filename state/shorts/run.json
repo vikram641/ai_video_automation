@@ -31,6 +31,14 @@
       "seconds": 98.6,
       "render_min": 43.9,
       "notes": []
+    },
+    "2026-12-03": {
+      "tries": 1,
+      "status": "sent",
+      "voice": "gemini+whisper",
+      "seconds": 102.0,
+      "render_min": 35.6,
+      "notes": []
     }
   },
   "validations": {}
