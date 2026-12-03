@@ -1,88 +1,138 @@
 {
-  "title": "How a 96-Year-Old Investor Lived Like a Student",
-  "description": "Warren Buffett lived in the same home for decades and built a $157 billion fortune. We look at his legendary investing career and modest life. Sources: BBC News. #shorts #news #warrenbuffett #finance #investing",
+  "title": "The $157 Billion Man Who Lived in a $31k House",
+  "description": "Warren Buffett has passed away at age 96, leaving behind an astonishing $157 billion legacy and a masterclass in modest living.\n\nSources: BBC News\n\n#shorts #news #business #investing #warrenbuffett",
   "tags": [
-    "Warren Buffett",
-    "Berkshire Hathaway",
-    "investing",
+    "warren buffett",
+    "berkshire hathaway",
+    "investing news",
+    "business story",
+    "giving pledge",
+    "woodstock of capitalism",
     "finance",
-    "billionaire",
-    "Omaha",
-    "news",
     "shorts",
-    "business"
+    "news"
   ],
-  "topic": "warren buffett passing",
+  "topic": "warren buffett dies at 96",
   "cast": {
-    "guy": {
-      "body": "#3498db",
+    "you": {
+      "body": "#2563EB",
       "outfit": "none",
-      "hair": "spiky",
+      "hair": "short",
       "hairColor": "#8a5a3b",
-      "hold": "none",
+      "hold": "phone",
       "tag": "YOU",
-      "preset": "new_guy"
+      "preset": "everyday_person"
     },
-    "boss": {
-      "body": "#e74c3c",
+    "buffett": {
+      "body": "#4B5563",
       "outfit": "suit",
       "outfitColor": "#1b1f2a",
       "hair": "spiky",
       "hairColor": "#3a2a1a",
       "hold": "phone",
       "extra": "sunglasses",
-      "tag": "CEO",
+      "tag": "BUFFETT",
       "preset": "ceo"
+    },
+    "anchor": {
+      "body": "#DC2626",
+      "outfit": "suit",
+      "outfitColor": "#1f2d5a",
+      "hair": "short",
+      "hairColor": "#3a2a1a",
+      "hold": "none",
+      "tag": "ANCHOR",
+      "preset": "news_anchor"
+    },
+    "fan": {
+      "body": "#10B981",
+      "outfit": "none",
+      "hat": "beanie",
+      "extra": "scarf",
+      "hold": "coffee",
+      "tag": "INVESTOR",
+      "preset": "spectator"
     }
   },
   "scenes": [
     {
       "id": 1,
-      "narration": "You buy your very first shares at just eleven years old.",
+      "narration": "You track down one of the world's richest men.",
       "set": "city_street",
       "props": [
         {
-          "name": "laptop",
-          "slot": "table",
-          "text": "SHARES"
+          "name": "briefcase",
+          "slot": "right",
+          "text": ""
         }
       ],
       "characters": [
         {
-          "who": "guy",
-          "expression": "excited",
-          "action": "talk"
-        }
-      ],
-      "screen_text": "AGE 11",
-      "stat": "11 YEARS OLD",
-      "camera": "street_low",
-      "focus": 0,
-      "mood": "day",
-      "accent": "#3498db"
-    },
-    {
-      "id": 2,
-      "narration": "You walk down the street, keeping your life remarkably simple.",
-      "set": "city_street",
-      "props": [],
-      "characters": [
-        {
-          "who": "guy",
+          "who": "you",
           "expression": "neutral",
           "action": "walk"
         }
       ],
-      "screen_text": "",
+      "screen_text": "OMAHA",
       "stat": "",
-      "camera": "follow",
+      "camera": "street_low",
       "focus": 0,
       "mood": "day",
-      "accent": "#3498db"
+      "accent": null
+    },
+    {
+      "id": 2,
+      "narration": "He possesses a staggering one hundred fifty-seven billion dollars.",
+      "set": "bank",
+      "props": [
+        {
+          "name": "money",
+          "slot": "center",
+          "text": "$157B"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "",
+      "stat": "$157 BILLION",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
     },
     {
       "id": 3,
-      "narration": "You check your home, living in the same house you bought in nineteen fifty-eight.",
+      "narration": "Yet you pull up to an ordinary five-bedroom house.",
+      "set": "city_street",
+      "props": [
+        {
+          "name": "house",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "NO MANSION",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 4,
+      "narration": "He bought this Omaha property in nineteen fifty-eight.",
       "set": "living_room",
       "props": [
         {
@@ -93,362 +143,781 @@
       ],
       "characters": [
         {
-          "who": "guy",
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        },
+        {
+          "who": "buffett",
           "expression": "happy",
-          "action": "idle"
+          "action": "sit"
         }
       ],
-      "screen_text": "$31,500",
+      "screen_text": "",
       "stat": "BOUGHT IN 1958",
       "camera": "wide",
-      "focus": 0,
+      "focus": 1,
       "mood": "day",
-      "accent": "#f1c40f"
+      "accent": null
     },
     {
-      "id": 4,
-      "narration": "You paid just thirty-one thousand five hundred dollars for that five-bedroom place.",
+      "id": 5,
+      "narration": "The original price tag was thirty-one thousand five hundred.",
       "set": "living_room",
       "props": [],
       "characters": [
         {
-          "who": "guy",
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        },
+        {
+          "who": "buffett",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "$31,500 PRICE",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 6,
+      "narration": "Today that house is barely worth three hundred sixty grand.",
+      "set": "living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
           "expression": "neutral",
           "action": "talk"
         }
       ],
-      "screen_text": "OMAHA",
+      "screen_text": "$360K VALUE",
       "stat": "",
-      "camera": "medium",
+      "camera": "push_in",
       "focus": 0,
       "mood": "day",
-      "accent": "#2ecc71"
+      "accent": null
     },
     {
-      "id": 5,
-      "narration": "You head to the corporate office to lead Berkshire Hathaway for over six decades.",
+      "id": 7,
+      "narration": "Meet Warren Buffett, who just passed away at ninety-six.",
+      "set": "office",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "right",
+          "text": "LEGEND"
+        }
+      ],
+      "characters": [
+        {
+          "who": "buffett",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "",
+      "stat": "AGE 96",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 8,
+      "narration": "You wonder how on earth he built this mountain.",
+      "set": "bank",
+      "props": [
+        {
+          "name": "chart",
+          "slot": "right",
+          "text": "FORTUNE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "HOW?",
+      "stat": "",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 9,
+      "narration": "He bought his very first shares at age eleven.",
+      "set": "school",
+      "props": [
+        {
+          "name": "blackboard",
+          "slot": "left",
+          "text": "FIRST STOCK"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "",
+      "stat": "AGE 11",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 10,
+      "narration": "That began over eight decades of ruthless compounding.",
+      "set": "office",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "right",
+          "text": "RECORDS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "80+ YEARS",
+      "camera": "corridor",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 11,
+      "narration": "He took the helm of conglomerate Berkshire Hathaway.",
       "set": "office",
       "props": [
         {
           "name": "briefcase",
-          "slot": "table",
+          "slot": "left",
           "text": "BERKSHIRE"
         }
       ],
       "characters": [
         {
-          "who": "boss",
-          "expression": "neutral",
+          "who": "buffett",
+          "expression": "smug",
           "action": "talk"
         }
       ],
-      "screen_text": "CEO",
-      "stat": "60+ YEARS",
-      "camera": "wide",
+      "screen_text": "BERKSHIRE",
+      "stat": "",
+      "camera": "medium",
       "focus": 0,
       "mood": "day",
-      "accent": "#e74c3c"
+      "accent": null
     },
     {
-      "id": 6,
-      "narration": "You grab a quick meal, famously loving fast food and Coca-Cola every single day.",
-      "set": "supermarket",
+      "id": 12,
+      "narration": "Starting in nineteen sixty-five, he wrote famous annual letters.",
+      "set": "office",
       "props": [
         {
-          "name": "shopping_cart",
-          "slot": "center",
-          "text": "COKE"
+          "name": "laptop",
+          "slot": "table",
+          "text": "1965 LETTER"
         }
       ],
       "characters": [
         {
-          "who": "guy",
-          "expression": "excited",
-          "action": "walk"
+          "who": "buffett",
+          "expression": "happy",
+          "action": "sit"
         }
       ],
-      "screen_text": "FAST FOOD",
-      "stat": "",
+      "screen_text": "",
+      "stat": "SINCE 1965",
       "camera": "push_in",
       "focus": 0,
       "mood": "day",
-      "accent": "#e74c3c"
+      "accent": null
     },
     {
-      "id": 7,
-      "narration": "You take a major long-term stake in Coca-Cola and buy McDonald's shares too.",
-      "set": "supermarket",
-      "props": [],
-      "characters": [
-        {
-          "who": "guy",
-          "expression": "happy",
-          "action": "point"
-        }
-      ],
-      "screen_text": "STAKE",
-      "stat": "LONG-TERM",
-      "camera": "wide",
-      "focus": 0,
-      "mood": "day",
-      "accent": "#e74c3c"
-    },
-    {
-      "id": 8,
-      "narration": "You deliver average annual returns of about nineteen to twenty percent to investors.",
+      "id": 13,
+      "narration": "He delivered average annual returns near twenty percent.",
       "set": "office",
       "props": [
         {
           "name": "chart",
-          "slot": "back",
-          "text": "+20%"
+          "slot": "right",
+          "text": "+20% YEAR"
         }
       ],
       "characters": [
         {
-          "who": "boss",
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "",
+      "stat": "19-20% ANNUAL",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 14,
+      "narration": "You expect complex math and secretive trading algorithms.",
+      "set": "server_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "TECH ALGO?",
+      "stat": "",
+      "camera": "corridor",
+      "focus": 0,
+      "mood": "night",
+      "accent": null
+    },
+    {
+      "id": 15,
+      "narration": "Instead, you follow him right into a grocery aisle.",
+      "set": "supermarket",
+      "props": [
+        {
+          "name": "shopping_cart",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 16,
+      "narration": "He held gigantic positions in Coca-Cola and McDonald's.",
+      "set": "supermarket",
+      "props": [
+        {
+          "name": "vending_machine",
+          "slot": "right",
+          "text": "SODA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        },
+        {
+          "who": "buffett",
+          "expression": "smug",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "",
+      "stat": "COCA-COLA",
+      "camera": "wide",
+      "focus": 1,
+      "mood": "day",
+      "accent": "#DC2626"
+    },
+    {
+      "id": 17,
+      "narration": "Buffett simply bought companies whose products he loved.",
+      "set": "kiosk_window",
+      "props": [
+        {
+          "name": "popcorn",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "buffett",
           "expression": "happy",
           "action": "talk"
         }
       ],
-      "screen_text": "19-20%",
-      "stat": "+20% RETURNS",
+      "screen_text": "FAST FOOD",
+      "stat": "",
       "camera": "medium",
       "focus": 0,
-      "mood": "day",
-      "accent": "#2ecc71"
+      "mood": "night",
+      "accent": null
     },
     {
-      "id": 9,
-      "narration": "You start sending famous annual letters to your shareholders beginning in nineteen sixty-five.",
-      "set": "office",
-      "props": [
-        {
-          "name": "stack_documents",
-          "slot": "table",
-          "text": "LETTERS"
-        }
-      ],
+      "id": 18,
+      "narration": "Fast food and fizzy drinks fueled an empire.",
+      "set": "kiosk_window",
+      "props": [],
       "characters": [
         {
-          "who": "guy",
-          "expression": "neutral",
+          "who": "you",
+          "expression": "smug",
           "action": "talk"
         }
       ],
-      "screen_text": "1965",
-      "stat": "ANNUAL LETTERS",
-      "camera": "wide",
+      "screen_text": "",
+      "stat": "",
+      "camera": "push_in",
       "focus": 0,
-      "mood": "day",
-      "accent": "#3498db"
+      "mood": "night",
+      "accent": null
     },
     {
-      "id": 10,
-      "narration": "You host an annual gathering in Omaha that attracts forty thousand devoted fans.",
-      "set": "stadium",
-      "props": [
-        {
-          "name": "trophy",
-          "slot": "table",
-          "text": "SUMMIT"
-        }
-      ],
-      "characters": [
-        {
-          "who": "guy",
-          "expression": "excited",
-          "action": "wave"
-        }
-      ],
-      "screen_text": "40,000",
-      "stat": "WOODSTOCK OF CAPITALISM",
-      "camera": "wide",
-      "focus": 0,
-      "mood": "day",
-      "accent": "#f1c40f"
-    },
-    {
-      "id": 11,
-      "narration": "They affectionately call it the Woodstock of Capitalism due to the massive crowds.",
+      "id": 19,
+      "narration": "Every year, forty thousand loyal investors flooded Omaha.",
       "set": "stadium",
       "props": [],
       "characters": [
         {
-          "who": "guy",
-          "expression": "happy",
-          "action": "jump"
+          "who": "you",
+          "expression": "excited",
+          "action": "walk"
+        },
+        {
+          "who": "fan",
+          "expression": "excited",
+          "action": "celebrate"
         }
       ],
-      "screen_text": "FANS",
-      "stat": "",
-      "camera": "orbit",
-      "focus": 0,
+      "screen_text": "",
+      "stat": "40,000 FANS",
+      "camera": "wide",
+      "focus": 1,
       "mood": "day",
-      "accent": "#f1c40f"
+      "accent": null
     },
     {
-      "id": 12,
-      "narration": "You make a promise twenty years before your death to donate almost all your wealth.",
+      "id": 20,
+      "narration": "They gathered for hours of no-nonsense investment advice.",
+      "set": "stadium",
+      "props": [
+        {
+          "name": "podium",
+          "slot": "center",
+          "text": "MEETING"
+        }
+      ],
+      "characters": [
+        {
+          "who": "buffett",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ANNUAL MEET",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 21,
+      "narration": "Wall Street dubbed this the Woodstock of Capitalism.",
+      "set": "concert_stage",
+      "props": [],
+      "characters": [
+        {
+          "who": "fan",
+          "expression": "excited",
+          "action": "jump"
+        },
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "",
+      "stat": "WOODSTOCK",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 22,
+      "narration": "It was part financial pilgrimage, part rock festival.",
+      "set": "concert_stage",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "buffett",
+          "expression": "smug",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "night",
+      "accent": null
+    },
+    {
+      "id": 23,
+      "narration": "So what happened to his monstrous fortune?",
       "set": "bank",
       "props": [
         {
-          "name": "bucket",
+          "name": "money",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "WHAT NEXT?",
+      "stat": "",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 24,
+      "narration": "Twenty years ago, he made an unprecedented promise.",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "stack_documents",
           "slot": "table",
+          "text": "PLEDGE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "buffett",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "20 YRS AGO",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 25,
+      "narration": "He vowed to donate almost his entire wealth away.",
+      "set": "conference_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        },
+        {
+          "who": "buffett",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "",
+      "stat": "GIVE 99%",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#10B981"
+    },
+    {
+      "id": 26,
+      "narration": "Together with Bill Gates, he launched the Giving Pledge.",
+      "set": "conference_room",
+      "props": [
+        {
+          "name": "globe",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "buffett",
+          "expression": "smug",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "GIVING PLEDGE",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 27,
+      "narration": "He pressured fellow billionaires to surrender their riches.",
+      "set": "bank",
+      "props": [
+        {
+          "name": "money",
+          "slot": "right",
           "text": "CHARITY"
         }
       ],
       "characters": [
         {
-          "who": "guy",
-          "expression": "neutral",
+          "who": "you",
+          "expression": "smug",
           "action": "talk"
         }
       ],
-      "screen_text": "PLEDGE",
-      "stat": "GIVING PLEDGE",
+      "screen_text": "",
+      "stat": "",
       "camera": "wide",
       "focus": 0,
       "mood": "day",
-      "accent": "#2ecc71"
+      "accent": null
     },
     {
-      "id": 13,
-      "narration": "You launch the Giving Pledge alongside Bill Gates to inspire global philanthropy.",
-      "set": "bank",
+      "id": 28,
+      "narration": "Then, on Tuesday, the historic announcement hit screens.",
+      "set": "news_studio",
       "props": [],
       "characters": [
         {
-          "who": "guy",
-          "expression": "happy",
+          "who": "anchor",
+          "expression": "sad",
           "action": "talk"
         }
       ],
-      "screen_text": "GATES",
+      "screen_text": "BREAKING NEWS",
       "stat": "",
-      "camera": "medium",
-      "focus": 0,
-      "mood": "day",
-      "accent": "#2ecc71"
-    },
-    {
-      "id": 14,
-      "narration": "You reach a staggering net worth estimated at one hundred fifty-seven billion dollars.",
-      "set": "bank",
-      "props": [
-        {
-          "name": "money",
-          "slot": "table",
-          "text": "$157B"
-        }
-      ],
-      "characters": [
-        {
-          "who": "guy",
-          "expression": "shocked",
-          "action": "idle"
-        }
-      ],
-      "screen_text": "$157B",
-      "stat": "FORBES ESTIMATE",
-      "camera": "push_in",
-      "focus": 0,
-      "mood": "day",
-      "accent": "#f1c40f"
-    },
-    {
-      "id": 15,
-      "narration": "You sadly pass away on Tuesday at the remarkable age of ninety-six years old.",
-      "set": "hospital",
-      "props": [
-        {
-          "name": "medicine",
-          "slot": "table",
-          "text": "96"
-        }
-      ],
-      "characters": [
-        {
-          "who": "guy",
-          "expression": "sad",
-          "action": "idle"
-        }
-      ],
-      "screen_text": "AGE 96",
-      "stat": "REST IN PEACE",
       "camera": "wide",
       "focus": 0,
-      "mood": "night",
-      "accent": "#e74c3c"
+      "mood": "studio",
+      "accent": null
     },
     {
-      "id": 16,
-      "narration": "Tributes pour in from leaders worldwide, honoring a true legend of finance.",
+      "id": 29,
+      "narration": "Warren Buffett passed away at age ninety-six.",
       "set": "news_studio",
       "props": [
         {
           "name": "microphone",
-          "slot": "table",
-          "text": "TRIBUTES"
+          "slot": "left",
+          "text": ""
         }
       ],
       "characters": [
         {
-          "who": "boss",
+          "who": "anchor",
           "expression": "neutral",
           "action": "talk"
         }
       ],
-      "screen_text": "TRIBUTE",
-      "stat": "GLOBAL RESPECT",
-      "camera": "wide",
+      "screen_text": "",
+      "stat": "DIES AT 96",
+      "camera": "medium",
       "focus": 0,
-      "mood": "day",
-      "accent": "#3498db"
+      "mood": "studio",
+      "accent": "#DC2626"
     },
     {
-      "id": 17,
-      "narration": "Figures like Google CEO Sundar Pichai and Barack Obama pay their respects.",
-      "set": "news_studio",
+      "id": 30,
+      "narration": "Global leaders and tech titans poured out tributes.",
+      "set": "capitol_building",
       "props": [],
       "characters": [
         {
-          "who": "boss",
-          "expression": "happy",
-          "action": "wave"
+          "who": "you",
+          "expression": "sad",
+          "action": "walk"
         }
       ],
-      "screen_text": "OBAMA",
+      "screen_text": "TRIBUTES",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 31,
+      "narration": "Former President Barack Obama honored his extraordinary character.",
+      "set": "capitol_building",
+      "props": [
+        {
+          "name": "podium",
+          "slot": "center",
+          "text": "OBAMA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "OBAMA HONORS",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 32,
+      "narration": "Google CEO Sundar Pichai praised his timeless mentorship.",
+      "set": "office",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "table",
+          "text": "TRIBUTE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "PICHAI TRIBUTE",
       "stat": "",
       "camera": "medium",
       "focus": 0,
       "mood": "day",
-      "accent": "#3498db"
+      "accent": null
     },
     {
-      "id": 18,
-      "narration": "You leave behind an unmatched legacy of modesty, wisdom, and incredible generosity.",
-      "set": "city_street",
+      "id": 33,
+      "narration": "He showed you do not need superyachts to win.",
+      "set": "living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "NO YACHTS",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 34,
+      "narration": "Patience, compound interest, and cherry cola did the trick.",
+      "set": "living_room",
       "props": [
         {
-          "name": "trophy",
-          "slot": "center",
-          "text": "LEGACY"
+          "name": "chart",
+          "slot": "right",
+          "text": "PATIENCE"
         }
       ],
       "characters": [
         {
-          "who": "guy",
-          "expression": "happy",
-          "action": "celebrate"
+          "who": "you",
+          "expression": "smug",
+          "action": "point"
         }
       ],
-      "screen_text": "BUFFETT",
-      "stat": "LEGACY LIVES",
-      "camera": "wide",
+      "screen_text": "",
+      "stat": "VALUE INVESTOR",
+      "camera": "push_in",
       "focus": 0,
       "mood": "day",
-      "accent": "#f1c40f"
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 35,
+      "narration": "Rest in peace to the greatest investor in history.",
+      "set": "city_street",
+      "props": [
+        {
+          "name": "trophy",
+          "slot": "right",
+          "text": "WARREN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "",
+      "stat": "1930 - 2026",
+      "camera": "street_low",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 36,
+      "narration": "Follow for more unbelievable true stories from business history.",
+      "set": "city_street",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "SUBSCRIBE",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
     }
   ],
   "new_objects": [],
