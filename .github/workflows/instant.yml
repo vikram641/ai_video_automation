@@ -1,0 +1,42 @@
+name: instant-video
+on:
+  # Telegram /done ke baad story wala tick ise dispatch karta hai — alag workflow taaki 1 ghante ka intezaar
+  # story ke daily runs ko block na kare.
+  workflow_dispatch: {}
+concurrency:
+  group: instant-video
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  instant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150   # build ~5 min + 60 min wait + retries ~30 min
+    steps:
+      - uses: actions/checkout@v5
+      - name: Latest state   # tick ka job wala commit zaroor ho
+        run: git pull -q --rebase origin main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 > /dev/null
+      - run: pip install -q -r requirements.txt
+      - name: Instant
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pipeline instant
+      - name: State commit
+        if: always()
+        run: |
+          git config user.name "story-bot"
+          git config user.email "story-bot@users.noreply.github.com"
+          git add state/instant
+          git diff --cached --quiet || (git commit -q -m "bot: instant $(date -u +%FT%H:%MZ)" && git pull -q --rebase && git push -q)
