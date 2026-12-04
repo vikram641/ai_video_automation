@@ -54,11 +54,13 @@
       "attempts": 0
     },
     "2026-12-04": {
-      "status": "scripted",
+      "status": "render_requested",
       "title": "How Tardigrades Can Survive on Mars for 1,000 Years",
       "research": "HEADLINE: Dormant Tardigrades Could Survive on Mars for 1,000 Years, Study Finds\nDATE: 04 December 2026\nWHY IT'S INTERESTING: Microscopic tardigrades in a dormant \"tun\" state could potentially endure on Mars for over a millennium if shielded from radiation.\n\nFACTS:\n1. A study published in the journal *Astrobiology* in November 2026 suggests tardigrades could survive on Mars for 1,000 years (or more than a millennium) under favorable conditions.\n2. Tardigrades are microscopic creatures previously shown to survive the vacuum of space for ten days.\n3. The study's first author is Corien Bakermans, a microbiology professor at Penn State Altoona.\n4. When drying up, tardigrades enter an extremely hardy dormant state by curling into balls called \"tuns.\"\n5. The research experiment compared 6,000 dehydrated tardigrades placed in boxes simulating various Earth and Martian planetary environments.\n6. The test involved a Martian exposure period of 28 days, followed by 24 hours of rehydration.\n7. Researchers subjected the organisms to a maximum radiation level of 6,000 Grays, which is roughly double what Mars accumulates in 39,000 years and represents the highest known lethal dose for dormant tardigrades.\n8. Tardigrades fared well in the simulated Martian atmosphere because the oxygen helped them remain in their tun state.\n9. Tardigrades did poorly when exposed simultaneously to radiation and regolith, though they performed better if the regolith simulant was washed.\n10. Statistical modeling showed tardigrades could endure dormancy for over a millennium if adequately shielded from UV radiation, though survival upon rehydration remains difficult in unwashed regolith.\n\nSOURCES:\n- space.com — https://www.space.com/astronomy/mars/tiny-tardigrades-could-survive-on-mars-for-1-000-years-scientists-say",
       "force": false,
-      "category": "science"
+      "category": "science",
+      "requested_at": 1796386668.178262,
+      "attempts": 0
     }
   },
   "prompt_msgs": {},
