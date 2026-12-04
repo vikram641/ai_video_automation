@@ -1,0 +1,797 @@
+{
+  "title": "How Tardigrades Can Survive on Mars for 1,000 Years",
+  "description": "Scientists put 6,000 microscopic tardigrades through brutal simulated Martian conditions to see how long they could last. Published in Astrobiology, the results reveal these creatures could sleep on the Red Planet for over a millennium.\n\nSources: space.com, Astrobiology\n\n#shorts #news #space #science #mars",
+  "tags": [
+    "tardigrades",
+    "mars survival",
+    "astrobiology",
+    "space news",
+    "microbiology",
+    "science shorts",
+    "water bears",
+    "extraterrestrial life"
+  ],
+  "topic": "tardigrades mars survival",
+  "cast": {
+    "you": {
+      "body": "#FF5722",
+      "outfit": "none",
+      "hair": "spiky",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "new_guy"
+    },
+    "scientist": {
+      "body": "#00BCD4",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "goggles",
+      "hold": "clipboard",
+      "tag": "DR. CORIEN",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Mars is totally lethal, yet one creature sleeps there for centuries.",
+      "set": "living_room",
+      "props": [
+        {
+          "name": "phone",
+          "slot": "right",
+          "text": "MARS NEWS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "MARS ALERT",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 2,
+      "narration": "You grab your coat to investigate this cosmic superpower.",
+      "set": "living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "GO",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 3,
+      "narration": "You walk down the university hall tracking the breakthrough.",
+      "set": "hallway",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "LAB 4",
+      "stat": "",
+      "camera": "follow",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 4,
+      "narration": "Microbiologist Corien Bakermans introduces you to the tiny test subjects.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "right",
+          "text": "STUDY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        },
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "RESEARCH",
+      "stat": "",
+      "camera": "wide",
+      "focus": 1,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 5,
+      "narration": "Inside petri dishes sit microscopic tardigrades, nicknamed water bears.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "think"
+        },
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "TARDIGRADE",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 6,
+      "narration": "Previously, these resilient beasts survived ten days in open vacuum.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "chart",
+          "slot": "left",
+          "text": "SURVIVAL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "VACUUM TEST",
+      "stat": "10 DAYS VACUUM",
+      "camera": "pull_out",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 7,
+      "narration": "Now, scientists want to see how Mars treats them.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "MARS TEST",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 8,
+      "narration": "When water runs out, tardigrades curl into dry little balls.",
+      "set": "factory",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "DEHYDRATE",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 9,
+      "narration": "This glassy survival state is officially known as a tun.",
+      "set": "factory",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "TUN STATE",
+      "stat": "TUN FORMATION",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 10,
+      "narration": "Their metabolism completely freezes until moisture returns.",
+      "set": "factory",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "think"
+        }
+      ],
+      "screen_text": "SLEEP",
+      "stat": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 11,
+      "narration": "Six thousand dehydrated tardigrades are loaded into special simulation boxes.",
+      "set": "factory",
+      "props": [
+        {
+          "name": "crates_bottles",
+          "slot": "right",
+          "text": "BOXES"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "6000 READY",
+      "stat": "6,000 SUBJECTS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 12,
+      "narration": "You walk into mission control to launch the extreme simulation.",
+      "set": "mission_control",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "SIM ONLINE",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 13,
+      "narration": "The chamber floods with freezing, low-pressure simulated Martian gas.",
+      "set": "mission_control",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        },
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "MARS AIR",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 1,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 14,
+      "narration": "Surprise: faint oxygen actually helps them stay locked in tuns.",
+      "set": "mission_control",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "OXYGEN LOCK",
+      "stat": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 15,
+      "narration": "Next, researchers blast the dormant critters with intense radiation.",
+      "set": "mission_control",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "RADIATION",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": null
+    },
+    {
+      "id": 16,
+      "narration": "The dosage peaks at a staggering six thousand Grays.",
+      "set": "space",
+      "props": [
+        {
+          "name": "satellite",
+          "slot": "hero",
+          "text": "BEAM"
+        }
+      ],
+      "characters": [],
+      "screen_text": "6000 GRAYS",
+      "stat": "6,000 GRAYS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 17,
+      "narration": "That is twice what Mars accumulates over thirty-nine millennia!",
+      "set": "space",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "39000 YRS",
+      "stat": "39,000 YEARS DOSE",
+      "camera": "orbit",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 18,
+      "narration": "It marks the highest known lethal dose for dormant tardigrades.",
+      "set": "space",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "worried",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "LETHAL LIMIT",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 19,
+      "narration": "The tiny travelers endure this planetary punishment for twenty-eight days.",
+      "set": "space",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "28 DAYS",
+      "stat": "28 DAYS MARS",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 20,
+      "narration": "You return to the lab bench for the ultimate test.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "laptop",
+          "slot": "left",
+          "text": "RESULTS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "WAKE UP",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 21,
+      "narration": "Researchers begin a strict twenty-four-hour rehydration process.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "WATER ON",
+      "stat": "24-HOUR WAKE UP",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 22,
+      "narration": "You add clean water drops and peer through the microscope.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "think"
+        }
+      ],
+      "screen_text": "HYDRATING",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 23,
+      "narration": "The shriveled tuns expand and start wiggling their legs!",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "celebrate"
+        },
+        {
+          "who": "scientist",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "ALIVE",
+      "stat": "",
+      "camera": "close_up",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 24,
+      "narration": "Still, simulated Martian regolith soil brings an unexpected obstacle.",
+      "set": "moon_surface",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "MARS DIRT",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 25,
+      "narration": "Raw Martian regolith is packed with toxic oxidizers and perchlorates.",
+      "set": "moon_surface",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "worried",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "TOXIC SOIL",
+      "stat": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 26,
+      "narration": "Combined radiation and unwashed dirt proved devastating to the sleepers.",
+      "set": "moon_surface",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "LETHAL MIX",
+      "stat": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 27,
+      "narration": "Rehydrating them directly in raw soil resulted in poor survival.",
+      "set": "moon_surface",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "sad",
+          "action": "point"
+        }
+      ],
+      "screen_text": "FAILED WAKE",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 28,
+      "narration": "You watch the team test washed regolith simulant instead.",
+      "set": "lab",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "right",
+          "text": "CLEAN DATA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        },
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "WASHED SOIL",
+      "stat": "",
+      "camera": "wide",
+      "focus": 1,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 29,
+      "narration": "Once toxins are rinsed away, the tardigrades bounce right back.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "REVIVED",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 30,
+      "narration": "Removing surface chemical traps unlocks their hidden durability.",
+      "set": "lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "think"
+        }
+      ],
+      "screen_text": "DURABLE",
+      "stat": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 31,
+      "narration": "You run complex statistical survival models through the mainframe.",
+      "set": "server_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "MODELING",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": null
+    },
+    {
+      "id": 32,
+      "narration": "The math reveals a jaw-dropping planetary timeline.",
+      "set": "server_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "OUTPUT",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "night",
+      "accent": null
+    },
+    {
+      "id": 33,
+      "narration": "Shielded from ultraviolet radiation beneath rocks or dust...",
+      "set": "space",
+      "props": [
+        {
+          "name": "globe",
+          "slot": "right",
+          "text": "MARS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "UV SHIELD",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 34,
+      "narration": "Dormant tardigrades could endure on Mars for over a millennium.",
+      "set": "space",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "1000 YEARS",
+      "stat": "1,000+ YEARS",
+      "camera": "orbit",
+      "focus": 0,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 35,
+      "narration": "The November 2026 Astrobiology study rewrites planetary protection rules.",
+      "set": "news_studio",
+      "props": [
+        {
+          "name": "stack_documents",
+          "slot": "left",
+          "text": "PAPER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ASTROBIOLOGY",
+      "stat": "ASTROBIOLOGY 2026",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 36,
+      "narration": "When exploring Mars, microscopic stowaways might already outlive us all.",
+      "set": "news_studio",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "MARS SLEEPER",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "studio",
+      "accent": null
+    }
+  ],
+  "new_objects": [],
+  "research": "HEADLINE: Dormant Tardigrades Could Survive on Mars for 1,000 Years, Study Finds\nDATE: 04 December 2026\nWHY IT'S INTERESTING: Microscopic tardigrades in a dormant \"tun\" state could potentially endure on Mars for over a millennium if shielded from radiation.\n\nFACTS:\n1. A study published in the journal *Astrobiology* in November 2026 suggests tardigrades could survive on Mars for 1,000 years (or more than a millennium) under favorable conditions.\n2. Tardigrades are microscopic creatures previously shown to survive the vacuum of space for ten days.\n3. The study's first author is Corien Bakermans, a microbiology professor at Penn State Altoona.\n4. When drying up, tardigrades enter an extremely hardy dormant state by curling into balls called \"tuns.\"\n5. The research experiment compared 6,000 dehydrated tardigrades placed in boxes simulating various Earth and Martian planetary environments.\n6. The test involved a Martian exposure period of 28 days, followed by 24 hours of rehydration.\n7. Researchers subjected the organisms to a maximum radiation level of 6,000 Grays, which is roughly double what Mars accumulates in 39,000 years and represents the highest known lethal dose for dormant tardigrades.\n8. Tardigrades fared well in the simulated Martian atmosphere because the oxygen helped them remain in their tun state.\n9. Tardigrades did poorly when exposed simultaneously to radiation and regolith, though they performed better if the regolith simulant was washed.\n10. Statistical modeling showed tardigrades could endure dormancy for over a millennium if adequately shielded from UV radiation, though survival upon rehydration remains difficult in unwashed regolith.\n\nSOURCES:\n- space.com — https://www.space.com/astronomy/mars/tiny-tardigrades-could-survive-on-mars-for-1-000-years-scientists-say"
+}
