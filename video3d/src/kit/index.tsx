@@ -11,7 +11,8 @@
  *   - Every object gets ObjectProps: `t` (seconds since the scene started) for animation, and optional
  *     `text` (headline for screens/signs) and `accent` (a highlight colour).
  */
-import React, {useMemo} from 'react';
+import React, {useLayoutEffect, useMemo, useRef} from 'react';
+import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
@@ -229,7 +230,7 @@ export const textTexture = ({text, w = 1024, h = 512, bg = palette.screen, fg = 
   let size = (mainH / lines.length) * 0.72;
   g.font = `${weight} ${size}px ${FONT}`;
   const widest = Math.max(...lines.map((l) => g.measureText(l).width), 1);
-  size = Math.min(size, (size * (w * 0.88)) / widest);
+  size = Math.min(size, (size * (w * 0.82)) / widest);
   g.font = `${weight} ${size}px ${FONT}`;
   g.fillStyle = fg;
   g.textAlign = align;
@@ -253,17 +254,65 @@ export const textTexture = ({text, w = 1024, h = 512, bg = palette.screen, fg = 
 };
 
 /** Glowing screen with text (TVs, monitors, phones, billboards). w/h in world units. */
+/**
+ * FrameFit — keeps a sign / screen readable in the narrow 9:16 frame (user feedback 2026-12-03: "OMA…", "BERKSHIRE…",
+ * "SUBSC…" were cut by the frame edge). If a board is visible but its left/right edge falls outside the safe area of the
+ * camera, it is slid toward the centre (and shrunk if wider than the frame). Boards fully out of frame are left alone.
+ * Runs after CameraRig (same render, earlier sibling) so it sees the final camera of this frame.
+ */
+const SAFE_NDC = 0.9;
+const _v = new THREE.Vector3();
+const FrameFit: React.FC<{w: number; children?: React.ReactNode}> = ({w, children}) => {
+  const ref = useRef<THREE.Group>(null);
+  const {camera} = useThree();
+  useLayoutEffect(() => {
+    const g = ref.current;
+    if (!g || !g.parent) return;
+    g.position.x = 0;
+    g.scale.set(1, 1, 1);
+    g.parent.updateWorldMatrix(true, false);
+    camera.updateMatrixWorld(true);
+    camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+    const ndcX = (x: number) => {
+      _v.set(x, 0, 0);
+      g.parent!.localToWorld(_v);
+      if (_v.clone().applyMatrix4(camera.matrixWorldInverse).z >= 0) return NaN; // behind the camera
+      return _v.project(camera).x;
+    };
+    const l = ndcX(-w / 2);
+    const r = ndcX(w / 2);
+    if (Number.isNaN(l) || Number.isNaN(r)) return;
+    const lo = Math.min(l, r);
+    const hi = Math.max(l, r);
+    const centre = (lo + hi) / 2;
+    if (Math.abs(centre) > 1.05) return; // mostly outside the frame anyway
+    if (lo >= -SAFE_NDC && hi <= SAFE_NDC) return; // already fits
+    const width = hi - lo;
+    const k = Math.min(1, (2 * SAFE_NDC) / width);
+    let c = centre;
+    const half = (width * k) / 2;
+    c = Math.max(-SAFE_NDC + half, Math.min(SAFE_NDC - half, c));
+    const perUnit = width / w; // ndc per local unit (x axis)
+    const sign = r >= l ? 1 : -1;
+    g.scale.set(k, k, 1);
+    g.position.x = (sign * (c - centre)) / perUnit;
+  });
+  return <group ref={ref}>{children}</group>;
+};
+
 export const Screen: React.FC<{w?: number; h?: number; text?: string; sub?: string; bg?: string; fg?: string; frame?: string; position?: V3; rotation?: V3; flicker?: number}> = ({
   w = 2, h = 1.1, text = '', sub, bg = palette.screen, fg = palette.glow, frame = palette.dark, position, rotation, flicker = 0,
 }) => {
   const tex = textTexture({text, sub, bg, fg, w: 1024, h: Math.round((1024 * h) / w)});
   return (
     <group position={position} rotation={rotation}>
-      <Box size={[w + 0.12, h + 0.12, 0.08]} position={[0, 0, -0.05]} color={frame} radius={0.04} />
-      <mesh>
-        <planeGeometry args={[w, h]} />
-        <meshBasicMaterial map={tex} toneMapped={false} color={flicker ? new THREE.Color(1 - flicker, 1 - flicker, 1 - flicker) : '#ffffff'} />
-      </mesh>
+      <FrameFit w={w + 0.12}>
+        <Box size={[w + 0.12, h + 0.12, 0.08]} position={[0, 0, -0.05]} color={frame} radius={0.04} />
+        <mesh>
+          <planeGeometry args={[w, h]} />
+          <meshBasicMaterial map={tex} toneMapped={false} color={flicker ? new THREE.Color(1 - flicker, 1 - flicker, 1 - flicker) : '#ffffff'} />
+        </mesh>
+      </FrameFit>
     </group>
   );
 };
@@ -274,10 +323,14 @@ export const Label: React.FC<{text: string; w?: number; h?: number; color?: stri
 }) => {
   const tex = textTexture({text, bg, fg: color, w: 1024, h: Math.max(64, Math.round((1024 * h) / w))});
   return (
-    <mesh position={position} rotation={rotation}>
-      <planeGeometry args={[w, h]} />
-      {glow ? <meshBasicMaterial map={tex} transparent toneMapped={false} /> : <meshStandardMaterial map={tex} transparent />}
-    </mesh>
+    <group position={position} rotation={rotation}>
+      <FrameFit w={w}>
+        <mesh>
+          <planeGeometry args={[w, h]} />
+          {glow ? <meshBasicMaterial map={tex} transparent toneMapped={false} /> : <meshStandardMaterial map={tex} transparent />}
+        </mesh>
+      </FrameFit>
+    </group>
   );
 };
 

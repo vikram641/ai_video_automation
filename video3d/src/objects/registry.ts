@@ -7,95 +7,99 @@ import o3, {meta as m3} from './arcade_hall/v1';
 import o4, {meta as m4} from './arcade_hall/v2';
 import o5, {meta as m5} from './asteroid/v1';
 import o6, {meta as m6} from './asteroid/v2';
-import o7, {meta as m7} from './back_alley/v1';
-import o8, {meta as m8} from './ballot_box/v1';
-import o9, {meta as m9} from './bank/v1';
-import o10, {meta as m10} from './basketball_court/v1';
-import o11, {meta as m11} from './beach/v1';
-import o12, {meta as m12} from './blackboard/v1';
-import o13, {meta as m13} from './briefcase/v1';
-import o14, {meta as m14} from './bucket/v1';
-import o15, {meta as m15} from './capitol_building/v1';
-import o16, {meta as m16} from './capitol_building/v2';
-import o17, {meta as m17} from './car/v1';
-import o18, {meta as m18} from './cargo_ship/v1';
-import o19, {meta as m19} from './cash_register/v1';
-import o20, {meta as m20} from './cat/v1';
-import o21, {meta as m21} from './chart/v1';
-import o22, {meta as m22} from './city_street/v1';
-import o23, {meta as m23} from './clapperboard/v1';
-import o24, {meta as m24} from './concert_stage/v1';
-import o25, {meta as m25} from './conference_room/v1';
-import o26, {meta as m26} from './courtroom/v1';
-import o27, {meta as m27} from './courtroom/v2';
-import o28, {meta as m28} from './crates_bottles/v1';
-import o29, {meta as m29} from './dining_table/v1';
-import o30, {meta as m30} from './dog/v1';
-import o31, {meta as m31} from './drone/v1';
-import o32, {meta as m32} from './factory/v1';
-import o33, {meta as m33} from './farm/v1';
-import o34, {meta as m34} from './film_camera/v1';
-import o35, {meta as m35} from './flooded_street/v1';
-import o36, {meta as m36} from './football_field/v1';
-import o37, {meta as m37} from './forest_fire/v1';
-import o38, {meta as m38} from './game_machine/v1';
-import o39, {meta as m39} from './gas_pump/v1';
-import o40, {meta as m40} from './globe/v1';
-import o41, {meta as m41} from './hallway/v1';
-import o42, {meta as m42} from './hospital/v1';
-import o43, {meta as m43} from './hospital/v2';
-import o44, {meta as m44} from './house/v1';
-import o45, {meta as m45} from './kiosk_window/v1';
-import o46, {meta as m46} from './lab/v1';
-import o47, {meta as m47} from './laptop/v1';
-import o48, {meta as m48} from './living_room/v1';
-import o49, {meta as m49} from './luggage/v1';
-import o50, {meta as m50} from './medicine/v1';
-import o51, {meta as m51} from './microphone/v1';
-import o52, {meta as m52} from './mission_control/v1';
-import o53, {meta as m53} from './money/v1';
-import o54, {meta as m54} from './moon_surface/v1';
-import o55, {meta as m55} from './movie_theater/v1';
-import o56, {meta as m56} from './news_studio/v1';
-import o57, {meta as m57} from './news_studio/v2';
-import o58, {meta as m58} from './night_street/v1';
-import o59, {meta as m59} from './night_street/v2';
-import o60, {meta as m60} from './ocean/v1';
-import o61, {meta as m61} from './office/v1';
-import o62, {meta as m62} from './oil_barrel/v1';
-import o63, {meta as m63} from './parade_balloon/v1';
-import o64, {meta as m64} from './parade_route/v1';
-import o65, {meta as m65} from './phone/v1';
-import o66, {meta as m66} from './podium/v1';
-import o67, {meta as m67} from './police_car/v1';
-import o68, {meta as m68} from './popcorn/v1';
-import o69, {meta as m69} from './red_carpet/v1';
-import o70, {meta as m70} from './robot/v1';
-import o71, {meta as m71} from './rocket/v1';
-import o72, {meta as m72} from './rocket/v2';
-import o73, {meta as m73} from './satellite/v1';
-import o74, {meta as m74} from './school/v1';
-import o75, {meta as m75} from './school/v2';
-import o76, {meta as m76} from './security_camera/v1';
-import o77, {meta as m77} from './semi_truck/v1';
-import o78, {meta as m78} from './server_room/v1';
-import o79, {meta as m79} from './shop_counter/v1';
-import o80, {meta as m80} from './shopping_cart/v1';
-import o81, {meta as m81} from './snowy_town/v1';
-import o82, {meta as m82} from './space/v1';
-import o83, {meta as m83} from './sports_ball_set/v1';
-import o84, {meta as m84} from './stack_documents/v1';
-import o85, {meta as m85} from './stadium/v1';
-import o86, {meta as m86} from './supermarket/v1';
-import o87, {meta as m87} from './supermarket/v2';
-import o88, {meta as m88} from './toilet/v1';
-import o89, {meta as m89} from './tokens/v1';
-import o90, {meta as m90} from './tornado/v1';
-import o91, {meta as m91} from './trophy/v1';
-import o92, {meta as m92} from './tv_set_studio/v1';
-import o93, {meta as m93} from './vending_machine/v1';
-import o94, {meta as m94} from './voting_booth/v1';
-import o95, {meta as m95} from './weather_center/v1';
+import o7, {meta as m7} from './auditorium/v1';
+import o8, {meta as m8} from './back_alley/v1';
+import o9, {meta as m9} from './ballot_box/v1';
+import o10, {meta as m10} from './bank/v1';
+import o11, {meta as m11} from './basketball_court/v1';
+import o12, {meta as m12} from './beach/v1';
+import o13, {meta as m13} from './blackboard/v1';
+import o14, {meta as m14} from './briefcase/v1';
+import o15, {meta as m15} from './bucket/v1';
+import o16, {meta as m16} from './burger/v1';
+import o17, {meta as m17} from './capitol_building/v1';
+import o18, {meta as m18} from './capitol_building/v2';
+import o19, {meta as m19} from './car/v1';
+import o20, {meta as m20} from './cargo_ship/v1';
+import o21, {meta as m21} from './cash_register/v1';
+import o22, {meta as m22} from './cat/v1';
+import o23, {meta as m23} from './chart/v1';
+import o24, {meta as m24} from './city_street/v1';
+import o25, {meta as m25} from './clapperboard/v1';
+import o26, {meta as m26} from './concert_stage/v1';
+import o27, {meta as m27} from './conference_room/v1';
+import o28, {meta as m28} from './courtroom/v1';
+import o29, {meta as m29} from './courtroom/v2';
+import o30, {meta as m30} from './crates_bottles/v1';
+import o31, {meta as m31} from './dining_table/v1';
+import o32, {meta as m32} from './dog/v1';
+import o33, {meta as m33} from './drone/v1';
+import o34, {meta as m34} from './factory/v1';
+import o35, {meta as m35} from './farm/v1';
+import o36, {meta as m36} from './fast_food_counter/v1';
+import o37, {meta as m37} from './film_camera/v1';
+import o38, {meta as m38} from './flooded_street/v1';
+import o39, {meta as m39} from './football_field/v1';
+import o40, {meta as m40} from './forest_fire/v1';
+import o41, {meta as m41} from './game_machine/v1';
+import o42, {meta as m42} from './gas_pump/v1';
+import o43, {meta as m43} from './globe/v1';
+import o44, {meta as m44} from './hallway/v1';
+import o45, {meta as m45} from './hospital/v1';
+import o46, {meta as m46} from './hospital/v2';
+import o47, {meta as m47} from './house/v1';
+import o48, {meta as m48} from './kiosk_window/v1';
+import o49, {meta as m49} from './lab/v1';
+import o50, {meta as m50} from './laptop/v1';
+import o51, {meta as m51} from './living_room/v1';
+import o52, {meta as m52} from './luggage/v1';
+import o53, {meta as m53} from './medicine/v1';
+import o54, {meta as m54} from './microphone/v1';
+import o55, {meta as m55} from './mission_control/v1';
+import o56, {meta as m56} from './money/v1';
+import o57, {meta as m57} from './moon_surface/v1';
+import o58, {meta as m58} from './movie_theater/v1';
+import o59, {meta as m59} from './news_studio/v1';
+import o60, {meta as m60} from './news_studio/v2';
+import o61, {meta as m61} from './night_street/v1';
+import o62, {meta as m62} from './night_street/v2';
+import o63, {meta as m63} from './ocean/v1';
+import o64, {meta as m64} from './office/v1';
+import o65, {meta as m65} from './oil_barrel/v1';
+import o66, {meta as m66} from './parade_balloon/v1';
+import o67, {meta as m67} from './parade_route/v1';
+import o68, {meta as m68} from './phone/v1';
+import o69, {meta as m69} from './podium/v1';
+import o70, {meta as m70} from './police_car/v1';
+import o71, {meta as m71} from './popcorn/v1';
+import o72, {meta as m72} from './red_carpet/v1';
+import o73, {meta as m73} from './robot/v1';
+import o74, {meta as m74} from './rocket/v1';
+import o75, {meta as m75} from './rocket/v2';
+import o76, {meta as m76} from './satellite/v1';
+import o77, {meta as m77} from './school/v1';
+import o78, {meta as m78} from './school/v2';
+import o79, {meta as m79} from './security_camera/v1';
+import o80, {meta as m80} from './semi_truck/v1';
+import o81, {meta as m81} from './server_room/v1';
+import o82, {meta as m82} from './shop_counter/v1';
+import o83, {meta as m83} from './shopping_cart/v1';
+import o84, {meta as m84} from './snowy_town/v1';
+import o85, {meta as m85} from './soda_cup/v1';
+import o86, {meta as m86} from './space/v1';
+import o87, {meta as m87} from './sports_ball_set/v1';
+import o88, {meta as m88} from './stack_documents/v1';
+import o89, {meta as m89} from './stadium/v1';
+import o90, {meta as m90} from './supermarket/v1';
+import o91, {meta as m91} from './supermarket/v2';
+import o92, {meta as m92} from './toilet/v1';
+import o93, {meta as m93} from './tokens/v1';
+import o94, {meta as m94} from './tornado/v1';
+import o95, {meta as m95} from './trophy/v1';
+import o96, {meta as m96} from './tv_set_studio/v1';
+import o97, {meta as m97} from './vending_machine/v1';
+import o98, {meta as m98} from './voting_booth/v1';
+import o99, {meta as m99} from './weather_center/v1';
 
 export const REGISTRY: Record<string, Record<string, any>> = {
   a_frame_sign: {v1: o0},
@@ -103,87 +107,91 @@ export const REGISTRY: Record<string, Record<string, any>> = {
   airport_tarmac: {v1: o2},
   arcade_hall: {v1: o3, v2: o4},
   asteroid: {v1: o5, v2: o6},
-  back_alley: {v1: o7},
-  ballot_box: {v1: o8},
-  bank: {v1: o9},
-  basketball_court: {v1: o10},
-  beach: {v1: o11},
-  blackboard: {v1: o12},
-  briefcase: {v1: o13},
-  bucket: {v1: o14},
-  capitol_building: {v1: o15, v2: o16},
-  car: {v1: o17},
-  cargo_ship: {v1: o18},
-  cash_register: {v1: o19},
-  cat: {v1: o20},
-  chart: {v1: o21},
-  city_street: {v1: o22},
-  clapperboard: {v1: o23},
-  concert_stage: {v1: o24},
-  conference_room: {v1: o25},
-  courtroom: {v1: o26, v2: o27},
-  crates_bottles: {v1: o28},
-  dining_table: {v1: o29},
-  dog: {v1: o30},
-  drone: {v1: o31},
-  factory: {v1: o32},
-  farm: {v1: o33},
-  film_camera: {v1: o34},
-  flooded_street: {v1: o35},
-  football_field: {v1: o36},
-  forest_fire: {v1: o37},
-  game_machine: {v1: o38},
-  gas_pump: {v1: o39},
-  globe: {v1: o40},
-  hallway: {v1: o41},
-  hospital: {v1: o42, v2: o43},
-  house: {v1: o44},
-  kiosk_window: {v1: o45},
-  lab: {v1: o46},
-  laptop: {v1: o47},
-  living_room: {v1: o48},
-  luggage: {v1: o49},
-  medicine: {v1: o50},
-  microphone: {v1: o51},
-  mission_control: {v1: o52},
-  money: {v1: o53},
-  moon_surface: {v1: o54},
-  movie_theater: {v1: o55},
-  news_studio: {v1: o56, v2: o57},
-  night_street: {v1: o58, v2: o59},
-  ocean: {v1: o60},
-  office: {v1: o61},
-  oil_barrel: {v1: o62},
-  parade_balloon: {v1: o63},
-  parade_route: {v1: o64},
-  phone: {v1: o65},
-  podium: {v1: o66},
-  police_car: {v1: o67},
-  popcorn: {v1: o68},
-  red_carpet: {v1: o69},
-  robot: {v1: o70},
-  rocket: {v1: o71, v2: o72},
-  satellite: {v1: o73},
-  school: {v1: o74, v2: o75},
-  security_camera: {v1: o76},
-  semi_truck: {v1: o77},
-  server_room: {v1: o78},
-  shop_counter: {v1: o79},
-  shopping_cart: {v1: o80},
-  snowy_town: {v1: o81},
-  space: {v1: o82},
-  sports_ball_set: {v1: o83},
-  stack_documents: {v1: o84},
-  stadium: {v1: o85},
-  supermarket: {v1: o86, v2: o87},
-  toilet: {v1: o88},
-  tokens: {v1: o89},
-  tornado: {v1: o90},
-  trophy: {v1: o91},
-  tv_set_studio: {v1: o92},
-  vending_machine: {v1: o93},
-  voting_booth: {v1: o94},
-  weather_center: {v1: o95},
+  auditorium: {v1: o7},
+  back_alley: {v1: o8},
+  ballot_box: {v1: o9},
+  bank: {v1: o10},
+  basketball_court: {v1: o11},
+  beach: {v1: o12},
+  blackboard: {v1: o13},
+  briefcase: {v1: o14},
+  bucket: {v1: o15},
+  burger: {v1: o16},
+  capitol_building: {v1: o17, v2: o18},
+  car: {v1: o19},
+  cargo_ship: {v1: o20},
+  cash_register: {v1: o21},
+  cat: {v1: o22},
+  chart: {v1: o23},
+  city_street: {v1: o24},
+  clapperboard: {v1: o25},
+  concert_stage: {v1: o26},
+  conference_room: {v1: o27},
+  courtroom: {v1: o28, v2: o29},
+  crates_bottles: {v1: o30},
+  dining_table: {v1: o31},
+  dog: {v1: o32},
+  drone: {v1: o33},
+  factory: {v1: o34},
+  farm: {v1: o35},
+  fast_food_counter: {v1: o36},
+  film_camera: {v1: o37},
+  flooded_street: {v1: o38},
+  football_field: {v1: o39},
+  forest_fire: {v1: o40},
+  game_machine: {v1: o41},
+  gas_pump: {v1: o42},
+  globe: {v1: o43},
+  hallway: {v1: o44},
+  hospital: {v1: o45, v2: o46},
+  house: {v1: o47},
+  kiosk_window: {v1: o48},
+  lab: {v1: o49},
+  laptop: {v1: o50},
+  living_room: {v1: o51},
+  luggage: {v1: o52},
+  medicine: {v1: o53},
+  microphone: {v1: o54},
+  mission_control: {v1: o55},
+  money: {v1: o56},
+  moon_surface: {v1: o57},
+  movie_theater: {v1: o58},
+  news_studio: {v1: o59, v2: o60},
+  night_street: {v1: o61, v2: o62},
+  ocean: {v1: o63},
+  office: {v1: o64},
+  oil_barrel: {v1: o65},
+  parade_balloon: {v1: o66},
+  parade_route: {v1: o67},
+  phone: {v1: o68},
+  podium: {v1: o69},
+  police_car: {v1: o70},
+  popcorn: {v1: o71},
+  red_carpet: {v1: o72},
+  robot: {v1: o73},
+  rocket: {v1: o74, v2: o75},
+  satellite: {v1: o76},
+  school: {v1: o77, v2: o78},
+  security_camera: {v1: o79},
+  semi_truck: {v1: o80},
+  server_room: {v1: o81},
+  shop_counter: {v1: o82},
+  shopping_cart: {v1: o83},
+  snowy_town: {v1: o84},
+  soda_cup: {v1: o85},
+  space: {v1: o86},
+  sports_ball_set: {v1: o87},
+  stack_documents: {v1: o88},
+  stadium: {v1: o89},
+  supermarket: {v1: o90, v2: o91},
+  toilet: {v1: o92},
+  tokens: {v1: o93},
+  tornado: {v1: o94},
+  trophy: {v1: o95},
+  tv_set_studio: {v1: o96},
+  vending_machine: {v1: o97},
+  voting_booth: {v1: o98},
+  weather_center: {v1: o99},
 };
 export const META: Record<string, any> = {
   a_frame_sign: m0,
@@ -191,85 +199,89 @@ export const META: Record<string, any> = {
   airport_tarmac: m2,
   arcade_hall: m3,
   asteroid: m5,
-  back_alley: m7,
-  ballot_box: m8,
-  bank: m9,
-  basketball_court: m10,
-  beach: m11,
-  blackboard: m12,
-  briefcase: m13,
-  bucket: m14,
-  capitol_building: m15,
-  car: m17,
-  cargo_ship: m18,
-  cash_register: m19,
-  cat: m20,
-  chart: m21,
-  city_street: m22,
-  clapperboard: m23,
-  concert_stage: m24,
-  conference_room: m25,
-  courtroom: m26,
-  crates_bottles: m28,
-  dining_table: m29,
-  dog: m30,
-  drone: m31,
-  factory: m32,
-  farm: m33,
-  film_camera: m34,
-  flooded_street: m35,
-  football_field: m36,
-  forest_fire: m37,
-  game_machine: m38,
-  gas_pump: m39,
-  globe: m40,
-  hallway: m41,
-  hospital: m42,
-  house: m44,
-  kiosk_window: m45,
-  lab: m46,
-  laptop: m47,
-  living_room: m48,
-  luggage: m49,
-  medicine: m50,
-  microphone: m51,
-  mission_control: m52,
-  money: m53,
-  moon_surface: m54,
-  movie_theater: m55,
-  news_studio: m56,
-  night_street: m58,
-  ocean: m60,
-  office: m61,
-  oil_barrel: m62,
-  parade_balloon: m63,
-  parade_route: m64,
-  phone: m65,
-  podium: m66,
-  police_car: m67,
-  popcorn: m68,
-  red_carpet: m69,
-  robot: m70,
-  rocket: m71,
-  satellite: m73,
-  school: m74,
-  security_camera: m76,
-  semi_truck: m77,
-  server_room: m78,
-  shop_counter: m79,
-  shopping_cart: m80,
-  snowy_town: m81,
-  space: m82,
-  sports_ball_set: m83,
-  stack_documents: m84,
-  stadium: m85,
-  supermarket: m86,
-  toilet: m88,
-  tokens: m89,
-  tornado: m90,
-  trophy: m91,
-  tv_set_studio: m92,
-  vending_machine: m93,
-  voting_booth: m94,
-  weather_center: m95,
+  auditorium: m7,
+  back_alley: m8,
+  ballot_box: m9,
+  bank: m10,
+  basketball_court: m11,
+  beach: m12,
+  blackboard: m13,
+  briefcase: m14,
+  bucket: m15,
+  burger: m16,
+  capitol_building: m17,
+  car: m19,
+  cargo_ship: m20,
+  cash_register: m21,
+  cat: m22,
+  chart: m23,
+  city_street: m24,
+  clapperboard: m25,
+  concert_stage: m26,
+  conference_room: m27,
+  courtroom: m28,
+  crates_bottles: m30,
+  dining_table: m31,
+  dog: m32,
+  drone: m33,
+  factory: m34,
+  farm: m35,
+  fast_food_counter: m36,
+  film_camera: m37,
+  flooded_street: m38,
+  football_field: m39,
+  forest_fire: m40,
+  game_machine: m41,
+  gas_pump: m42,
+  globe: m43,
+  hallway: m44,
+  hospital: m45,
+  house: m47,
+  kiosk_window: m48,
+  lab: m49,
+  laptop: m50,
+  living_room: m51,
+  luggage: m52,
+  medicine: m53,
+  microphone: m54,
+  mission_control: m55,
+  money: m56,
+  moon_surface: m57,
+  movie_theater: m58,
+  news_studio: m59,
+  night_street: m61,
+  ocean: m63,
+  office: m64,
+  oil_barrel: m65,
+  parade_balloon: m66,
+  parade_route: m67,
+  phone: m68,
+  podium: m69,
+  police_car: m70,
+  popcorn: m71,
+  red_carpet: m72,
+  robot: m73,
+  rocket: m74,
+  satellite: m76,
+  school: m77,
+  security_camera: m79,
+  semi_truck: m80,
+  server_room: m81,
+  shop_counter: m82,
+  shopping_cart: m83,
+  snowy_town: m84,
+  soda_cup: m85,
+  space: m86,
+  sports_ball_set: m87,
+  stack_documents: m88,
+  stadium: m89,
+  supermarket: m90,
+  toilet: m92,
+  tokens: m93,
+  tornado: m94,
+  trophy: m95,
+  tv_set_studio: m96,
+  vending_machine: m97,
+  voting_booth: m98,
+  weather_center: m99,
 };

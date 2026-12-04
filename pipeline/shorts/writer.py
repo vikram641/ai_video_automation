@@ -3,6 +3,7 @@ that only uses objects from the 3D library (or declares the new ones it needs)."
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 
 from google.genai import types
@@ -62,8 +63,7 @@ SOURCES:
 - ...
 """
 
-SCRIPT_PROMPT = """Write a {seconds}-second YouTube Short script (≈{words} spoken words, US English) that tells
-this news as a fun STORY with characters — like a mini cartoon — while every claim stays true to the research.
+SCRIPT_PROMPT = """{lead}
 
 RESEARCH:
 {research}
@@ -71,12 +71,26 @@ RESEARCH:
 {style_guide}
 
 - Skip boilerplate trivia (funding disclosures, "X is a sponsor of Y", author bios) — only story facts.
-- Characters are simple cartoon people (big round white head, stick limbs). Never draw or name a real private
-  person; public figures only by role ("the CEO", "the President") — no likeness.
+- Characters are simple cartoon people (big round white head, stick limbs). Private people are never named or drawn.
+- TONE (field `tone`): "light" (fun/weird/tech), "serious" (money, politics, health, disasters) or "somber" (a death,
+  tragedy, illness, layoffs). In serious/somber stories NO celebrate/jump/panic actions and NO happy/excited/smug
+  faces on the people involved; use neutral/sad/worried + calm actions (idle, talk, think). Never show trophies,
+  confetti or party props while the narration talks about a death or loss.
+- REAL PUBLIC FIGURES (e.g. an investor, CEO, president named in the news): give each one their OWN cast key with
+  `"real": true`, a name tag (surname, ≤ 10 chars) and a RESPECTFUL, recognisable-by-role look — a preset like
+  elder_investor / elder_leader / tech_exec / politician / ceo, optionally with hair, hairColor (e.g. white hair for an
+  elder), extra (glasses / tie) overrides. NEVER give a real person sunglasses, masks, hoods, horns, spiky hair, a
+  villain/thief look or silly props. Two different real people must look different (different preset or body colour).
+  Never reuse the "you" character as a named person.
+- RELEVANCE: every set/prop/screen_text must match what THIS sentence says. Fast food → fast_food_counter (+ burger,
+  soda_cup); shareholder meeting / conference / keynote → auditorium (NOT stadium); never a "news at 8"/sports board
+  in an unrelated scene. Always fill `screen_text` (≤ 3 short words, e.g. "1958", "COLA", "BERKSHIRE") when the set
+  has a screen or sign. Not every shot needs a phone — props are for the story, not decoration.
+- Keep any text on signs SHORT (≤ 12 letters per word) so it fits a narrow vertical frame.
 - {n_min}–{n_max} SHOTS (each shot = one "scene" object). Each shot's narration is 4–11 words (one clause / short
   sentence); consecutive shots read as one flowing voiceover. The narration is the ONLY audio.
 
-3D OBJECT LIBRARY (use these names exactly — prefer them!):
+{lib_header}
 {catalog}
 
 SCENE RULES:
@@ -84,9 +98,7 @@ SCENE RULES:
   with a hero object). Vary sets; don't use the same set more than 4 scenes in a row.
 - `props`: 0–2 items. Each {{name, slot, text}}; slot ∈ {slots}. Use slot "hero" for big HERO objects
   (rocket, airplane, house, satellite) — then use at most 1 character or none.
-- If the story truly needs an object that is NOT in the library (e.g. "hospital", "volcano", "court"),
-  you MAY use a new snake_case name — but then list it in `new_objects` with kind, a visual description
-  and `fallback` = the closest existing library name (used if the new one isn't ready). Max 2 new objects.
+{new_rule}
 - `characters`: 0–3 items {{who, expression, action}} (who = key from `cast`).
   expression ∈ {expressions}; action ∈ {actions}.
 - `screen_text`: ≤ 3 words for screens/signs in the set (e.g. "GO", "OFF COURSE", "$2.1B").
@@ -110,12 +122,87 @@ Return ONLY JSON:
   "description": "2–3 sentences + 'Sources:' line with outlet names + 4–6 hashtags incl. #shorts #news",
   "tags": ["8–12 YouTube tags"],
   "topic": "short topic key, e.g. 'nasa artemis delay'",
-  "cast": {{"key": {{"preset": "doctor", "tag": "DR. LEE", "body": "#hex (optional)"}}}},
+  "tone": "light | serious | somber",
+  "cast": {{"key": {{"preset": "doctor", "tag": "DR. LEE", "body": "#hex (optional)", "real": false, "hair": "opt", "hairColor": "#hex opt", "extra": "opt"}}}},
   "scenes": [{{"narration": "...", "set": "name or null", "props": [{{"name": "...", "slot": "...", "text": "..."}}],
                "characters": [{{"who": "key", "expression": "...", "action": "..."}}], "focus": 0,
                "screen_text": "...", "stat": "...", "camera": "...", "mood": "...", "accent": "#hex"}}],
   "new_objects": [{{"name": "snake_case", "kind": "set|prop|hero", "description": "visual description", "fallback": "existing name"}}]
 }}"""
+
+
+# ───────────────────────────── explainer style (Zack D. Films–type 3D stick-figure shorts) ─────────────────────────────
+NEWS_LEAD = """Write a {seconds}-second YouTube Short script (≈{words} spoken words, US English) that tells
+this news as a fun STORY with characters — like a mini cartoon — while every claim stays true to the research."""
+
+NEWS_LIB_HEADER = "3D OBJECT LIBRARY (use these names exactly — prefer them!):"
+NEWS_NEW_RULE = """- If the story truly needs an object that is NOT in the library (e.g. "hospital", "volcano", "court"),
+  you MAY use a new snake_case name — but then list it in `new_objects` with kind, a visual description
+  and `fallback` = the closest existing library name (used if the new one isn't ready). Max 2 new objects."""
+
+EXPLAINER_LEAD = """Write a {seconds}-second YouTube Short script ({words_min}–{words_max} spoken words, US English) in the style of
+3D stick-figure explainer channels (Zack D. Films): a curiosity-driven mini story that ends by explaining the real
+science / logic behind it. Every claim must stay true to the research."""
+
+EXPLAINER_STYLE_GUIDE = """STYLE (3D explainer short — {words_min}–{words_max} words, about 55 seconds):
+- HOOK (first 3 seconds): shot 1 is ONE short, shocking or odd statement/question (≤ 12 words) that makes the viewer
+  need the answer, e.g. "If you flush a toilet on a spaceship, you'll never make it back to Earth." Shot 1 uses camera
+  push_in and a `stat` or `screen_text` that echoes the hook.
+- STORY (~60%): a short concrete situation — "you" (cast key "you") or one named character — that escalates:
+  situation → something strange/wrong happens → consequence. One visual idea per shot.
+- EXPLAIN (last ~30%): the real science or logic behind it in plain words (the WHY), exactly as in the research;
+  finish with a one-line punchline or twist.
+- The narration is read by a voice actor (ElevenLabs): write numbers and symbols as spoken words ("two point one
+  billion dollars", "four hundred kilometres"), no emojis, no hashtags, no stage directions, no parentheses, no
+  ALL-CAPS words. Joined together the shots must read as ONE smooth voiceover. Short sentences, ~2.6 words per second.
+- Every sentence must be drawable. Tone: curious, a little dark humour, confident. No filler, no "in this video"."""
+
+EXPLAINER_LIB_HEADER = ("EXISTING 3D LIBRARY — do NOT use these names in scenes. They are only valid as the `fallback` of a new "
+                        "object (used if Gemini fails to build it):")
+EXPLAINER_NEW_RULE = """- EVERY VIDEO GETS A BRAND-NEW 3D WORLD, built from scratch by an AI code writer right after this script. Do NOT
+  reuse library objects in scenes. Declare ALL sets and all key props/heroes in `new_objects`: at least {min_new}
+  (max {max_new}), with at least 2 different `set`s (the locations) and the rest `prop` / `hero`. Each has a unique
+  snake_case name (e.g. "space_toilet_cabin", "urine_recycler", "ice_crystals"), a rich visual description (shapes,
+  colours, details, what a screen/sign says, ≤ 6 letters per word of any text) and `fallback` = closest library name.
+  Scenes use ONLY these new names (plus characters). Use each new set in several shots; props where they matter."""
+
+EXPLAINER_RESEARCH_PROMPT = """Today is {today}. You are the researcher for a YouTube Shorts channel of 3D stick-figure
+explainers (style of Zack D. Films): short stories that open with a shocking hook and end by explaining the real science.
+
+{task}
+
+Rules:
+- The topic must be TRUE and scientifically/historically verifiable (use Google Search to confirm every number).
+- Pick ONE counter-intuitive curiosity: a "what would happen if…", "why does…" or "how does X really work" with a
+  surprising answer and a clear mechanism that can be explained in ~20 seconds, and that can be DRAWN as a story in
+  2–3 locations with simple objects.
+- AVOID: tragedies/deaths as the main topic, graphic content, politics, medical advice, anything disputed.
+- Already covered recently (do NOT repeat): {done}
+
+Return plain text in this exact layout:
+HEADLINE: ...
+HOOK IDEA: the shocking first sentence (≤ 12 words)
+WHY IT'S INTERESTING: one line
+FACTS:
+1. concrete fact with numbers/names/places
+2. ...
+(8–12 facts, only verified ones, including the mechanism that explains it)
+SOURCES:
+- Outlet — URL
+"""
+EXPLAINER_CATEGORY_DESC = {
+    "space": "space and spaceflight — astronauts, planets, black holes, weird things that happen in orbit",
+    "science": "physics, chemistry and everyday science that behaves unexpectedly",
+    "body": "the human body, food and health myths explained by real biology",
+    "history": "surprising history, ancient engineering, odd historical facts that are really true",
+    "tech": "how technology, the internet, AI and machines really work",
+    "animals": "animals and nature with strange abilities and behaviours",
+    "weird": "strange-but-true facts, odd laws, records and 'what if' scenarios",
+}
+
+
+def style() -> str:
+    return str(cfg().get("style") or "explainer")
 
 
 def _has_facts(t: str) -> None:
@@ -142,6 +229,8 @@ STYLE_GUIDE = """STYLE (learned from the reference shorts we copy the FEEL of �
 
 def research(done_topics: list[str], topic: str | None = None, category: str | None = None) -> str:
     """Google Search grounding first; its free quota is small → fallback: free RSS feeds + the article's own text."""
+    if style() == "explainer":
+        return research_explainer(done_topics, topic, category)
     cat = CATEGORY_DESC.get(category or "", "")
     task = (f"Research this topic the owner asked for and find its LATEST verified news angle: {topic}" if topic
             else f"Today's category is {cat.upper()}. Find the single most interesting, trending US story in this category."
@@ -155,6 +244,24 @@ def research(done_topics: list[str], topic: str | None = None, category: str | N
     except Exception as e:  # noqa: BLE001
         print(f"research: Google Search unavailable ({str(e)[:120]}) → RSS", flush=True)
     return research_rss(done_topics, topic, category)
+
+
+def research_explainer(done_topics: list[str], topic: str | None = None, category: str | None = None) -> str:
+    cat = EXPLAINER_CATEGORY_DESC.get(category or "", "")
+    task = (f"Research this curiosity the owner asked for and make it a verified explainer topic: {topic}" if topic
+            else f"Today's category is {cat.upper()}. Find ONE great curiosity in this category." if cat
+            else "Find ONE great, surprising, verifiable curiosity for a general audience.")
+    prompt = EXPLAINER_RESEARCH_PROMPT.format(today=date.today().strftime("%d %B %Y"), task=task,
+                                              done="; ".join(done_topics[-40:]) or "nothing yet")
+    try:
+        r = gemini.generate(prompt, types.GenerateContentConfig(
+            tools=[types.Tool(google_search=types.GoogleSearch())], temperature=0.9), validate=_has_facts, quota="search:")
+        return r.text.strip()
+    except Exception as e:  # noqa: BLE001
+        print(f"research: Google Search unavailable ({str(e)[:120]}) → Gemini knowledge only", flush=True)
+    r = gemini.generate(prompt + "\nGoogle Search is unavailable: use only facts you are certain about.",
+                        types.GenerateContentConfig(temperature=0.8), validate=_has_facts)
+    return r.text.strip()
 
 
 # category → RSS feeds (2026-11-29 checked). "_general" = always mixed in as backup.
@@ -308,20 +415,100 @@ def research_rss(done_topics: list[str], topic: str | None = None, category: str
     raise RuntimeError("News research fail: koi article padha nahi ja saka")
 
 
-def _clean(script: dict, lib: dict) -> dict:
-    """Clamp enums, resolve object names, collect missing objects."""
+# ───────────────────────────── guards (2026-12-03 video review) ─────────────────────────────
+TONES = ("light", "serious", "somber")
+DISGUISE_EXTRAS = {"sunglasses", "goggles", "mustache", "beard", "scarf"}
+DISGUISE_HATS = {"hood", "crown", "cowboy", "military", "police", "pilot"}
+DEATH_RE = re.compile(r"\b(died|dies|death|dead|passed away|funeral|killed|tragedy|mourn\w*|memorial|obituary|late)\b", re.I)
+BODY_COLORS = ["#2f6fe0", "#e63946", "#3fb950", "#7b4fd6", "#ff8a1f", "#22b5a5", "#ff6fae", "#ffd23f"]
+HAPPY_FACES = {"happy", "excited", "smug"}
+LOUD_ACTIONS = {"celebrate", "jump", "panic", "run"}
+CELEBRATION_PROPS = {"trophy", "confetti", "balloons", "party", "cake", "fireworks"}
+
+
+def _distinct_cast(cast: dict) -> None:
+    """Two cast members must never be the same-looking figure (the \"YOU\" avatar standing in for Obama and Pichai)."""
+    seen: dict[tuple, str] = {}
+    free = [c for c in BODY_COLORS if c not in {v.get("body") for v in cast.values()}]
+    for key, look in cast.items():
+        sig = (look.get("preset"), look.get("body"))
+        if sig in seen and free:
+            look["body"] = free.pop(0)
+            if look.get("hair") not in (None, "none", "bald"):  # also vary hair colour so they read as different people
+                look["hairColor"] = "#3a2a1a" if look.get("hairColor") != "#3a2a1a" else "#8a5a3b"
+        seen[sig] = key
+
+
+def _apply_tone(scenes: list[dict], tone: str) -> None:
+    """Serious/somber story → calm faces and actions, no party props (trophy while narrating a death)."""
+    if tone == "light":
+        return
+    calm = "sad" if tone == "somber" else "neutral"
+    for sc in scenes:
+        for c in sc["characters"]:
+            if c["expression"] in HAPPY_FACES:
+                c["expression"] = calm
+            if c["action"] in LOUD_ACTIONS:
+                c["action"] = "talk" if c["action"] == "run" else "idle"
+        sc["props"] = [p for p in sc["props"] if not (set(re.split(r"_", p["name"])) & CELEBRATION_PROPS)]
+        if sc.get("mood") == "alarm" and tone == "somber":
+            sc["mood"] = "night"
+
+
+# narration keyword → (sets that are wrong for it, the right set). Only applied if the right set exists in the library.
+RELEVANCE = [
+    (re.compile(r"annual meeting|shareholder|keynote|investors? (?:gather|meet)|conference|convention|audience of", re.I),
+     {"stadium", "arcade_hall", "concert_stage"}, "auditorium"),
+    (re.compile(r"\b(?:fast food|burger|mcdonald|coca[- ]cola|soda|cherry cola|drive[- ]thru|fries)\b", re.I),
+     {"night_street", "city_street", "living_room", "stadium", "office"}, "fast_food_counter"),
+]
+FOOD_PROPS = [(re.compile(r"burger|mcdonald|hamburger", re.I), "burger"), (re.compile(r"cola|soda|coke|drink", re.I), "soda_cup")]
+NEWS_SCREEN_SETS = {"living_room", "stadium", "night_street"}  # sets whose built-in default board text is unrelated
+
+
+def _fix_relevance(scenes: list[dict], lib: dict) -> None:
+    for sc in scenes:
+        n = sc["narration"]
+        for rx, wrong, right in RELEVANCE:
+            if right in lib and rx.search(n) and (sc.get("set") in wrong or sc.get("set") is None):
+                sc["set"] = right
+        if sc.get("set") == "fast_food_counter" and not sc["props"]:
+            for rx, prop in FOOD_PROPS:
+                if prop in lib and rx.search(n) and len(sc["props"]) < 2:
+                    sc["props"].append({"name": prop, "slot": "left" if not sc["props"] else "right", "text": ""})
+        # a set with a built-in board but no text of ours would show its default ("TONIGHT NEWS AT 8", "GOAL!") → use a keyword
+        if sc.get("set") in NEWS_SCREEN_SETS and not sc.get("screen_text"):
+            words = [w for w in re.findall(r"[A-Za-z0-9$%]{3,}", n) if w.lower() not in STOP]
+            sc["screen_text"] = " ".join(words[:2]).upper()[:18]
+
+
+STOP = {"the", "and", "his", "her", "was", "were", "that", "this", "with", "from", "for", "you", "your", "then", "into", "has", "had", "have"}
+
+
+
+def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
+    """Clamp enums, resolve object names, collect missing objects.
+    fresh=True (explainer): a declared new object whose name already exists in the library is RENAMED (name_MMDD) so
+    every video really gets a brand-new object instead of silently re-using the old one."""
     pick = lambda v, opts, d: v if v in opts else d  # noqa: E731
     new_objects = {}
+    renamed: dict[str, str] = {}
     for o in script.get("new_objects") or []:
         n = library.slug(str(o.get("name", "")))
+        if n and n in lib and fresh:
+            n2 = library.slug(f"{n}_{date.today():%m%d}")
+            renamed[n] = n2
+            n = n2
         if n and n not in lib:
             new_objects[n] = {"name": n, "kind": pick(o.get("kind"), library.KINDS, "prop"),
-                              "description": str(o.get("description", ""))[:300],
+                              "description": str(o.get("description", ""))[:600],
                               "fallback": library.resolve(o.get("fallback"), lib)}
 
     def obj(name, kind_hint):
         if not name or str(name).lower() in ("null", "none"):
             return None
+        if library.slug(str(name)) in renamed:
+            return renamed[library.slug(str(name))]
         r = library.resolve(str(name), lib)
         if r:
             return r
@@ -343,6 +530,23 @@ def _clean(script: dict, lib: dict) -> dict:
                     "hold": pick(lk.get("hold"), HOLDS, "none")}
         if isinstance(lk.get("body"), str) and lk["body"].startswith("#"):
             base["body"] = lk["body"]
+        for fld, opts in (("hair", HAIRS), ("extra", EXTRAS), ("extra2", EXTRAS)):  # optional overrides on a preset
+            if lk.get(fld) in opts:
+                base[fld] = lk[fld]
+        if isinstance(lk.get("hairColor"), str) and lk["hairColor"].startswith("#"):
+            base["hairColor"] = lk["hairColor"]
+        if lk.get("real") is True or str(lk.get("real")).lower() == "true":
+            base["real"] = True
+            # a real person must never look like a villain/thief (2026-12-03: Buffett got bandit mask + horns)
+            for fld in ("extra", "extra2"):
+                if base.get(fld) in DISGUISE_EXTRAS:
+                    base[fld] = "glasses" if fld == "extra" else "none"
+            if base.get("hair") == "spiky":
+                base["hair"] = "short"
+            if base.get("hat") in DISGUISE_HATS:
+                base["hat"] = "none"
+            if base.get("hold") in ("phone", "sign", "gavel"):
+                base["hold"] = "none"
         if lk.get("tag"):
             base["tag"] = str(lk["tag"])[:10].upper()
         if lk.get("holdText"):
@@ -373,43 +577,79 @@ def _clean(script: dict, lib: dict) -> dict:
                        "stat": str(sc.get("stat") or "")[:28], "camera": pick(sc.get("camera"), CAMERAS, "static"),
                        "focus": int(sc["focus"]) if str(sc.get("focus", "")).isdigit() else 0,
                        "mood": pick(sc.get("mood"), MOODS, None), "accent": sc.get("accent") or None})
+    tone = str(script.get("tone") or "").lower()
+    tone = tone if tone in TONES else ("somber" if DEATH_RE.search(" ".join(sc["narration"] for sc in scenes)) else "light")
+    _distinct_cast(cast)
+    _apply_tone(scenes, tone)
+    if not fresh:  # explainer: only new, story-specific objects — never swap in library sets
+        _fix_relevance(scenes, lib)
     for o in new_objects.values():  # fallback zaroor ho
         if not o["fallback"]:
             o["fallback"] = {"set": "news_studio", "hero": "globe"}.get(o["kind"])
     return {"title": str(script.get("title") or "")[:100], "description": str(script.get("description") or ""),
-            "tags": [str(t) for t in (script.get("tags") or [])][:15], "topic": str(script.get("topic") or ""),
+            "tags": [str(t) for t in (script.get("tags") or [])][:15], "topic": str(script.get("topic") or ""), "tone": tone,
             "cast": cast, "scenes": scenes, "new_objects": list(new_objects.values())}
 
 
 def write_script(research_text: str, feedback: str = "") -> dict:
     c = cfg()
-    seconds = int(c.get("target_seconds", 110))
     lib = library.load()
+    expl = style() == "explainer"
+    seconds = int(c.get("target_seconds", 55 if expl else 110))
+    w_min, w_max = int(c.get("words_min", 130)), int(c.get("words_max", 150))
+    min_new, max_new = int(c.get("min_new_objects", 4)), int(c.get("min_new_objects", 4)) + 3
+    if expl:
+        words = (w_min + w_max) // 2
+        n_min, n_max = 16, 26
+        fmt = dict(lead=EXPLAINER_LEAD.format(seconds=seconds, words_min=w_min, words_max=w_max),
+                   style_guide=EXPLAINER_STYLE_GUIDE.format(words_min=w_min, words_max=w_max),
+                   lib_header=EXPLAINER_LIB_HEADER, new_rule=EXPLAINER_NEW_RULE.format(min_new=min_new, max_new=max_new))
+        min_words, max_words = int(w_min * 0.95), w_max + 12
+    else:
+        words = int(seconds * 3.1)
+        n_min, n_max = max(10, int(seconds / 3.2)), max(14, int(seconds / 2.2))
+        fmt = dict(lead=NEWS_LEAD.format(seconds=seconds, words=words), style_guide=STYLE_GUIDE,
+                   lib_header=NEWS_LIB_HEADER, new_rule=NEWS_NEW_RULE)
+        min_words, max_words = int(words * 0.7), 10_000
     prompt = SCRIPT_PROMPT.format(
-        seconds=seconds, words=int(seconds * 3.1), research=research_text, catalog=library.catalog_text(lib),
-        n_min=max(10, int(seconds / 3.2)), n_max=max(14, int(seconds / 2.2)), slots=SLOTS, expressions=EXPRESSIONS,
-        style_guide=STYLE_GUIDE,
-        actions=ACTIONS, cameras=CAMERAS, moods=MOODS, hairs=HAIRS, hats=HATS, extras=EXTRAS,
-        presets=", ".join(presets()), outfits=OUTFITS, holds=HOLDS)
+        research=research_text, catalog=library.catalog_text(lib), n_min=n_min, n_max=n_max, slots=SLOTS,
+        expressions=EXPRESSIONS, actions=ACTIONS, cameras=CAMERAS, moods=MOODS, hairs=HAIRS, hats=HATS, extras=EXTRAS,
+        presets=", ".join(presets()), outfits=OUTFITS, holds=HOLDS, **fmt)
     if feedback:
         prompt += f"\n\nOWNER FEEDBACK on the previous version (apply it): {feedback}"
 
-    min_words = int(seconds * 3.1 * 0.7)
-    min_shots = max(10, int(seconds / 3.2))
-    prompt += (f"\n\nLENGTH IS MANDATORY: at least {min_words} narration words in total and at least {min_shots} shots. "
-               f"Count them before answering — a shorter script is rejected.")
+    min_shots = n_min
+    if expl:
+        prompt += (f"\n\nLENGTH IS MANDATORY: between {w_min} and {w_max} narration words in total (count them!), at least "
+                   f"{min_shots} shots, and at least {min_new} NEW objects (≥ 2 sets) in `new_objects`.")
+    else:
+        prompt += (f"\n\nLENGTH IS MANDATORY: at least {min_words} narration words in total and at least {min_shots} shots. "
+                   f"Count them before answering — a shorter script is rejected.")
 
-    best: dict = {"words": 0, "text": ""}
+    best: dict = {"score": -1, "text": ""}
+
+    def new_count(d: dict) -> tuple[int, int]:
+        names = {library.slug(str(o.get("name", ""))): o.get("kind") for o in d.get("new_objects") or []}
+        return len(names), sum(1 for k in names.values() if k == "set")
 
     def ok(text: str) -> None:
         d = json.loads(text[text.find("{"): text.rfind("}") + 1])
         sc = d.get("scenes") or []
-        words = sum(len(str(x.get("narration", "")).split()) for x in sc)
-        if words > best["words"] and len(sc) >= 5:
-            best.update(words=words, text=text)
-        if len(sc) < min_shots * 0.85 or words < min_words:  # chhota script → dobara (2026-11-29: 163 words / 15 shots aaya tha)
-            print(f"script too short ({words} words, {len(sc)} shots) → retry", flush=True)
-            raise ValueError("too short")
+        n_words = sum(len(str(x.get("narration", "")).split()) for x in sc)
+        n_new, n_sets = new_count(d)
+        problems = []
+        if len(sc) < min_shots * 0.85 or n_words < min_words:  # chhota script → dobara (2026-11-29: 163 words / 15 shots aaya tha)
+            problems.append(f"too short ({n_words} words, {len(sc)} shots)")
+        if n_words > max_words:
+            problems.append(f"too long ({n_words} words)")
+        if expl and (n_new < min_new or n_sets < 2):
+            problems.append(f"only {n_new} new objects / {n_sets} sets")
+        score = (n_words if n_words <= max_words else max_words - (n_words - max_words)) + (500 if not problems else 0)
+        if len(sc) >= 5 and score > best["score"]:
+            best.update(score=score, text=text)
+        if problems:
+            print("script rejected: " + "; ".join(problems) + " → retry", flush=True)
+            raise ValueError(problems[0])
 
     try:
         raw = gemini.generate(prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.9),
@@ -417,11 +657,12 @@ def write_script(research_text: str, feedback: str = "") -> dict:
     except RuntimeError:
         if not best["text"]:
             raise
-        # saari koshishein chhoti → sabse lamba wala (fail se behtar; 2026-11-29 GitHub run 250/225 words par ruk gaya)
-        print(f"script: using longest attempt ({best['words']} words)", flush=True)
+        # saari koshishein rules todti hain → sabse achhi wali (fail se behtar; 2026-11-29 GitHub run 250/225 words par ruk gaya)
+        print("script: using best attempt", flush=True)
         raw = best["text"]
-    script = _clean(json.loads(raw[raw.find("{"): raw.rfind("}") + 1]), lib)
+    script = _clean(json.loads(raw[raw.find("{"): raw.rfind("}") + 1]), lib, fresh=expl)
     script["research"] = research_text
+    script["style"] = style()
     return script
 
 

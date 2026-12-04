@@ -373,3 +373,23 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - YouTube channel **Newsbit Toons** (@NewsbitToons, US). Brand stills = Remotion comps `Logo` (800²) and `Banner`
   (2560×1440, text inside the 1546×423 safe area) in `video3d/src/Brand.tsx`; rendered to ~/Downloads/NewsbitToons/
   (logo.png, banner.png, description.txt). Re-render: `npx remotion still Logo|Banner out.png --frame=0`.
+
+## 2026-12-03 — Newsbit Toons video review fixes
+- Presets: `ceo` (spiky hair + sunglasses = "horns + bandit mask") fixed; `everyday_person` no longer holds a phone; new presets elder_investor / elder_leader / tech_exec / business_woman.
+- writer.py: new `tone` (light/serious/somber) + `real` cast flag; `_apply_tone`, `_distinct_cast`, `_fix_relevance` guards; prompt rules for public figures, props relevance, short sign text.
+- kit: `FrameFit` slides/shrinks Screen/Label into the 9:16 safe area. Short.tsx: captions moved to upper-middle band (clear of name tags + Shorts UI).
+- Audio: pipeline/shorts/sfx.py (procedural whoosh/pop/ka-ching/crowd/siren + synthetic BGM); config shorts.sfx / bgm_synth / sfx_volume.
+- New objects: auditorium, fast_food_counter, burger, soda_cup. living_room / stadium default board text neutralised.
+- NOT render-tested in the sandbox: run `npx remotion still` previews for the 4 new objects and one full short before relying on it.
+
+## 2026-12-05 — Explainer style (Zack D. Films–type) + user-made voice + Gemini-made objects
+- `shorts.style: explainer` (default). Script 130–150 words / ~55 s: shocking 3-second hook → short story → real science/logic. `shorts.style: news` = old US-news flow.
+- Morning flow: `script_time` 06:00 → Telegram gets the voiceover text (+ .txt, `/voiceover` resends). User makes the audio in ElevenLabs and uploads it (voice / audio / mp3 / wav / m4a) → `flow.handle_audio` → render. Whisper (faster-whisper) aligns script words to the uploaded audio. No audio by 11:00 → one reminder; `/shortrender` = bot TTS voice.
+- EVERY video gets NEW 3D objects: writer demands `min_new_objects` (3, ≥ 1 set); declared names that clash with the library are renamed `name_MMDD` (`_clean(fresh=True)`). `objgen.py` (runner) lets Gemini write the .tsx, validates with a real Remotion still, feeds errors back (3 tries), auto-approves into `video3d/src/objects` (shorts.yml now commits `video3d/library.json` + `video3d/src/objects`). Failed ones fall back to `fallback`.
+- Captions 1–2 words (Short.tsx `toChunks`); sfx.py adds hook impact, radio crackle, footsteps, "suspense" BGM.
+- NOT render-tested in the sandbox: run one full explainer end-to-end (script → objects → audio → render) before trusting it.
+
+### 2026-12-05 (update) — video objects are TEMPORARY
+- Overrides the note above: Gemini writes the video's objects at RENDER time (`flow.render_day` → `objgen.ensure_objects`), the render uses them, then `objgen.cleanup` deletes them (folders + library.json/registry.ts). Nothing per-video is stored or committed; shorts.yml commits only `state/shorts/run.json` and resets `video3d/` before the state commit.
+- Script rules: ALL sets/props/heroes are new (≥ `min_new_objects` = 4, ≥ 2 sets); library names are only `fallback`s. `_clean(fresh=True)` skips the library set-swap guard.
+- The early "generate right after the script" stage was removed (objects can't persist between runs now). Cost: object generation (+ one Remotion bundle per object) happens inside the render run — keep `timeout-minutes` ≥ 120.

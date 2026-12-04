@@ -1,4 +1,12 @@
-"""Daily 3D news short — Telegram flow.
+"""Daily 3D short — Telegram flow.
+
+EXPLAINER style (default, config shorts.style): morning script (+ voiceover text) → user makes the voice in ElevenLabs
+and uploads the audio to Telegram → render. New 3D objects of every video are written by Gemini on the runner.
+    script_time          Gemini researches a curiosity → 130–150 word script; Telegram gets the voiceover text;
+                         runner is dispatched to build the story's NEW 3D objects (objgen.py) meanwhile
+    audio upload         voice / audio / mp3 / wav / m4a in the chat → render is requested (whisper aligns the words)
+    /shortrender         no audio: render with the bot's own TTS voice
+NEWS style (shorts.style: news) is the old flow below.
 
 Tick side (hourly story tick, `tick_step` / `handle_message` / `handle_button`):
     shorts.script_time   Gemini researches today's US news → story script (state/shorts/scripts/<date>.json)
@@ -35,6 +43,27 @@ CODE_EXT = (".tsx", ".ts", ".jsx", ".js", ".zip", ".txt")
 
 def cfg() -> dict:
     return CFG.get("shorts") or {}
+
+
+def explainer() -> bool:
+    return str(cfg().get("style") or "explainer") == "explainer"
+
+
+AUDIO_EXT = (".mp3", ".wav", ".m4a", ".ogg", ".oga", ".opus", ".aac", ".flac", ".mp4")
+
+
+def audio_of(msg: dict) -> dict | None:
+    """Telegram voice note / audio file / audio document → {file_id, name, duration}; else None."""
+    for key in ("voice", "audio"):
+        a = msg.get(key)
+        if a:
+            return {"file_id": a["file_id"], "name": a.get("file_name") or f"{key}.ogg", "duration": a.get("duration"),
+                    "size": a.get("file_size")}
+    doc = msg.get("document") or {}
+    name = (doc.get("file_name") or "").lower()
+    if doc and ((doc.get("mime_type") or "").startswith("audio/") or name.endswith(AUDIO_EXT)):
+        return {"file_id": doc["file_id"], "name": doc.get("file_name") or "audio", "duration": None, "size": doc.get("file_size")}
+    return None
 
 
 def enabled() -> bool:
@@ -96,7 +125,13 @@ def tick_step() -> None:
         if day is None and (_past("script_time", "15:00") or t.get("force_today") == d):
             make_script(t, d)
             day = t["days"].get(d)
-        if day and day.get("status") == "scripted":
+        if day and day.get("status") == "scripted" and explainer():
+            # explainer: render sirf audio aane par (ya /shortrender) — bas ek reminder
+            if not day.get("audio") and not day.get("reminded") and _past("audio_reminder_time", "11:00"):
+                day["reminded"] = True
+                tg.send("🎙 Aaj ke short ki voice abhi baaki hai — ElevenLabs se audio bana ke yahin bhej do "
+                        "(script: <code>/voiceover</code>). Bina audio ke bot ki apni voice se banana ho to <code>/shortrender</code>.")
+        elif day and day.get("status") == "scripted":
             script = _read(script_path(d), {})
             missing = still_missing(script)
             due = _past("render_time", "17:45")
@@ -162,8 +197,10 @@ def make_script(t: dict, d: str, feedback: str = "") -> None:
     category = day.get("category") if feedback else None
     category = category or (None if topic else category_for(t, d))
     t.pop("category", None)
-    tg.send(f"📰 <b>Aaj ka news short</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
-            f"Gemini latest US news research kar raha hai…")
+    tg.send((f"🎬 <b>Aaj ka 3D explainer</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
+             f"Gemini curiosity research + script likh raha hai…") if explainer() else
+            (f"📰 <b>Aaj ka news short</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
+             f"Gemini latest US news research kar raha hai…"))
     research = day.get("research") if feedback else None
     research = research or writer.research(t.get("history", []), topic, category)
     script = writer.write_script(research, feedback)
@@ -173,6 +210,9 @@ def make_script(t: dict, d: str, feedback: str = "") -> None:
     t["history"] = (t.get("history", []) + [script.get("topic") or script["title"]])[-60:]
     words = writer.word_count(script)
     missing = still_missing(script)
+    if explainer():
+        _announce_explainer(t, d, script, category, words, missing)
+        return
     lines = [f"📝 <b>{tg.esc(script['title'])}</b>" + (f"  [{category}]" if category else ""),
              f"{len(script['scenes'])} scenes · ~{words} words (~{round(words / 2.45)} sec)", ""]
     for sc in script["scenes"][:30]:
@@ -187,6 +227,35 @@ def make_script(t: dict, d: str, feedback: str = "") -> None:
     tg.send("\n".join(lines))
     for o in missing:
         ask_object(t, o["name"], o["kind"], o["description"], f"{script['title']} — fallback: {o.get('fallback')}")
+
+
+def voiceover_text(script: dict) -> str:
+    return " ".join(sc["narration"].strip() for sc in script["scenes"])
+
+
+def _announce_explainer(t: dict, d: str, script: dict, category: str | None, words: int, missing: list[dict]) -> None:
+    vo = voiceover_text(script)
+    hook = script["scenes"][0]["narration"] if script["scenes"] else ""
+    ok_len = 125 <= words <= 160
+    lines = [f"📝 <b>{tg.esc(script['title'])}</b>" + (f"  [{category}]" if category else ""),
+             f"{len(script['scenes'])} shots · {words} words (~{round(words / 2.6)} sec)" + ("" if ok_len else " ⚠️ target 130–150"),
+             f"🪝 Hook: <i>{tg.esc(hook)}</i>"]
+    if missing:
+        lines.append(f"🧩 {len(missing)} naye 3D object (render ke waqt Gemini banayega, video ke baad delete): "
+                     + ", ".join(f"{tg.esc(o['name'])} ({o['kind']})" for o in missing))
+    else:
+        lines.append("⚠️ Is script mein koi naya object nahi aaya — chaho to <code>/shortredo naye objects banao</code>")
+    tg.send("\n".join(lines))
+    tg.send("🎙 <b>Voiceover script</b> — ElevenLabs mein paste karo (neeche wala text copy karo):\n\n"
+            f"<code>{tg.esc(vo)}</code>\n\nAudio ban jaye to <b>yahin bhej do</b> (voice / mp3 / wav). "
+            "Video uske baad banegi. Script badalni ho to <code>/shortredo feedback</code>.")
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / f"voiceover_{d}.txt"
+        p.write_text(vo + "\n", encoding="utf-8")
+        tg.send_document(p, f"📄 voiceover_{d}.txt — sirf bolne wala text")
+    if missing and not (CFG.get("shorts") or {}).get("object_gen", {}).get("enabled", True):
+        for o in missing:
+            ask_object(t, o["name"], o["kind"], o["description"], f"{script['title']} — fallback: {o.get('fallback')}")
 
 
 def ask_object(t: dict, name: str, kind: str, description: str, context: str = "") -> None:
@@ -229,6 +298,9 @@ def handle_message(msg: dict) -> bool:
     arg = arg.strip()
     doc = msg.get("document") or {}
     fname = doc.get("file_name") or ""
+    aud = audio_of(msg) if explainer() else None
+    if aud:
+        return handle_audio(msg, aud)
     if doc and fname.lower().endswith(CODE_EXT):
         t = load_tick()
         name = _object_for(t, msg, fname)
@@ -296,6 +368,14 @@ def handle_message(msg: dict) -> bool:
         save_tick(t)
         tg.send("🔄 Agle run mein script dobara likhunga.")
         return True
+    if cmd == "/voiceover":
+        d = today().isoformat()
+        script = _read(script_path(d), None)
+        if not script:
+            tg.send("Aaj ka script abhi bana nahi. Pehle /short bhejo.")
+        else:
+            tg.send("🎙 <b>Voiceover script</b>\n\n<code>" + tg.esc(voiceover_text(script)) + "</code>")
+        return True
     if cmd == "/shortrender":
         t = load_tick()
         d = today().isoformat()
@@ -306,7 +386,7 @@ def handle_message(msg: dict) -> bool:
             save_run(r)
             save_tick(t)
             request_dispatch()
-            tg.send("🎬 Render shuru ho raha hai (missing objects → fallback).")
+            tg.send("🎬 Render shuru ho raha hai" + ("" if t["days"][d].get("audio") else " (audio nahi mili → bot ki apni voice)") + ".")
         else:
             tg.send("Aaj ka script abhi bana nahi. Pehle /short bhejo.")
         return True
@@ -337,6 +417,38 @@ def handle_message(msg: dict) -> bool:
         tg.send(status())
         return True
     return False
+
+
+def handle_audio(msg: dict, aud: dict) -> bool:
+    """User ki ElevenLabs audio → us din ke script se jodo aur render request karo."""
+    t = load_tick()
+    d = today().isoformat()
+    day = t["days"].get(d)
+    if not day:  # aaj ka script nahi bana → sabse naya bina-audio wala scripted din
+        cands = [k for k, v in sorted(t["days"].items()) if v.get("status") == "scripted" and not v.get("audio")]
+        d = cands[-1] if cands else d
+        day = t["days"].get(d)
+    if not day or day.get("status") in ("sent", "failed"):
+        tg.send("🎙 Audio mili, par abhi koi script audio ka intezaar nahi kar rahi (aaj ka video ban chuka?). "
+                "Naya video chahiye to pehle /short bhejo.", reply_to=msg["message_id"])
+        return True
+    if day.get("status") == "render_requested" and load_run()["renders"].get(d, {}).get("status") == "rendering":
+        tg.send("⏳ Render chal raha hai — ye audio is video mein nahi lag payegi. Video aane ke baad dobara bhejna.",
+                reply_to=msg["message_id"])
+        return True
+    day["audio"] = {"file_id": aud["file_id"], "name": aud["name"], "duration": aud.get("duration"), "at": time.time()}
+    day.update({"status": "render_requested", "requested_at": time.time(), "attempts": 0})
+    r = load_run()
+    if r["renders"].pop(d, None) is not None:
+        save_run(r)
+    save_tick(t)
+    request_dispatch()
+    dur = aud.get("duration")
+    note = ""
+    if dur and not 35 <= dur <= 80:
+        note = f"\n⚠️ Audio {round(dur)} sec ki hai (target 50–60 sec) — phir bhi bana raha hoon; theek na lage to nayi audio bhej dena."
+    tg.send(f"🎙 Audio mil gayi{f' ({round(dur)} sec)' if dur else ''} — video ban rahi hai (~15–45 min).{note}", reply_to=msg["message_id"])
+    return True
 
 
 def handle_button(cq: dict) -> bool:
@@ -385,7 +497,8 @@ def status() -> str:
     d = today().isoformat()
     day = t["days"].get(d) or {}
     rs = r["renders"].get(d) or {}
-    lines = ["🎬 <b>News short</b>", f"Aaj: {tg.esc(day.get('title', '—'))} · {day.get('status', 'abhi script nahi')}"
+    lines = ["🎬 <b>3D short</b>", f"Aaj: {tg.esc(day.get('title', '—'))} · {day.get('status', 'abhi script nahi')}"
+             + (" · 🎙 audio mil gayi" if day.get("audio") else (" · 🎙 audio ka intezaar" if day.get("status") == "scripted" and explainer() else ""))
              + (f" · render: {rs.get('status')}" if rs else ""),
              f"Script {cfg().get('script_time')} · video {cfg().get('render_time')} · library {len(library.load())} objects"]
     if t["awaiting"]:
@@ -396,12 +509,14 @@ def status() -> str:
 
 
 HELP = """
-<b>News short (3D)</b>
-/short — aaj ka short abhi banao
+<b>3D short</b>
+/short — aaj ka short (script + voiceover text) abhi banao
+/voiceover — aaj ka voiceover text dobara
+🎙 ElevenLabs audio yahin bhejo (voice/mp3/wav) → video banti hai
 /shorttopic &lt;topic&gt; — agle short ka topic
 /shortcat &lt;tech|sports|entertainment|money|science|weird|health&gt; — agle short ki category
 /shortredo &lt;feedback&gt; — aaj ka script dobara
-/shortrender — abhi render (missing objects → fallback)
+/shortrender — abhi render (audio nahi bheji to bot ki apni voice)
 /objects — 3D library · /object naam [set|prop|hero] desc — naya object ka prompt
 /shortstatus — status"""
 
@@ -432,7 +547,7 @@ def run_all() -> None:
         rs["status"] = "rendering"
         save_run(r)
         try:
-            render_day(d, rs, work / d)
+            render_day(d, rs, work / d, day)
             rs["status"] = "sent"
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
@@ -460,7 +575,21 @@ def _validate(name: str, h: str, r: dict, work: Path) -> None:
     tg.send("\n".join(lines), buttons=buttons)
 
 
-def render_day(d: str, rs: dict, work: Path) -> None:
+def _fetch_user_audio(day: dict, work: Path) -> Path | None:
+    """Telegram par bheji ElevenLabs audio → work/user_audio.mp3 (mono 44.1k, loudness normalised)."""
+    a = day.get("audio")
+    if not a:
+        return None
+    import subprocess
+
+    raw = tg.download(a["file_id"], work / ("user_audio_raw" + (Path(a.get("name") or "").suffix or ".ogg")))
+    out = work / "user_audio.mp3"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-vn", "-ac", "1", "-ar", "44100",
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-b:a", "160k", str(out)], check=True)
+    return out
+
+
+def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
     from . import render, voice
 
     script = _read(script_path(d), None)
@@ -468,15 +597,33 @@ def render_day(d: str, rs: dict, work: Path) -> None:
         raise RuntimeError(f"script {d} nahi mila")
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
-    lib = library.sync()
-    script2, notes = render.substitute(script, lib)
     t0 = time.time()
-    audio, words, engine = voice.synthesize(script2["scenes"], work)
-    print(f"voice: {engine}, {round(voice.duration(audio), 1)} s audio, {round((time.time() - t0) / 60, 1)} min", flush=True)
-    out = render.render_short(script2, audio, words, d, work / f"short_{d}.mp4")
-    rs.update({"voice": engine, "seconds": round(voice.duration(out), 1), "render_min": round((time.time() - t0) / 60, 1),
-               "notes": notes})
-    send_video(script2, out, notes)
+    made: list[str] = []
+    try:
+        # is video ke NAYE 3D objects Gemini abhi likhta hai — sirf is render ke liye; video ke baad delete (kuch store nahi)
+        if explainer():
+            from . import objgen
+            try:
+                res = objgen.ensure_objects(script, work / "objects")
+                made = res["made"]
+                rs["objects"] = {"made": made, "failed": list(res["failed"])}
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                made = [o["name"] for o in script.get("new_objects", [])]  # jo bhi aadha ban gaya, cleanup mein jayega
+                tg.send(f"⚠️ Object generation fail: <code>{tg.esc(str(e))[:800]}</code>\nFallback objects lagenge.")
+        lib = library.sync()
+        script2, notes = render.substitute(script, lib)
+        user_audio = _fetch_user_audio(day or {}, work)
+        audio, words, engine = voice.synthesize(script2["scenes"], work, user_audio=user_audio)
+        print(f"voice: {engine}, {round(voice.duration(audio), 1)} s audio, {round((time.time() - t0) / 60, 1)} min", flush=True)
+        out = render.render_short(script2, audio, words, d, work / f"short_{d}.mp4")
+        rs.update({"voice": engine, "seconds": round(voice.duration(out), 1), "render_min": round((time.time() - t0) / 60, 1),
+                   "notes": notes})
+        send_video(script2, out, notes)
+    finally:
+        if made:
+            from . import objgen
+            objgen.cleanup(made)
 
 
 def send_video(script: dict, out: Path, notes: list[str]) -> None:

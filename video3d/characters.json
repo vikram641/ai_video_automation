@@ -4,7 +4,7 @@
   "reporter":      {"body": "#ff8a1f", "outfit": "none", "hair": "ponytail", "hairColor": "#8a5a3b", "hold": "mic", "extra": "badge", "tag": "PRESS"},
   "politician":    {"body": "#e63946", "outfit": "suit", "outfitColor": "#232a3b", "hair": "short", "hairColor": "#9aa0a8", "extra": "badge", "hold": "none", "tag": "SENATOR"},
   "president":     {"body": "#e63946", "outfit": "suit", "outfitColor": "#1b1f2a", "hair": "short", "hairColor": "#d9d6cf", "hold": "flag", "holdText": "#2f6fe0", "tag": "PRESIDENT"},
-  "ceo":           {"body": "#ffd23f", "outfit": "suit", "outfitColor": "#1b1f2a", "hair": "spiky", "hairColor": "#3a2a1a", "hold": "phone", "extra": "sunglasses", "tag": "CEO"},
+  "ceo":           {"body": "#ffd23f", "outfit": "suit", "outfitColor": "#1b1f2a", "hair": "short", "hairColor": "#3a2a1a", "hold": "none", "extra": "tie", "tag": "CEO"},
   "banker":        {"body": "#2f6fe0", "outfit": "suit", "outfitColor": "#3d4a63", "hair": "bald", "extra": "glasses", "extra2": "bowtie", "hold": "briefcase", "tag": "BANKER"},
   "lawyer":        {"body": "#7fc4ff", "outfit": "suit", "outfitColor": "#2b2f3d", "hair": "bun", "hairColor": "#3a2a1a", "hold": "briefcase", "tag": "LAWYER"},
   "judge":         {"body": "#f5f5f0", "outfit": "robe", "hair": "short", "hairColor": "#d9d6cf", "extra": "glasses", "hold": "gavel", "tag": "JUDGE"},
@@ -40,5 +40,9 @@
   "musician":      {"body": "#7b4fd6", "outfit": "none", "hair": "long", "hairColor": "#1b1f2a", "extra": "sunglasses", "hold": "mic", "tag": "STAR"},
   "spectator":     {"body": "#2f6fe0", "outfit": "none", "hat": "beanie", "extra": "scarf", "hold": "coffee", "tag": "FAN"},
   "new_guy":       {"body": "#ffd23f", "outfit": "none", "hair": "spiky", "hairColor": "#8a5a3b", "hold": "none", "tag": "NEW GUY"},
-  "everyday_person": {"body": "#3fb950", "outfit": "none", "hair": "short", "hairColor": "#8a5a3b", "hold": "phone", "tag": ""}
+  "elder_investor": {"body": "#2f6fe0", "outfit": "suit", "outfitColor": "#2a3042", "hair": "short", "hairColor": "#e8e8e4", "extra": "glasses", "extra2": "tie", "hold": "none", "tag": ""},
+  "elder_leader":  {"body": "#e63946", "outfit": "suit", "outfitColor": "#1b1f2a", "hair": "short", "hairColor": "#d9d6cf", "extra": "tie", "hold": "none", "tag": ""},
+  "tech_exec":     {"body": "#7fc4ff", "outfit": "suit", "outfitColor": "#3a4566", "hair": "short", "hairColor": "#1b1f2a", "extra": "glasses", "hold": "none", "tag": ""},
+  "business_woman": {"body": "#ff6fae", "outfit": "suit", "outfitColor": "#3d4a63", "hair": "bun", "hairColor": "#3a2a1a", "hold": "none", "tag": ""},
+  "everyday_person": {"body": "#3fb950", "outfit": "none", "hair": "short", "hairColor": "#8a5a3b", "hold": "none", "tag": ""}
 }

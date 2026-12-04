@@ -108,15 +108,29 @@ instant:
 # ─────────────────────────────────────────────────────────────
 shorts:
   enabled: true
-  script_time: "15:00"      # tick :47 par chalta hai → ~15:47 script + missing object prompts
-  render_time: "17:45"      # tick :47 par → 17:47 render shuru; public repo (4-core) par ~45 min → ~18:35 video
+  style: explainer          # explainer = Zack D. Films jaisi 3D stick-figure curiosity story (50–60 s) | news = purana US-news style
+  script_time: "06:00"      # tick :47 par chalta hai → ~06:47 par script + voiceover text Telegram par
+  audio_reminder_time: "11:00"  # tab tak audio na aaye to ek reminder
+  # Video tab banti hai jab tum ElevenLabs wali audio Telegram par bhejte ho (voice / audio / mp3 / wav / m4a).
+  # Audio ke bina /shortrender = bot ki apni TTS voice se turant render.
+  render_time: "23:59"      # news style ka purana auto-render time (explainer mein audio ka intezaar hota hai)
   # Roz alag category (Mon→Sun). Telegram /shortcat se kisi din ki category badlo.
-  categories: ["tech", "sports", "entertainment", "money", "science", "weird", "health"]
-  target_seconds: 110       # 100–120 sec story (shots 1.5–3 sec, ~3.2 words/sec)
-  designs_per_object: 3
+  categories: ["space", "science", "body", "history", "tech", "animals", "weird"]
+  target_seconds: 55        # 50–60 sec
+  words_min: 130            # script 130–150 words
+  words_max: 150
+  min_new_objects: 4        # HAR video ke liye kam se kam itne NAYE 3D object (2 sets + props) — library ke purane nahi
+  object_gen:
+    enabled: true           # naye object Gemini render ke waqt likhta hai (runner par) → check → render → DELETE; kuch store/commit nahi
+    attempts: 3             # error aaye to Gemini ko error dikhakar dobara likhwata hai
+    designs: 1
+  designs_per_object: 3     # (sirf manual /object prompt ke liye)
   watermark: ""             # video ke neeche chhota text (channel naam), khaali = kuch nahi
   music_mood: "happy"       # assets/music/<mood>/*.mp3 (khaali folder = no music)
   music_volume: 0.08
+  bgm_synth: true           # assets/music khaali ho to code se bana soft BGM (tone ke hisaab se light/suspense/somber)
+  sfx: true                 # whoosh (cut), pop (stat card), ka-ching, radio crackle, footsteps, crowd, siren — code se bane
+  sfx_volume: 0.9
   render_scale: 1           # 1 = 1080x1920; 0.6667 = 720x1280 (render ~2x tez, Actions minutes bachte hain)
   voice:
     # ELEVENLABS_API_KEY secret ho to ElevenLabs (timestamps ke saath); warna edge-tts (local) / Gemini TTS (Actions)

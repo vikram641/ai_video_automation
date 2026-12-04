@@ -167,12 +167,22 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
     pub.mkdir(parents=True)
     a_dst = pub / f"voice{audio.suffix}"
     shutil.copy(audio, a_dst)
+    total = duration(audio)
     music = pick_music()
     m_rel = None
     if music:
         shutil.copy(music, pub / "music.mp3")
         m_rel = f"run/{run_id}/music.mp3"
-    props = build_props(script, words, f"run/{run_id}/{a_dst.name}", duration(audio), m_rel, seed=run_id + script.get("title", ""))
+    elif cfg().get("bgm_synth", True):  # no mp3 in assets/music → generated documentary-style pad (tone-aware)
+        from . import sfx
+        sfx.make_bgm("suspense" if script.get("style") == "explainer" and script.get("tone") in (None, "", "light") else (script.get("tone") or "light"), total + 1.0, pub / "music.wav")
+        m_rel = f"run/{run_id}/music.wav"
+    props = build_props(script, words, f"run/{run_id}/{a_dst.name}", total, m_rel, seed=run_id + script.get("title", ""))
+    if cfg().get("sfx", True):
+        from . import sfx
+        sfx.make_sfx(props["scenes"], total + 0.7, pub / "sfx.wav")
+        props["sfx"] = f"run/{run_id}/sfx.wav"
+        props["sfxVolume"] = float(cfg().get("sfx_volume", 0.9))
     props_file = pub / "props.json"
     props_file.write_text(json.dumps(props, indent=1))
     out.parent.mkdir(parents=True, exist_ok=True)

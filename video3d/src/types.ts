@@ -30,6 +30,8 @@ export type ShortProps = {
   audio?: string; // path under public/
   music?: string;
   musicVolume?: number;
+  sfx?: string; // pre-mixed sound-effects track (same length as the video), path under public/
+  sfxVolume?: number;
   scenes: Scene[];
   words: Word[];
   watermark?: string;

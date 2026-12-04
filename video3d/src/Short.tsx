@@ -1,33 +1,51 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring} from 'remotion';
 import {Scene3D} from './Scene3D';
 import {FONT} from './kit';
 import {useFont} from './font';
 import type {ShortProps, Word} from './types';
 
+// 1–2 words at a time (reference 3D explainer shorts): bold white, thick black outline, quick pop.
+type Chunk = {text: string; start: number; end: number};
+const clean = (s: string) => s.replace(/^[^\w$£€#%]+|[^\w%!?.,'’$]+$/g, '');
+const toChunks = (words: Word[]): Chunk[] => {
+  const out: Chunk[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const a = words[i];
+    const b = words[i + 1];
+    const endsSentence = /[.!?]$/.test(a.text);
+    if (b && !endsSentence && clean(a.text).length + clean(b.text).length <= 13 && b.start - a.end < 0.25) {
+      out.push({text: `${clean(a.text)} ${clean(b.text)}`, start: a.start, end: b.end});
+      i++;
+    } else out.push({text: clean(a.text), start: a.start, end: a.end});
+  }
+  return out;
+};
+
 const Caption: React.FC<{words: Word[]}> = ({words}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
+  const chunks = useMemo(() => toChunks(words), [words]);
   let idx = -1;
-  for (let i = 0; i < words.length; i++) {
-    if (words[i].start <= t + 0.02) idx = i;
+  for (let i = 0; i < chunks.length; i++) {
+    if (chunks[i].start <= t + 0.02) idx = i;
     else break;
   }
   if (idx < 0) return null;
-  const w = words[idx];
-  if (t > w.end + 0.6) return null; // long pause → no stale word
+  const w = chunks[idx];
+  if (t > w.end + 0.6) return null; // long pause → no stale text
   const pop = spring({frame: frame - Math.round(w.start * fps), fps, config: {damping: 12, stiffness: 220, mass: 0.5}});
   const scale = interpolate(pop, [0, 1], [0.75, 1]);
-  const text = w.text.replace(/^[^\w$£€#%]+|[^\w%!?.,'’$]+$/g, '');
-  const long = text.length > 9;
+  const text = w.text;
+  const size = text.length > 11 ? 84 : text.length > 7 ? 100 : 116;
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', top: '22%'}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', top: '22%', height: '26%', bottom: 'auto'}}>
       <div
         style={{
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: long ? 92 : 112,
+          fontSize: size,
           color: 'white',
           transform: `scale(${scale})`,
           WebkitTextStroke: '14px #0b0b12',
@@ -50,7 +68,7 @@ const StatCard: React.FC<{text: string; accent?: string}> = ({text, accent}) => 
   const {fps} = useVideoConfig();
   const s = spring({frame: frame - 6, fps, config: {damping: 14}});
   return (
-    <AbsoluteFill style={{alignItems: 'center', top: '9%'}}>
+    <AbsoluteFill style={{alignItems: 'center', top: '7%', bottom: 'auto'}}>
       <div
         style={{
           fontFamily: FONT,
@@ -75,7 +93,7 @@ const StatCard: React.FC<{text: string; accent?: string}> = ({text, accent}) => 
   );
 };
 
-export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicVolume = 0.1, watermark}) => {
+export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicVolume = 0.1, sfx, sfxVolume = 0.9, watermark}) => {
   const {width, height} = useVideoConfig();
   const ready = useFont();
   if (!ready) return null;
@@ -102,6 +120,7 @@ export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicV
       )}
       {audio && <Audio src={staticFile(audio)} />}
       {music && <Audio src={staticFile(music)} volume={musicVolume} loop />}
+      {sfx && <Audio src={staticFile(sfx)} volume={sfxVolume} />}
     </AbsoluteFill>
   );
 };

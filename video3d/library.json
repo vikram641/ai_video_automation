@@ -87,6 +87,25 @@
       "space_rock"
     ]
   },
+  "auditorium": {
+    "kind": "set",
+    "description": "Big indoor auditorium / annual-meeting hall: stage with a giant screen and podium, rows of seats full of audience heads",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big indoor auditorium / annual-meeting hall: stage with a giant screen and podium, rows of seats full of audience heads"
+    },
+    "aliases": [
+      "annual_meeting",
+      "conference_hall",
+      "convention",
+      "keynote",
+      "lecture_hall",
+      "shareholder_meeting",
+      "theater"
+    ]
+  },
   "back_alley": {
     "kind": "set",
     "description": "Dark narrow brick alley at night: pipes, AC units, hanging wires with a red paper lantern, crates and bottles, dumpster with a cat, puddles, one warm glowing window at the back",
@@ -205,6 +224,21 @@
     "aliases": [
       "pail",
       "winnings"
+    ]
+  },
+  "burger": {
+    "kind": "prop",
+    "description": "Big cartoon cheeseburger: sesame bun, lettuce, cheese, patty (use for fast food and burgers)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big cartoon cheeseburger: sesame bun, lettuce, cheese, patty (use for fast food and burgers)"
+    },
+    "aliases": [
+      "big_mac",
+      "cheeseburger",
+      "hamburger"
     ]
   },
   "capitol_building": {
@@ -485,6 +519,25 @@
       "countryside",
       "farmland",
       "ranch"
+    ]
+  },
+  "fast_food_counter": {
+    "kind": "set",
+    "description": "Fast-food restaurant: red-and-yellow counter, menu board with burgers and cola, trays with burgers, fries and soda cups",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Fast-food restaurant: red-and-yellow counter, menu board with burgers and cola, trays with burgers, fries and soda cups"
+    },
+    "aliases": [
+      "burger_joint",
+      "diner",
+      "drive_thru",
+      "fast_food",
+      "food_court",
+      "mcdonalds",
+      "restaurant"
     ]
   },
   "film_camera": {
@@ -1179,6 +1232,24 @@
       "snow",
       "winter",
       "winter_storm"
+    ]
+  },
+  "soda_cup": {
+    "kind": "prop",
+    "description": "Big red soda / cola cup with lid, straw and a label (use for Coca-Cola, cherry cola, soft drinks)",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Big red soda / cola cup with lid, straw and a label (use for Coca-Cola, cherry cola, soft drinks)"
+    },
+    "aliases": [
+      "cherry_cola",
+      "coke",
+      "cola",
+      "drink_cup",
+      "soda",
+      "soft_drink"
     ]
   },
   "space": {

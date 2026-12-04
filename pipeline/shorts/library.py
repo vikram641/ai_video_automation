@@ -27,6 +27,10 @@ MAX_FILE_BYTES = 40_000
 
 # Built-in aliases so Gemini's wording still finds an object
 DEFAULT_ALIASES = {
+    "auditorium": ["annual_meeting", "shareholder_meeting", "conference_hall", "keynote", "lecture_hall", "theater", "convention"],
+    "fast_food_counter": ["fast_food", "restaurant", "diner", "mcdonalds", "drive_thru", "burger_joint", "food_court"],
+    "burger": ["hamburger", "cheeseburger", "big_mac"],
+    "soda_cup": ["cola", "soda", "coke", "cherry_cola", "soft_drink", "drink_cup"],
     "news_studio": ["studio", "newsroom", "tv_studio", "news_desk", "broadcast"],
     "city_street": ["city", "street", "downtown", "road", "town"],
     "space": ["outer_space", "orbit", "earth_orbit", "cosmos"],

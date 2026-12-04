@@ -12,7 +12,7 @@ export default function LivingRoom({t, text}: ObjectProps) {
       <Plane size={[30, 14]} position={[0, 6, -6]} color={'#e9d9c4'} />
       <Cyl r={3} h={0.03} position={[0, 0.02, 0]} color={palette.teal} />
       {/* TV on wall */}
-      <Screen w={3.4} h={1.9} position={[0, 3.6, -5.9]} text={text || 'TONIGHT'} sub="NEWS AT 8" fg={palette.white} bg={'#14306b'} />
+      <Screen w={3.4} h={1.9} position={[0, 3.6, -5.9]} text={text || 'HOME'} sub={text ? undefined : 'SWEET HOME'} fg={palette.white} bg={'#14306b'} />
       <Box size={[4.2, 0.6, 0.8]} position={[0, 0.3, -5.5]} color={palette.wood} radius={0.06} />
       {/* sofa behind */}
       <group position={[0, 0, -3.6]} rotation={[0, Math.PI, 0]}>

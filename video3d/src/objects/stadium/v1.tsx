@@ -70,7 +70,7 @@ export default function Stadium({t, text}: ObjectProps) {
       <group position={[0, 5.3, -10.4]}>
         <Cyl r={0.12} h={1.4} position={[-1.6, -1.0, -0.2]} color={palette.dark} />
         <Cyl r={0.12} h={1.4} position={[1.6, -1.0, -0.2]} color={palette.dark} />
-        <Screen w={4.4} h={1.6} text={text || 'GOAL!'} bg={palette.screen} fg={palette.yellow} frame={palette.dark} flicker={0.04 * (1 + wave(t, 2, 1))} />
+        <Screen w={4.4} h={1.6} text={text || 'LIVE'} bg={palette.screen} fg={palette.yellow} frame={palette.dark} flicker={0.04 * (1 + wave(t, 2, 1))} />
       </group>
       {/* floodlights */}
       {[-1, 1].map((s) => (
