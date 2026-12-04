@@ -49,6 +49,8 @@ jobs:
       - name: State commit
         if: always()
         run: |
+          git checkout -- video3d 2>/dev/null || true
+          git clean -fdq video3d/src/objects video3d/src/objects_pending 2>/dev/null || true
           git config user.name "story-bot"
           git config user.email "story-bot@users.noreply.github.com"
           git add state stories characters video3d/src/objects video3d/src/objects_pending video3d/library.json
