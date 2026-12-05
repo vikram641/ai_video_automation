@@ -6,7 +6,8 @@
     "jeff goldblum stephen fry youtube show",
     "warren buffett passing",
     "warren buffett dies at 96",
-    "tardigrades mars survival"
+    "tardigrades mars survival",
+    "bombardier beetle stomach escape"
   ],
   "days": {
     "2026-11-29": {
@@ -61,9 +62,17 @@
       "category": "science",
       "requested_at": 1796386668.178262,
       "attempts": 0
+    },
+    "2026-12-05": {
+      "status": "scripted",
+      "title": "How a Swallowed Beetle Forces Toads to Vomit It Out",
+      "research": "HEADLINE: How Bombardier Beetles Escape from Inside a Toad's Stomach\n\nHOOK IDEA: Swallowing this tiny beetle forces predators to vomit it back out.\n\nWHY IT'S INTERESTING: Instead of dying in stomach acid, the bombardier beetle triggers a boiling chemical explosion inside a predator's digestive system to force an escape.\n\nFACTS:\n1. Bombardier beetles possess a specialized internal chemical weapon composed of two separate storage chambers in their abdomen.\n2. One chamber stores hydroquinones, while the adjacent chamber contains concentrated hydrogen peroxide.\n3. When threatened, the beetle contracts sphincter muscles to inject both fluids into a reaction chamber lined with peroxidase and catalase enzymes.\n4. The rapid catalytic reaction oxidizes hydroquinones into toxic benzoquinones, generating enough heat to bring the mixture near 100°C (212°F).\n5. The expanding steam pressure violently ejects the boiling, foul-smelling liquid through the tip of its abdomen in micro-pulses.\n6. In a landmark 2018 study by Kobe University researcher Shinji Sugiura, scientists fed live bombardier beetles (*Pheropsophus jessoensis*) to predatory toads (*Bufo japonicus*).\n7. Once swallowed, the beetle survived the lack of oxygen and deployed its boiling chemical blast directly against the toad's stomach lining.\n8. The severe chemical burn and noxious benzoquinones triggered the toad's regurgitation reflex, forcing the predator to vomit.\n9. Across the laboratory experiments, up to 43% of swallowed beetles were successfully thrown up by the toads.\n10. The beetles survived inside the toad's stomach acid for remarkably long periods, with one individual successfully regurgitated alive after 107 minutes.\n11. The beetles walk away unharmed because their thick, waxy, heavily sclerotized exoskeletons temporarily shield them from digestive enzymes.\n\nSOURCES:\n- Royal Society (Biology Letters) — https://royalsocietypublishing.org/doi/10.1098/rsbl.2017.0647\n- National Geographic — https://www.nationalgeographic.com/animals/article/bombardier-beetle-escapes-toad-vomit-predator-prey",
+      "force": true,
+      "category": "animals"
     }
   },
   "prompt_msgs": {},
   "awaiting": {},
-  "intake": {}
+  "intake": {},
+  "force_today": "2026-12-05"
 }

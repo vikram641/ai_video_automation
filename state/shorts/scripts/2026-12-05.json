@@ -1,0 +1,407 @@
+{
+  "title": "How a Swallowed Beetle Forces Toads to Vomit It Out",
+  "description": "Bombardier beetles have an unbelievable escape tactic when swallowed whole by predators. By detonating a boiling chemical blast inside the toad's stomach, they force their way back to freedom. Sources: Royal Society, National Geographic. #shorts #animals #science #nature #biology",
+  "tags": [
+    "bombardier beetle",
+    "toad vomit",
+    "animal defense",
+    "crazy nature",
+    "science facts",
+    "biology",
+    "weird animals",
+    "beetle escapes stomach"
+  ],
+  "topic": "bombardier beetle stomach escape",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#3fb950",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "everyday_person"
+    },
+    "scientist": {
+      "body": "#22b5a5",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "goggles",
+      "hold": "clipboard",
+      "tag": "SHINJI",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Swallowing this tiny insect forces predators to throw up.",
+      "set": "mossy_forest_floor",
+      "props": [
+        {
+          "name": "giant_toad",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "",
+      "stat": "FORCED VOMIT",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ff4444"
+    },
+    {
+      "id": 2,
+      "narration": "When a hungry toad snaps up a bombardier beetle,",
+      "set": "mossy_forest_floor",
+      "props": [
+        {
+          "name": "giant_toad",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 3,
+      "narration": "it thinks it scored an easy afternoon snack.",
+      "set": "mossy_forest_floor",
+      "props": [
+        {
+          "name": "giant_toad",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "camera": "static",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 4,
+      "narration": "Normally, harsh stomach acid kills prey within minutes.",
+      "set": "toad_stomach_interior",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "",
+      "stat": "FATAL ACID",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#44ff44"
+    },
+    {
+      "id": 5,
+      "narration": "But trapped in pitch darkness, this bug fights back.",
+      "set": "toad_stomach_interior",
+      "props": [],
+      "characters": [],
+      "screen_text": "",
+      "stat": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "night",
+      "accent": null
+    },
+    {
+      "id": 6,
+      "narration": "Inside the beetle are two separate chemical chambers.",
+      "set": "toad_stomach_interior",
+      "props": [
+        {
+          "name": "beetle_anatomy_diagram",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "",
+      "stat": "2 CHAMBERS",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "night",
+      "accent": "#00d4ff"
+    },
+    {
+      "id": 7,
+      "narration": "One stores hydroquinones, while the other holds hydrogen peroxide.",
+      "set": "toad_stomach_interior",
+      "props": [
+        {
+          "name": "beetle_anatomy_diagram",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "",
+      "stat": "",
+      "camera": "static",
+      "focus": 0,
+      "mood": "night",
+      "accent": null
+    },
+    {
+      "id": 8,
+      "narration": "Squeezing internal valves mixes them with catalytic enzymes.",
+      "set": "toad_stomach_interior",
+      "props": [
+        {
+          "name": "beetle_anatomy_diagram",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "",
+      "stat": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ff8800"
+    },
+    {
+      "id": 9,
+      "narration": "The reaction flash-boils the liquid to two hundred degrees.",
+      "set": "toad_stomach_interior",
+      "props": [
+        {
+          "name": "chemical_explosion_cloud",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "",
+      "stat": "100 C / 212 F",
+      "camera": "shake",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ff2200"
+    },
+    {
+      "id": 10,
+      "narration": "Expanding steam violently fires boiling, toxic fluid backward.",
+      "set": "toad_stomach_interior",
+      "props": [
+        {
+          "name": "chemical_explosion_cloud",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "",
+      "stat": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": null
+    },
+    {
+      "id": 11,
+      "narration": "This scorching blast burns the toad's stomach lining directly.",
+      "set": "toad_stomach_interior",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": null
+    },
+    {
+      "id": 12,
+      "narration": "Overwhelmed by pain, the predator triggers its vomit reflex.",
+      "set": "mossy_forest_floor",
+      "props": [
+        {
+          "name": "giant_toad",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "",
+      "stat": "REFLEX",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "day",
+      "accent": null
+    },
+    {
+      "id": 13,
+      "narration": "With a massive retch, the toad spews it out.",
+      "set": "mossy_forest_floor",
+      "props": [
+        {
+          "name": "giant_toad",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "camera": "shake",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#ffcc00"
+    },
+    {
+      "id": 14,
+      "narration": "Experiments showed beetles surviving inside for over an hour.",
+      "set": "biology_lab_bench",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "DATA",
+      "stat": "107 MINUTES",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "studio",
+      "accent": "#00d4ff"
+    },
+    {
+      "id": 15,
+      "narration": "Thick waxy armor completely shields them from digestive acids.",
+      "set": "biology_lab_bench",
+      "props": [
+        {
+          "name": "beetle_anatomy_diagram",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 16,
+      "narration": "So the victorious little bug just casually walks away.",
+      "set": "mossy_forest_floor",
+      "props": [
+        {
+          "name": "giant_toad",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "",
+      "stat": "43% ESCAPE",
+      "camera": "pull_out",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#22c55e"
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "mossy_forest_floor",
+      "kind": "set",
+      "description": "Lush damp forest clearing: oversized green moss patches, giant twisted tree roots, fallen leaves, mushroom clusters, muddy ground under soft canopy lighting.",
+      "fallback": "farm"
+    },
+    {
+      "name": "toad_stomach_interior",
+      "kind": "set",
+      "description": "Dark cavernous stomach interior: glistening fleshy pink and purple ribbed walls, bubbling greenish digestive acid puddle on the floor, steamy acidic mist.",
+      "fallback": "back_alley"
+    },
+    {
+      "name": "biology_lab_bench",
+      "kind": "set",
+      "description": "Modern university biology research bench: stereo microscope, glass terrarium, petri dishes, glowing data monitors displaying organism statistics.",
+      "fallback": "lab"
+    },
+    {
+      "name": "giant_toad",
+      "kind": "hero",
+      "description": "Chunky warty green cartoon toad sitting low with wide yellow bulbous eyes, textured bumps, folded hind legs, and a wide slit mouth.",
+      "fallback": "dog"
+    },
+    {
+      "name": "beetle_anatomy_diagram",
+      "kind": "prop",
+      "description": "Floating holographic cutaway model showing two chemical tanks, internal valves, and a rear reaction chamber with glowing fluid lines.",
+      "fallback": "chart"
+    },
+    {
+      "name": "chemical_explosion_cloud",
+      "kind": "prop",
+      "description": "Billowing puff of scalding white steam and orange corrosive chemical splatter droplets bursting dynamically outward.",
+      "fallback": "tornado"
+    }
+  ],
+  "research": "HEADLINE: How Bombardier Beetles Escape from Inside a Toad's Stomach\n\nHOOK IDEA: Swallowing this tiny beetle forces predators to vomit it back out.\n\nWHY IT'S INTERESTING: Instead of dying in stomach acid, the bombardier beetle triggers a boiling chemical explosion inside a predator's digestive system to force an escape.\n\nFACTS:\n1. Bombardier beetles possess a specialized internal chemical weapon composed of two separate storage chambers in their abdomen.\n2. One chamber stores hydroquinones, while the adjacent chamber contains concentrated hydrogen peroxide.\n3. When threatened, the beetle contracts sphincter muscles to inject both fluids into a reaction chamber lined with peroxidase and catalase enzymes.\n4. The rapid catalytic reaction oxidizes hydroquinones into toxic benzoquinones, generating enough heat to bring the mixture near 100°C (212°F).\n5. The expanding steam pressure violently ejects the boiling, foul-smelling liquid through the tip of its abdomen in micro-pulses.\n6. In a landmark 2018 study by Kobe University researcher Shinji Sugiura, scientists fed live bombardier beetles (*Pheropsophus jessoensis*) to predatory toads (*Bufo japonicus*).\n7. Once swallowed, the beetle survived the lack of oxygen and deployed its boiling chemical blast directly against the toad's stomach lining.\n8. The severe chemical burn and noxious benzoquinones triggered the toad's regurgitation reflex, forcing the predator to vomit.\n9. Across the laboratory experiments, up to 43% of swallowed beetles were successfully thrown up by the toads.\n10. The beetles survived inside the toad's stomach acid for remarkably long periods, with one individual successfully regurgitated alive after 107 minutes.\n11. The beetles walk away unharmed because their thick, waxy, heavily sclerotized exoskeletons temporarily shield them from digestive enzymes.\n\nSOURCES:\n- Royal Society (Biology Letters) — https://royalsocietypublishing.org/doi/10.1098/rsbl.2017.0647\n- National Geographic — https://www.nationalgeographic.com/animals/article/bombardier-beetle-escapes-toad-vomit-predator-prey",
+  "style": "explainer"
+}
