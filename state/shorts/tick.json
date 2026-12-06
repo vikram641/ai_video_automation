@@ -85,7 +85,8 @@
       "title": "Why Helium Balloons Fly Forward in an Accelerating Car",
       "research": "HEADLINE: Why Helium Balloons Move Forward When You Accelerate a Car\n\nHOOK IDEA: Accelerating your car makes a helium balloon fly forward, not backward.\n\nWHY IT'S INTERESTING: It seems to break Newton's laws until you realize the invisible air inside the car has mass.\n\nFACTS:\n1. When a car suddenly accelerates forward, a passenger is pushed backward into their seat due to inertia.\n2. A floating helium balloon tied inside the cabin does the exact opposite: it tilts forward into the windshield.\n3. When the car brakes to a stop, the passenger lurches forward, but the balloon drifts toward the back seat.\n4. When the car takes a sharp turn to the left, passengers slide to the right, while the balloon leans to the left.\n5. This counter-intuitive movement happens because the cabin is filled with invisible air molecules that also possess mass.\n6. When the vehicle accelerates forward, inertia pushes the cabin's air toward the back of the car.\n7. This backward shift creates an invisible pressure gradient, making the air at the back slightly denser and higher in pressure than the air at the front.\n8. Helium is significantly less dense than nitrogen and oxygen, which make up most of the air in the cabin.\n9. Because buoyant objects naturally get pushed from regions of high pressure to low pressure, the compressed air in the rear forces the helium balloon forward.\n10. Under Einstein's Equivalence Principle, accelerating a frame of reference mimics gravity; accelerating forward creates a \"gravity\" vector pointing toward the back, making the front of the car behave like \"up.\"\n\nSOURCES:\n- Scientific American — https://www.scientificamerican.com\n- Physics World — https://physicsworld.com",
       "force": true,
-      "category": "weird"
+      "category": "weird",
+      "reminded": true
     }
   },
   "prompt_msgs": {},
