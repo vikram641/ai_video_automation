@@ -49,66 +49,85 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
     return p
 
 
-def generate_object(o: dict, context: str, work: Path) -> dict:
-    """o = {name, kind, description}. Returns {"ok": bool, "designs": [...], "previews": {...}, "error": str}."""
-    from . import render
-
-    name, kind = o["name"], o["kind"]
-    attempts = int(cfg().get("attempts", 3))
-    designs = int(cfg().get("designs", 1))
-    feedback, prev, err = "", "", ""
-    for k in range(attempts):
-        try:
-            r = gemini.generate(_prompt(name, kind, o.get("description", ""), context, designs, feedback, prev),
-                                types.GenerateContentConfig(temperature=0.7 if k == 0 else 0.4))
-            files = parse_files(r.text or "")
-            if not files:
-                raise ValueError("Gemini returned no code block with `export default`")
-            library.discard(name)
-            written = library.add_pending(name, files, replace=True)
-            if not written:
-                raise ValueError("no design with an `export` was written")
-            prev = files[0][1]
-            res = render.validate_pending(name, work / f"gen_{name}_{k}")
-            if res["ok"]:
-                new = library.approve(name, res["ok"])
-                return {"ok": True, "designs": new, "previews": res["previews"], "error": ""}
-            err = "\n".join(f"{d}: {e}" for d, e in res["errors"].items())
-            feedback = err
-            print(f"objgen: {name} attempt {k + 1}/{attempts} failed: {err[:300]}", flush=True)
-        except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
-            err = f"{type(e).__name__}: {e}"[:800]
-            feedback = err
-    library.discard(name)
-    return {"ok": False, "designs": [], "previews": {}, "error": err}
+def _write_code(o: dict, context: str, designs: int, feedback: str, prev: str, k: int) -> tuple[list[tuple[str, str]], str]:
+    """One Gemini call → ([(file, source)], error)."""
+    try:
+        r = gemini.generate(_prompt(o["name"], o["kind"], o.get("description", ""), context, designs, feedback, prev),
+                            types.GenerateContentConfig(temperature=0.7 if k == 0 else 0.4))
+        files = parse_files(r.text or "")
+        return (files, "") if files else ([], "Gemini returned no code block with `export default`")
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        return [], f"{type(e).__name__}: {e}"[:800]
 
 
 def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
-    """Generate every missing object of this script. Returns {"made": [...], "failed": {name: error}}."""
+    """Generate every missing object of this script. Returns {"made": [...], "failed": {name: error}}.
+
+    Rounds (≤ attempts): Gemini writes all open objects IN PARALLEL → ONE Remotion bundle + a still per design checks
+    them all → good ones are approved, bad ones go to the next round with their error. A time budget
+    (object_gen.max_minutes) stops the loop so the video render always gets its time."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from . import render
+
     lib = library.sync()
     used = {sc.get("set") for sc in script.get("scenes", [])} | {p["name"] for sc in script.get("scenes", []) for p in sc.get("props", [])}
     todo = [o for o in script.get("new_objects", []) if o["name"] not in lib and o["name"] in used]
     out: dict = {"made": [], "failed": {}}
     if not todo or not cfg().get("enabled", True):
         return out
+    attempts, designs = int(cfg().get("attempts", 3)), int(cfg().get("designs", 1))
+    budget = float(cfg().get("max_minutes", 25)) * 60
+    context = f"{script.get('title', '')} — new object for a 3D stick-figure explainer short"
     t0 = time.time()
     if notify:
         tg.send(f"🧩 Gemini {len(todo)} naye 3D object bana raha hai: " + ", ".join(f"<b>{tg.esc(o['name'])}</b>" for o in todo))
-    for o in todo:
-        res = generate_object(o, f"{script.get('title', '')} — new {o['kind']} for a 3D stick-figure explainer short", work)
-        if res["ok"]:
-            out["made"].append(o["name"])
-            if notify:
-                for dsg, png in list(res["previews"].items())[:1]:
-                    tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(o['name'])}</b> ({o['kind']}) ✅ Gemini ne banaya")
-        else:
-            out["failed"][o["name"]] = res["error"]
-            if notify:
-                tg.send(f"⚠️ <b>{tg.esc(o['name'])}</b> {cfg().get('attempts', 3)} koshish mein nahi bana — fallback "
-                        f"<b>{tg.esc(str(o.get('fallback')))}</b> lagega.\n<code>{tg.esc(res['error'])[:500]}</code>")
-        shutil.rmtree(work / f"gen_{o['name']}", ignore_errors=True)
-    print(f"objgen: {len(out['made'])} made, {len(out['failed'])} failed in {round((time.time() - t0) / 60, 1)} min", flush=True)
+    open_ = {o["name"]: o for o in todo}
+    feedback: dict[str, str] = {}
+    prev: dict[str, str] = {}
+    for k in range(attempts):
+        if not open_ or (k > 0 and time.time() - t0 > budget):
+            break
+        names = list(open_)
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            written = list(ex.map(lambda n: _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k), names))
+        ready: list[str] = []
+        for n, (files, err) in zip(names, written):
+            if not files:
+                out["failed"][n] = err
+                feedback[n] = err
+                continue
+            library.discard(n)
+            if library.add_pending(n, files, replace=True):
+                prev[n] = files[0][1]
+                ready.append(n)
+            else:
+                out["failed"][n] = feedback[n] = "no design with an `export` was written"
+        res = render.validate_many(ready, work / f"round{k}") if ready else {}
+        for n in ready:
+            r = res.get(n) or {"ok": [], "errors": {"all": "no result"}, "previews": {}}
+            if r["ok"]:
+                library.approve(n, r["ok"])
+                out["made"].append(n)
+                out["failed"].pop(n, None)
+                open_.pop(n, None)
+                if notify:
+                    for _d, png in list(r["previews"].items())[:1]:
+                        tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(n)}</b> ({open_.get(n, {}).get('kind') or next((o['kind'] for o in todo if o['name'] == n), '')}) ✅ Gemini ne banaya")
+            else:
+                err = "\n".join(f"{d}: {e}" for d, e in r["errors"].items())
+                out["failed"][n] = feedback[n] = err
+                library.discard(n)
+                print(f"objgen: {n} round {k + 1}/{attempts} failed: {err[:300]}", flush=True)
+        print(f"objgen: round {k + 1} done — {len(out['made'])}/{len(todo)} ok, {round((time.time() - t0) / 60, 1)} min", flush=True)
+    for n in open_:
+        library.discard(n)
+    if notify:
+        for n in open_:
+            fb = next((o.get("fallback") for o in todo if o["name"] == n), None)
+            tg.send(f"⚠️ <b>{tg.esc(n)}</b> nahi bana — fallback <b>{tg.esc(str(fb))}</b> lagega.\n<code>{tg.esc(out['failed'].get(n, ''))[:400]}</code>")
+    print(f"objgen: {len(out['made'])} made, {len(open_)} failed in {round((time.time() - t0) / 60, 1)} min", flush=True)
     library.sync()
     return out
 

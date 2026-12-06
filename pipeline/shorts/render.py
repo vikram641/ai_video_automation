@@ -14,6 +14,7 @@ from . import library
 
 V3D = library.V3D
 FPS = 30
+TAIL = 0.7  # seconds of video after the last spoken word
 
 
 def cfg() -> dict:
@@ -95,7 +96,7 @@ def build_props(script: dict, words: list[dict], audio_rel: str, total: float, m
     starts = {}
     for w in words:
         starts.setdefault(w["scene"], w["start"])
-    end_time = total + 0.7
+    end_time = total + TAIL
     out_scenes = []
     for i, sc in enumerate(scenes):
         t0 = 0.0 if i == 0 else starts.get(sc["id"], 0.0) - 0.08
@@ -155,7 +156,8 @@ def pick_music() -> Path | None:
     return random.choice(tracks) if tracks else None
 
 
-def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out: Path) -> Path:
+def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out: Path,
+                 photos: dict[int, Path] | None = None) -> Path:
     """Copies media into public/run/<id>/, writes props, renders MP4 → out."""
     from .voice import duration
 
@@ -178,9 +180,15 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
         sfx.make_bgm("suspense" if script.get("style") == "explainer" and script.get("tone") in (None, "", "light") else (script.get("tone") or "light"), total + 1.0, pub / "music.wav")
         m_rel = f"run/{run_id}/music.wav"
     props = build_props(script, words, f"run/{run_id}/{a_dst.name}", total, m_rel, seed=run_id + script.get("title", ""))
+    for sc in props["scenes"]:  # story photos (Gemini) → photo card in the shot (needs ≥ 1.2 s on screen)
+        f = (photos or {}).get(sc["id"])
+        if f and sc["duration"] >= 36:
+            shutil.copy(f, pub / f.name)
+            sc["image"] = f"run/{run_id}/{f.name}"
+            sc["stat"] = None  # the photo card owns the top of the frame
     if cfg().get("sfx", True):
         from . import sfx
-        sfx.make_sfx(props["scenes"], total + 0.7, pub / "sfx.wav")
+        sfx.make_sfx(props["scenes"], total + TAIL, pub / "sfx.wav")
         props["sfx"] = f"run/{run_id}/sfx.wav"
         props["sfxVolume"] = float(cfg().get("sfx_volume", 0.9))
     props_file = pub / "props.json"
@@ -207,51 +215,58 @@ def _syntax_check(path: Path) -> str | None:
     return None if r.returncode == 0 else (r.stdout or r.stderr).strip()[:800]
 
 
-def validate_pending(name: str, workdir: Path) -> dict:
-    """Static rules + syntax + real render of each pending design.
-    Returns {"ok": [designs], "errors": {design: text}, "previews": {design: png path}}."""
+def validate_many(names: list[str], workdir: Path) -> dict[str, dict]:
+    """Static rules + syntax + real render of every pending design of ALL `names` with ONE Remotion bundle
+    (a bundle per object cost ~2 min each — the explainer render ran into the 120 min job limit).
+    Returns {name: {"ok": [designs], "errors": {design: text}, "previews": {design: png path}}}."""
     ensure_node_modules()
-    designs = library.pending().get(name, [])
-    errors: dict[str, str] = {}
-    good = []
-    for d in designs:
-        f = library.PENDING_DIR / name / f"{d}.tsx"
-        probs = library.check_code(f.read_text(encoding="utf-8"))
-        if probs:
-            errors[d] = "; ".join(probs)
-            continue
-        syn = _syntax_check(f)
-        if syn:
-            errors[d] = "syntax error — " + syn
-            continue
-        good.append(d)
-    previews: dict[str, str] = {}
+    pend = library.pending()
+    res = {n: {"ok": [], "errors": {}, "previews": {}} for n in names}
+    good: dict[str, list[str]] = {}
+    for name in names:
+        for d in pend.get(name, []):
+            f = library.PENDING_DIR / name / f"{d}.tsx"
+            probs = library.check_code(f.read_text(encoding="utf-8"))
+            if probs:
+                res[name]["errors"][d] = "; ".join(probs)
+                continue
+            syn = _syntax_check(f)
+            if syn:
+                res[name]["errors"][d] = "syntax error — " + syn
+                continue
+            good.setdefault(name, []).append(d)
     workdir = workdir.resolve()  # Remotion video3d/ se chalta hai → relative path galat jagah jaata
     workdir.mkdir(parents=True, exist_ok=True)
     if good:
         library.sync()
-        library.write_pending_registry({name: good})
+        library.write_pending_registry(good)
         bundle = workdir / "bundle"
         r = _npx("bundle", f"--out-dir={bundle}")
         if r.returncode != 0:
-            for d in good:
-                errors[d] = "bundle error — " + (r.stderr or r.stdout)[-800:]
-            good = []
-        for d in list(good):
-            png = workdir / f"{name}_{d}.png"
-            r = _npx("still", str(bundle), "ObjectPreview", str(png), f"--props={json.dumps({'object': name, 'design': d, 'pending': True})}",
-                     "--frame=36", "--log=verbose", timeout=900)
-            log = (r.stdout or "") + (r.stderr or "")
-            m = re.search(r"\[object-error\][^\n]*", log)
-            if r.returncode != 0 or not png.exists():
-                lines = [ln.strip() for ln in log.splitlines()
-                         if re.search(r"(Type|Reference|Range|Syntax)?Error\b|is not defined|Cannot read", ln) and " at " not in ln[:6]]
-                errors[d] = "render error — " + ("\n".join(dict.fromkeys(lines))[:700] or log[-700:])
-                good.remove(d)
-            elif m:
-                errors[d] = "runtime error — " + m.group(0)[:600]
-                good.remove(d)
-            else:
-                previews[d] = str(png)
+            for name, ds in good.items():
+                for d in ds:
+                    res[name]["errors"][d] = "bundle error — " + (r.stderr or r.stdout)[-800:]
+            good = {}
+        for name, ds in good.items():
+            for d in ds:
+                png = workdir / f"{name}_{d}.png"
+                r = _npx("still", str(bundle), "ObjectPreview", str(png), f"--props={json.dumps({'object': name, 'design': d, 'pending': True})}",
+                         "--frame=36", "--log=verbose", timeout=900)
+                log = (r.stdout or "") + (r.stderr or "")
+                m = re.search(r"\[object-error\][^\n]*", log)
+                if r.returncode != 0 or not png.exists():
+                    lines = [ln.strip() for ln in log.splitlines()
+                             if re.search(r"(Type|Reference|Range|Syntax)?Error\b|is not defined|Cannot read", ln) and " at " not in ln[:6]]
+                    res[name]["errors"][d] = "render error — " + ("\n".join(dict.fromkeys(lines))[:700] or log[-700:])
+                elif m:
+                    res[name]["errors"][d] = "runtime error — " + m.group(0)[:600]
+                else:
+                    res[name]["ok"].append(d)
+                    res[name]["previews"][d] = str(png)
         library.write_pending_registry({})
-    return {"ok": good, "errors": errors, "previews": previews}
+    return res
+
+
+def validate_pending(name: str, workdir: Path) -> dict:
+    """Single-object wrapper (manual /object flow). Returns {"ok", "errors", "previews"}."""
+    return validate_many([name], workdir)[name]

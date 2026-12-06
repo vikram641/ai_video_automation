@@ -236,9 +236,10 @@ def voiceover_text(script: dict) -> str:
 def _announce_explainer(t: dict, d: str, script: dict, category: str | None, words: int, missing: list[dict]) -> None:
     vo = voiceover_text(script)
     hook = script["scenes"][0]["narration"] if script["scenes"] else ""
-    ok_len = 125 <= words <= 160
+    wmin, wmax = int(cfg().get("words_min", 150)), int(cfg().get("words_max", 162))
+    ok_len = wmin - 8 <= words <= wmax + 8
     lines = [f"📝 <b>{tg.esc(script['title'])}</b>" + (f"  [{category}]" if category else ""),
-             f"{len(script['scenes'])} shots · {words} words (~{round(words / 2.6)} sec)" + ("" if ok_len else " ⚠️ target 130–150"),
+             f"{len(script['scenes'])} shots · {words} words (~{round(words / 2.6)} sec)" + ("" if ok_len else f" ⚠️ target {wmin}–{wmax}"),
              f"🪝 Hook: <i>{tg.esc(hook)}</i>"]
     if missing:
         lines.append(f"🧩 {len(missing)} naye 3D object (render ke waqt Gemini banayega, video ke baad delete): "
@@ -248,7 +249,8 @@ def _announce_explainer(t: dict, d: str, script: dict, category: str | None, wor
     tg.send("\n".join(lines))
     tg.send("🎙 <b>Voiceover script</b> — ElevenLabs mein paste karo (neeche wala text copy karo):\n\n"
             f"<code>{tg.esc(vo)}</code>\n\nAudio ban jaye to <b>yahin bhej do</b> (voice / mp3 / wav). "
-            "Video uske baad banegi. Script badalni ho to <code>/shortredo feedback</code>.")
+            "Video uske baad banegi. Script badalni ho to <code>/shortredo feedback</code>.\n"
+            f"⏱ Audio ~{round(sum(len(sc['narration'].split()) for sc in script['scenes']) / 2.6)} sec ki honi chahiye — {round(float(cfg().get('fit_seconds') or 60))} sec ke video ke liye.")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / f"voiceover_{d}.txt"
         p.write_text(vo + "\n", encoding="utf-8")
@@ -361,12 +363,14 @@ def handle_message(msg: dict) -> bool:
         t = load_tick()
         d = today().isoformat()
         day = t["days"].get(d)
-        if not day or day.get("status") not in ("scripted",):
-            tg.send("Aaj ka script abhi redo nahi ho sakta (bana nahi ya video ban rahi/ban gayi).")
+        rs = load_run()["renders"].get(d, {})
+        busy = rs.get("status") == "rendering" and time.time() - (day or {}).get("requested_at", 0) < 130 * 60
+        if not day or busy:
+            tg.send("Aaj ka script abhi redo nahi ho sakta (bana nahi ya video abhi ban rahi hai)." if not day or busy else "")
             return True
         t["pending_redo"] = arg or "Make it funnier and more surprising"
         save_tick(t)
-        tg.send("🔄 Agle run mein script dobara likhunga.")
+        tg.send("🔄 Agle run mein script dobara likhunga (purani audio/render hat jaayegi — nayi script ki nayi audio bhejna).")
         return True
     if cmd == "/voiceover":
         d = today().isoformat()
@@ -437,16 +441,38 @@ def handle_audio(msg: dict, aud: dict) -> bool:
                 reply_to=msg["message_id"])
         return True
     day["audio"] = {"file_id": aud["file_id"], "name": aud["name"], "duration": aud.get("duration"), "at": time.time()}
+    dur = aud.get("duration")
+    fit = float(cfg().get("fit_seconds") or 0)
+    if fit and dur:
+        from . import render
+        tgt, tol = fit - render.TAIL, float(cfg().get("fit_tolerance", 0.12))
+        if abs(dur / tgt - 1) > tol:  # 2026-12-05: 122 s audio for a 60 s short → render timed out silently. Ask first.
+            save_tick(t)
+            tg.send(f"⚠️ Audio <b>{round(dur)} sec</b> ki hai, par video {round(fit)} sec ki honi chahiye (audio ~{round(tgt * (1 - tol))}–{round(tgt * (1 + tol))} sec). "
+                    f"Maine render abhi roka hai.\n\n"
+                    f"1️⃣ Chhoti script chahiye: <code>/shortredo isse chhota karo</code> (nayi script + nayi audio)\n"
+                    f"2️⃣ Nayi chhoti audio bhej do (script ka sirf pehla hissa bolwa ke)\n"
+                    f"3️⃣ Isi audio se hi banana hai: <code>/shortrender</code> (video ~{round(dur + render.TAIL)} sec, zyada time lagega)",
+                    reply_to=msg["message_id"])
+            return True
     day.update({"status": "render_requested", "requested_at": time.time(), "attempts": 0})
     r = load_run()
     if r["renders"].pop(d, None) is not None:
         save_run(r)
     save_tick(t)
     request_dispatch()
-    dur = aud.get("duration")
     note = ""
-    if dur and not 35 <= dur <= 80:
-        note = f"\n⚠️ Audio {round(dur)} sec ki hai (target 50–60 sec) — phir bhi bana raha hoon; theek na lage to nayi audio bhej dena."
+    fit = float(cfg().get("fit_seconds") or 0)
+    if fit:
+        from . import render
+        tgt, tol = fit - render.TAIL, float(cfg().get("fit_tolerance", 0.12))
+        if dur and abs(dur / tgt - 1) > tol:
+            note = (f"\n⚠️ Audio {round(dur)} sec ki hai — {round(fit)} sec ke video ke liye {round(tgt * (1 - tol))}–{round(tgt * (1 + tol))} sec chahiye. "
+                    f"Phir bhi bana raha hoon (video ~{round(dur + render.TAIL)} sec); exact {round(fit)} chahiye to nayi audio bhej dena.")
+        elif dur:
+            note = f"\n⏱ Video exactly {round(fit)} sec ki hogi (audio ko halka adjust karke)."
+    elif dur and not 35 <= dur <= 80:
+        note = f"\n⚠️ Audio {round(dur)} sec ki hai (target ~60 sec) — phir bhi bana raha hoon."
     tg.send(f"🎙 Audio mil gayi{f' ({round(dur)} sec)' if dur else ''} — video ban rahi hai (~15–45 min).{note}", reply_to=msg["message_id"])
     return True
 
@@ -586,6 +612,32 @@ def _fetch_user_audio(day: dict, work: Path) -> Path | None:
     out = work / "user_audio.mp3"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-vn", "-ac", "1", "-ar", "44100",
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-b:a", "160k", str(out)], check=True)
+    return _fit_length(out, work)
+
+
+def _fit_length(audio: Path, work: Path) -> Path:
+    """Video must be exactly `fit_seconds` (60): speed the voice up/down a little (atempo keeps pitch) so that
+    audio + tail = fit_seconds. Only within ±fit_tolerance; otherwise keep it as is and tell the user."""
+    import subprocess
+
+    from . import render, voice
+
+    fit = float(cfg().get("fit_seconds") or 0)
+    if not fit:
+        return audio
+    target = fit - render.TAIL
+    dur = voice.duration(audio)
+    ratio = dur / target  # >1 → audio too long → speed up
+    tol = float(cfg().get("fit_tolerance", 0.12))
+    if abs(ratio - 1) <= 0.004:
+        return audio
+    if abs(ratio - 1) > tol:
+        tg.send(f"⚠️ Audio {round(dur, 1)} sec ki hai — 60 sec video ke liye {round(target * (1 - tol))}–{round(target * (1 + tol))} sec chahiye. "
+                f"Jaisi hai waisi use kar raha hoon (video ~{round(dur + render.TAIL)} sec). Exact 60 chahiye to script chhoti/lambi karwa ke nayi audio bhejo.")
+        return audio
+    out = work / "user_audio_fit.mp3"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-af", f"atempo={ratio:.5f}", "-b:a", "160k", str(out)], check=True)
+    print(f"audio fit: {round(dur, 2)} s → {round(voice.duration(out), 2)} s (atempo {ratio:.3f})", flush=True)
     return out
 
 
@@ -599,6 +651,8 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
     work.mkdir(parents=True)
     t0 = time.time()
     made: list[str] = []
+    tg.send(f"🎬 Render job shuru ({d}): {'audio mili ✅' if (day or {}).get('audio') else 'bot ki voice'} → 3D objects → photos → video. "
+            "Har step ka update yahin aayega.")
     try:
         # is video ke NAYE 3D objects Gemini abhi likhta hai — sirf is render ke liye; video ke baad delete (kuch store nahi)
         if explainer():
@@ -616,17 +670,25 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
         user_audio = _fetch_user_audio(day or {}, work)
         audio, words, engine = voice.synthesize(script2["scenes"], work, user_audio=user_audio)
         print(f"voice: {engine}, {round(voice.duration(audio), 1)} s audio, {round((time.time() - t0) / 60, 1)} min", flush=True)
-        out = render.render_short(script2, audio, words, d, work / f"short_{d}.mp4")
+        photos = {}
+        try:
+            from . import photos as photos_mod
+            photos = photos_mod.generate_photos(script2, work)
+            tg.send(f"📷 {len(photos)} photos ready — ab video render ho rahi hai (~20–45 min).")
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            print(f"photos failed: {e}", flush=True)
+        out = render.render_short(script2, audio, words, d, work / f"short_{d}.mp4", photos=photos)
         rs.update({"voice": engine, "seconds": round(voice.duration(out), 1), "render_min": round((time.time() - t0) / 60, 1),
-                   "notes": notes})
-        send_video(script2, out, notes)
+                   "notes": notes, "photos": len(photos)})
+        send_video(script2, out, notes, photos_n=len(photos))
     finally:
         if made:
             from . import objgen
             objgen.cleanup(made)
 
 
-def send_video(script: dict, out: Path, notes: list[str]) -> None:
+def send_video(script: dict, out: Path, notes: list[str], photos_n: int | None = None) -> None:
     from .voice import duration
 
     path = out
@@ -637,6 +699,8 @@ def send_video(script: dict, out: Path, notes: list[str]) -> None:
                         "-crf", "26", "-c:a", "aac", "-b:a", "128k", str(path)], check=True)
     secs = round(duration(out))
     cap = f"🎬 <b>{tg.esc(script['title'])}</b>\n{secs} sec · YouTube Shorts ready"
+    if photos_n:
+        cap += f"\n📷 {photos_n} photos"
     if notes:
         cap += "\n🔁 Fallback: " + tg.esc(", ".join(notes))[:400]
     tg.send_video(path, cap)

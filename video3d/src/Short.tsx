@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring} from 'remotion';
 import {Scene3D} from './Scene3D';
 import {FONT} from './kit';
 import {useFont} from './font';
@@ -40,7 +40,7 @@ const Caption: React.FC<{words: Word[]}> = ({words}) => {
   const text = w.text;
   const size = text.length > 11 ? 84 : text.length > 7 ? 100 : 116;
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', top: '22%', height: '26%', bottom: 'auto'}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', top: '30%', height: '22%', bottom: 'auto'}}>
       <div
         style={{
           fontFamily: FONT,
@@ -58,6 +58,36 @@ const Caption: React.FC<{words: Word[]}> = ({words}) => {
         }}
       >
         {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Story photo (Gemini): polaroid-style card at the top, pops in, slow Ken-Burns zoom inside.
+const PhotoCard: React.FC<{src: string; seed: number}> = ({src, seed}) => {
+  const frame = useCurrentFrame();
+  const {fps, durationInFrames} = useVideoConfig();
+  const s = spring({frame: frame - 3, fps, config: {damping: 13, stiffness: 160, mass: 0.7}});
+  const out = interpolate(frame, [durationInFrames - 6, durationInFrames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const tilt = (seed % 2 === 0 ? -2.2 : 2.2) * (1 - 0.35 * s);
+  const zoom = interpolate(frame, [0, durationInFrames], [1.0, 1.12], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{alignItems: 'center', top: '5%', bottom: 'auto'}}>
+      <div
+        style={{
+          width: 700,
+          padding: 16,
+          background: '#fffdf6',
+          borderRadius: 14,
+          border: '5px solid #101420',
+          boxShadow: '0 14px 0 #101420, 0 24px 40px rgba(0,0,0,0.45)',
+          transform: `translateY(${(1 - s) * -120}px) scale(${0.7 + 0.3 * s}) rotate(${tilt}deg)`,
+          opacity: s * out,
+        }}
+      >
+        <div style={{width: '100%', height: 510, overflow: 'hidden', borderRadius: 6, background: '#222'}}>
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`}} />
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -109,7 +139,8 @@ export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicV
               background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,${s.mood === 'night' || s.mood === 'alarm' || s.mood === 'space' ? 0.55 : 0.32}) 100%)`,
             }}
           />
-          {s.stat && <StatCard text={s.stat} accent={s.accent} />}
+          {s.image && <PhotoCard src={s.image} seed={s.id} />}
+          {s.stat && !s.image && <StatCard text={s.stat} accent={s.accent} />}
         </Sequence>
       ))}
       <Caption words={words} />

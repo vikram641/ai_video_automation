@@ -126,7 +126,7 @@ Return ONLY JSON:
   "cast": {{"key": {{"preset": "doctor", "tag": "DR. LEE", "body": "#hex (optional)", "real": false, "hair": "opt", "hairColor": "#hex opt", "extra": "opt"}}}},
   "scenes": [{{"narration": "...", "set": "name or null", "props": [{{"name": "...", "slot": "...", "text": "..."}}],
                "characters": [{{"who": "key", "expression": "...", "action": "..."}}], "focus": 0,
-               "screen_text": "...", "stat": "...", "camera": "...", "mood": "...", "accent": "#hex"}}],
+               "screen_text": "...", "stat": "...", "photo": "optional realistic photo prompt", "camera": "...", "mood": "...", "accent": "#hex"}}],
   "new_objects": [{{"name": "snake_case", "kind": "set|prop|hero", "description": "visual description", "fallback": "existing name"}}]
 }}"""
 
@@ -144,7 +144,7 @@ EXPLAINER_LEAD = """Write a {seconds}-second YouTube Short script ({words_min}�
 3D stick-figure explainer channels (Zack D. Films): a curiosity-driven mini story that ends by explaining the real
 science / logic behind it. Every claim must stay true to the research."""
 
-EXPLAINER_STYLE_GUIDE = """STYLE (3D explainer short — {words_min}–{words_max} words, about 55 seconds):
+EXPLAINER_STYLE_GUIDE = """STYLE (3D explainer short — {words_min}–{words_max} words, EXACTLY ~60 seconds):
 - HOOK (first 3 seconds): shot 1 is ONE short, shocking or odd statement/question (≤ 12 words) that makes the viewer
   need the answer, e.g. "If you flush a toilet on a spaceship, you'll never make it back to Earth." Shot 1 uses camera
   push_in and a `stat` or `screen_text` that echoes the hook.
@@ -164,7 +164,11 @@ EXPLAINER_NEW_RULE = """- EVERY VIDEO GETS A BRAND-NEW 3D WORLD, built from scra
   (max {max_new}), with at least 2 different `set`s (the locations) and the rest `prop` / `hero`. Each has a unique
   snake_case name (e.g. "space_toilet_cabin", "urine_recycler", "ice_crystals"), a rich visual description (shapes,
   colours, details, what a screen/sign says, ≤ 6 letters per word of any text) and `fallback` = closest library name.
-  Scenes use ONLY these new names (plus characters). Use each new set in several shots; props where they matter."""
+  Scenes use ONLY these new names (plus characters). Use each new set in several shots; props where they matter.
+- PHOTOS: on {photos_min}–{photos_max} shots where a REAL-WORLD picture helps (the real thing the story is about, e.g. "a
+  real space-station toilet", "ice crystals under a microscope", "a tardigrade"), add `photo`: a photographer-style
+  prompt (≤ 30 words) for a realistic documentary photo of that object / place / phenomenon. NO faces or real people,
+  no text/logos. Never on two shots in a row; mostly in the explanation part. All other shots: `"photo": ""`."""
 
 EXPLAINER_RESEARCH_PROMPT = """Today is {today}. You are the researcher for a YouTube Shorts channel of 3D stick-figure
 explainers (style of Zack D. Films): short stories that open with a shocking hook and end by explaining the real science.
@@ -199,6 +203,16 @@ EXPLAINER_CATEGORY_DESC = {
     "animals": "animals and nature with strange abilities and behaviours",
     "weird": "strange-but-true facts, odd laws, records and 'what if' scenarios",
 }
+
+
+SHORTEN_PROMPT = """This is a YouTube Short script as JSON. Its narration is {n} words, but it MUST be at most {w_max} words in total
+(aim for {target}) — a voice actor reads it in ~60 seconds. Shorten it: cut detail, merge sentences, drop the least
+important shots. Keep: the shocking hook as shot 1, the story → explanation → punchline structure, every remaining
+shot's fields exactly as they are (set, props, characters, camera, photo …), the same JSON schema, and `new_objects`
+consistent with the shots that remain (still at least {min_new} new objects incl. 2 sets). Re-number scene ids from 1.
+Return ONLY the full JSON.
+
+{json}"""
 
 
 def style() -> str:
@@ -574,9 +588,17 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
                           "action": pick(c.get("action"), ACTIONS, "idle")})
         scenes.append({"id": i, "narration": narration, "set": obj(sc.get("set"), "set"), "props": props,
                        "characters": chars, "screen_text": str(sc.get("screen_text") or "")[:24],
-                       "stat": str(sc.get("stat") or "")[:28], "camera": pick(sc.get("camera"), CAMERAS, "static"),
+                       "stat": str(sc.get("stat") or "")[:28], "photo": str(sc.get("photo") or "").strip()[:300], "camera": pick(sc.get("camera"), CAMERAS, "static"),
                        "focus": int(sc["focus"]) if str(sc.get("focus", "")).isdigit() else 0,
                        "mood": pick(sc.get("mood"), MOODS, None), "accent": sc.get("accent") or None})
+    if fresh:  # photos: only on real shots, never back-to-back, capped
+        cap = int(((cfg().get("photos") or {}).get("count", 6)) if (cfg().get("photos") or {}).get("enabled", True) else 0)
+        kept, last = 0, -9
+        for k, sc in enumerate(scenes):
+            if sc["photo"] and (kept >= cap or k - last < 2 or len(sc["narration"].split()) < 3):
+                sc["photo"] = ""
+            elif sc["photo"]:
+                kept, last = kept + 1, k
     tone = str(script.get("tone") or "").lower()
     tone = tone if tone in TONES else ("somber" if DEATH_RE.search(" ".join(sc["narration"] for sc in scenes)) else "light")
     _distinct_cast(cast)
@@ -600,10 +622,13 @@ def write_script(research_text: str, feedback: str = "") -> dict:
     min_new, max_new = int(c.get("min_new_objects", 4)), int(c.get("min_new_objects", 4)) + 3
     if expl:
         words = (w_min + w_max) // 2
-        n_min, n_max = 16, 26
+        n_min, n_max = 18, 28
+        n_photos = int(((c.get("photos") or {}).get("count", 6)) if (c.get("photos") or {}).get("enabled", True) else 0) or 0
         fmt = dict(lead=EXPLAINER_LEAD.format(seconds=seconds, words_min=w_min, words_max=w_max),
                    style_guide=EXPLAINER_STYLE_GUIDE.format(words_min=w_min, words_max=w_max),
-                   lib_header=EXPLAINER_LIB_HEADER, new_rule=EXPLAINER_NEW_RULE.format(min_new=min_new, max_new=max_new))
+                   lib_header=EXPLAINER_LIB_HEADER,
+                   new_rule=(EXPLAINER_NEW_RULE if n_photos else EXPLAINER_NEW_RULE.split("- PHOTOS:")[0]).format(
+                       min_new=min_new, max_new=max_new, photos_min=max(3, n_photos - 2), photos_max=n_photos))
         min_words, max_words = int(w_min * 0.95), w_max + 12
     else:
         words = int(seconds * 3.1)
@@ -660,6 +685,19 @@ def write_script(research_text: str, feedback: str = "") -> dict:
         # saari koshishein rules todti hain → sabse achhi wali (fail se behtar; 2026-11-29 GitHub run 250/225 words par ruk gaya)
         print("script: using best attempt", flush=True)
         raw = best["text"]
+    if expl:  # Gemini often writes 250+ words → ask it to shorten (up to 2×) instead of living with a 2-minute video
+        for _ in range(2):
+            try:
+                d = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+                n = sum(len(str(x.get("narration", "")).split()) for x in d.get("scenes") or [])
+                if n <= w_max + 8:
+                    break
+                print(f"script: {n} words > {w_max} → shortening", flush=True)
+                raw = gemini.generate(SHORTEN_PROMPT.format(n=n, w_max=w_max, target=words, min_new=min_new, json=json.dumps(d, ensure_ascii=False)),
+                                      types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4)).text
+            except Exception as e:  # noqa: BLE001
+                print(f"script: shorten failed ({str(e)[:150]})", flush=True)
+                break
     script = _clean(json.loads(raw[raw.find("{"): raw.rfind("}") + 1]), lib, fresh=expl)
     script["research"] = research_text
     script["style"] = style()

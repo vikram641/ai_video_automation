@@ -393,3 +393,16 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - Overrides the note above: Gemini writes the video's objects at RENDER time (`flow.render_day` → `objgen.ensure_objects`), the render uses them, then `objgen.cleanup` deletes them (folders + library.json/registry.ts). Nothing per-video is stored or committed; shorts.yml commits only `state/shorts/run.json` and resets `video3d/` before the state commit.
 - Script rules: ALL sets/props/heroes are new (≥ `min_new_objects` = 4, ≥ 2 sets); library names are only `fallback`s. `_clean(fresh=True)` skips the library set-swap guard.
 - The early "generate right after the script" stage was removed (objects can't persist between runs now). Cost: object generation (+ one Remotion bundle per object) happens inside the render run — keep `timeout-minutes` ≥ 120.
+
+### 2026-12-05 (update 2) — 60 s video + Gemini story photos
+- Video is exactly 60.0 s: script 150–162 words; the user's ElevenLabs audio is sped up/down with ffmpeg `atempo` (pitch kept, ±12 %) so audio + `render.TAIL` (0.7 s) = `shorts.fit_seconds` (60) — `flow._fit_length`. Outside the tolerance → warning, audio used as is.
+- Photos: writer adds `photo` prompts (4–6 shots, never back-to-back, no faces/text); `photos.py` asks Gemini (`models.gemini_image`, 4:3) at render time, fallback Cloudflare FLUX, else no photo. Shown as a polaroid `PhotoCard` at the top of the shot (Short.tsx); the shot's stat card is dropped. Photos are not stored anywhere. Captions moved to the ~41 % band (below the card, above the characters).
+
+### 2026-12-06 — "audio bheji par video nahi aayi" hardening
+- objgen now works in ROUNDS: Gemini writes all open objects in parallel → `render.validate_many` (ONE Remotion bundle for all objects, was one per object per attempt) → failures retry with their error. `object_gen.max_minutes` (25) caps it. Telegram gets progress messages (🎬 job started, 🧩 objects, 📷 photos) so a silent run is visible.
+- shorts.yml: `timeout-minutes: 300` and a `failure() || cancelled()` step that sends a Telegram message (a timed-out job used to end without any message).
+- NOTE: tick.yml runs only 8:47 AM–8:47 PM IST (cron-job.org). Telegram messages (audio too) are read at the next tick; script_time is therefore 08:00. To process an audio immediately: Actions → story-pipeline → Run workflow.
+
+### 2026-12-06 — 122 s audio for a 60 s short
+- Real incident: audio was 122 s (script too long) → render job (objects + 3660 frames) hit the 120 min limit silently; re-dispatched every 100 min. Fixes: writer shortens scripts > words_max+8 (SHORTEN_PROMPT, 2×); `handle_audio` does NOT render an audio outside `fit_tolerance` — it asks (redo script / new audio / `/shortrender` to use as is); `/shortredo` now also works on failed/stuck days (not while a render <130 min old is running).
+- Historic Actions render times (run.json): 98–121 s videos took 35–90 min → a 60 s video ≈ 20–45 min.

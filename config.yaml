@@ -109,20 +109,28 @@ instant:
 shorts:
   enabled: true
   style: explainer          # explainer = Zack D. Films jaisi 3D stick-figure curiosity story (50–60 s) | news = purana US-news style
-  script_time: "06:00"      # tick :47 par chalta hai → ~06:47 par script + voiceover text Telegram par
+  script_time: "08:00"      # tick sirf 8:47 AM–8:47 PM IST har ghante :47 par chalta hai → pehle tick (~8:47 AM) par script + voiceover text Telegram par
   audio_reminder_time: "11:00"  # tab tak audio na aaye to ek reminder
   # Video tab banti hai jab tum ElevenLabs wali audio Telegram par bhejte ho (voice / audio / mp3 / wav / m4a).
   # Audio ke bina /shortrender = bot ki apni TTS voice se turant render.
   render_time: "23:59"      # news style ka purana auto-render time (explainer mein audio ka intezaar hota hai)
   # Roz alag category (Mon→Sun). Telegram /shortcat se kisi din ki category badlo.
   categories: ["space", "science", "body", "history", "tech", "animals", "weird"]
-  target_seconds: 55        # 50–60 sec
-  words_min: 130            # script 130–150 words
-  words_max: 150
+  target_seconds: 60        # video 60 sec
+  words_min: 150            # script 150–162 words (~2.6 words/sec → ~60 sec)
+  words_max: 162
+  fit_seconds: 60           # final video ki length: tumhari audio ko halka speed-adjust karke (±12% tak, pitch same) 60.0 sec par laate hain
+  fit_tolerance: 0.12
+  photos:                   # story se related Gemini photos (photo card, upar)
+    enabled: true
+    count: 6                # max photos per video (4–6 shots)
+    provider: gemini        # models.gemini_image — image generation paid ho sakta hai
+    fallback: cloudflare    # Gemini fail/quota → free FLUX; wo bhi fail → us shot mein photo nahi
   min_new_objects: 4        # HAR video ke liye kam se kam itne NAYE 3D object (2 sets + props) — library ke purane nahi
   object_gen:
     enabled: true           # naye object Gemini render ke waqt likhta hai (runner par) → check → render → DELETE; kuch store/commit nahi
-    attempts: 3             # error aaye to Gemini ko error dikhakar dobara likhwata hai
+    attempts: 3             # error aaye to Gemini ko error dikhakar dobara likhwata hai (har round mein saare objects ek saath check)
+    max_minutes: 25         # itne minute baad naye round nahi — baaki objects ko fallback, video render ko time milta hai
     designs: 1
   designs_per_object: 3     # (sirf manual /object prompt ke liye)
   watermark: ""             # video ke neeche chhota text (channel naam), khaali = kuch nahi

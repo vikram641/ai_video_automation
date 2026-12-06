@@ -16,6 +16,7 @@ export type Scene = {
   characters?: SceneCharacter[];
   screen_text?: string; // headline shown on screens/signs of the set or props
   stat?: string; // big fact card, e.g. "$2.4 BILLION"
+  image?: string; // Gemini story photo (path under public/) shown as a photo card
   camera?: CameraMove;
   focus?: number; // which character the camera frames (index in characters)
   mood?: 'day' | 'night' | 'space' | 'studio' | 'alarm';
