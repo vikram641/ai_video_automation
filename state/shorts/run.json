@@ -47,6 +47,45 @@
       "seconds": 132.8,
       "render_min": 25.4,
       "notes": []
+    },
+    "2026-12-05": {
+      "tries": 1,
+      "status": "sent",
+      "objects": {
+        "made": [
+          "mossy_forest_floor",
+          "giant_toad",
+          "beetle_anatomy_diagram",
+          "chemical_explosion_cloud",
+          "toad_stomach_interior",
+          "biology_lab_bench"
+        ],
+        "failed": []
+      },
+      "voice": "user+whisper",
+      "seconds": 123.0,
+      "render_min": 60.9,
+      "notes": [],
+      "photos": 0
+    },
+    "2026-12-06": {
+      "tries": 1,
+      "status": "sent",
+      "objects": {
+        "made": [
+          "car_interior",
+          "helium_balloon",
+          "air_molecules_cloud",
+          "suburban_road",
+          "physics_diagram_room"
+        ],
+        "failed": []
+      },
+      "voice": "user+whisper",
+      "seconds": 60.0,
+      "render_min": 27.5,
+      "notes": [],
+      "photos": 0
     }
   },
   "validations": {}
