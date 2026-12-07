@@ -1,0 +1,4 @@
+# Phase 1 — Multi-LLM routing
+Apply patch.zip at repository root using existing apply-patch workflow or extract over local checkout. Preserve your existing .env.
+Add OPENROUTER_API_KEY to .env (local) or Actions repository secrets. Keep GEMINI_API_KEY for research, vision and fallback. Optional OPENROUTER_SCRIPT_MODEL and OPENROUTER_OBJECT_MODEL select exact available free model IDs (Actions repository variables or .env). Default openrouter/free dynamically selects a free model; it does not guarantee DeepSeek or Qwen. Set llm.enabled: false to revert to Gemini. allow_paid defaults to false for OpenRouter only; Gemini billing is unchanged.
+Run `python -m unittest tests.test_llm_router` from repository root. Existing requests dependency is sufficient. Test a preview before publishing. Live API and rendering have not been tested. No hook prompt, renderer or visual QA behavior changes in this phase.

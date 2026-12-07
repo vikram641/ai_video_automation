@@ -20,6 +20,7 @@ from pathlib import Path
 from google.genai import types
 
 from .. import gemini
+from ..llm import router
 from .. import telegram as tg
 from ..config import CFG
 from . import library
@@ -82,11 +83,17 @@ def review(png: Path, o: dict) -> tuple[int, list[str]]:
         return 10, []
 
 
+def _validate_code_response(text: str) -> None:
+    if not parse_files(text or ""):
+        raise ValueError("No usable TSX code returned")
+
+
 def _write_code(o: dict, context: str, designs: int, feedback: str, prev: str, k: int) -> tuple[list[tuple[str, str]], str]:
     """One Gemini call → ([(file, source)], error)."""
     try:
-        r = gemini.generate(_prompt(o["name"], o["kind"], o.get("description", ""), context, designs, feedback, prev),
-                            types.GenerateContentConfig(temperature=0.7 if k == 0 else 0.4))
+        r = router.generate("object_generation", _prompt(o["name"], o["kind"], o.get("description", ""), context, designs, feedback, prev),
+                            types.GenerateContentConfig(temperature=0.7 if k == 0 else 0.4),
+                            validate=_validate_code_response)
         files = parse_files(r.text or "")
         return (files, "") if files else ([], "Gemini returned no code block with `export default`")
     except Exception as e:  # noqa: BLE001

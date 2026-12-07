@@ -150,3 +150,17 @@ shorts:
     rate: "+16%"             # reference shorts ~3.3 words/sec — tez
     gemini_voice: "Puck"      # upbeat; aur: Charon, Kore, Fenrir, Aoede
     whisper_model: "base.en"  # Gemini TTS ki awaaz se word timing nikalne ke liye (faster-whisper)
+
+# Phase 1: task-based LLM routing (only shorts script and object code).
+llm:
+  enabled: true
+  allow_paid: false
+  routes:
+    script:
+      provider: openrouter
+      model: "openrouter/free"
+      model_env: OPENROUTER_SCRIPT_MODEL
+    object_generation:
+      provider: openrouter
+      model: "openrouter/free"
+      model_env: OPENROUTER_OBJECT_MODEL

@@ -9,6 +9,7 @@ from datetime import date
 from google.genai import types
 
 from .. import gemini
+from ..llm import router
 from ..config import CFG
 from . import library
 
@@ -703,7 +704,7 @@ def write_script(research_text: str, feedback: str = "") -> dict:
             raise ValueError(problems[0])
 
     try:
-        raw = gemini.generate(prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.9),
+        raw = router.generate("script", prompt, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.9),
                               validate=ok).text
     except RuntimeError:
         if not best["text"]:
@@ -719,7 +720,7 @@ def write_script(research_text: str, feedback: str = "") -> dict:
                 if n <= w_max + 8:
                     break
                 print(f"script: {n} words > {w_max} → shortening", flush=True)
-                raw = gemini.generate(SHORTEN_PROMPT.format(n=n, w_max=w_max, target=words, min_new=min_new, json=json.dumps(d, ensure_ascii=False)),
+                raw = router.generate("script", SHORTEN_PROMPT.format(n=n, w_max=w_max, target=words, min_new=min_new, json=json.dumps(d, ensure_ascii=False)),
                                       types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4)).text
             except Exception as e:  # noqa: BLE001
                 print(f"script: shorten failed ({str(e)[:150]})", flush=True)
