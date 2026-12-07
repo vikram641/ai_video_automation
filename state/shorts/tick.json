@@ -102,7 +102,8 @@
       "title": "Why Crying in Space Is Surprisingly Dangerous",
       "research": "HEADLINE: Why Crying in Space Is Surprisingly Dangerous\n\nHOOK IDEA: If you cry in space, your tears won't fall.\n\nWHY IT'S INTERESTING: Without gravity to pull tears down, surface tension turns them into a growing liquid bubble over your eyes.\n\nFACTS:\n1. On Earth, gravity pulls tears downward down your cheeks as soon as a droplet forms.\n2. In the microgravity environment of space orbit, gravity no longer pulls liquid downward.\n3. Instead of dripping, surface tension becomes the dominant physical force acting on fluids.\n4. Surface tension causes tear liquid to cling tightly to the eyeball and the surrounding facial skin.\n5. As an astronaut produces more fluid, the tears accumulate into a growing liquid bubble over the eye.\n6. During a 2011 NASA spacewalk on mission STS-134, astronaut Andrew Feustel got anti-fog solution in his eye, causing intense tearing.\n7. The resulting tear bubble remained stuck to his eye, expanding until it completely blinded his vision on that side.\n8. Because space helmets are sealed, astronauts cannot reach inside to wipe their eyes with their hands.\n9. Feustel managed to clear his eye by rubbing his face against a small foam pad attached inside his helmet.\n10. If liquid bubbles are not cleared, surface tension can allow fluid to bridge across both eyes or block an astronaut's nostrils.\n\nSOURCES:\n- NASA — https://www.nasa.gov\n- Smithsonian Air & Space — https://www.airspacemag.com",
       "force": false,
-      "category": "space"
+      "category": "space",
+      "reminded": true
     }
   },
   "prompt_msgs": {},
