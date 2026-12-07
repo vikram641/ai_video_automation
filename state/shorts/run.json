@@ -86,24 +86,6 @@
       "render_min": 27.5,
       "notes": [],
       "photos": 0
-    },
-    "2026-12-08": {
-      "tries": 1,
-      "status": "sent",
-      "objects": {
-        "made": [
-          "space_station_cabin",
-          "earth_view_from_orbital",
-          "scale_model_prop",
-          "falling_elevator_prop"
-        ],
-        "failed": []
-      },
-      "voice": "gemini+whisper",
-      "seconds": 54.5,
-      "render_min": 41.8,
-      "notes": [],
-      "photos": 0
     }
   },
   "validations": {}
