@@ -1,9 +1,9 @@
 name: story-pipeline
 
 on:
-  # Trigger: cron-job.org har ghante (8:47 AM–8:47 PM IST) GitHub API se "Run workflow" dabata hai.
-  # GitHub ka apna `schedule` is repo par late/miss hota tha (2026-10-20), isliye hata diya.
-  workflow_dispatch: {}   # Actions tab se "Run workflow" dabake turant bhi chala sakte ho
+  # Trigger: cron-job.org har ghante (8:47 AM–8:47 PM IST)
+  # GitHub API se "Run workflow" dabata hai.
+  workflow_dispatch: {}
 
 concurrency:
   group: story-pipeline
@@ -11,12 +11,13 @@ concurrency:
 
 permissions:
   contents: write
-  actions: write   # /instant → instant.yml dispatch
+  actions: write
 
 jobs:
   tick:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+
     steps:
       - uses: actions/checkout@v5
 
@@ -32,6 +33,7 @@ jobs:
 
       - name: Tick
         env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -43,7 +45,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          GH_TOKEN: ${{ github.token }}   # private Release (media storage) se clips/images download
+          GH_TOKEN: ${{ github.token }}
         run: python -m pipeline tick
 
       - name: State commit
@@ -54,13 +56,13 @@ jobs:
           git add state stories characters video3d/src/objects video3d/src/objects_pending video3d/library.json
           git diff --cached --quiet || (git commit -q -m "bot: tick $(date -u +%FT%H:%MZ)" && git pull -q --rebase && git push -q)
 
-      - name: Instant dispatch   # state commit ke baad — runner ko job file mile
+      - name: Instant dispatch
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: if [ -f work/instant_dispatch ]; then gh workflow run instant.yml --ref main; fi
 
-      - name: Shorts dispatch   # 3D news short: render / object check (state commit ke baad)
+      - name: Shorts dispatch
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
