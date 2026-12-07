@@ -86,6 +86,21 @@
       "render_min": 27.5,
       "notes": [],
       "photos": 0
+    },
+    "2026-12-08": {
+      "tries": 1,
+      "status": "retry",
+      "objects": {
+        "made": [
+          "falling_elevator_prop",
+          "earth_view_from_orbital",
+          "scale_model_prop"
+        ],
+        "failed": {
+          "space_station_cabin": "v1: VISUAL REVIEW 3/10: The preview currently shows only 2D cartoon characters against a blank dark background, missing the entire 'space_station_cabin' set described in the brief.; Add 3D white walls, a small round window, blue Earth backdrop, top vents, floor prints, orange KEEP CLEAR sign, and a float board to construct the proper environment.; The overall image is extremely dark and empty, lacking proper lighting and the requested scene context.\nv2: VISUAL REVIEW 3/10: The image is just a 2D drawing of two characters against a blank dark background, completely failing to show the requested 3D set 'space_station_cabin'.; Missing all elements specified in the brief: white walls, small round window, blue Earth, top vents, floor prints, orange KEEP CLEAR sign, and float board.; The composition is nearly empty, lacking the 3D environment geometry and props necessary for a space station cabin explainer set.\nv3: VISUAL REVIEW 3/10: The image only shows two 2D cartoon characters against a blank dark background, missing the entire 3D space_station_cabin set including white walls, small round window, blue Earth, top vents, floor prints, orange KEEP CLEAR sign, and float board.; The aspect ratio is square instead of the required vertical 9:16 video format.; The scene is completely empty of the required environmental props specified in the brief."
+        }
+      },
+      "error": "Object QA blocked render: space_station_cabin"
     }
   },
   "validations": {}
