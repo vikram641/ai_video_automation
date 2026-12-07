@@ -48,7 +48,10 @@ def generate(task, contents, config, validate=None, quota=''):
             result = _openrouter(contents, config, model)
             if validate:
                 validate(result.text)
-            log.info('LLM task=%s provider=openrouter model=%s', task, model)
+            print(f"[LLM SUCCESS] task={task} "
+                  f"provider=openrouter model={model}",
+                  flush=True
+                 )
             return result
         except Exception as exc:
             log.warning('LLM task=%s OpenRouter failed (%s); Gemini fallback', task, type(exc).__name__)
