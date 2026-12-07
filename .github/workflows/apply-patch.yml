@@ -1,19 +1,37 @@
 name: apply-patch
+
 on: workflow_dispatch
+
 permissions:
   contents: write
+
 jobs:
   apply:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.PATCH_TOKEN }}
+
       - name: Apply patch.zip
         run: |
+          set -e
+
           test -f patch.zip || { echo "patch.zip repo ke root mein nahi mili"; exit 1; }
+
           unzip -o -q patch.zip
           rm patch.zip
+
           git config user.name "patch-bot"
           git config user.email "patch-bot@users.noreply.github.com"
+
           git add -A
-          git diff --cached --quiet && echo "kuch badla nahi" || (git commit -q -m "apply explainer patch" && git push -q)
-          
+
+          if git diff --cached --quiet; then
+            echo "No changes found"
+          else
+            git commit -m "apply explainer patch"
+            git push origin HEAD:main
+            echo "Patch applied successfully"
+          fi
