@@ -44,7 +44,7 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
           "automatically; it must work on the first try: import ONLY from 'react', 'three' and '../../kit'; use only "
           "components/helpers listed above with exactly those prop names; never `new` a three.js object per frame; "
           "no text longer than a few words. Make it look rich and specific to the description (props, details, colour "
-          "accents, a bit of `t` animation) — it must read clearly in a vertical 9:16 frame. Keep the centre of the frame "
+          "accents, a bit of `t` animation) — it must read clearly in a vertical 9:16 frame. For sets put recognizable focal geometry behind z=-2 or above y=4; ClearZone hides central geometry. For props use opaque visible meshes with lighting-independent accents and a recognizable silhouette. Keep the centre of the frame "
           "clear for the characters. NEVER put large transparent / glowing spheres, discs or light cones in front of "
           "screens, signs or the centre (they wash out the text): lights are small fixtures above or behind, screens "
           "stay fully readable. Screen/sign text must fit the story (no 'BREAKING NEWS' unless the story is news).")
@@ -69,7 +69,7 @@ Score 8+ = good enough to use."""
 
 
 def review(png: Path, o: dict) -> tuple[int, list[str]]:
-    """Gemini looks at the rendered preview and scores it. Failure to review never blocks the object (returns 10)."""
+    """Gemini looks at the rendered preview and scores it. Failure to review rejects the object."""
     try:
         from google.genai import types as T
 
@@ -77,10 +77,13 @@ def review(png: Path, o: dict) -> tuple[int, list[str]]:
         r = gemini.generate([part, REVIEW_PROMPT.format(kind=o.get("kind", "prop"), name=o["name"], description=o.get("description", ""))],
                             T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2))
         d = json.loads(r.text[r.text.find("{"): r.text.rfind("}") + 1])
-        return int(d.get("score", 10)), [str(x) for x in (d.get("problems") or [])][:5]
+        score = d["score"]
+        if type(score) is not int or not 1 <= score <= 10 or not isinstance(d.get("problems"), list):
+            raise ValueError("invalid visual review")
+        return score, [str(x) for x in d["problems"]][:5]
     except Exception as e:  # noqa: BLE001
         print(f"objgen: review skipped ({str(e)[:120]})", flush=True)
-        return 10, []
+        return 0, ["Visual review unavailable; retry validation"]
 
 
 def _validate_code_response(text: str) -> None:
@@ -115,20 +118,20 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
     used = {sc.get("set") for sc in script.get("scenes", [])} | {p["name"] for sc in script.get("scenes", []) for p in sc.get("props", [])}
     todo = [o for o in script.get("new_objects", []) if o["name"] not in lib and o["name"] in used]
     out: dict = {"made": [], "failed": {}}
-    if not todo or not cfg().get("enabled", True):
+    if not todo:
+        return out
+    if not cfg().get("enabled", True):
+        out["failed"] = {o["name"]: "Object generation disabled" for o in todo}
         return out
     attempts, designs = int(cfg().get("attempts", 3)), int(cfg().get("designs", 1))
     budget = float(cfg().get("max_minutes", 25)) * 60
     context = f"{script.get('title', '')} — new object for a 3D stick-figure explainer short"
     t0 = time.time()
     if notify:
-        tg.send(f"🧩 Gemini {len(todo)} naye 3D object bana raha hai: " + ", ".join(f"<b>{tg.esc(o['name'])}</b>" for o in todo))
+        tg.send(f"🧩 AI {len(todo)} naye 3D object bana raha hai: " + ", ".join(f"<b>{tg.esc(o['name'])}</b>" for o in todo))
     open_ = {o["name"]: o for o in todo}
     feedback: dict[str, str] = {}
     prev: dict[str, str] = {}
-    keep_best: dict[str, tuple[int, list]] = {}
-    files_of = lambda n: list(prev_files.get(n, []))  # noqa: E731
-    prev_files: dict[str, list] = {}
     for k in range(attempts):
         if not open_ or (k > 0 and time.time() - t0 > budget):
             break
@@ -144,57 +147,39 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
             library.discard(n)
             if library.add_pending(n, files, replace=True):
                 prev[n] = files[0][1]
-                prev_files[n] = files
                 ready.append(n)
             else:
                 out["failed"][n] = feedback[n] = "no design with an `export` was written"
         res = render.validate_many(ready, work / f"round{k}") if ready else {}
         for n in ready:
             r = res.get(n) or {"ok": [], "errors": {"all": "no result"}, "previews": {}}
-            if r["ok"] and cfg().get("review", True) and k < attempts - 1 and time.time() - t0 < budget:
-                png = next(iter(r["previews"].values()), None)
-                score, problems = review(png, open_[n]) if png else (10, [])
-                print(f"objgen: {n} review {score}/10 {problems}", flush=True)
-                if score < int(cfg().get("min_score", 7)) and problems:  # looks wrong → another round with the critique
-                    out["failed"][n] = feedback[n] = "VISUAL REVIEW (score %d/10) — fix these: " % score + "; ".join(problems)
-                    keep_best[n] = (score, files_of(n))
-                    library.discard(n)
-                    print(f"objgen: {n} sent back for fixes", flush=True)
-                    continue
-            if r["ok"]:
-                library.approve(n, r["ok"])
+            approved = []
+            for design in r["ok"]:
+                png = r["previews"].get(design)
+                score, problems = review(png, open_[n]) if png else (0, ["Missing preview"])
+                print(f"objgen: {n}/{design} review {score}/10 {problems}", flush=True)
+                if score >= int(cfg().get("min_score", 8)):
+                    approved.append(design)
+                else:
+                    r["errors"][design] = f"VISUAL REVIEW {score}/10: " + ("; ".join(problems) or "Object not recognizable; improve geometry and framing")
+            if approved and library.approve(n, approved):
                 out["made"].append(n)
                 out["failed"].pop(n, None)
                 open_.pop(n, None)
                 if notify:
-                    for _d, png in list(r["previews"].items())[:1]:
-                        tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(n)}</b> ({open_.get(n, {}).get('kind') or next((o['kind'] for o in todo if o['name'] == n), '')}) ✅ Gemini ne banaya")
+                    for _d, png in [(d, r["previews"][d]) for d in approved][:1]:
+                        tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(n)}</b> ({open_.get(n, {}).get('kind') or next((o['kind'] for o in todo if o['name'] == n), '')}) ✅ visual QA passed")
             else:
-                err = "\n".join(f"{d}: {e}" for d, e in r["errors"].items())
+                err = "\n".join(f"{d}: {e}" for d, e in r["errors"].items()) or "No approved design registered"
                 out["failed"][n] = feedback[n] = err
                 library.discard(n)
                 print(f"objgen: {n} round {k + 1}/{attempts} failed: {err[:300]}", flush=True)
         print(f"objgen: round {k + 1} done — {len(out['made'])}/{len(todo)} ok, {round((time.time() - t0) / 60, 1)} min", flush=True)
-    for n in list(open_):  # a later attempt broke it, but an earlier version rendered fine (just scored low) → use that one
-        if n in keep_best and keep_best[n][1]:
-            try:
-                library.discard(n)
-                if library.add_pending(n, keep_best[n][1], replace=True):
-                    rr = render.validate_many([n], work / f"best_{n}").get(n) or {}
-                    if rr.get("ok"):
-                        library.approve(n, rr["ok"])
-                        out["made"].append(n)
-                        out["failed"].pop(n, None)
-                        open_.pop(n, None)
-                        print(f"objgen: {n} → best earlier version used (score {keep_best[n][0]})", flush=True)
-            except Exception:  # noqa: BLE001
-                traceback.print_exc()
     for n in open_:
         library.discard(n)
     if notify:
         for n in open_:
-            fb = next((o.get("fallback") for o in todo if o["name"] == n), None)
-            tg.send(f"⚠️ <b>{tg.esc(n)}</b> nahi bana — fallback <b>{tg.esc(str(fb))}</b> lagega.\n<code>{tg.esc(out['failed'].get(n, ''))[:400]}</code>")
+            tg.send(f"⚠️ <b>{tg.esc(n)}</b> nahi bana — render blocked (unverified object).\n<code>{tg.esc(out['failed'].get(n, ''))[:400]}</code>")
     print(f"objgen: {len(out['made'])} made, {len(open_)} failed in {round((time.time() - t0) / 60, 1)} min", flush=True)
     library.sync()
     return out

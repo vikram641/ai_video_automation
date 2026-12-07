@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import json
 import logging
 import os
+import time
 import requests
 from .. import gemini
 from ..config import CFG
@@ -45,16 +46,17 @@ def generate(task, contents, config, validate=None, quota=''):
     # Avoid accidental paid model selection; free router or explicit :free models only.
     if model and (model.endswith(':free') or model == 'openrouter/free' or settings.get('allow_paid', False)):
         try:
+            started = time.monotonic()
             result = _openrouter(contents, config, model)
             if validate:
                 validate(result.text)
             print(f"[LLM SUCCESS] task={task} "
-                  f"provider=openrouter model={model}",
+                  f"provider=openrouter model={model} seconds={time.monotonic()-started:.1f}",
                   flush=True
                  )
             return result
         except Exception as exc:
-            log.warning('LLM task=%s OpenRouter failed (%s); Gemini fallback', task, type(exc).__name__)
+            print(f'[LLM FALLBACK] task={task} provider=openrouter error={type(exc).__name__}: ' + str(exc).replace(os.environ.get('OPENROUTER_API_KEY') or '\x00', '[REDACTED]')[:300], flush=True)
     else:
         log.warning('LLM task=%s no permitted OpenRouter model; Gemini fallback', task)
     return gemini.generate(contents, config, validate=validate, quota=quota)

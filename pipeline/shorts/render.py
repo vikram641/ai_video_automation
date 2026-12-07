@@ -40,9 +40,12 @@ def _render_streaming(*args: str) -> tuple[int, str]:
                          stderr=subprocess.STDOUT, text=True, env=env)
     tail: list[str] = []
     last_pct, t0 = -10, time.time()
+    object_errors = set()
     for line in p.stdout:  # type: ignore[union-attr]
         line = line.rstrip()
         tail = (tail + [line])[-60:]
+        if "[object-error]" in line:
+            object_errors.add(line[:500])
         m = re.search(r"Rendered (\d+)/(\d+)", line)
         if m:
             pct = int(m.group(1)) * 100 // max(1, int(m.group(2)))
@@ -51,7 +54,10 @@ def _render_streaming(*args: str) -> tuple[int, str]:
                 print(f"render: {pct}% ({m.group(1)}/{m.group(2)} frames, {round((time.time() - t0) / 60, 1)} min)", flush=True)
         elif "Encoded" in line or "Bundling done" in line:
             print(f"render: {line[:120]} ({round((time.time() - t0) / 60, 1)} min)", flush=True)
-    return p.wait(), "\n".join(tail)
+    code = p.wait()
+    if object_errors:
+        return 1, "\n".join(sorted(object_errors))
+    return code, "\n".join(tail)
 
 
 def ensure_node_modules() -> None:
@@ -117,11 +123,19 @@ def build_props(script: dict, words: list[dict], audio_rel: str, total: float, m
             "screen_text": sc.get("screen_text") or None, "stat": sc.get("stat") or None,
             "camera": sc.get("camera") or "static", "mood": sc.get("mood") or None, "accent": sc.get("accent") or None,
         })
+    required = {o["name"] for o in script.get("new_objects", [])}
+    def assets(rows):
+        return {s["set"]["name"] if isinstance(s.get("set"), dict) else s.get("set") for s in rows} | {p["name"] for s in rows for p in s.get("props", [])}
+    missing = (required & assets(scenes)) - assets(out_scenes)
+    if missing:
+        raise RuntimeError("Required assets lost during scene timing: " + ", ".join(sorted(missing)))
     # background dikhna chahiye: close shots max ~25% aur kabhi 2 se zyada lagataar nahi → baaki wide variants
     close = {"close_up", "extreme_close_up", "medium", "over_shoulder"}
     wides = ["static", "wide", "dolly_left", "push_in", "dolly_right", "pan_left", "orbit"]
     run_len, n_close = 0, 0
     for k, sc in enumerate(out_scenes):
+        if sc["props"]:
+            sc["camera"] = "wide"
         if sc["camera"] in close:
             if run_len >= 1 or n_close >= max(2, len(out_scenes) // 4):
                 sc["camera"] = wides[k % len(wides)]

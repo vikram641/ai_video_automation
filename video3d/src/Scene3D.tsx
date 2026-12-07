@@ -204,6 +204,7 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number; fla
   const t = frame / fps;
   const dur = scene.duration / fps;
   const Set = scene.set ? resolveObject(scene.set.name, scene.set.design) : null;
+  if (scene.set && !Set) throw new Error(`[object-error] ${scene.set.name}: missing set`);
   const props0 = (scene.props ?? []).slice(0, 3);
   const chars = (scene.characters ?? []).slice(0, 4);
   // two props must never share a slot (they overlapped): the second one takes the next free slot
@@ -252,7 +253,7 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number; fla
       {Set && scene.mood && <Lights mood={scene.mood} t={t} />}
       {props.map((p, i) => {
         const Obj = resolveObject(p.name, p.design);
-        if (!Obj) return null;
+        if (!Obj) throw new Error(`[object-error] ${p.name}: missing prop`);
         let slot: Slot = p.slot ?? (props.length === 1 ? 'center' : i === 0 ? 'left' : 'right');
         // character ke aage prop na aaye: center/table → side (character dusri taraf khisakta hai)
         if (chars.length > 0 && (slot === 'center' || slot === 'table')) slot = i === 0 ? 'right' : 'left';

@@ -20,6 +20,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
   const meta = ((pending ? PENDING_META : META) as Record<string, {kind?: string}>)[object] ?? {};
   const kind = meta.kind ?? 'prop';
   if (!ready) return null;
+  if (!Obj) throw new Error(`[object-error] ${object}: missing preview component`);
   // same view as the real video (camera 0,2.9,12.5) so the review sees what the viewer sees: flat 2D characters in front, props behind
   const cam: [number, number, number] = kind === 'set' ? [0, 2.9, 12.5] : kind === 'hero' ? [0, 3.2, 14] : [0, 2.9, 12.5];
   return (

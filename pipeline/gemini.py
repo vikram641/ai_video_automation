@@ -47,6 +47,7 @@ def generate(contents, config, validate=None, quota: str = ""):
                 r = client().models.generate_content(model=model, contents=contents, config=config)
                 if validate:
                     validate(r.text)
+                print(f"[LLM SUCCESS] provider=gemini model={model} quota={quota}", flush=True)
                 return r
             except Exception as e:  # noqa: BLE001
                 last = e

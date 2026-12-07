@@ -662,16 +662,18 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
         # is video ke NAYE 3D objects Gemini abhi likhta hai — sirf is render ke liye; video ke baad delete (kuch store nahi)
         if explainer():
             from . import objgen
+            before = set(library.sync())
             try:
                 res = objgen.ensure_objects(script, work / "objects")
-                made = res["made"]
-                rs["objects"] = {"made": made, "failed": list(res["failed"])}
-            except Exception as e:  # noqa: BLE001
-                traceback.print_exc()
-                made = [o["name"] for o in script.get("new_objects", [])]  # jo bhi aadha ban gaya, cleanup mein jayega
-                tg.send(f"⚠️ Object generation fail: <code>{tg.esc(str(e))[:800]}</code>\nFallback objects lagenge.")
+                rs["objects"] = {"made": res["made"], "failed": res["failed"]}
+                if res["failed"]:
+                    raise RuntimeError("Object QA blocked render: " + ", ".join(res["failed"]))
+            finally:
+                made = [o["name"] for o in script.get("new_objects", []) if o["name"] not in before and o["name"] in library.sync()]
         lib = library.sync()
         script2, notes = render.substitute(script, lib)
+        if explainer() and notes:
+            raise RuntimeError("Missing scene assets: " + "; ".join(notes))
         user_audio = _fetch_user_audio(day or {}, work)
         audio, words, engine = voice.synthesize(script2["scenes"], work, user_audio=user_audio)
         print(f"voice: {engine}, {round(voice.duration(audio), 1)} s audio, {round((time.time() - t0) / 60, 1)} min", flush=True)

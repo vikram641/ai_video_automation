@@ -526,6 +526,9 @@ export function worldBox(root: THREE.Object3D): THREE.Box3 | null {
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!(m as unknown as {isMesh?: boolean}).isMesh || !o.visible) return;
+    for (let parent = o.parent; parent && parent !== root; parent = parent.parent) {
+      if (!parent.visible) return;
+    }
     const mat = Array.isArray(m.material) ? m.material[0] : m.material;
     if (mat && mat.transparent && mat.opacity < 0.35) return;
     if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
