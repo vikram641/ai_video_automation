@@ -1,0 +1,485 @@
+{
+  "title": "Why Crying in Space Is Surprisingly Dangerous",
+  "description": "When you cry in microgravity, surface tension forces tears to gather into expanding bubbles over your eyes instead of dripping down your cheeks.\n\nSources: NASA, Smithsonian Air & Space\n\n#shorts #science #space #nasa #physics",
+  "tags": [
+    "space",
+    "nasa",
+    "crying in space",
+    "physics",
+    "surface tension",
+    "microgravity",
+    "spacewalk",
+    "science facts",
+    "astronauts"
+  ],
+  "topic": "space crying hazards",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#3b82f6",
+      "outfit": "spacesuit",
+      "hat": "helmet",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "astronaut"
+    },
+    "astro": {
+      "body": "#10b981",
+      "outfit": "spacesuit",
+      "hat": "helmet",
+      "hold": "none",
+      "tag": "ASTRONAUT",
+      "preset": "astronaut"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "If you cry in space, your tears never fall down.",
+      "set": "space_orbit_view",
+      "props": [
+        {
+          "name": "tear_bubble_prop",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "NO TEARS",
+      "stat": "NO GRAVITY",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#3b82f6"
+    },
+    {
+      "id": 2,
+      "narration": "On Earth, gravity pulls tear droplets right down your cheeks.",
+      "set": "earth_living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "think"
+        }
+      ],
+      "screen_text": "EARTH",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#22c55e"
+    },
+    {
+      "id": 3,
+      "narration": "But in orbit, gravity no longer pulls liquid downward.",
+      "set": "space_orbit_view",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ZERO G",
+      "stat": "ZERO G",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#3b82f6"
+    },
+    {
+      "id": 4,
+      "narration": "Instead, surface tension becomes the main physical force in space.",
+      "set": "space_orbit_view",
+      "props": [
+        {
+          "name": "tear_bubble_prop",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PHYSICS",
+      "stat": "SURFACE TENSION",
+      "photo": "Close up macro photo of surface tension forming a spherical water droplet hovering in microgravity environment aboard space station.",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#06b6d4"
+    },
+    {
+      "id": 5,
+      "narration": "Tears cling tightly to your eyeball and surrounding skin.",
+      "set": "earth_living_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "CLING",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "day",
+      "accent": "#3b82f6"
+    },
+    {
+      "id": 6,
+      "narration": "As your eyes produce fluid, tears start to accumulate.",
+      "set": "space_orbit_view",
+      "props": [
+        {
+          "name": "tear_bubble_prop",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BUILDUP",
+      "stat": "",
+      "photo": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#06b6d4"
+    },
+    {
+      "id": 7,
+      "narration": "They form a growing liquid bubble over your eye.",
+      "set": "space_orbit_view",
+      "props": [
+        {
+          "name": "tear_bubble_prop",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "BUBBLE",
+      "stat": "",
+      "photo": "Detailed close up photo of a clear liquid water sphere clinging to a glass surface in microgravity.",
+      "camera": "close_up",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#3b82f6"
+    },
+    {
+      "id": 8,
+      "narration": "During a two thousand eleven spacewalk, this really happened.",
+      "set": "space_orbit_view",
+      "props": [],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "2011",
+      "stat": "STS 134",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#f59e0b"
+    },
+    {
+      "id": 9,
+      "narration": "Anti fog solution accidentally leaked into an astronaut's eye.",
+      "set": "space_orbit_view",
+      "props": [],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "LEAK",
+      "stat": "",
+      "photo": "Macro close up documentary photo of anti fog liquid droplets inside a clear space helmet visor.",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ef4444"
+    },
+    {
+      "id": 10,
+      "narration": "His eye reacted by producing a flood of tears.",
+      "set": "space_orbit_view",
+      "props": [
+        {
+          "name": "tear_bubble_prop",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "sad",
+          "action": "think"
+        }
+      ],
+      "screen_text": "TEARS",
+      "stat": "",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ef4444"
+    },
+    {
+      "id": 11,
+      "narration": "A giant tear bubble expanded across his eyeball.",
+      "set": "space_orbit_view",
+      "props": [
+        {
+          "name": "tear_bubble_prop",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "EXPAND",
+      "stat": "",
+      "photo": "",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ef4444"
+    },
+    {
+      "id": 12,
+      "narration": "The trapped fluid completely blinded his vision.",
+      "set": "helmet_interior_view",
+      "props": [],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "sad",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "BLIND",
+      "stat": "BLINDED",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ef4444"
+    },
+    {
+      "id": 13,
+      "narration": "Because helmets are sealed, hands cannot reach inside.",
+      "set": "helmet_interior_view",
+      "props": [],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "worried",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "SEALED",
+      "stat": "",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#f59e0b"
+    },
+    {
+      "id": 14,
+      "narration": "The astronaut could not wipe his eye with fingers.",
+      "set": "helmet_interior_view",
+      "props": [],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "sad",
+          "action": "think"
+        }
+      ],
+      "screen_text": "NO ACCESS",
+      "stat": "",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#f59e0b"
+    },
+    {
+      "id": 15,
+      "narration": "He saved his sight using a clever interior feature.",
+      "set": "helmet_interior_view",
+      "props": [
+        {
+          "name": "valsalva_pad_prop",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PAD",
+      "stat": "FOAM PAD",
+      "photo": "Documentary photo of a small foam valsalva device pad inside an astronaut extravehicular space suit helmet.",
+      "camera": "close_up",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#22c55e"
+    },
+    {
+      "id": 16,
+      "narration": "He rubbed his face against a small foam pad.",
+      "set": "helmet_interior_view",
+      "props": [
+        {
+          "name": "valsalva_pad_prop",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "astro",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "RUB",
+      "stat": "",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#22c55e"
+    },
+    {
+      "id": 17,
+      "narration": "Without this, surface tension can bridge across both eyes.",
+      "set": "space_orbit_view",
+      "props": [
+        {
+          "name": "tear_bubble_prop",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "HAZARD",
+      "stat": "",
+      "photo": "High magnification close up photo of liquid water bridging across two smooth glass spherical surfaces.",
+      "camera": "wide",
+      "focus": 0,
+      "mood": "space",
+      "accent": "#ef4444"
+    },
+    {
+      "id": 18,
+      "narration": "Liquid can even block nostrils, cutting off breathing completely.",
+      "set": "space_orbit_view",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "DANGER",
+      "stat": "",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "mood": "alarm",
+      "accent": "#ef4444"
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "space_orbit_view",
+      "kind": "set",
+      "description": "Black starry space set featuring curved blue Earth horizon and glossy white space station exterior module.",
+      "fallback": "space"
+    },
+    {
+      "name": "earth_living_room",
+      "kind": "set",
+      "description": "Cozy home interior with blue sofa, wooden coffee table, and window showing green trees under blue sky.",
+      "fallback": "living_room"
+    },
+    {
+      "name": "helmet_interior_view",
+      "kind": "set",
+      "description": "Inner perspective of a high-tech white helmet visor frame with grey padded lining and subtle reflections.",
+      "fallback": "lab"
+    },
+    {
+      "name": "tear_bubble_prop",
+      "kind": "prop",
+      "description": "Glossy floating translucent blue sphere representing a water droplet ball in microgravity.",
+      "fallback": "bucket"
+    },
+    {
+      "name": "valsalva_pad_prop",
+      "kind": "prop",
+      "description": "Small dark grey rectangular foam pad mounted on a white plastic interior bracket.",
+      "fallback": "briefcase"
+    }
+  ],
+  "research": "HEADLINE: Why Crying in Space Is Surprisingly Dangerous\n\nHOOK IDEA: If you cry in space, your tears won't fall.\n\nWHY IT'S INTERESTING: Without gravity to pull tears down, surface tension turns them into a growing liquid bubble over your eyes.\n\nFACTS:\n1. On Earth, gravity pulls tears downward down your cheeks as soon as a droplet forms.\n2. In the microgravity environment of space orbit, gravity no longer pulls liquid downward.\n3. Instead of dripping, surface tension becomes the dominant physical force acting on fluids.\n4. Surface tension causes tear liquid to cling tightly to the eyeball and the surrounding facial skin.\n5. As an astronaut produces more fluid, the tears accumulate into a growing liquid bubble over the eye.\n6. During a 2011 NASA spacewalk on mission STS-134, astronaut Andrew Feustel got anti-fog solution in his eye, causing intense tearing.\n7. The resulting tear bubble remained stuck to his eye, expanding until it completely blinded his vision on that side.\n8. Because space helmets are sealed, astronauts cannot reach inside to wipe their eyes with their hands.\n9. Feustel managed to clear his eye by rubbing his face against a small foam pad attached inside his helmet.\n10. If liquid bubbles are not cleared, surface tension can allow fluid to bridge across both eyes or block an astronaut's nostrils.\n\nSOURCES:\n- NASA — https://www.nasa.gov\n- Smithsonian Air & Space — https://www.airspacemag.com",
+  "style": "explainer"
+}
