@@ -383,8 +383,12 @@ KIT (the ONLY things you may import; every piece takes position/rotation/scale, 
 - Screen({{w,h,text,sub,bg,fg,frame}})   glowing screen/sign with auto-fitted bold text (TVs, monitors, billboards)
 - Label({{text,w,h,color,bg,glow}})   flat text (names, logos, signs)
 - Glow({{r,color,intensity}})   light blob (lamps, LEDs, flames)     Particles({{count,area,color,size,t,fall,seed}})  dust/snow/sparks
-- Floor({{color,color2,pattern:'plain'|'checker'|'grid'|'tiles',repeat}})   Sky({{top,bottom}})   Stars({{t}})   Shadow({{r}})
-- Lights({{mood:'day'|'night'|'space'|'studio'|'alarm', t}})   — ONLY sets add lights/floor/sky/background
+- Floor({{color,color2,pattern:'plain'|'checker'|'grid'|'tiles',repeat,size}})   Sky({{top,mid,bottom}})   Stars({{t}})   Shadow({{r}})
+- WORLD BLOCKS (plain 3D, for outdoor/realistic sets — use them, then add your own story-specific pieces):
+  Tree({{position,scale,leaf,leaf2,trunk,seed}}) ~7 tall   Road({{length,width,z0,dashed}}) runs away along −z   Grass({{center,area:[w,d],count,color,avoidX}})
+  Cloud({{position,scale}}) (y 12–30, z −25…−55)   Car({{position,rotation,scale,color,kind:'sedan'|'police'|'truck',t}})   Fence({{position,length}})
+  Fog for depth: <fog attach="fog" args={{['#cfe6f7', 30, 110]}} />
+- Lights({{mood:'day'|'night'|'space'|'studio'|'alarm'|'sunset'|'storm', t}})   — ONLY sets add lights/floor/sky/background
 - palette.{{white, offWhite, ink, dark, navy, blue, sky, teal, green, yellow, orange, red, pink, purple, brown, wood, gray, steel, black, screen, glow}}
 - wave(t, speed, amount, phase)  ease(t, t0, t1) → 0..1   rand(seed) → 0..1 deterministic
 - You may also use raw R3F elements: <group>, <mesh> with three.js geometries/materials.
@@ -399,8 +403,10 @@ WORLD RULES:
   If the set has a screen/sign, show `text` on it (headline of the scene).
 - Animate ONLY with `t` (seconds). Subtle life: blinking lights, gentle bob, rotating parts. No Math.random,
   no Date, no useFrame, no fetch, no external files/URLs/textures, no other imports.
-- Style: bright, clean, cartoon/toy look like a modern animated explainer (rounded boxes, flat colours from the palette,
-  a few glowing accents). 15–60 meshes is plenty. No text longer than a few words.
+- Style: STYLISED-REALISTIC 3D world (think Unreal-engine cartoon realism: soft sun light, sky with clouds, fog for depth,
+  real-looking roads / buildings / vehicles / nature with layered detail and some wear) — NOT a toy set. 60–250 meshes.
+  The characters on top are flat 2D cartoon sprites with a black outline, so keep the ground and background in mid-tones
+  and avoid pure white/pure black large areas right behind the characters. No text longer than a few words.
 - The {n_designs} designs must look clearly different (shape, colour scheme, era/style), all fitting the description.
 
 Reply with only the files.

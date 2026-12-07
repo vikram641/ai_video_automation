@@ -2,7 +2,8 @@ import type {Action, Expression, Look} from './characters/Person';
 
 export type Slot = 'left' | 'right' | 'center' | 'back' | 'hero' | 'sky' | 'table';
 export type CameraMove = 'static' | 'push_in' | 'pull_out' | 'orbit' | 'pan_left' | 'pan_right' | 'low_angle' | 'high_angle' | 'shake' | 'close_up' | 'wide'
-  | 'medium' | 'extreme_close_up' | 'over_shoulder' | 'corridor' | 'street_low' | 'follow' | 'dolly_left' | 'dolly_right';
+  | 'medium' | 'extreme_close_up' | 'over_shoulder' | 'corridor' | 'street_low' | 'follow' | 'dolly_left' | 'dolly_right'
+  | 'crane_up' | 'whip_pan' | 'drone' | 'orbit_close';
 
 export type SceneProp = {name: string; design?: string; slot?: Slot; text?: string};
 export type SceneCharacter = {look?: Look; expression?: Expression; action?: Action; facing?: number};
@@ -19,7 +20,8 @@ export type Scene = {
   image?: string; // Gemini story photo (path under public/) shown as a photo card
   camera?: CameraMove;
   focus?: number; // which character the camera frames (index in characters)
-  mood?: 'day' | 'night' | 'space' | 'studio' | 'alarm';
+  target?: Slot; // camera also leans toward this prop slot (what the sentence is about)
+  mood?: 'day' | 'night' | 'space' | 'studio' | 'alarm' | 'sunset' | 'storm';
   background?: string; // used when there is no set
   accent?: string;
 };
@@ -35,6 +37,7 @@ export type ShortProps = {
   sfxVolume?: number;
   scenes: Scene[];
   words: Word[];
+  flat?: boolean; // 2D flat characters (config shorts.character_style: flat)
   watermark?: string;
 };
 

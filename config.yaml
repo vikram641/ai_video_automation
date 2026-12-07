@@ -116,6 +116,7 @@ shorts:
   render_time: "23:59"      # news style ka purana auto-render time (explainer mein audio ka intezaar hota hai)
   # Roz alag category (Mon→Sun). Telegram /shortcat se kisi din ki category badlo.
   categories: ["space", "science", "body", "history", "tech", "animals", "weird"]
+  character_style: flat     # flat = 2D cartoon sprite characters (outline, unlit) in the 3D world | 3d = purane 3D toy characters
   target_seconds: 60        # video 60 sec
   words_min: 150            # script 150–162 words (~2.6 words/sec → ~60 sec)
   words_max: 162
@@ -130,7 +131,9 @@ shorts:
   object_gen:
     enabled: true           # naye object Gemini render ke waqt likhta hai (runner par) → check → render → DELETE; kuch store/commit nahi
     attempts: 3             # error aaye to Gemini ko error dikhakar dobara likhwata hai (har round mein saare objects ek saath check)
-    max_minutes: 25         # itne minute baad naye round nahi — baaki objects ko fallback, video render ko time milta hai
+    max_minutes: 30         # itne minute baad naye round nahi — baaki objects ko fallback, video render ko time milta hai
+    review: true            # Gemini har object ka preview khud dekhta hai (overlap/khali/galat?) → score < min_score ho to sudharne ke liye wapas
+    min_score: 7
     designs: 1
   designs_per_object: 3     # (sirf manual /object prompt ke liye)
   watermark: ""             # video ke neeche chhota text (channel naam), khaali = kuch nahi

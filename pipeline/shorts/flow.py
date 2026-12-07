@@ -565,8 +565,13 @@ def run_all() -> None:
             r["validations"][name] = {"hash": h, "ok": [], "errors": {"all": str(e)[:1500]}, "at": time.time()}
             tg.send(f"⚠️ <b>{tg.esc(name)}</b> check fail: <code>{tg.esc(str(e))[:1500]}</code>")
         save_run(r)
-    for d, day in sorted(t["days"].items()):
+    for d, day in sorted(t["days"].items(), reverse=True):  # newest day first — an old stuck day must never block today's
         if day.get("status") != "render_requested" or r["renders"].get(d, {}).get("status") in ("sent", "failed"):
+            continue
+        if time.time() - day.get("requested_at", time.time()) > 20 * 3600:  # 2026-12-06: yesterday's 122 s render was picked up before today's
+            r["renders"].setdefault(d, {"tries": 0}).update(status="failed", error="stale (>20h) — skipped")
+            save_run(r)
+            tg.send(f"⏭ {d} ka purana render skip kiya (20 ghante se zyada purana). Us din ki video chahiye to us din ka script dobara bana lo.")
             continue
         rs = r["renders"].setdefault(d, {"tries": 0})
         rs["tries"] = rs.get("tries", 0) + 1
@@ -651,7 +656,7 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
     work.mkdir(parents=True)
     t0 = time.time()
     made: list[str] = []
-    tg.send(f"🎬 Render job shuru ({d}): {'audio mili ✅' if (day or {}).get('audio') else 'bot ki voice'} → 3D objects → photos → video. "
+    tg.send(f"🎬 Render job shuru ({d} · {tg.esc(script.get('title', ''))[:60]}): {'audio mili ✅' if (day or {}).get('audio') else 'bot ki voice'} → 3D objects → photos → video. "
             "Har step ka update yahin aayega.")
     try:
         # is video ke NAYE 3D objects Gemini abhi likhta hai — sirf is render ke liye; video ke baad delete (kuch store nahi)

@@ -11,7 +11,7 @@
  *   - Every object gets ObjectProps: `t` (seconds since the scene started) for animation, and optional
  *     `text` (headline for screens/signs) and `accent` (a highlight colour).
  */
-import React, {useLayoutEffect, useMemo, useRef} from 'react';
+import React, {createContext, useContext, useLayoutEffect, useMemo, useRef} from 'react';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -82,8 +82,32 @@ export const ease = (t: number, t0: number, t1: number) => {
 
 type MatProps = {color?: string; emissive?: string; emissiveIntensity?: number; opacity?: number; metal?: boolean; flat?: boolean};
 
-export const Mat: React.FC<MatProps> = ({color = palette.white, emissive, emissiveIntensity = 1, opacity, metal, flat}) =>
-  flat ? (
+/** Flat-2D mode (reference: "The Instinct That Makes You Crash"): everything inside is unlit + ink outline → paper-cutout look.
+ *  Provided by <Person flat> only, so sets/props stay fully 3D. */
+export const FlatCtx = createContext(false);
+export const useFlat = () => useContext(FlatCtx);
+
+const HULL = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  uniforms: {w: {value: 0.03}},
+  vertexShader: 'uniform float w; void main(){ vec3 p = position + normalize(normal) * w; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
+  fragmentShader: 'void main(){ gl_FragColor = vec4(0.055, 0.063, 0.086, 1.0); }',
+});
+
+/** Inverted-hull ink outline (only in flat mode, only for pieces big enough to carry one). */
+const Outlined: React.FC<{show: boolean; geometry?: THREE.BufferGeometry; children?: React.ReactNode}> = ({show, geometry, children}) => {
+  const flat = useContext(FlatCtx);
+  if (!flat || !show) return null;
+  return (
+    <mesh geometry={geometry} material={HULL}>
+      {children}
+    </mesh>
+  );
+};
+
+export const Mat: React.FC<MatProps> = ({color = palette.white, emissive, emissiveIntensity = 1, opacity, metal, flat: flatProp}) => {
+  const flat = flatProp || useContext(FlatCtx);
+  return flat ? (
     <meshBasicMaterial color={color} transparent={opacity !== undefined} opacity={opacity ?? 1} toneMapped={false} />
   ) : (
     <meshStandardMaterial
@@ -97,6 +121,7 @@ export const Mat: React.FC<MatProps> = ({color = palette.white, emissive, emissi
       depthWrite={opacity === undefined || opacity > 0.6}
     />
   );
+};
 
 type Base = MatProps & {position?: V3; rotation?: V3; scale?: number | V3; children?: React.ReactNode};
 
@@ -118,6 +143,7 @@ export const Box: React.FC<Base & {size?: V3; radius?: number}> = ({size = [1, 1
       {!geo && <boxGeometry args={size} />}
       <Mat {...m} />
       {children}
+      <Outlined show={!!geo && Math.min(...size) >= 0.2} geometry={geo ?? undefined} />
     </mesh>
   );
 };
@@ -127,6 +153,9 @@ export const Sphere: React.FC<Base & {r?: number}> = ({r = 0.5, position, rotati
     <sphereGeometry args={[r, 32, 20]} />
     <Mat {...m} />
     {children}
+    <Outlined show={r >= 0.18}>
+      <sphereGeometry args={[r, 32, 20]} />
+    </Outlined>
   </mesh>
 );
 
@@ -138,6 +167,9 @@ export const Cyl: React.FC<Base & {r?: number; rTop?: number; rBottom?: number; 
     <cylinderGeometry args={[rTop ?? r, rBottom ?? r, h, sides, 1, open]} />
     <Mat {...m} />
     {children}
+    <Outlined show={!open && Math.min((rTop ?? r) * 2, (rBottom ?? r) * 2, h) >= 0.25}>
+      <cylinderGeometry args={[rTop ?? r, rBottom ?? r, h, sides, 1, open]} />
+    </Outlined>
   </mesh>
 );
 
@@ -146,6 +178,9 @@ export const Cone: React.FC<Base & {r?: number; h?: number; sides?: number; open
     <coneGeometry args={[r, h, sides, 1, open]} />
     <Mat {...m} />
     {children}
+    <Outlined show={!open && r >= 0.15}>
+      <coneGeometry args={[r, h, sides, 1, open]} />
+    </Outlined>
   </mesh>
 );
 
@@ -155,6 +190,9 @@ export const Capsule: React.FC<Base & {r?: number; h?: number}> = ({r = 0.3, h =
     <capsuleGeometry args={[r, h, 8, 20]} />
     <Mat {...m} />
     {children}
+    <Outlined show={r >= 0.18}>
+      <capsuleGeometry args={[r, h, 8, 20]} />
+    </Outlined>
   </mesh>
 );
 
@@ -376,7 +414,7 @@ export const Floor: React.FC<{color?: string; color2?: string; pattern?: 'plain'
 };
 
 /** Big gradient sky dome (top → bottom colours). */
-export const Sky: React.FC<{top?: string; bottom?: string}> = ({top = '#0a1030', bottom = '#24346b'}) => {
+export const Sky: React.FC<{top?: string; bottom?: string; mid?: string}> = ({top = '#0a1030', bottom = '#24346b', mid}) => {
   const tex = useMemo(() => {
     const c = document.createElement('canvas');
     c.width = 4;
@@ -384,13 +422,14 @@ export const Sky: React.FC<{top?: string; bottom?: string}> = ({top = '#0a1030',
     const g = c.getContext('2d')!;
     const gr = g.createLinearGradient(0, 0, 0, 256);
     gr.addColorStop(0, top);
+    if (mid) gr.addColorStop(0.55, mid);
     gr.addColorStop(1, bottom);
     g.fillStyle = gr;
     g.fillRect(0, 0, 4, 256);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
-  }, [top, bottom]);
+  }, [top, bottom, mid]);
   return (
     <mesh>
       <sphereGeometry args={[60, 32, 16]} />
@@ -472,7 +511,250 @@ export const Particles: React.FC<{count?: number; area?: V3; color?: string; siz
 };
 
 /** Standard 3-point lighting. Sets call this; mood: 'day' | 'night' | 'space' | 'studio' | 'alarm' */
-export const Lights: React.FC<{mood?: 'day' | 'night' | 'space' | 'studio' | 'alarm'; t?: number}> = ({mood = 'studio', t = 0}) => {
+
+// ───────────────────────────── world blocks (stylized-realistic outdoor sets) ─────────────────────────────
+// Plain 3D (no outline) — for sets and props. Compose them: Sky + Lights + Grass + Road + Tree + Cloud + Car + Fence.
+
+
+// ───────────────────────────── layout guards (objects must never overlap each other or the characters) ─────────────────────────────
+const _tmp = new THREE.Box3();
+/** World-space box of the visible, solid meshes under `root` (transparent glows/haze are ignored). */
+export function worldBox(root: THREE.Object3D): THREE.Box3 | null {
+  const out = new THREE.Box3();
+  let any = false;
+  root.updateWorldMatrix(true, true);
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!(m as unknown as {isMesh?: boolean}).isMesh || !o.visible) return;
+    const mat = Array.isArray(m.material) ? m.material[0] : m.material;
+    if (mat && mat.transparent && mat.opacity < 0.35) return;
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    _tmp.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld);
+    out.union(_tmp);
+    any = true;
+  });
+  return any ? out : null;
+}
+
+/** Shrinks a prop/hero (never enlarges) so its footprint fits maxW × maxD × maxH (world units), centres it on its slot and
+ *  puts its lowest point on the ground — two props can then no longer overlap or tower over the characters. */
+export const FitBox: React.FC<{maxW: number; maxD: number; maxH: number; children?: React.ReactNode}> = ({maxW, maxD, maxH, children}) => {
+  const ref = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    const g = ref.current;
+    if (!g || !g.parent) return;
+    g.scale.set(1, 1, 1);
+    g.position.set(0, 0, 0);
+    g.parent.updateWorldMatrix(true, false);
+    const box = worldBox(g);
+    if (!box) return;
+    const size = box.getSize(new THREE.Vector3());
+    const ps = new THREE.Vector3();
+    const pw = new THREE.Vector3();
+    g.parent.getWorldScale(ps);
+    g.parent.getWorldPosition(pw);
+    const k = Math.min(1, maxW / Math.max(size.x, 1e-3), maxD / Math.max(size.z, 1e-3), maxH / Math.max(size.y, 1e-3));
+    const c = box.getCenter(new THREE.Vector3());
+    const lx = (c.x - pw.x) / ps.x;
+    const lz = (c.z - pw.z) / ps.z;
+    const ly = (box.min.y - pw.y) / ps.y;
+    g.scale.setScalar(k);
+    g.position.set(-lx * k, -ly * k, -lz * k);
+  });
+  return <group ref={ref}>{children}</group>;
+};
+
+/** Hides every piece of a set that stands in the zone where the characters and props are placed (2026-12: AI-written sets
+ *  put trees/cars/furniture right in the middle). Big containers are searched recursively; ground decals/sky are kept. */
+export const ClearZone: React.FC<{active?: boolean; children?: React.ReactNode}> = ({active = true, children}) => {
+  const ref = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    const g = ref.current;
+    if (!g || !active) return;
+    g.updateWorldMatrix(true, true);
+    const zone = new THREE.Box3(new THREE.Vector3(-2.6, 0.12, -1.4), new THREE.Vector3(2.6, 3.7, 3.4));
+    const size = new THREE.Vector3();
+    const visit = (o: THREE.Object3D, depth: number) => {
+      for (const ch of [...o.children]) {
+        if (!ch.visible) continue;
+        const b = worldBox(ch);
+        if (!b) continue;
+        b.getSize(size);
+        if (size.y < 0.15 || b.max.y < 0.15) continue; // ground decals, road paint
+        if (size.x > 14 || size.z > 14) {
+          if (depth < 4) visit(ch, depth + 1); // big container → look inside
+          continue;
+        }
+        if (b.intersectsBox(zone)) ch.visible = false;
+      }
+    };
+    visit(g, 0);
+  }, [active]);
+  return <group ref={ref}>{children}</group>;
+};
+
+/** Soft puffy cloud (flat-lit blobs). Place high (y 12–30) and far (z −25…−50). */
+export const Cloud: React.FC<{position?: V3; scale?: number; color?: string; opacity?: number}> = ({position, scale = 1, color = '#ffffff', opacity = 0.96}) => (
+  <group position={position} scale={scale}>
+    {[[0, 0, 0, 1.3], [1.3, -0.2, 0.1, 1], [-1.3, -0.25, 0, 0.95], [0.5, 0.55, -0.1, 0.9], [-0.6, 0.45, 0.1, 0.75], [2.2, -0.35, 0, 0.6]].map(([x, y, z, r], i) => (
+      <mesh key={i} position={[x, y, z]} scale={[r * 1.3, r * 0.82, r]}>
+        <sphereGeometry args={[1, 18, 12]} />
+        <meshBasicMaterial color={i % 2 ? '#e9f0fa' : color} transparent opacity={opacity} toneMapped={false} depthWrite={false} />
+      </mesh>
+    ))}
+  </group>
+);
+
+/** Leafy tree ~7 units tall at scale 1: tapered trunk, two branches, ~16 low-poly leaf clumps in two greens. */
+export const Tree: React.FC<{position?: V3; scale?: number; leaf?: string; leaf2?: string; trunk?: string; seed?: number}> = ({
+  position, scale = 1, leaf = '#58b447', leaf2 = '#2f8a3a', trunk = '#6b4a2e', seed = 1,
+}) => {
+  const blobs = useMemo(
+    () => Array.from({length: 16}, (_, i) => {
+      const a = rand(seed + i * 3.1) * Math.PI * 2;
+      const rr = 0.4 + rand(seed + i * 7.7) * 1.7;
+      return {x: Math.cos(a) * rr, y: 3.1 + rand(seed + i * 5.3) * 2.6, z: Math.sin(a) * rr, s: 0.75 + rand(seed + i * 2.2) * 0.85, c: i % 3 === 0 ? leaf2 : leaf};
+    }),
+    [seed, leaf, leaf2],
+  );
+  return (
+    <group position={position} scale={scale}>
+      <mesh position={[0, 1.7, 0]}>
+        <cylinderGeometry args={[0.3, 0.55, 3.4, 10]} />
+        <meshStandardMaterial color={trunk} roughness={0.95} />
+      </mesh>
+      {[-1, 1].map((d) => (
+        <mesh key={d} position={[d * 0.55, 3.5, 0]} rotation={[0, 0, -d * 0.7]}>
+          <cylinderGeometry args={[0.1, 0.2, 1.8, 8]} />
+          <meshStandardMaterial color={trunk} roughness={0.95} />
+        </mesh>
+      ))}
+      {blobs.map((b, i) => (
+        <mesh key={i} position={[b.x, b.y, b.z]} scale={b.s}>
+          <icosahedronGeometry args={[1, 1]} />
+          <meshStandardMaterial color={b.c} roughness={0.85} flatShading />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** Straight two-lane road running away from the camera along −z (centre at x = 0). */
+export const Road: React.FC<{length?: number; width?: number; z0?: number; asphalt?: string; dashed?: boolean}> = ({length = 70, width = 5.4, z0 = 10, asphalt = '#3a3d46', dashed = false}) => {
+  const zc = z0 - length / 2;
+  const mark = (x: number, w: number, color: string, key: string) => (
+    <mesh key={key} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.025, zc]}>
+      <planeGeometry args={[w, length]} />
+      <meshBasicMaterial color={color} toneMapped={false} />
+    </mesh>
+  );
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, zc]}>
+        <planeGeometry args={[width + 1.6, length]} />
+        <meshStandardMaterial color={'#8d8577'} roughness={1} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, zc]}>
+        <planeGeometry args={[width, length]} />
+        <meshStandardMaterial color={asphalt} roughness={0.9} />
+      </mesh>
+      {dashed
+        ? Array.from({length: Math.floor(length / 4)}, (_, i) => (
+            <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.026, z0 - 2 - i * 4]}>
+              <planeGeometry args={[0.14, 2]} />
+              <meshBasicMaterial color={'#f4d03f'} toneMapped={false} />
+            </mesh>
+          ))
+        : [mark(-0.12, 0.1, '#f4c430', 'y1'), mark(0.12, 0.1, '#f4c430', 'y2')]}
+      {mark(-width / 2 + 0.2, 0.1, '#f2f2f2', 'wl')}
+      {mark(width / 2 - 0.2, 0.1, '#f2f2f2', 'wr')}
+    </group>
+  );
+};
+
+/** Scattered grass tufts (cones) in a rectangle — put on top of a green Floor. */
+export const Grass: React.FC<{center?: V3; area?: [number, number]; count?: number; color?: string; color2?: string; seed?: number; avoidX?: number}> = ({
+  center = [0, 0, -10], area = [30, 40], count = 140, color = '#58b447', color2 = '#3f9a3c', seed = 3, avoidX = 3.4,
+}) => {
+  const tufts = useMemo(
+    () => Array.from({length: count}, (_, i) => {
+      let x = (rand(seed + i * 1.7) - 0.5) * area[0];
+      if (Math.abs(x) < avoidX) x = (x < 0 ? -1 : 1) * (avoidX + rand(seed + i) * 2);
+      return {x, z: (rand(seed + i * 4.3) - 0.5) * area[1], h: 0.35 + rand(seed + i * 9.1) * 0.6, c: i % 2 ? color : color2};
+    }),
+    [count, area[0], area[1], seed, color, color2, avoidX],
+  );
+  return (
+    <group position={center}>
+      {tufts.map((g, i) => (
+        <mesh key={i} position={[g.x, g.h / 2, g.z]}>
+          <coneGeometry args={[0.14, g.h, 5]} />
+          <meshStandardMaterial color={g.c} roughness={1} flatShading />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** Simple stylized car ~1.5 wide × 3.2 long (nose toward +z). kind: sedan | police | truck. */
+export const Car: React.FC<{position?: V3; rotation?: V3; scale?: number; color?: string; kind?: 'sedan' | 'police' | 'truck'; t?: number}> = ({
+  position, rotation, scale = 1, color = '#e63946', kind = 'sedan', t = 0,
+}) => {
+  const body = kind === 'police' ? '#f4f4f0' : color;
+  const tall = kind === 'truck' ? 0.35 : 0;
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      <RoundedBoxMesh size={[1.5, 0.6, 3.2]} y={0.62} color={body} />
+      <RoundedBoxMesh size={[1.32, 0.55 + tall, kind === 'truck' ? 1.2 : 1.7]} y={1.12 + tall / 2} z={kind === 'truck' ? 0.7 : -0.15} color={body} />
+      <RoundedBoxMesh size={[1.34, 0.4 + tall, kind === 'truck' ? 1.0 : 1.5]} y={1.16 + tall / 2} z={kind === 'truck' ? 0.72 : -0.15} color={'#1d2733'} shrink />
+      {kind === 'truck' && <RoundedBoxMesh size={[1.5, 0.35, 1.7]} y={0.95} z={-1.0} color={'#a9b0bb'} />}
+      {kind === 'police' && (
+        <>
+          <RoundedBoxMesh size={[1.52, 0.2, 1.2]} y={0.78} z={0.25} color={'#2f8a3a'} />
+          <mesh position={[-0.28, 1.5, -0.15]}><boxGeometry args={[0.45, 0.14, 0.2]} /><meshBasicMaterial color={Math.floor(t * 4) % 2 ? '#ff2b2b' : '#7a1515'} toneMapped={false} /></mesh>
+          <mesh position={[0.28, 1.5, -0.15]}><boxGeometry args={[0.45, 0.14, 0.2]} /><meshBasicMaterial color={Math.floor(t * 4) % 2 ? '#1d5cff' : '#13307a'} toneMapped={false} /></mesh>
+        </>
+      )}
+      {[[-0.78, 1.0], [0.78, 1.0], [-0.78, -1.0], [0.78, -1.0]].map(([x, z], i) => (
+        <mesh key={i} position={[x, 0.34, z]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.36, 0.36, 0.26, 18]} />
+          <meshStandardMaterial color={'#14161c'} roughness={0.8} />
+        </mesh>
+      ))}
+      <mesh position={[0.45, 0.7, 1.62]}><boxGeometry args={[0.28, 0.14, 0.05]} /><meshBasicMaterial color={'#fff3b0'} toneMapped={false} /></mesh>
+      <mesh position={[-0.45, 0.7, 1.62]}><boxGeometry args={[0.28, 0.14, 0.05]} /><meshBasicMaterial color={'#fff3b0'} toneMapped={false} /></mesh>
+    </group>
+  );
+};
+
+const RoundedBoxMesh: React.FC<{size: V3; y?: number; z?: number; color: string; shrink?: boolean}> = ({size, y = 0, z = 0, color, shrink}) => {
+  const geo = useMemo(() => cached(`car${size.join(',')}`, () => new RoundedBoxGeometry(size[0], size[1], size[2], 3, 0.1)), [size[0], size[1], size[2]]);
+  return (
+    <mesh geometry={geo} position={[0, y, z]} scale={shrink ? [1.01, 0.98, 0.98] : 1}>
+      <meshStandardMaterial color={color} roughness={shrink ? 0.2 : 0.45} metalness={shrink ? 0.3 : 0.15} />
+    </mesh>
+  );
+};
+
+/** Wooden/wire fence along x: posts every 1.6 units + two rails. */
+export const Fence: React.FC<{position?: V3; length?: number; color?: string}> = ({position, length = 12, color = '#7a5a3a'}) => (
+  <group position={position}>
+    {Array.from({length: Math.floor(length / 1.6) + 1}, (_, i) => (
+      <mesh key={i} position={[-length / 2 + i * 1.6, 0.55, 0]}>
+        <boxGeometry args={[0.12, 1.1, 0.12]} />
+        <meshStandardMaterial color={color} roughness={1} />
+      </mesh>
+    ))}
+    {[0.4, 0.85].map((y) => (
+      <mesh key={y} position={[0, y, 0]}>
+        <boxGeometry args={[length, 0.07, 0.07]} />
+        <meshStandardMaterial color={color} roughness={1} />
+      </mesh>
+    ))}
+  </group>
+);
+
+export const Lights: React.FC<{mood?: 'day' | 'night' | 'space' | 'studio' | 'alarm' | 'sunset' | 'storm'; t?: number}> = ({mood = 'studio', t = 0}) => {
   const alarm = mood === 'alarm' ? 0.5 + 0.5 * Math.sin(t * Math.PI * 2) : 0;
   const cfg = {
     day: {hemi: ['#dff1ff', '#8a7a60', 1.3], key: ['#fff4dd', 2.6]},
@@ -480,6 +762,8 @@ export const Lights: React.FC<{mood?: 'day' | 'night' | 'space' | 'studio' | 'al
     space: {hemi: ['#6f86c9', '#101020', 0.7], key: ['#ffffff', 3.2]},
     studio: {hemi: ['#ffffff', '#6a6f80', 1.2], key: ['#ffffff', 2.2]},
     alarm: {hemi: ['#ff6a6a', '#301010', 0.8 + alarm * 0.8], key: ['#ffd0d0', 1.6]},
+    sunset: {hemi: ['#ffd9a8', '#5a3a4a', 1.0], key: ['#ff9a4d', 2.8]},
+    storm: {hemi: ['#8a97aa', '#1a1e28', 0.8], key: ['#c9d6ea', 1.1]},
   }[mood];
   return (
     <>

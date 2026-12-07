@@ -406,3 +406,19 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 ### 2026-12-06 — 122 s audio for a 60 s short
 - Real incident: audio was 122 s (script too long) → render job (objects + 3660 frames) hit the 120 min limit silently; re-dispatched every 100 min. Fixes: writer shortens scripts > words_max+8 (SHORTEN_PROMPT, 2×); `handle_audio` does NOT render an audio outside `fit_tolerance` — it asks (redo script / new audio / `/shortrender` to use as is); `/shortredo` now also works on failed/stuck days (not while a render <130 min old is running).
 - Historic Actions render times (run.json): 98–121 s videos took 35–90 min → a 60 s video ≈ 20–45 min.
+- 2026-12-06 bug: run_all rendered the OLDEST render_requested day first (yesterday's stuck 122 s audio) before today's. Now newest-first, and a day whose `requested_at` is > 20 h old is marked failed ("stale") and skipped.
+
+### 2026-12-06 — reference style: flat 2D characters in a stylised-realistic 3D world
+- Reference video analysed ("The Instinct That Makes You Crash"): flat 2D cartoon characters (outline, drawn faces) in a realistic 3D world, ONE main location shown from many angles, 20–26 shots of 2–3 s with a different camera every shot, 1-word captions at ~70 % height, action hook at 0 s.
+- `shorts.character_style: flat` → props.flat → `Person flat`: unlit materials + inverted-hull ink outline (kit `FlatCtx`/`Outlined`, only on pieces ≥ 0.18 units), camera-facing sprite. Sets/props stay normal 3D.
+- kit world blocks for Gemini-written sets: Tree, Road, Grass, Cloud, Car, Fence, Sky(top,mid,bottom), Lights moods sunset/storm (documented in library.PROMPT_TEMPLATE; style rule now "stylised-realistic, 60–250 meshes").
+- Captions: one word, bold white + black outline at ~59–81 % band (Short.tsx). Writer: WORLD + CAMERA & CUTS rules, 20–26 shots.
+- Verified in the sandbox with a real Remotion still (Chromium from @sparticuz/chromium + `--gl=swangle`): `npx remotion still src/index.ts Short out.png --props=p.json --browser-executable=/tmp/chromium --gl=swangle`.
+- ObjectPreview shows default text "BREAKING NEWS" on screens — that is the preview's default, not Gemini's choice.
+
+### 2026-12-06 (3) — objects overlapping, camera, story-specific characters
+- Runtime guards (kit): `FitBox` shrinks every prop/hero into its slot footprint (FOOT in Scene3D) and sits it on the ground; `ClearZone` hides any piece of a set standing in the character/prop zone (x ±2.6, z −1.4…3.4); two props can never share a slot; left/right prop slots are now BEHIND the characters (z −1.0).
+- Gemini object loop (objgen): rounds → all objects in one bundle → Gemini VISION review of the preview (`review`, score < `min_score` → another round with the critique; best earlier version used if later tries break). ObjectPreview now = production view (flat characters, camera 0,2.9,12.5, guards).
+- Camera: new moves crane_up / whip_pan / drone / orbit_close, hand-held drift on every move, `scene.target` (camera leans toward the prop slot the sentence is about). Cut transitions (Short.tsx `SceneWrap`): zoom-punch + flash, every 3rd cut a whip.
+- Writer: story-specific characters (hat/outfit/outfitColor/hold overrides on a preset), "show what you say", explainer camera grammar replaces the news-style one.
+- Renders verified in the sandbox with real Remotion stills (see 2026-12-06 note for the command).

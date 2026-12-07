@@ -4,14 +4,19 @@ import {ThreeCanvas} from '@remotion/three';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {Person} from './characters/Person';
-import {ease, Lights, palette, Sky, Stars, V3} from './kit';
+import {ease, Lights, palette, Sky, Stars, V3, FitBox, ClearZone} from './kit';
 import {Safe} from './Safe';
 import {resolveObject} from './objects/lookup';
 import type {CameraMove, Scene, Slot} from './types';
 
+// max footprint (world units, width × depth × height) a prop/hero may take in its slot — FitBox shrinks anything bigger
+const FOOT: Record<Slot, [number, number, number]> = {
+  left: [1.9, 1.9, 3.2], right: [1.9, 1.9, 3.2], center: [2.2, 2.2, 3.2], table: [1.4, 1.2, 1.4],
+  back: [6, 2.5, 5], hero: [4, 4, 5.8], sky: [3, 3, 3],
+};
 const SLOT: Record<Slot, {pos: V3; scale: number}> = {
-  left: {pos: [-1.2, 0, 0.6], scale: 0.85},
-  right: {pos: [1.2, 0, 0.6], scale: 0.85},
+  left: {pos: [-1.9, 0, -1.0], scale: 0.85}, // behind the characters (z < 0), never in front of them
+  right: {pos: [1.9, 0, -1.0], scale: 0.85},
   center: {pos: [0, 0, 0.9], scale: 1},
   table: {pos: [0, 0, 1.3], scale: 0.8},
   back: {pos: [0, 0, -2.4], scale: 1.4},
@@ -32,7 +37,7 @@ type Focus = {x: number; headY: number};
 
 /** Shot grammar (from reference videos): establishing (wide/corridor/street_low) → medium → close_up /
  *  over_shoulder → reaction (extreme_close_up). Every move drifts a little so no shot is ever frozen. */
-const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: boolean; focus: Focus; other?: Focus}> = ({move, t, dur, heroOnly, focus, other}) => {
+const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: boolean; focus: Focus; other?: Focus; targetX?: number}> = ({move, t, dur, heroOnly, focus, other, targetX}) => {
   const {camera} = useThree();
   useLayoutEffect(() => {
     const p = ease(t, 0, dur);
@@ -43,6 +48,7 @@ const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: b
     let look = new THREE.Vector3(0, heroOnly ? 2.6 : 2.6, -1);
     const fx = focus.x;
     const hy = focus.headY;
+    let roll = 0;
     switch (move) {
       case 'static':
         pos.x += Math.sin(t * 0.4) * 0.15;
@@ -137,32 +143,77 @@ const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: b
         look = new THREE.Vector3(-0.3, 2.9, -6);
         fov = 56;
         break;
+      case 'crane_up': // rises from the ground to a high view while keeping the subject
+        pos = new THREE.Vector3(fx * 0.5, 0.9 + 5.2 * p, 11 - 1.5 * p);
+        look = new THREE.Vector3(fx, 1.6 + 0.8 * p, -1);
+        fov = 44;
+        break;
+      case 'whip_pan': { // fast pan that settles on the subject
+        const w = Math.min(1, t / 0.4);
+        const e = 1 - Math.pow(1 - w, 3);
+        pos = new THREE.Vector3(fx * 0.5 - (1 - e) * 3.4, 2.7, 10.5 - 0.5 * lin);
+        look = new THREE.Vector3(fx - (1 - e) * 3.4, 2.4, -1);
+        fov = 44;
+        break;
+      }
+      case 'drone': // forward fly-through over the world, descending toward the action
+        pos = new THREE.Vector3(Math.sin(p * 1.2) * 1.2, 5.6 - 2.8 * p, 19 - 9 * p);
+        look = new THREE.Vector3(0, 1.3, -12);
+        fov = 50;
+        break;
+      case 'orbit_close': { // arcs around the subject at close range with a slight dutch tilt
+        const a = -0.9 + 1.8 * p;
+        pos = new THREE.Vector3(fx + Math.sin(a) * 6.2, hy + 0.2, Math.cos(a) * 6.2 - 0.4);
+        look = new THREE.Vector3(fx, hy - 0.1, 0);
+        fov = 38;
+        roll = (0.5 - p) * 0.06;
+        break;
+      }
       case 'follow':
         pos = new THREE.Vector3(fx * 0.9, 2.6, 9.0);
         look = new THREE.Vector3(fx, 2.0, -3);
         fov = 46;
         break;
           }
+    // never a frozen frame: tiny hand-held drift on every move + lean toward what the sentence is about
+    if (move !== 'shake') {
+      pos.x += Math.sin(t * 0.7) * 0.07;
+      pos.y += Math.cos(t * 0.9) * 0.04;
+      look.x += Math.sin(t * 0.5) * 0.06;
+    }
+    if (targetX !== undefined && move !== 'extreme_close_up') {
+      look.x += (targetX - look.x) * 0.5;
+      pos.x += (targetX - pos.x) * 0.2;
+    }
     const cam = camera as THREE.PerspectiveCamera;
     cam.fov = fov;
     camera.position.copy(pos);
     camera.lookAt(look);
+    if (roll) camera.rotateZ(roll);
     cam.updateProjectionMatrix();
-  }, [camera, move, t, dur, heroOnly, focus.x, focus.headY, other?.x, other?.headY]);
+  }, [camera, move, t, dur, heroOnly, focus.x, focus.headY, other?.x, other?.headY, targetX]);
   return null;
 };
 
 const SIZE: Record<string, number> = {kid: 0.72, big: 1.12};
 const walkX = (from: number | undefined, t: number) => (from ?? 0) * (1 - ease(t, 0, 2.5));
 
-export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = ({scene, width, height}) => {
+export const Scene3D: React.FC<{scene: Scene; width: number; height: number; flat?: boolean}> = ({scene, width, height, flat = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const dur = scene.duration / fps;
   const Set = scene.set ? resolveObject(scene.set.name, scene.set.design) : null;
-  const props = (scene.props ?? []).slice(0, 3);
+  const props0 = (scene.props ?? []).slice(0, 3);
   const chars = (scene.characters ?? []).slice(0, 4);
+  // two props must never share a slot (they overlapped): the second one takes the next free slot
+  const taken: string[] = [];
+  const props = props0.map((p, i) => {
+    let sl: Slot = p.slot ?? (props0.length === 1 ? 'center' : i === 0 ? 'left' : 'right');
+    if (taken.includes(sl)) sl = (['left', 'right', 'back', 'center', 'table'] as Slot[]).find((c) => !taken.includes(c)) ?? sl;
+    taken.push(sl);
+    return {...p, slot: sl};
+  });
   const sideOf = (p: {slot?: Slot}, i: number): Slot => {
     const sl = p.slot ?? (props.length === 1 ? 'center' : i === 0 ? 'left' : 'right');
     return chars.length > 0 && (sl === 'center' || sl === 'table') ? (i === 0 ? 'right' : 'left') : sl;
@@ -182,7 +233,7 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = 
 
   return (
     <ThreeCanvas width={width} height={height} camera={{fov: 42, near: 0.1, far: 200, position: [0, 2.3, 9.2]}} gl={{antialias: true, preserveDrawingBuffer: true}}>
-      <CameraRig move={scene.camera ?? 'static'} t={t} dur={dur} heroOnly={heroOnly} focus={focus} other={other} />
+      <CameraRig move={scene.camera ?? 'static'} t={t} dur={dur} heroOnly={heroOnly} focus={focus} other={other} targetX={scene.target ? SLOT[scene.target].pos[0] : undefined} />
       {!Set && (
         <>
           <color attach="background" args={[scene.background ?? '#070b1d']} />
@@ -192,9 +243,11 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = 
         </>
       )}
       {Set && (
-        <Safe name={scene.set!.name}>
-          <Set t={t} text={scene.screen_text} accent={scene.accent} />
-        </Safe>
+        <ClearZone active={chars.length > 0}>
+          <Safe name={scene.set!.name}>
+            <Set t={t} text={scene.screen_text} accent={scene.accent} />
+          </Safe>
+        </ClearZone>
       )}
       {Set && scene.mood && <Lights mood={scene.mood} t={t} />}
       {props.map((p, i) => {
@@ -206,9 +259,11 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = 
         const s = SLOT[slot];
         return (
           <group key={i} position={s.pos} scale={s.scale}>
-            <Safe name={p.name}>
-              <Obj t={t} text={p.text ?? scene.screen_text} accent={scene.accent} />
-            </Safe>
+            <FitBox maxW={FOOT[slot][0]} maxD={FOOT[slot][1]} maxH={FOOT[slot][2]}>
+              <Safe name={p.name}>
+                <Obj t={t} text={p.text ?? scene.screen_text} accent={scene.accent} />
+              </Safe>
+            </FitBox>
           </group>
         );
       })}
@@ -225,6 +280,7 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number}> = 
           facing={c.facing ?? (chars.length > 1 ? (i < chars.length / 2 ? 0.25 : -0.25) : 0)}
           position={[placed[i].x0, 0, 0]}
           walkFrom={placed[i].walkFrom}
+          flat={flat}
         />
       ))}
     </ThreeCanvas>

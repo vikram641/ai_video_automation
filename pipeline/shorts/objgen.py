@@ -10,6 +10,7 @@ Runs on the runner (needs Node + Chrome). Objects that never pass keep their `fa
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import time
@@ -42,11 +43,43 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
           "automatically; it must work on the first try: import ONLY from 'react', 'three' and '../../kit'; use only "
           "components/helpers listed above with exactly those prop names; never `new` a three.js object per frame; "
           "no text longer than a few words. Make it look rich and specific to the description (props, details, colour "
-          "accents, a bit of `t` animation) — it must read clearly in a vertical 9:16 frame.")
+          "accents, a bit of `t` animation) — it must read clearly in a vertical 9:16 frame. Keep the centre of the frame "
+          "clear for the characters. NEVER put large transparent / glowing spheres, discs or light cones in front of "
+          "screens, signs or the centre (they wash out the text): lights are small fixtures above or behind, screens "
+          "stay fully readable. Screen/sign text must fit the story (no 'BREAKING NEWS' unless the story is news).")
     if feedback:
         p += (f"\n\nYOUR PREVIOUS ATTEMPT FAILED. Error:\n{feedback[:1500]}\n\nPrevious code:\n```tsx\n{prev[:14000]}\n```\n"
               "Fix the error and return the complete corrected file(s).")
     return p
+
+
+REVIEW_PROMPT = """You are the art director of a 3D stick-figure explainer channel. The image is a preview of ONE new 3D {kind}
+called "{name}" that must look like this brief:
+
+{description}
+
+In the preview two flat 2D cartoon characters stand in the centre front; props sit behind them to the side. Check, as the
+viewer of a vertical 9:16 video would:
+1. Does it clearly show the brief (recognisable, specific, detailed enough — not an empty box or a toy)?
+2. Do any pieces overlap each other, float in the air, clip through the floor, or block the characters / the centre?
+3. Is any text unreadable, cut off or irrelevant to the brief? Are colours muddy or the whole image too dark/empty?
+Answer ONLY JSON: {{"score": 1-10, "problems": ["concrete, fixable problem described in terms of the code (what to move/resize/add/remove)"]}}
+Score 8+ = good enough to use."""
+
+
+def review(png: Path, o: dict) -> tuple[int, list[str]]:
+    """Gemini looks at the rendered preview and scores it. Failure to review never blocks the object (returns 10)."""
+    try:
+        from google.genai import types as T
+
+        part = T.Part.from_bytes(data=Path(png).read_bytes(), mime_type="image/png")
+        r = gemini.generate([part, REVIEW_PROMPT.format(kind=o.get("kind", "prop"), name=o["name"], description=o.get("description", ""))],
+                            T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2))
+        d = json.loads(r.text[r.text.find("{"): r.text.rfind("}") + 1])
+        return int(d.get("score", 10)), [str(x) for x in (d.get("problems") or [])][:5]
+    except Exception as e:  # noqa: BLE001
+        print(f"objgen: review skipped ({str(e)[:120]})", flush=True)
+        return 10, []
 
 
 def _write_code(o: dict, context: str, designs: int, feedback: str, prev: str, k: int) -> tuple[list[tuple[str, str]], str]:
@@ -86,6 +119,9 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
     open_ = {o["name"]: o for o in todo}
     feedback: dict[str, str] = {}
     prev: dict[str, str] = {}
+    keep_best: dict[str, tuple[int, list]] = {}
+    files_of = lambda n: list(prev_files.get(n, []))  # noqa: E731
+    prev_files: dict[str, list] = {}
     for k in range(attempts):
         if not open_ or (k > 0 and time.time() - t0 > budget):
             break
@@ -101,12 +137,23 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
             library.discard(n)
             if library.add_pending(n, files, replace=True):
                 prev[n] = files[0][1]
+                prev_files[n] = files
                 ready.append(n)
             else:
                 out["failed"][n] = feedback[n] = "no design with an `export` was written"
         res = render.validate_many(ready, work / f"round{k}") if ready else {}
         for n in ready:
             r = res.get(n) or {"ok": [], "errors": {"all": "no result"}, "previews": {}}
+            if r["ok"] and cfg().get("review", True) and k < attempts - 1 and time.time() - t0 < budget:
+                png = next(iter(r["previews"].values()), None)
+                score, problems = review(png, open_[n]) if png else (10, [])
+                print(f"objgen: {n} review {score}/10 {problems}", flush=True)
+                if score < int(cfg().get("min_score", 7)) and problems:  # looks wrong → another round with the critique
+                    out["failed"][n] = feedback[n] = "VISUAL REVIEW (score %d/10) — fix these: " % score + "; ".join(problems)
+                    keep_best[n] = (score, files_of(n))
+                    library.discard(n)
+                    print(f"objgen: {n} sent back for fixes", flush=True)
+                    continue
             if r["ok"]:
                 library.approve(n, r["ok"])
                 out["made"].append(n)
@@ -121,6 +168,20 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
                 library.discard(n)
                 print(f"objgen: {n} round {k + 1}/{attempts} failed: {err[:300]}", flush=True)
         print(f"objgen: round {k + 1} done — {len(out['made'])}/{len(todo)} ok, {round((time.time() - t0) / 60, 1)} min", flush=True)
+    for n in list(open_):  # a later attempt broke it, but an earlier version rendered fine (just scored low) → use that one
+        if n in keep_best and keep_best[n][1]:
+            try:
+                library.discard(n)
+                if library.add_pending(n, keep_best[n][1], replace=True):
+                    rr = render.validate_many([n], work / f"best_{n}").get(n) or {}
+                    if rr.get("ok"):
+                        library.approve(n, rr["ok"])
+                        out["made"].append(n)
+                        out["failed"].pop(n, None)
+                        open_.pop(n, None)
+                        print(f"objgen: {n} → best earlier version used (score {keep_best[n][0]})", flush=True)
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
     for n in open_:
         library.discard(n)
     if notify:

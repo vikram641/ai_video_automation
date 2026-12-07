@@ -2,8 +2,10 @@
  * The show's character: big round white head, coloured pill body, stick arms/legs (reference style).
  * Everything is driven by props so one component covers anchors, scientists, astronauts, workers…
  */
-import React from 'react';
-import {Box, Capsule, Cone, Cyl, Glow, Mat, palette, Shadow, Sphere, Stick, Torus, V3, wave, ease, Label} from '../kit';
+import React, {useLayoutEffect, useRef} from 'react';
+import {useThree} from '@react-three/fiber';
+import * as THREE from 'three';
+import {Box, Capsule, Cone, Cyl, FlatCtx, Glow, Mat, palette, Shadow, Sphere, Stick, Torus, V3, wave, ease, Label} from '../kit';
 
 export type Expression = 'neutral' | 'happy' | 'sad' | 'shocked' | 'angry' | 'worried' | 'smug' | 'excited';
 export type Action = 'idle' | 'talk' | 'point' | 'wave' | 'walk' | 'run' | 'jump' | 'panic' | 'think' | 'celebrate' | 'shrug' | 'sit';
@@ -32,12 +34,21 @@ export type PersonProps = {
   facing?: number; // y rotation (radians), 0 = camera
   seed?: number;
   walkFrom?: number; // for walk/run: start x offset
+  flat?: boolean; // 2D paper-cutout style: unlit, ink outline, always faces the camera
 };
 
 const HEAD_Y = 2.05;
 const HEAD_R = 0.56;
 
-export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral', action = 'idle', t, position = [0, 0, 0], facing = 0, seed = 0, walkFrom}) => {
+export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral', action = 'idle', t, position = [0, 0, 0], facing = 0, seed = 0, walkFrom, flat = false}) => {
+  const gref = useRef<THREE.Group>(null);
+  const {camera} = useThree();
+  useLayoutEffect(() => {
+    if (!flat || !gref.current) return;
+    const wp = new THREE.Vector3();
+    gref.current.getWorldPosition(wp);
+    gref.current.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z); // sprite: always faces the camera
+  });
   const body = look.body ?? palette.yellow;
   const ph = seed * 1.7;
   const extras = [look.extra, look.extra2, look.outfit === 'labcoat' ? 'labcoat' : 'none'];
@@ -129,7 +140,8 @@ export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral'
   const hipY = 0.78;
 
   return (
-    <group position={[position[0] + x, position[1], position[2]]} rotation={[0, facing + walkTurn, 0]} scale={sizeScale}>
+    <FlatCtx.Provider value={flat}>
+    <group ref={gref} position={[position[0] + x, position[1], position[2]]} rotation={[0, flat ? 0 : facing + walkTurn, 0]} scale={sizeScale}>
       <Shadow r={0.55} opacity={0.3 - jumpY * 0.2} />
       <group position={[0, y0, 0]} rotation={[lean, 0, 0]}>
         {/* legs */}
@@ -213,6 +225,7 @@ export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral'
         </group>
       </group>
     </group>
+    </FlatCtx.Provider>
   );
 };
 

@@ -15,9 +15,10 @@ from . import library
 ACTIONS = ["idle", "talk", "point", "wave", "walk", "run", "jump", "panic", "think", "celebrate", "shrug", "sit"]
 EXPRESSIONS = ["neutral", "happy", "sad", "shocked", "angry", "worried", "smug", "excited"]
 CAMERAS = ["static", "push_in", "pull_out", "orbit", "pan_left", "pan_right", "low_angle", "high_angle", "shake", "close_up", "wide",
-           "medium", "extreme_close_up", "over_shoulder", "corridor", "street_low", "follow", "dolly_left", "dolly_right"]
+           "medium", "extreme_close_up", "over_shoulder", "corridor", "street_low", "follow", "dolly_left", "dolly_right",
+           "crane_up", "whip_pan", "drone", "orbit_close"]
 SLOTS = ["left", "right", "center", "back", "hero", "sky", "table"]
-MOODS = ["day", "night", "space", "studio", "alarm"]
+MOODS = ["day", "night", "space", "studio", "alarm", "sunset", "storm"]
 HATS = ["none", "cap", "helmet", "hardhat", "chef", "crown", "headset", "police", "cowboy", "grad", "firefighter", "pilot",
         "nurse", "beanie", "straw", "ranger", "sailor", "military", "hood"]
 HAIRS = ["none", "short", "spiky", "bun", "long", "bald", "curly", "ponytail"]
@@ -123,9 +124,9 @@ Return ONLY JSON:
   "tags": ["8–12 YouTube tags"],
   "topic": "short topic key, e.g. 'nasa artemis delay'",
   "tone": "light | serious | somber",
-  "cast": {{"key": {{"preset": "doctor", "tag": "DR. LEE", "body": "#hex (optional)", "real": false, "hair": "opt", "hairColor": "#hex opt", "extra": "opt"}}}},
+  "cast": {{"key": {{"preset": "doctor", "tag": "", "body": "#hex", "real": false, "hat": "opt", "outfit": "opt", "outfitColor": "#hex opt", "hair": "opt", "hairColor": "#hex opt", "extra": "opt", "extra2": "opt", "hold": "opt"}}}},
   "scenes": [{{"narration": "...", "set": "name or null", "props": [{{"name": "...", "slot": "...", "text": "..."}}],
-               "characters": [{{"who": "key", "expression": "...", "action": "..."}}], "focus": 0,
+               "characters": [{{"who": "key", "expression": "...", "action": "..."}}], "focus": 0, "target": "prop slot the sentence is about or null",
                "screen_text": "...", "stat": "...", "photo": "optional realistic photo prompt", "camera": "...", "mood": "...", "accent": "#hex"}}],
   "new_objects": [{{"name": "snake_case", "kind": "set|prop|hero", "description": "visual description", "fallback": "existing name"}}]
 }}"""
@@ -148,6 +149,20 @@ EXPLAINER_STYLE_GUIDE = """STYLE (3D explainer short — {words_min}–{words_ma
 - HOOK (first 3 seconds): shot 1 is ONE short, shocking or odd statement/question (≤ 12 words) that makes the viewer
   need the answer, e.g. "If you flush a toilet on a spaceship, you'll never make it back to Earth." Shot 1 uses camera
   push_in and a `stat` or `screen_text` that echoes the hook.
+- WORLD: ONE main location (a `set`, e.g. a country road with a tree) used in at least 60 % of the shots, shown from many
+  different angles, plus 1–2 small secondary sets (e.g. an office, the inside of a car). Characters are FLAT 2D cartoon
+  sprites (white round head, bean body) with a distinct look per person (cap / hat / vest / glasses / mustache / colour)
+  placed in a realistic 3D world. Recurring story props (a neon sign, a counter, a truck) come back in several shots.
+- CAMERA & CUTS: 20–26 shots of 2–3 seconds (about 6–8 words each). NEVER the same camera move twice in a row: mix
+  wide, street_low, low_angle, high_angle (aerial), orbit, push_in, close_up, extreme_close_up, over_shoulder, follow.
+  Start shot 1 mid-action (someone doing something odd) — the visual hook — while the voice says the hook sentence.
+  In the explanation part use a first-person / over_shoulder view or a diagram prop so the science can be SEEN.
+- CHARACTERS (designed for THIS story): 2–4 characters; start from the closest preset and override hat / outfit /
+  outfitColor / hair / hairColor / extra / hold / body so everybody looks like their ROLE in this story (a sheriff:
+  cowboy hat + mustache + tan uniform; a road worker: hardhat + hiviz; a scientist: labcoat + glasses) and clearly
+  different from the others (different body colour + headwear). A character keeps the same look in every shot.
+- SHOW WHAT YOU SAY: the picture must explain the sentence — the object / action named in a sentence is on screen
+  (in `props` / `set`, done by a character, or as a `photo`), so the story can be understood even on mute.
 - STORY (~60%): a short concrete situation — "you" (cast key "you") or one named character — that escalates:
   situation → something strange/wrong happens → consequence. One visual idea per shot.
 - EXPLAIN (last ~30%): the real science or logic behind it in plain words (the WHY), exactly as in the research;
@@ -156,6 +171,12 @@ EXPLAINER_STYLE_GUIDE = """STYLE (3D explainer short — {words_min}–{words_ma
   billion dollars", "four hundred kilometres"), no emojis, no hashtags, no stage directions, no parentheses, no
   ALL-CAPS words. Joined together the shots must read as ONE smooth voiceover. Short sentences, ~2.6 words per second.
 - Every sentence must be drawable. Tone: curious, a little dark humour, confident. No filler, no "in this video"."""
+
+EXPLAINER_CAMERA = """  CAMERA GRAMMAR (explainer): every shot has its OWN motion and the viewer must understand the story from the pictures.
+  Set `target` to the prop slot (left / right / back / hero / center) the sentence is about so the camera leans toward it.
+  Start each new location with a drone / wide / high_angle establishing shot, then vary: street_low, low_angle, crane_up,
+  orbit_close, whip_pan, push_in, pull_out, over_shoulder, close_up (reactions only), follow (walking), medium, pan_left /
+  pan_right. Never the same camera twice in a row; `static` at most twice in the whole video."""
 
 EXPLAINER_LIB_HEADER = ("EXISTING 3D LIBRARY — do NOT use these names in scenes. They are only valid as the `fallback` of a new "
                         "object (used if Gemini fails to build it):")
@@ -544,11 +565,13 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
                     "hold": pick(lk.get("hold"), HOLDS, "none")}
         if isinstance(lk.get("body"), str) and lk["body"].startswith("#"):
             base["body"] = lk["body"]
-        for fld, opts in (("hair", HAIRS), ("extra", EXTRAS), ("extra2", EXTRAS)):  # optional overrides on a preset
+        for fld, opts in (("hair", HAIRS), ("extra", EXTRAS), ("extra2", EXTRAS), ("hat", HATS), ("outfit", OUTFITS), ("hold", HOLDS)):  # story-specific overrides on a preset
             if lk.get(fld) in opts:
                 base[fld] = lk[fld]
         if isinstance(lk.get("hairColor"), str) and lk["hairColor"].startswith("#"):
             base["hairColor"] = lk["hairColor"]
+        if isinstance(lk.get("outfitColor"), str) and lk["outfitColor"].startswith("#"):
+            base["outfitColor"] = lk["outfitColor"]
         if lk.get("real") is True or str(lk.get("real")).lower() == "true":
             base["real"] = True
             # a real person must never look like a villain/thief (2026-12-03: Buffett got bandit mask + horns)
@@ -590,6 +613,7 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
                        "characters": chars, "screen_text": str(sc.get("screen_text") or "")[:24],
                        "stat": str(sc.get("stat") or "")[:28], "photo": str(sc.get("photo") or "").strip()[:300], "camera": pick(sc.get("camera"), CAMERAS, "static"),
                        "focus": int(sc["focus"]) if str(sc.get("focus", "")).isdigit() else 0,
+                       "target": pick(sc.get("target"), SLOTS, None),
                        "mood": pick(sc.get("mood"), MOODS, None), "accent": sc.get("accent") or None})
     if fresh:  # photos: only on real shots, never back-to-back, capped
         cap = int(((cfg().get("photos") or {}).get("count", 6)) if (cfg().get("photos") or {}).get("enabled", True) else 0)
@@ -622,7 +646,7 @@ def write_script(research_text: str, feedback: str = "") -> dict:
     min_new, max_new = int(c.get("min_new_objects", 4)), int(c.get("min_new_objects", 4)) + 3
     if expl:
         words = (w_min + w_max) // 2
-        n_min, n_max = 18, 28
+        n_min, n_max = 20, 26
         n_photos = int(((c.get("photos") or {}).get("count", 6)) if (c.get("photos") or {}).get("enabled", True) else 0) or 0
         fmt = dict(lead=EXPLAINER_LEAD.format(seconds=seconds, words_min=w_min, words_max=w_max),
                    style_guide=EXPLAINER_STYLE_GUIDE.format(words_min=w_min, words_max=w_max),
@@ -640,6 +664,8 @@ def write_script(research_text: str, feedback: str = "") -> dict:
         research=research_text, catalog=library.catalog_text(lib), n_min=n_min, n_max=n_max, slots=SLOTS,
         expressions=EXPRESSIONS, actions=ACTIONS, cameras=CAMERAS, moods=MOODS, hairs=HAIRS, hats=HATS, extras=EXTRAS,
         presets=", ".join(presets()), outfits=OUTFITS, holds=HOLDS, **fmt)
+    if expl:  # the news-style camera rule ("70 % wide shots, close-ups max 3") contradicts the explainer style
+        prompt = re.sub(r"  CAMERA GRAMMAR: the BACKGROUND.*?Never repeat the same camera twice in a row\.", lambda _m: EXPLAINER_CAMERA, prompt, flags=re.S)
     if feedback:
         prompt += f"\n\nOWNER FEEDBACK on the previous version (apply it): {feedback}"
 

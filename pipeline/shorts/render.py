@@ -111,7 +111,7 @@ def build_props(script: dict, words: list[dict], audio_rel: str, total: float, m
             "id": sc["id"], "from": f0, "duration": f1 - f0,
             "set": {"name": sc["set"], "design": designs.get(sc["set"])} if sc.get("set") else None,
             "props": [{**{k: v for k, v in p.items() if v}, "design": designs.get(p["name"])} for p in sc.get("props", [])],
-            "focus": int(sc.get("focus") or 0),
+            "focus": int(sc.get("focus") or 0), "target": sc.get("target") or None,
             "characters": [{"look": cast.get(c["who"], {}), "expression": c["expression"], "action": c["action"]}
                            for c in sc.get("characters", [])],
             "screen_text": sc.get("screen_text") or None, "stat": sc.get("stat") or None,
@@ -180,6 +180,7 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
         sfx.make_bgm("suspense" if script.get("style") == "explainer" and script.get("tone") in (None, "", "light") else (script.get("tone") or "light"), total + 1.0, pub / "music.wav")
         m_rel = f"run/{run_id}/music.wav"
     props = build_props(script, words, f"run/{run_id}/{a_dst.name}", total, m_rel, seed=run_id + script.get("title", ""))
+    props["flat"] = str(cfg().get("character_style", "flat")) == "flat"  # 2D flat sprite characters in the 3D world
     for sc in props["scenes"]:  # story photos (Gemini) → photo card in the shot (needs ≥ 1.2 s on screen)
         f = (photos or {}).get(sc["id"])
         if f and sc["duration"] >= 36:

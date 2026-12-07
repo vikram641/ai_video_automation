@@ -5,22 +5,10 @@ import {FONT} from './kit';
 import {useFont} from './font';
 import type {ShortProps, Word} from './types';
 
-// 1–2 words at a time (reference 3D explainer shorts): bold white, thick black outline, quick pop.
+// One word at a time (reference "The Instinct That Makes You Crash"): bold white, thick black outline, no box, ~70 % height.
 type Chunk = {text: string; start: number; end: number};
 const clean = (s: string) => s.replace(/^[^\w$£€#%]+|[^\w%!?.,'’$]+$/g, '');
-const toChunks = (words: Word[]): Chunk[] => {
-  const out: Chunk[] = [];
-  for (let i = 0; i < words.length; i++) {
-    const a = words[i];
-    const b = words[i + 1];
-    const endsSentence = /[.!?]$/.test(a.text);
-    if (b && !endsSentence && clean(a.text).length + clean(b.text).length <= 13 && b.start - a.end < 0.25) {
-      out.push({text: `${clean(a.text)} ${clean(b.text)}`, start: a.start, end: b.end});
-      i++;
-    } else out.push({text: clean(a.text), start: a.start, end: a.end});
-  }
-  return out;
-};
+const toChunks = (words: Word[]): Chunk[] => words.map((w) => ({text: clean(w.text), start: w.start, end: w.end})).filter((c) => c.text);
 
 const Caption: React.FC<{words: Word[]}> = ({words}) => {
   const frame = useCurrentFrame();
@@ -38,9 +26,9 @@ const Caption: React.FC<{words: Word[]}> = ({words}) => {
   const pop = spring({frame: frame - Math.round(w.start * fps), fps, config: {damping: 12, stiffness: 220, mass: 0.5}});
   const scale = interpolate(pop, [0, 1], [0.75, 1]);
   const text = w.text;
-  const size = text.length > 11 ? 84 : text.length > 7 ? 100 : 116;
+  const size = text.length > 11 ? 92 : text.length > 7 ? 108 : 124;
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', top: '30%', height: '22%', bottom: 'auto'}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', top: '59%', height: '22%', bottom: 'auto'}}>
       <div
         style={{
           fontFamily: FONT,
@@ -93,6 +81,23 @@ const PhotoCard: React.FC<{src: string; seed: number}> = ({src, seed}) => {
   );
 };
 
+// Cut transitions so a new shot never "jumps": a zoom-punch with a short flash, and every third cut a whip (slides in
+// from the side with motion blur over the dark background). The very first shot has none.
+const SceneWrap: React.FC<{index: number; children: React.ReactNode}> = ({index, children}) => {
+  const frame = useCurrentFrame();
+  if (index === 0 || frame >= 9) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const e = 1 - Math.pow(1 - frame / 9, 3);
+  if (index % 3 === 0) {
+    const dir = index % 2 === 0 ? 1 : -1;
+    return (
+      <AbsoluteFill style={{transform: `translateX(${(1 - e) * 55 * dir}%)`, filter: `blur(${(1 - e) * 9}px)`}}>{children}</AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill style={{transform: `scale(${1 + (1 - e) * 0.14})`, filter: `brightness(${1 + (1 - e) * 0.55})`}}>{children}</AbsoluteFill>
+  );
+};
+
 const StatCard: React.FC<{text: string; accent?: string}> = ({text, accent}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -123,16 +128,17 @@ const StatCard: React.FC<{text: string; accent?: string}> = ({text, accent}) => 
   );
 };
 
-export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicVolume = 0.1, sfx, sfxVolume = 0.9, watermark}) => {
+export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicVolume = 0.1, sfx, sfxVolume = 0.9, flat = false, watermark}) => {
   const {width, height} = useVideoConfig();
   const ready = useFont();
   if (!ready) return null;
   return (
     <AbsoluteFill style={{backgroundColor: '#070b1d'}}>
-      {scenes.map((s) => (
+      {scenes.map((s, si) => (
         <Sequence key={s.id} from={s.from} durationInFrames={s.duration} name={`scene ${s.id}`}>
+          <SceneWrap index={si}>
           <AbsoluteFill style={{filter: 'contrast(1.07) saturate(1.15)'}}>
-            <Scene3D scene={s} width={width} height={height} />
+            <Scene3D scene={s} width={width} height={height} flat={flat} />
           </AbsoluteFill>
           <AbsoluteFill
             style={{
@@ -141,6 +147,7 @@ export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicV
           />
           {s.image && <PhotoCard src={s.image} seed={s.id} />}
           {s.stat && !s.image && <StatCard text={s.stat} accent={s.accent} />}
+          </SceneWrap>
         </Sequence>
       ))}
       <Caption words={words} />
