@@ -11,6 +11,7 @@
     "helium balloon car acceleration",
     "space crying hazards",
     "crying in space physics",
+    "zero gravity myth",
     "zero gravity myth"
   ],
   "days": {
@@ -115,7 +116,7 @@
     },
     "2026-12-08": {
       "status": "scripted",
-      "title": "Why Astronauts Are Actually Falling, Not Floating",
+      "title": "Why Astronauts Actually Fall in Space",
       "research": "HEADLINE: The Zero Gravity Myth: Why Astronauts Are Actually Falling\n\nHOOK IDEA: Astronauts don't float because there is zero gravity in space.\n\nWHY IT'S INTERESTING: Most people believe gravity stops in space, but astronauts float because they are perpetually falling toward Earth at 17,500 miles per hour.\n\nFACTS:\n1. The International Space Station (ISS) orbits Earth at an average altitude of approximately 400 kilometers (250 miles).\n2. At the altitude of the ISS, Earth's gravitational force is still roughly 89% to 90% as strong as it is at sea level.\n3. If an astronaut stepped onto a scale on a hypothetical stationary 400-kilometer tower, a 100-kilogram person would still weigh nearly 90 kilograms.\n4. If you simply dropped an object from rest at ISS altitude without horizontal velocity, it would plummet directly back down to Earth.\n5. Astronauts only experience weightlessness because the ISS travels horizontally at roughly 27,600 km/h (17,150 mph)—about 7.66 kilometers per second.\n6. At this speed, the rate at which the spacecraft falls toward Earth exactly matches the rate at which the Earth's surface curves away beneath it.\n7. Because the astronauts and the space station fall together at the exact same acceleration, there is no normal contact force between their feet and the floor.\n8. This sensation is identical to standing inside a cut-cable elevator plummeting down a shaft, where you float relative to the floor while falling.\n9. Because gravity is fully present, physicists and space agencies classify orbit as \"microgravity\" or permanent \"free fall\" rather than zero gravity.\n10. Isaac Newton first outlined this mechanism in 1687 through his famous \"cannonball\" thought experiment, showing that an orbit is simply an endless fall around a sphere.\n\nSOURCES:\n- NASA — https://www.nasa.gov/audience/forstudents/5-8/features/nasa-knows/what-is-microgravity-58.html\n- European Space Agency — https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Space_Station/Weightlessness_and_free_fall",
       "force": true,
       "category": null
@@ -124,6 +125,5 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-08",
-  "topic": "Why do astronauts float in space?"
+  "force_today": "2026-12-08"
 }

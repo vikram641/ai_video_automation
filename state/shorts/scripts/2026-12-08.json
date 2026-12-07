@@ -1,559 +1,622 @@
 {
-  "title": "Why Astronauts Are Actually Falling, Not Floating",
-  "description": "Astronauts don't float because of zero gravity. Earth's gravity in orbit is still ninety percent strong—they're just falling and missing the ground. Sources: NASA, ESA. #shorts #science #space #physics #nasa",
+  "title": "Why Astronauts Actually Fall in Space",
+  "description": "A curious deep-dive into the zero gravity myth. We explain why astronauts float because they're falling, not because gravity is absent. Sources: NASA, European Space Agency. #shorts #space #science #mythbust #education #news",
   "tags": [
-    "zero gravity myth",
-    "why astronauts float",
-    "iss gravity",
-    "physics explained",
+    "nasa",
+    "space",
+    "orbit",
     "microgravity",
-    "newtons cannonball",
-    "space station",
-    "science shorts"
+    "astronaut",
+    "physics",
+    "zero gravity",
+    "myth",
+    "shorts",
+    "science",
+    "education",
+    "fall"
   ],
   "topic": "zero gravity myth",
   "tone": "light",
   "cast": {
-    "you": {
-      "body": "#FFFFFF",
+    "astronaut_1": {
+      "body": "#FFD166",
       "outfit": "spacesuit",
-      "hat": "helmet",
+      "hat": "none",
       "hold": "none",
-      "tag": "YOU",
+      "tag": "ASTRONAUT",
+      "hair": "none",
+      "extra": "none",
+      "hairColor": "#FFFFFF",
+      "outfitColor": "#FFD166",
       "preset": "astronaut"
     },
-    "operator": {
-      "body": "#1E3A8A",
-      "outfit": "none",
-      "hair": "short",
-      "hairColor": "#3a2a1a",
-      "hat": "headset",
-      "extra": "badge",
-      "hold": "clipboard",
-      "tag": "FLIGHT",
-      "preset": "nasa_engineer"
-    },
-    "newton": {
-      "body": "#4A2E18",
+    "scientist_1": {
+      "body": "#A8E6CF",
       "outfit": "labcoat",
-      "hair": "curly",
-      "hairColor": "#E2E8F0",
+      "hair": "short",
+      "hairColor": "#000000",
       "extra": "glasses",
-      "hold": "clipboard",
-      "tag": "NEWTON",
-      "real": true,
+      "hold": "none",
+      "tag": "SCIENTIST",
+      "hat": "none",
+      "outfitColor": "#A8E6CF",
       "preset": "scientist"
     }
   },
   "scenes": [
     {
       "id": 1,
-      "narration": "Astronauts floating in space are not in zero gravity.",
-      "set": "space_station_interior",
+      "narration": "Astronauts float gravity's still strong today",
+      "set": "space_station_cabin",
       "props": [],
       "characters": [
         {
-          "who": "you",
-          "expression": "shocked",
-          "action": "jump"
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
         }
       ],
-      "screen_text": "MYTH",
-      "stat": "NOT ZERO G",
+      "screen_text": "GRAVITY MYTH",
+      "stat": "400 KM UP",
       "photo": "",
       "camera": "push_in",
       "focus": 0,
       "target": null,
       "mood": "space",
-      "accent": "#38BDF8"
+      "accent": "#FFD166"
     },
     {
       "id": 2,
-      "narration": "In fact, Earth's gravity there is ninety percent intact.",
-      "set": "space_station_interior",
+      "narration": "Space Station orbits Earth four hundred km",
+      "set": "earth_view_from_orbital",
       "props": [],
       "characters": [
         {
-          "who": "you",
-          "expression": "worried",
-          "action": "think"
-        }
-      ],
-      "screen_text": "90%",
-      "stat": "90% GRAVITY",
-      "photo": "",
-      "camera": "orbit_close",
-      "focus": 0,
-      "target": null,
-      "mood": "space",
-      "accent": "#F59E0B"
-    },
-    {
-      "id": 3,
-      "narration": "The station orbits four hundred kilometres above us.",
-      "set": "space_station_interior",
-      "props": [],
-      "characters": [
-        {
-          "who": "operator",
+          "who": "scientist_1",
           "expression": "neutral",
           "action": "point"
         }
       ],
       "screen_text": "400 KM",
-      "stat": "400 KM UP",
-      "photo": "Realistic documentary photograph of the International Space Station flying over Earth with bright blue oceans and white cloud swirls below",
-      "camera": "drone",
-      "focus": 0,
-      "target": null,
-      "mood": "space",
-      "accent": "#38BDF8"
-    },
-    {
-      "id": 4,
-      "narration": "If you stood on a tower that high,",
-      "set": "tower_platform",
-      "props": [
-        {
-          "name": "weight_scale",
-          "slot": "center",
-          "text": "SCALE"
-        }
-      ],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "neutral",
-          "action": "walk"
-        }
-      ],
-      "screen_text": "TOWER",
-      "stat": "",
-      "photo": "",
-      "camera": "wide",
-      "focus": 0,
-      "target": "center",
-      "mood": "space",
-      "accent": "#10B981"
-    },
-    {
-      "id": 5,
-      "narration": "and stepped on a scale,",
-      "set": "tower_platform",
-      "props": [
-        {
-          "name": "weight_scale",
-          "slot": "center",
-          "text": "SCALE"
-        }
-      ],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "neutral",
-          "action": "idle"
-        }
-      ],
-      "screen_text": "WEIGH",
-      "stat": "",
-      "photo": "",
-      "camera": "low_angle",
-      "focus": 0,
-      "target": "center",
-      "mood": "space",
-      "accent": "#38BDF8"
-    },
-    {
-      "id": 6,
-      "narration": "a hundred-kilogram astronaut would weigh ninety kilograms.",
-      "set": "tower_platform",
-      "props": [
-        {
-          "name": "weight_scale",
-          "slot": "center",
-          "text": "90 KG"
-        }
-      ],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "shocked",
-          "action": "point"
-        }
-      ],
-      "screen_text": "90 KG",
-      "stat": "-10% ONLY",
-      "photo": "",
-      "camera": "close_up",
-      "focus": 0,
-      "target": "center",
-      "mood": "space",
-      "accent": "#F59E0B"
-    },
-    {
-      "id": 7,
-      "narration": "Drop an apple from that height,",
-      "set": "tower_platform",
-      "props": [],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "neutral",
-          "action": "idle"
-        }
-      ],
-      "screen_text": "DROP",
-      "stat": "",
-      "photo": "",
-      "camera": "over_shoulder",
-      "focus": 0,
-      "target": null,
-      "mood": "space",
-      "accent": "#EF4444"
-    },
-    {
-      "id": 8,
-      "narration": "and it plummets straight down to Earth.",
-      "set": "tower_platform",
-      "props": [],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "worried",
-          "action": "point"
-        }
-      ],
-      "screen_text": "FALL",
-      "stat": "",
-      "photo": "Stunning high-altitude photograph of planet Earth from low Earth orbit showing the thin blue glowing atmospheric rim against deep black space",
-      "camera": "crane_up",
-      "focus": 0,
-      "target": null,
-      "mood": "space",
-      "accent": "#EF4444"
-    },
-    {
-      "id": 9,
-      "narration": "So why do astronauts float inside?",
-      "set": "space_station_interior",
-      "props": [],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "shocked",
-          "action": "shrug"
-        }
-      ],
-      "screen_text": "WHY",
-      "stat": "",
-      "photo": "",
-      "camera": "medium",
-      "focus": 0,
-      "target": null,
-      "mood": "space",
-      "accent": "#38BDF8"
-    },
-    {
-      "id": 10,
-      "narration": "Because the station speeds sideways at seventeen thousand miles per hour.",
-      "set": "space_station_interior",
-      "props": [],
-      "characters": [
-        {
-          "who": "operator",
-          "expression": "excited",
-          "action": "talk"
-        }
-      ],
-      "screen_text": "17,500 MPH",
-      "stat": "17,500 MPH",
-      "photo": "",
-      "camera": "whip_pan",
-      "focus": 0,
-      "target": null,
-      "mood": "space",
-      "accent": "#10B981"
-    },
-    {
-      "id": 11,
-      "narration": "At this speed, something crazy happens.",
-      "set": "space_station_interior",
-      "props": [],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "worried",
-          "action": "think"
-        }
-      ],
-      "screen_text": "ORBIT",
       "stat": "",
       "photo": "",
       "camera": "orbit",
       "focus": 0,
       "target": null,
       "mood": "space",
-      "accent": "#F59E0B"
+      "accent": null
     },
     {
-      "id": 12,
-      "narration": "Gravity constantly pulls the station downward,",
-      "set": "space_station_interior",
-      "props": [],
+      "id": 3,
+      "narration": "Gravity here is ninety percent as strong",
+      "set": "space_station_cabin",
+      "props": [
+        {
+          "name": "scale_model_prop",
+          "slot": "center",
+          "text": "90%"
+        }
+      ],
       "characters": [
         {
-          "who": "you",
+          "who": "astronaut_1",
           "expression": "neutral",
           "action": "idle"
         }
       ],
-      "screen_text": "PULL",
-      "stat": "",
+      "screen_text": "90 percent",
+      "stat": "89 percent sea level",
       "photo": "",
-      "camera": "street_low",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 4,
+      "narration": "A hundred kg person weighs ninety",
+      "set": "space_station_cabin",
+      "props": [
+        {
+          "name": "scale_model_prop",
+          "slot": "center",
+          "text": "100kg"
+        }
+      ],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "Scale reading",
+      "stat": "100kg 90kg",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 5,
+      "narration": "Drop an object plummets straight down",
+      "set": null,
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "Falling object",
+      "stat": "No horizontal speed",
+      "photo": "",
+      "camera": "low_angle",
       "focus": 0,
       "target": null,
       "mood": "space",
-      "accent": "#38BDF8"
+      "accent": null
     },
     {
-      "id": 13,
-      "narration": "but Earth's surface curves away at the exact same rate.",
-      "set": "space_station_interior",
+      "id": 6,
+      "narration": "Station speed seventeen thousand five hundred mph",
+      "set": "space_station_cabin",
       "props": [],
       "characters": [
         {
-          "who": "operator",
-          "expression": "excited",
-          "action": "point"
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "talk"
         }
       ],
-      "screen_text": "CURVE",
-      "stat": "MATCHES CURVE",
+      "screen_text": "17500 mph",
+      "stat": "27600 km/h",
       "photo": "",
-      "camera": "pan_left",
+      "camera": "wide",
       "focus": 0,
       "target": null,
       "mood": "space",
-      "accent": "#10B981"
+      "accent": null
     },
     {
-      "id": 14,
-      "narration": "Astronauts are simply trapped in endless free fall.",
-      "set": "space_station_interior",
+      "id": 7,
+      "narration": "Fall speed curves match Earth's round curve",
+      "set": "earth_view_from_orbital",
       "props": [],
       "characters": [
         {
-          "who": "you",
-          "expression": "shocked",
-          "action": "jump"
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
         }
       ],
-      "screen_text": "FALL",
-      "stat": "FREE FALL",
-      "photo": "Long-exposure orbital trajectory map diagram over Earth showing the curved circular flight path glowing across the blue oceans and night city lights",
-      "camera": "pull_out",
+      "screen_text": "Curve match",
+      "stat": "Fall curve match",
+      "photo": "",
+      "camera": "orbit_close",
       "focus": 0,
       "target": null,
       "mood": "space",
-      "accent": "#38BDF8"
+      "accent": null
     },
     {
-      "id": 15,
-      "narration": "It is like an elevator with snapped cables.",
-      "set": "falling_elevator",
+      "id": 8,
+      "narration": "Astronauts and station fall together as one",
+      "set": "space_station_cabin",
       "props": [],
       "characters": [
         {
-          "who": "you",
-          "expression": "shocked",
-          "action": "panic"
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        },
+        {
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "talk"
         }
       ],
-      "screen_text": "SNAP",
-      "stat": "",
+      "screen_text": "Falling together",
+      "stat": "Same acceleration",
       "photo": "",
-      "camera": "shake",
+      "camera": "over_shoulder",
       "focus": 0,
       "target": null,
-      "mood": "alarm",
-      "accent": "#EF4444"
+      "mood": "space",
+      "accent": null
     },
     {
-      "id": 16,
-      "narration": "You and the floor plunge together,",
-      "set": "falling_elevator",
+      "id": 9,
+      "narration": "Sensation like cut cable elevator falling",
+      "set": null,
+      "props": [
+        {
+          "name": "falling_elevator_prop",
+          "slot": "center",
+          "text": "Elevator fall"
+        }
+      ],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "Cut cable",
+      "stat": "Free fall sensation",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 10,
+      "narration": "Physicists call this the permanent microgravity term",
+      "set": "space_station_cabin",
       "props": [],
       "characters": [
         {
-          "who": "you",
-          "expression": "shocked",
-          "action": "jump"
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "think"
         }
       ],
-      "screen_text": "DROP",
-      "stat": "",
+      "screen_text": "Microgravity",
+      "stat": "Permanent free fall",
+      "photo": "a realistic documentary photo of a microgravity experiment module in space, no faces no text",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 11,
+      "narration": "Newton outlined orbit in sixteen eighty seven",
+      "set": "earth_view_from_orbital",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "Newton 1687",
+      "stat": "Cannonball thought",
       "photo": "",
       "camera": "high_angle",
       "focus": 0,
       "target": null,
-      "mood": "alarm",
-      "accent": "#EF4444"
+      "mood": "space",
+      "accent": null
     },
     {
-      "id": 17,
-      "narration": "so your feet never press against the ground.",
-      "set": "falling_elevator",
+      "id": 12,
+      "narration": "Orbit is endless fall around a sphere",
+      "set": "earth_view_from_orbital",
       "props": [],
       "characters": [
         {
-          "who": "you",
+          "who": "astronaut_1",
           "expression": "neutral",
           "action": "idle"
         }
       ],
-      "screen_text": "FLOAT",
-      "stat": "NO FLOOR PUSH",
+      "screen_text": "Endless fall",
+      "stat": "Orbital fall",
       "photo": "",
-      "camera": "follow",
-      "focus": 0,
-      "target": null,
-      "mood": "night",
-      "accent": "#38BDF8"
-    },
-    {
-      "id": 18,
-      "narration": "Isaac Newton first proved this with a mountaintop cannon.",
-      "set": "newton_mountain",
-      "props": [
-        {
-          "name": "brass_cannon",
-          "slot": "right",
-          "text": ""
-        }
-      ],
-      "characters": [
-        {
-          "who": "newton",
-          "expression": "smug",
-          "action": "talk"
-        }
-      ],
-      "screen_text": "1687",
-      "stat": "NEWTON 1687",
-      "photo": "Vintage seventeenth-century scientific engraved diagram showing Newton's cannon thought experiment firing a projectile around a spherical Earth",
-      "camera": "wide",
-      "focus": 0,
-      "target": "right",
-      "mood": "day",
-      "accent": "#F59E0B"
-    },
-    {
-      "id": 19,
-      "narration": "Fire fast enough, and the ball circles Earth forever.",
-      "set": "newton_mountain",
-      "props": [
-        {
-          "name": "brass_cannon",
-          "slot": "right",
-          "text": ""
-        }
-      ],
-      "characters": [
-        {
-          "who": "newton",
-          "expression": "excited",
-          "action": "point"
-        }
-      ],
-      "screen_text": "ORBIT",
-      "stat": "",
-      "photo": "",
-      "camera": "pan_right",
-      "focus": 0,
-      "target": "right",
-      "mood": "day",
-      "accent": "#10B981"
-    },
-    {
-      "id": 20,
-      "narration": "Astronauts never escaped gravity.",
-      "set": "space_station_interior",
-      "props": [],
-      "characters": [
-        {
-          "who": "you",
-          "expression": "neutral",
-          "action": "idle"
-        }
-      ],
-      "screen_text": "REALITY",
-      "stat": "",
-      "photo": "Documentary photograph of an astronaut in a dark blue jumpsuit floating peacefully inside the ISS Cupola module gazing down at the bright blue Earth",
-      "camera": "dolly_left",
+      "camera": "orbit",
       "focus": 0,
       "target": null,
       "mood": "space",
-      "accent": "#38BDF8"
+      "accent": null
     },
     {
-      "id": 21,
-      "narration": "They are just falling and missing the ground forever.",
-      "set": "space_station_interior",
+      "id": 13,
+      "narration": "Microgravity means free fall not zero gravity",
+      "set": "space_station_cabin",
       "props": [],
       "characters": [
         {
-          "who": "you",
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "Micro vs zero",
+      "stat": "Not zero g",
+      "photo": "a realistic documentary photo of floating objects inside ISS, no faces no text",
+      "camera": "close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 14,
+      "narration": "Gravity's never zero it's free fall always",
+      "set": "earth_view_from_orbital",
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "G always on",
+      "stat": "G never zero",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 15,
+      "narration": "You now know why astronauts float today",
+      "set": "space_station_cabin",
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        },
+        {
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "Myth busted",
+      "stat": "Float explained",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 16,
+      "narration": "NASA ESA explain permanent free fall clearly",
+      "set": "space_station_cabin",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "Nasa esa info",
+      "stat": "Agency confirm",
+      "photo": "a realistic documentary photo of a NASA mission control room, no faces no text",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 17,
+      "narration": "Newton's cannonball shows orbit is fall around",
+      "set": "earth_view_from_orbital",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "Newton cannon",
+      "stat": "Cannonball orbit",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 18,
+      "narration": "Earth's gravity pulls station down every orbit",
+      "set": "space_station_cabin",
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "G pulls down",
+      "stat": "Gravity pulls",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 19,
+      "narration": "No weight because both fall same rate",
+      "set": null,
+      "props": [
+        {
+          "name": "falling_elevator_prop",
+          "slot": "center",
+          "text": "Both fall"
+        }
+      ],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "Weightless",
+      "stat": "Same acceleration",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 20,
+      "narration": "You've learned the orbital fall secret",
+      "set": "space_station_cabin",
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        },
+        {
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "Secret revealed",
+      "stat": "Orbital secret",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 21,
+      "narration": "Thanks for watching space myth busted",
+      "set": "earth_view_from_orbital",
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
           "expression": "happy",
           "action": "wave"
         }
       ],
-      "screen_text": "ENDLESS",
-      "stat": "FALLING FOREVER",
+      "screen_text": "The end",
+      "stat": "Myth busted",
       "photo": "",
-      "camera": "pull_out",
+      "camera": "follow",
       "focus": 0,
       "target": null,
       "mood": "space",
-      "accent": "#10B981"
+      "accent": null
+    },
+    {
+      "id": 22,
+      "narration": "Keep questioning gravity how it works today",
+      "set": "space_station_cabin",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist_1",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "Keep question",
+      "stat": "Gravity mystery",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": null
+    },
+    {
+      "id": 23,
+      "narration": "Orbit is just falling around the planet",
+      "set": "earth_view_from_orbital",
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "Fall around",
+      "stat": "Just falling",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": null
+    },
+    {
+      "id": 24,
+      "narration": "Now you know the zero gravity myth",
+      "set": "space_station_cabin",
+      "props": [],
+      "characters": [
+        {
+          "who": "astronaut_1",
+          "expression": "neutral",
+          "action": "idle"
+        },
+        {
+          "who": "scientist_1",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "The end",
+      "stat": "Know myth",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": null
     }
   ],
   "new_objects": [
     {
-      "name": "space_station_interior",
+      "name": "space_station_cabin",
       "kind": "set",
-      "description": "Cylindrical high-tech ISS module with white padded walls, handrails, laptop docks, floating cables, and a round cupola window showing Earth.",
-      "fallback": "lab"
+      "description": "White walls small round window blue Earth top vents floor prints orange KEEP CLEAR sign float board",
+      "fallback": "living_room"
     },
     {
-      "name": "tower_platform",
+      "name": "earth_view_from_orbital",
       "kind": "set",
-      "description": "Metal observation platform perched atop an impossibly high skyscraper tower in the upper atmosphere against a dark starry sky.",
+      "description": "Dark space curved Earth lands thin line stars ISS panels dome",
+      "fallback": "space"
+    },
+    {
+      "name": "scale_model_prop",
+      "kind": "prop",
+      "description": "Small metal scale tray two mass",
       "fallback": "office"
     },
     {
-      "name": "falling_elevator",
-      "kind": "set",
-      "description": "Modern metal elevator car interior with snapped ceiling cable wires, dim emergency lighting, and an open shaft visible above.",
+      "name": "falling_elevator_prop",
+      "kind": "prop",
+      "description": "Box glass fall nums",
       "fallback": "hallway"
-    },
-    {
-      "name": "newton_mountain",
-      "kind": "set",
-      "description": "Grassy hilltop peak overlooking rolling green hills and a distant curved horizon under a clear blue daylight sky.",
-      "fallback": "farm"
-    },
-    {
-      "name": "weight_scale",
-      "kind": "prop",
-      "description": "Futuristic flat digital bathroom scale with a glowing cyan numerical readout showing numbers.",
-      "fallback": "briefcase"
-    },
-    {
-      "name": "brass_cannon",
-      "kind": "prop",
-      "description": "Antique seventeenth-century brass cannon mounted on wooden wheels with iron fixtures and an open muzzle pointing upward.",
-      "fallback": "oil_barrel"
     }
   ],
   "research": "HEADLINE: The Zero Gravity Myth: Why Astronauts Are Actually Falling\n\nHOOK IDEA: Astronauts don't float because there is zero gravity in space.\n\nWHY IT'S INTERESTING: Most people believe gravity stops in space, but astronauts float because they are perpetually falling toward Earth at 17,500 miles per hour.\n\nFACTS:\n1. The International Space Station (ISS) orbits Earth at an average altitude of approximately 400 kilometers (250 miles).\n2. At the altitude of the ISS, Earth's gravitational force is still roughly 89% to 90% as strong as it is at sea level.\n3. If an astronaut stepped onto a scale on a hypothetical stationary 400-kilometer tower, a 100-kilogram person would still weigh nearly 90 kilograms.\n4. If you simply dropped an object from rest at ISS altitude without horizontal velocity, it would plummet directly back down to Earth.\n5. Astronauts only experience weightlessness because the ISS travels horizontally at roughly 27,600 km/h (17,150 mph)—about 7.66 kilometers per second.\n6. At this speed, the rate at which the spacecraft falls toward Earth exactly matches the rate at which the Earth's surface curves away beneath it.\n7. Because the astronauts and the space station fall together at the exact same acceleration, there is no normal contact force between their feet and the floor.\n8. This sensation is identical to standing inside a cut-cable elevator plummeting down a shaft, where you float relative to the floor while falling.\n9. Because gravity is fully present, physicists and space agencies classify orbit as \"microgravity\" or permanent \"free fall\" rather than zero gravity.\n10. Isaac Newton first outlined this mechanism in 1687 through his famous \"cannonball\" thought experiment, showing that an orbit is simply an endless fall around a sphere.\n\nSOURCES:\n- NASA — https://www.nasa.gov/audience/forstudents/5-8/features/nasa-knows/what-is-microgravity-58.html\n- European Space Agency — https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Space_Station/Weightlessness_and_free_fall",
