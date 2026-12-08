@@ -1,0 +1,17 @@
+name: Phase 1.2 tests
+on:
+  push:
+    branches: [phase-1.2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q pipeline
+      - run: python -m unittest discover -s tests -p test_phase12.py -v
