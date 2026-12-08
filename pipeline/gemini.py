@@ -52,6 +52,10 @@ def generate(contents, config, validate=None, quota: str = ""):
             except Exception as e:  # noqa: BLE001
                 last = e
                 msg = str(e)
+                if "client has been closed" in msg.lower() and attempt == 0:
+                    global _client
+                    _client = None
+                    continue
                 if "RESOURCE_EXHAUSTED" in msg or "429" in msg:
                     _exhausted.add(quota + model)  # aaj ki limit khatam → is run mein skip
                     break

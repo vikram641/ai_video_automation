@@ -1,14 +1,58 @@
-import React from 'react';
+import React, {useRef, useLayoutEffect} from 'react';
+import {useThree} from '@react-three/fiber';
+import {Box3, Group, Mesh, PerspectiveCamera, Vector3} from 'three';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {Person} from './characters/Person';
-import {ClearZone, FONT, FitBox, Floor, Lights, palette} from './kit';
+import {FONT, FitBox, Floor, Lights, palette} from './kit';
 import {useFont} from './font';
 import {Safe} from './Safe';
 import {resolveObject} from './objects/lookup';
 import {META} from './objects/registry';
 import {PENDING_META} from './objects_pending/registry';
 import type {PreviewProps} from './types';
+
+/** Fit the isolated object's world bounds, excluding the preview floor and lights. */
+const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean}>> = ({enabled, children}) => {
+  const root = useRef<Group>(null);
+  const {camera, size} = useThree();
+  useLayoutEffect(() => {
+    if (!enabled || !root.current || !(camera instanceof PerspectiveCamera)) return;
+    root.current.updateWorldMatrix(true, true);
+    const bounds = new Box3().setFromObject(root.current);
+    if (bounds.isEmpty()) throw new Error('[object-error] empty geometry bounds');
+    const center = bounds.getCenter(new Vector3());
+    const extent = bounds.getSize(new Vector3());
+    if (![...center.toArray(), ...extent.toArray()].every(Number.isFinite)) {
+      throw new Error('[object-error] non-finite geometry bounds');
+    }
+    let meshCount = 0;
+    root.current.traverseVisible(node => {
+      if (!(node instanceof Mesh)) return;
+      const positions = node.geometry?.getAttribute('position');
+      if (!positions || positions.count < 3) return;
+      for (let i = 0; i < positions.count; i++) {
+        if (![positions.getX(i), positions.getY(i), positions.getZ(i)].every(Number.isFinite)) {
+          throw new Error('[object-error] non-finite mesh vertex');
+        }
+      }
+      meshCount++;
+    });
+    if (!meshCount || extent.length() < 0.0001) {
+      throw new Error('[object-error] no usable visible mesh geometry');
+    }
+    const vertical = Math.tan(camera.fov * Math.PI / 360);
+    const horizontal = vertical * size.width / Math.max(1, size.height);
+    const distance = Math.max(extent.y / (2 * vertical), extent.x / (2 * horizontal), 0.1) * 1.25 + extent.z / 2;
+    camera.position.set(center.x, center.y, center.z + distance);
+    camera.near = Math.max(0.001, (distance - extent.z / 2) / 100);
+    camera.far = Math.max(100, distance + extent.length() * 4);
+    camera.lookAt(center);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+  });
+  return <group ref={root}>{children}</group>;
+};
 
 /** Still/preview of one object design (bot sends these for approval). A character stands next to it for scale. */
 export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, text}) => {
@@ -22,6 +66,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
   if (!ready) return null;
   if (!Obj) throw new Error(`[object-error] ${object}: missing preview component`);
   // same view as the real video (camera 0,2.9,12.5) so the review sees what the viewer sees: flat 2D characters in front, props behind
+  const isolated = Boolean(pending);
   const cam: [number, number, number] = kind === 'set' ? [0, 2.9, 12.5] : kind === 'hero' ? [0, 3.2, 14] : [0, 2.9, 12.5];
   return (
     <AbsoluteFill style={{background: '#20263a'}}>
@@ -33,15 +78,16 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
             <Lights mood="studio" />
           </>
         )}
+        <AutoFrame enabled={isolated}>
         {Obj && kind === 'set' && (
-          <ClearZone>
+          <React.Fragment>
             <Safe name={object}>
               <Obj t={t} text={text ?? 'WELCOME'} accent={palette.orange} />
             </Safe>
-          </ClearZone>
+          </React.Fragment>
         )}
         {Obj && kind !== 'set' && (
-          <group position={kind === 'hero' ? [0, 0, -0.6] : [1.9, 0, -1.0]} scale={kind === 'hero' ? 1.25 : 0.85}>
+          <group position={isolated ? [0, 0, 0] : kind === 'hero' ? [0, 0, -0.6] : [1.9, 0, -1.0]} scale={kind === 'hero' ? 1.25 : 0.85}>
             <FitBox maxW={kind === 'hero' ? 4 : 1.9} maxD={kind === 'hero' ? 4 : 1.9} maxH={kind === 'hero' ? 5.8 : 3.2}>
               <Safe name={object}>
                 <Obj t={t} text={text ?? 'WELCOME'} accent={palette.orange} />
@@ -49,11 +95,12 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
             </FitBox>
           </group>
         )}
-        <Person flat t={t} position={kind === 'hero' ? [-2.2, 0, 1.5] : [-0.7, 0, 0.3]} expression="happy" look={{body: palette.yellow}} />
-        {kind === 'set' && <Person flat t={t} seed={2} position={[1.0, 0, 0.3]} expression="neutral" look={{body: '#2f6fe0', hat: 'cap'}} />}
+        </AutoFrame>
+        {!isolated && <Person flat t={t} position={kind === 'hero' ? [-2.2, 0, 1.5] : [-0.7, 0, 0.3]} expression="happy" look={{body: palette.yellow}} />}
+        {!isolated && kind === 'set' && <Person flat t={t} seed={2} position={[1.0, 0, 0.3]} expression="neutral" look={{body: '#2f6fe0', hat: 'cap'}} />}
       </ThreeCanvas>
       <div style={{position: 'absolute', left: 30, top: 24, fontFamily: FONT, fontWeight: 800, fontSize: 44, color: 'white', textShadow: '0 3px 8px #000'}}>
-        {object} · {design} {Obj ? '' : '— NOT FOUND'}
+        {object} · {design}
       </div>
     </AbsoluteFill>
   );

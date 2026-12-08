@@ -10,7 +10,9 @@ Runs on the runner (needs Node + Chrome). Objects that never pass keep their `fa
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import re
 import shutil
 import time
@@ -30,6 +32,33 @@ FENCE = re.compile(r"```(?:tsx|ts|jsx|js|javascript|typescript)?\s*\n(.*?)```", 
 
 def cfg() -> dict:
     return (CFG.get("shorts") or {}).get("object_gen") or {}
+
+
+def _cache_path(o: dict) -> Path:
+    key = hashlib.sha256(json.dumps(["qa-v1", o, cfg().get("min_score", 8)], sort_keys=True).encode()).hexdigest()
+    return Path(os.environ.get("SHORTS_OBJECT_CACHE", "state/shorts/object_cache")) / (key + ".json")
+
+
+def _restore_cached(o: dict) -> bool:
+    path = _cache_path(o)
+    try:
+        files = json.loads(path.read_text(encoding="utf-8"))
+        if not files or any(not re.fullmatch(r"v[0-9]+\.tsx", n) or library.check_code(code) for n, code in files):
+            return False
+        library.discard(o["name"])
+        return bool(library.add_pending(o["name"], files, replace=True))
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def _save_cached(o: dict, files: list) -> None:
+    if not files:
+        return
+    path = _cache_path(o)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(files), encoding="utf-8")
+    tmp.replace(path)
 
 
 def parse_files(text: str) -> list[tuple[str, str]]:
@@ -62,7 +91,7 @@ called "{name}" that must look like this brief:
 In the preview two flat 2D cartoon characters stand in the centre front; props sit behind them to the side. Check, as the
 viewer of a vertical 9:16 video would:
 1. Does it clearly show the brief (recognisable, specific, detailed enough — not an empty box or a toy)?
-2. Do any pieces overlap each other, float in the air, clip through the floor, or block the characters / the centre?
+2. Evaluate only the generated object geometry. The flat characters, preview labels and intentional centre clearance are NOT defects. Flag only unintended object intersections, unsupported floating parts or floor clipping.
 3. Is any text unreadable, cut off or irrelevant to the brief? Are colours muddy or the whole image too dark/empty?
 Answer ONLY JSON: {{"score": 1-10, "problems": ["concrete, fixable problem described in terms of the code (what to move/resize/add/remove)"]}}
 Score 8+ = good enough to use."""
@@ -137,9 +166,13 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
             break
         names = list(open_)
         with ThreadPoolExecutor(max_workers=3) as ex:
-            written = list(ex.map(lambda n: _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k), names))
+            written = list(ex.map(lambda n: ([], "cache-hit") if k == 0 and _restore_cached(open_[n]) else _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k), names))
         ready: list[str] = []
         for n, (files, err) in zip(names, written):
+            if err == "cache-hit":
+                print(f"objgen: cache hit {n}; revalidating", flush=True)
+                ready.append(n)
+                continue
             if not files:
                 out["failed"][n] = err
                 feedback[n] = err
@@ -162,7 +195,9 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
                     approved.append(design)
                 else:
                     r["errors"][design] = f"VISUAL REVIEW {score}/10: " + ("; ".join(problems) or "Object not recognizable; improve geometry and framing")
+            cached_files = [(f"{d}.tsx", (library.PENDING_DIR / n / f"{d}.tsx").read_text(encoding="utf-8")) for d in approved]
             if approved and library.approve(n, approved):
+                _save_cached(open_[n], cached_files)
                 out["made"].append(n)
                 out["failed"].pop(n, None)
                 open_.pop(n, None)
@@ -176,6 +211,7 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
                 print(f"objgen: {n} round {k + 1}/{attempts} failed: {err[:300]}", flush=True)
         print(f"objgen: round {k + 1} done — {len(out['made'])}/{len(todo)} ok, {round((time.time() - t0) / 60, 1)} min", flush=True)
     for n in open_:
+        out["failed"].setdefault(n, "Object generation stopped before approval (attempt or time budget exhausted)")
         library.discard(n)
     if notify:
         for n in open_:

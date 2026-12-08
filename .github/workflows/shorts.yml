@@ -49,6 +49,14 @@ jobs:
             ~/.cache/huggingface
           key: shorts-cache-v1
 
+      - name: Restore approved object cache
+        uses: actions/cache/restore@v4
+        with:
+          path: state/shorts/object_cache
+          key: approved-objects-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            approved-objects-v1-
+
       - name: Shorts
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -70,6 +78,13 @@ jobs:
           curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
             --data-urlencode text="⚠️ Short render job fail/cancel hua (timeout ho sakta hai). GitHub → Actions → news-short ka log dekho." > /dev/null
+
+      - name: Save approved object cache
+        if: ${{ !cancelled() && hashFiles('state/shorts/object_cache/*.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: state/shorts/object_cache
+          key: approved-objects-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: State commit
         if: always()
