@@ -1,4 +1,6 @@
-import React from 'react';
+import React, {useRef, useLayoutEffect} from 'react';
+import {useThree} from '@react-three/fiber';
+import {Box3, Group, PerspectiveCamera, Vector3} from 'three';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {Person} from './characters/Person';
@@ -9,6 +11,31 @@ import {resolveObject} from './objects/lookup';
 import {META} from './objects/registry';
 import {PENDING_META} from './objects_pending/registry';
 import type {PreviewProps} from './types';
+
+/** Fit the isolated object's world bounds, excluding the preview floor and lights. */
+const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean}>> = ({enabled, children}) => {
+  const root = useRef<Group>(null);
+  const {camera, size} = useThree();
+  useLayoutEffect(() => {
+    if (!enabled || !root.current || !(camera instanceof PerspectiveCamera)) return;
+    root.current.updateWorldMatrix(true, true);
+    const bounds = new Box3().setFromObject(root.current);
+    if (bounds.isEmpty()) return;
+    const center = bounds.getCenter(new Vector3());
+    const extent = bounds.getSize(new Vector3());
+    if (![...center.toArray(), ...extent.toArray()].every(Number.isFinite)) return;
+    const vertical = Math.tan(camera.fov * Math.PI / 360);
+    const horizontal = vertical * size.width / Math.max(1, size.height);
+    const distance = Math.max(extent.y / (2 * vertical), extent.x / (2 * horizontal), 0.1) * 1.25 + extent.z / 2;
+    camera.position.set(center.x, center.y, center.z + distance);
+    camera.near = Math.max(0.001, (distance - extent.z / 2) / 100);
+    camera.far = Math.max(100, distance + extent.length() * 4);
+    camera.lookAt(center);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+  });
+  return <group ref={root}>{children}</group>;
+};
 
 /** Still/preview of one object design (bot sends these for approval). A character stands next to it for scale. */
 export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, text}) => {
@@ -34,6 +61,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
             <Lights mood="studio" />
           </>
         )}
+        <AutoFrame enabled={isolated}>
         {Obj && kind === 'set' && (
           <React.Fragment>
             <Safe name={object}>
@@ -50,6 +78,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
             </FitBox>
           </group>
         )}
+        </AutoFrame>
         {!isolated && <Person flat t={t} position={kind === 'hero' ? [-2.2, 0, 1.5] : [-0.7, 0, 0.3]} expression="happy" look={{body: palette.yellow}} />}
         {!isolated && kind === 'set' && <Person flat t={t} seed={2} position={[1.0, 0, 0.3]} expression="neutral" look={{body: '#2f6fe0', hat: 'cap'}} />}
       </ThreeCanvas>
