@@ -15,3 +15,18 @@ jobs:
           python-version: '3.12'
       - run: python -m compileall -q pipeline
       - run: python -m unittest discover -s tests -p test_phase12.py -v
+  typescript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: video3d
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video3d/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Strict TypeScript compilation
+        run: npx --no-install tsc --noEmit --pretty false
