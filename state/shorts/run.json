@@ -86,21 +86,6 @@
       "render_min": 27.5,
       "notes": [],
       "photos": 0
-    },
-    "2026-12-08": {
-      "tries": 2,
-      "status": "failed",
-      "objects": {
-        "made": [
-          "earth_view_from_orbital",
-          "scale_model_prop",
-          "falling_elevator_prop"
-        ],
-        "failed": {
-          "space_station_cabin": "v1: VISUAL REVIEW 4/10: The 3D environment is currently hidden behind a solid black shape/background overlay, failing to display the requested 'White walls small round window blue Earth top vents floor prints orange KEEP CLEAR sign float board'.; The preview image incorrectly displays flat 2D cartoon characters instead of the required 3D stick-figure explainer style.; The text on the sign ('LCON') is cut off and unreadable, failing to reflect the brief's 'KEEP CLEAR sign'.\nv2: VISUAL REVIEW 4/10: The 2D cartoon characters in the foreground do not match the required 3D stick-figure style of the explainer channel.; The scene is almost entirely pitch black instead of having the specified white walls and small round window.; The blue Earth, top vents, floor prints, and float board mentioned in the brief are missing or obscured by darkness.; The image is presented as a 2D vector graphic preview rather than a 3D set view.\nv3: VISUAL REVIEW 4/10: The image is far too dark and heavily obscured by black shapes, hiding most of the scene and props.; The characters are flat 2D cartoons instead of requested 3D stick-figure characters.; The background lacks visible white walls, orange KEEP CLEAR sign, and specified details from the brief due to the black overlay.; Text like 'LCOME' is cut off and partially hidden."
-        }
-      },
-      "error": "Object QA blocked render: space_station_cabin"
     }
   },
   "validations": {}
