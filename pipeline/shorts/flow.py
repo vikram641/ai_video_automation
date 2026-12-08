@@ -670,14 +670,27 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
             try:
                 res = objgen.ensure_objects(script, work / "objects")
                 rs["objects"] = {"made": res["made"], "failed": res["failed"]}
-                if res["failed"]:
-                    raise RuntimeError("Object QA blocked render: " + ", ".join(res["failed"]))
+                # Failed objects may only be replaced by explicitly declared, compatible library assets.
             finally:
                 made = [o["name"] for o in script.get("new_objects", []) if o["name"] not in before and o["name"] in library.sync()]
         lib = library.sync()
+        if explainer():
+            declared = {o["name"]: o for o in script.get("new_objects", [])}
+            used = {sc.get("set") for sc in script["scenes"]} | {p["name"] for sc in script["scenes"] for p in sc.get("props", [])}
+            missing = {n for n in used if n and n not in lib}
+            unsafe = []
+            for n in sorted(missing):
+                o = declared.get(n, {})
+                fallback = o.get("fallback")
+                entry = lib.get(fallback, {}) if isinstance(fallback, str) else {}
+                if not entry.get("designs") or entry.get("kind") != o.get("kind") or not o.get("kind"):
+                    unsafe.append(n)
+            if unsafe:
+                raise RuntimeError("Object QA blocked render (no compatible library fallback): " + ", ".join(unsafe))
         script2, notes = render.substitute(script, lib)
         if explainer() and notes:
-            raise RuntimeError("Missing scene assets: " + "; ".join(notes))
+            rs["fallbacks"] = notes
+            tg.send("⚠️ Compatible library fallbacks used: " + tg.esc("; ".join(notes)))
         user_audio = _fetch_user_audio(day or {}, work)
         audio, words, engine = voice.synthesize(script2["scenes"], work, user_audio=user_audio)
         print(f"voice: {engine}, {round(voice.duration(audio), 1)} s audio, {round((time.time() - t0) / 60, 1)} min", flush=True)
