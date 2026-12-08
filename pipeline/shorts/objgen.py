@@ -62,7 +62,7 @@ called "{name}" that must look like this brief:
 In the preview two flat 2D cartoon characters stand in the centre front; props sit behind them to the side. Check, as the
 viewer of a vertical 9:16 video would:
 1. Does it clearly show the brief (recognisable, specific, detailed enough — not an empty box or a toy)?
-2. Do any pieces overlap each other, float in the air, clip through the floor, or block the characters / the centre?
+2. Evaluate only the generated object geometry. The flat characters, preview labels and intentional centre clearance are NOT defects. Flag only unintended object intersections, unsupported floating parts or floor clipping.
 3. Is any text unreadable, cut off or irrelevant to the brief? Are colours muddy or the whole image too dark/empty?
 Answer ONLY JSON: {{"score": 1-10, "problems": ["concrete, fixable problem described in terms of the code (what to move/resize/add/remove)"]}}
 Score 8+ = good enough to use."""
@@ -176,6 +176,7 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
                 print(f"objgen: {n} round {k + 1}/{attempts} failed: {err[:300]}", flush=True)
         print(f"objgen: round {k + 1} done — {len(out['made'])}/{len(todo)} ok, {round((time.time() - t0) / 60, 1)} min", flush=True)
     for n in open_:
+        out["failed"].setdefault(n, "Object generation stopped before approval (attempt or time budget exhausted)")
         library.discard(n)
     if notify:
         for n in open_:
