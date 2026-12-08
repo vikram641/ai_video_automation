@@ -86,6 +86,32 @@
       "render_min": 27.5,
       "notes": [],
       "photos": 0
+    },
+    "2026-12-08": {
+      "tries": 1,
+      "status": "sent",
+      "objects": {
+        "made": [
+          "falling_elevator_prop",
+          "scale_model_prop"
+        ],
+        "failed": {
+          "space_station_cabin": "v1: VISUAL REVIEW 4/10: The scene only displays a small central box representing the cabin within an expansive star field, lacking the interior details such as white walls, a small round window, blue Earth view, top vents, floor prints, and orange KEEP CLEAR sign mentioned in the brief.; The props and structural elements that define the space_station_cabin interior are completely missing or reduced to an unrecognisable top-down blueprint symbol, failing to meet the requirement for a detailed 3D set preview.\nv2: VISUAL REVIEW 3/10: The 3D space station cabin geometry is missing entirely or hidden beneath the starfield background. Only a tiny top-down preview icon of a room is visible instead of a fully modeled interior set.; The brief requests specific elements like white walls, a small round window, blue Earth, top vents, floor prints, an orange KEEP CLEAR sign, and a float board, but none of these 3D assets are rendered in the scene.; The scene consists only of a starfield particle sphere and an extremely distant miniature floor plan, which fails to represent a usable 3D stick-figure video set.\nv3: VISUAL REVIEW 5/10: The 3D space_station_cabin set geometry is not visible or too small in the center, rendered merely as a tiny distant icon while the surrounding space is filled with an unnecessary dense particle field.; The brief requests 'White walls small round window blue Earth top vents floor prints orange KEEP CLEAR sign float board', none of which are distinguishable due to the extreme distance/scale of the central object.; Remove the outer particle/star field or scale the cabin interior correctly to fill the frame as an actual room rather than a distant speck.",
+          "earth_view_from_orbital": "v1: syntax error — line 80: The character \">\" is not valid inside a JSX element\nv2: syntax error — line 77: The character \">\" is not valid inside a JSX element\nv3: syntax error — line 52: The character \">\" is not valid inside a JSX element"
+        }
+      },
+      "fallbacks": [
+        "earth_view_from_orbital → space",
+        "space_station_cabin → living_room"
+      ],
+      "voice": "gemini+whisper",
+      "seconds": 57.4,
+      "render_min": 45.3,
+      "notes": [
+        "earth_view_from_orbital → space",
+        "space_station_cabin → living_room"
+      ],
+      "photos": 0
     }
   },
   "validations": {}
