@@ -100,7 +100,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
         {!isolated && kind === 'set' && <Person flat t={t} seed={2} position={[1.0, 0, 0.3]} expression="neutral" look={{body: '#2f6fe0', hat: 'cap'}} />}
       </ThreeCanvas>
       <div style={{position: 'absolute', left: 30, top: 24, fontFamily: FONT, fontWeight: 800, fontSize: 44, color: 'white', textShadow: '0 3px 8px #000'}}>
-        {object} · {design} {Obj ? '' : '— NOT FOUND'}
+        {object} · {design}
       </div>
     </AbsoluteFill>
   );
