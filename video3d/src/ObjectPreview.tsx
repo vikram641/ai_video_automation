@@ -1,6 +1,6 @@
 import React, {useRef, useLayoutEffect} from 'react';
 import {useThree} from '@react-three/fiber';
-import {Box3, Group, PerspectiveCamera, Vector3} from 'three';
+import {Box3, Group, Mesh, PerspectiveCamera, Vector3} from 'three';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {Person} from './characters/Person';
@@ -20,10 +20,27 @@ const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean}>> = ({enabl
     if (!enabled || !root.current || !(camera instanceof PerspectiveCamera)) return;
     root.current.updateWorldMatrix(true, true);
     const bounds = new Box3().setFromObject(root.current);
-    if (bounds.isEmpty()) return;
+    if (bounds.isEmpty()) throw new Error('[object-error] empty geometry bounds');
     const center = bounds.getCenter(new Vector3());
     const extent = bounds.getSize(new Vector3());
-    if (![...center.toArray(), ...extent.toArray()].every(Number.isFinite)) return;
+    if (![...center.toArray(), ...extent.toArray()].every(Number.isFinite)) {
+      throw new Error('[object-error] non-finite geometry bounds');
+    }
+    let meshCount = 0;
+    root.current.traverseVisible(node => {
+      if (!(node instanceof Mesh)) return;
+      const positions = node.geometry?.getAttribute('position');
+      if (!positions || positions.count < 3) return;
+      for (let i = 0; i < positions.count; i++) {
+        if (![positions.getX(i), positions.getY(i), positions.getZ(i)].every(Number.isFinite)) {
+          throw new Error('[object-error] non-finite mesh vertex');
+        }
+      }
+      meshCount++;
+    });
+    if (!meshCount || extent.length() < 0.0001) {
+      throw new Error('[object-error] no usable visible mesh geometry');
+    }
     const vertical = Math.tan(camera.fov * Math.PI / 360);
     const horizontal = vertical * size.width / Math.max(1, size.height);
     const distance = Math.max(extent.y / (2 * vertical), extent.x / (2 * horizontal), 0.1) * 1.25 + extent.z / 2;
