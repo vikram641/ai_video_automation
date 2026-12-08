@@ -551,6 +551,7 @@ HELP = """
 
 def run_all() -> None:
     """shorts.yml: pending object checks + requested renders."""
+    failures = []
     t = load_tick()
     r = load_run()
     work = WORK_DIR / "shorts"
@@ -582,10 +583,13 @@ def run_all() -> None:
             rs["status"] = "sent"
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
+            failures.append(f"{d}: {e}")
             rs["error"] = str(e)[:2000]
             rs["status"] = "failed" if rs["tries"] >= 2 else "retry"
             tg.send(f"⚠️ News short render fail (try {rs['tries']}):\n<code>{tg.esc(str(e))[:2500]}</code>")
         save_run(r)
+    if failures:
+        raise RuntimeError("Short render failed: " + "; ".join(failures))
 
 
 def _validate(name: str, h: str, r: dict, work: Path) -> None:
