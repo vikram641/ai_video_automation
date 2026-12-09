@@ -13,7 +13,7 @@ import {PENDING_META} from './objects_pending/registry';
 import type {PreviewProps} from './types';
 
 /** Fit the isolated object's world bounds, excluding the preview floor and lights. */
-const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: boolean}>> = ({enabled, fitCamera, children}) => {
+const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: boolean; angle: string}>> = ({enabled, fitCamera, angle, children}) => {
   const root = useRef<Group>(null);
   const {camera, size} = useThree();
   useLayoutEffect(() => {
@@ -27,10 +27,16 @@ const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: 
       throw new Error('[object-error] non-finite geometry bounds');
     }
     let meshCount = 0;
+    let vertexCount = 0;
     root.current.traverseVisible(node => {
       if (!(node instanceof Mesh)) return;
       const positions = node.geometry?.getAttribute('position');
       if (!positions || positions.count < 3) return;
+      const materials = Array.isArray(node.material) ? node.material : [node.material];
+      if (!materials.some(m => m && m.visible && (!m.transparent || m.opacity > 0.01))) return;
+      if (!node.matrixWorld.elements.every(Number.isFinite)) throw new Error('[object-error] invalid transform');
+      vertexCount += positions.count;
+      if (vertexCount > 2000000) throw new Error('[object-error] excessive vertex count');
       for (let i = 0; i < positions.count; i++) {
         if (![positions.getX(i), positions.getY(i), positions.getZ(i)].every(Number.isFinite)) {
           throw new Error('[object-error] non-finite mesh vertex');
@@ -45,9 +51,13 @@ const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: 
     const vertical = Math.tan(camera.fov * Math.PI / 360);
     const horizontal = vertical * size.width / Math.max(1, size.height);
     const distance = Math.max(extent.y / (2 * vertical), extent.x / (2 * horizontal), 0.1) * 1.25 + extent.z / 2;
-    camera.position.set(center.x, center.y, center.z + distance);
-    camera.near = Math.max(0.001, (distance - extent.z / 2) / 100);
-    camera.far = Math.max(100, distance + extent.length() * 4);
+    const yaw = angle === 'side' ? Math.PI / 2 : angle === 'three-quarter' ? Math.PI / 4 : 0;
+    // A bounding sphere conservatively fits rotated views, including depth.
+    const radius = extent.length() / 2;
+    const fitDistance = yaw === 0 ? distance : radius * 1.15 / Math.sin(Math.atan(Math.min(vertical, horizontal)));
+    camera.position.set(center.x + Math.sin(yaw) * fitDistance, center.y, center.z + Math.cos(yaw) * fitDistance);
+    camera.near = Math.max(0.001, (fitDistance - radius) / 100);
+    camera.far = Math.max(100, fitDistance + extent.length() * 4);
     camera.lookAt(center);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
@@ -56,7 +66,7 @@ const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: 
 };
 
 /** Still/preview of one object design (bot sends these for approval). A character stands next to it for scale. */
-export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, text}) => {
+export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, text, angle = "front"}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const ready = useFont();
@@ -71,7 +81,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
   const cam: [number, number, number] = kind === 'set' ? [0, 2.9, 12.5] : kind === 'hero' ? [0, 3.2, 14] : [0, 2.9, 12.5];
   return (
     <AbsoluteFill style={{background: '#20263a'}}>
-      <ThreeCanvas width={width} height={height} camera={{fov: 42, position: cam}} onCreated={({camera}) => { if (!isolated || kind === 'set') camera.lookAt(0, 2.6, -1); }}>
+      <ThreeCanvas width={width} height={height} camera={{fov: 42, position: cam}} onCreated={({camera}) => { if (!isolated || kind === 'set') { if (isolated && kind === "set" && angle !== "front") camera.position.x = angle === "side" ? 3 : -3; camera.lookAt(0, 2.6, -1); } }}>
         {kind !== 'set' && (
           <>
             <color attach="background" args={['#2a3350']} />
@@ -79,7 +89,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
             <Lights mood="studio" />
           </>
         )}
-        <AutoFrame enabled={isolated} fitCamera={kind !== 'set'}>
+        <AutoFrame enabled={isolated} fitCamera={kind !== 'set'} angle={angle}>
         {Obj && kind === 'set' && (
           <React.Fragment>
             <Safe name={object}>

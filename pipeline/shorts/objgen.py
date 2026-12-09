@@ -35,7 +35,7 @@ def cfg() -> dict:
 
 
 def _cache_path(o: dict) -> Path:
-    key = hashlib.sha256(json.dumps(["qa-v2-phase13", o, cfg().get("min_score", 8)], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps(["qa-v3-phase13b", o, cfg().get("min_score", 8)], sort_keys=True).encode()).hexdigest()
     return Path(os.environ.get("SHORTS_OBJECT_CACHE", "state/shorts/object_cache")) / (key + ".json")
 
 
@@ -119,6 +119,13 @@ def review(png: Path, o: dict) -> tuple[int, list[str]]:
         return 0, ["Visual review unavailable; retry validation"]
 
 
+def review_views(views: list[str], o: dict) -> tuple[int, list[str]]:
+    if len(views) != 3:
+        return 0, ["Missing required multi-angle previews"]
+    results = [review(Path(p), o) for p in views]
+    return min(s for s, _ in results), [f"{angle}: {problem}" for angle, (_, problems) in zip(("front", "three-quarter", "side"), results) for problem in problems]
+
+
 def _validate_code_response(text: str) -> None:
     if not parse_files(text or ""):
         raise ValueError("No usable TSX code returned")
@@ -175,7 +182,7 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
         ready: list[str] = []
         for n, (files, err) in zip(names, written):
             if err == "cache-hit":
-                prev[n] = (library.PENDING_DIR / n / "v1.tsx").read_text(encoding="utf-8")
+                prev[n] = next((library.PENDING_DIR / n).glob("v*.tsx")).read_text(encoding="utf-8")
                 print(f"objgen: cache hit {n}; revalidating", flush=True)
                 ready.append(n)
                 continue
@@ -195,7 +202,8 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
             approved = []
             for design in r["ok"]:
                 png = r["previews"].get(design)
-                score, problems = review(png, open_[n]) if png else (0, ["Missing preview"])
+                views = r.get("views", {}).get(design, [])
+                score, problems = review_views(views, open_[n])
                 print(f"objgen: {n}/{design} review {score}/10 {problems}", flush=True)
                 if score >= int(cfg().get("min_score", 8)):
                     approved.append(design)
@@ -214,6 +222,12 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
                     for _d, png in [(d, r["previews"][d]) for d in approved][:1]:
                         tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(n)}</b> ({open_.get(n, {}).get('kind') or next((o['kind'] for o in todo if o['name'] == n), '')}) ✅ visual QA passed")
             else:
+                # Feed the actual failing design back to the bounded repair round.
+                for d in r["errors"]:
+                    failed_file = library.PENDING_DIR / n / f"{d}.tsx"
+                    if failed_file.is_file():
+                        prev[n] = failed_file.read_text(encoding="utf-8")
+                        break
                 err = "\n".join(f"{d}: {e}" for d, e in r["errors"].items()) or "No approved design registered"
                 out["failed"][n] = feedback[n] = err
                 library.discard(n)

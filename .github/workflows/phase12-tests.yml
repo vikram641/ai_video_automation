@@ -65,6 +65,13 @@ jobs:
             ! grep -F '[object-error]' "out/smoke/$object.log" || exit 1
             test -s "out/smoke/$object.png"
           done
+          for angle in three-quarter side; do
+            for object in rocket news_studio; do
+              npx remotion still src/index.ts ObjectPreview "out/smoke/${object}_${angle}.png" --props="{\"object\":\"$object\",\"design\":\"v1\",\"pending\":true,\"angle\":\"$angle\"}" --frame=72 --gl=swangle --log=verbose 2>&1 | tee "out/smoke/${object}_${angle}.log"
+              ! grep -F '[object-error]' "out/smoke/${object}_${angle}.log" || exit 1
+              test -s "out/smoke/${object}_${angle}.png"
+            done
+          done
           npx remotion render src/index.ts Short out/smoke/demo.mp4 --scale=0.5 --concurrency=2 --gl=swangle --log=verbose 2>&1 | tee out/smoke/demo.log
           ! grep -F '[object-error]' out/smoke/demo.log || exit 1
           test -s out/smoke/demo.mp4

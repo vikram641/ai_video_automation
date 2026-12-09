@@ -226,8 +226,23 @@ def _syntax_check(path: Path) -> str | None:
     js = ("const esbuild=require('esbuild');const fs=require('fs');"
           "try{esbuild.transformSync(fs.readFileSync(process.argv[1],'utf8'),{loader:'tsx',jsx:'automatic'});}"
           "catch(e){console.log((e.errors||[]).map(x=>`line ${x.location?x.location.line:'?'}: ${x.text}`).join('\\n')||String(e));process.exit(1);}")
-    r = subprocess.run(["node", "-e", js, str(path)], cwd=V3D, capture_output=True, text=True)
+    r = subprocess.run(["node", "-e", js, str(path)], cwd=V3D, capture_output=True, text=True, timeout=60)
     return None if r.returncode == 0 else (r.stdout or r.stderr).strip()[:800]
+
+
+def _type_check(path: Path) -> str | None:
+    import tempfile
+    # Extend the real project config, but check only this candidate and its imports.
+    with tempfile.TemporaryDirectory(prefix="object-ts-") as tmp:
+        config = Path(tmp) / "tsconfig.json"
+        config.write_text(json.dumps({"extends": str((V3D / "tsconfig.json").resolve()),
+                                      "files": [str(path.resolve())], "include": [], "exclude": []}))
+        try:
+            r = subprocess.run(["node", str(V3D / "node_modules/typescript/bin/tsc"), "-p", str(config), "--pretty", "false"],
+                               cwd=V3D, capture_output=True, text=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            return "TypeScript validation timed out"
+        return None if r.returncode == 0 else (r.stdout + r.stderr)[-2000:]
 
 
 def validate_many(names: list[str], workdir: Path) -> dict[str, dict]:
@@ -236,7 +251,7 @@ def validate_many(names: list[str], workdir: Path) -> dict[str, dict]:
     Returns {name: {"ok": [designs], "errors": {design: text}, "previews": {design: png path}}}."""
     ensure_node_modules()
     pend = library.pending()
-    res = {n: {"ok": [], "errors": {}, "previews": {}} for n in names}
+    res = {n: {"ok": [], "errors": {}, "previews": {}, "views": {}} for n in names}
     good: dict[str, list[str]] = {}
     for name in names:
         for d in pend.get(name, []):
@@ -248,6 +263,10 @@ def validate_many(names: list[str], workdir: Path) -> dict[str, dict]:
             syn = _syntax_check(f)
             if syn:
                 res[name]["errors"][d] = "syntax error — " + syn
+                continue
+            type_error = _type_check(f)
+            if type_error:
+                res[name]["errors"][d] = "TypeScript error — " + type_error
                 continue
             good.setdefault(name, []).append(d)
     workdir = workdir.resolve()  # Remotion video3d/ se chalta hai → relative path galat jagah jaata
@@ -264,20 +283,26 @@ def validate_many(names: list[str], workdir: Path) -> dict[str, dict]:
             good = {}
         for name, ds in good.items():
             for d in ds:
-                png = workdir / f"{name}_{d}.png"
-                r = _npx("still", str(bundle), "ObjectPreview", str(png), f"--props={json.dumps({'object': name, 'design': d, 'pending': True})}",
-                         "--frame=36", "--log=verbose", timeout=900)
-                log = (r.stdout or "") + (r.stderr or "")
-                m = re.search(r"\[object-error\][^\n]*", log)
-                if r.returncode != 0 or not png.exists():
-                    lines = [ln.strip() for ln in log.splitlines()
-                             if re.search(r"(Type|Reference|Range|Syntax)?Error\b|is not defined|Cannot read", ln) and " at " not in ln[:6]]
-                    res[name]["errors"][d] = "render error — " + ("\n".join(dict.fromkeys(lines))[:700] or log[-700:])
-                elif m:
-                    res[name]["errors"][d] = "runtime error — " + m.group(0)[:600]
-                else:
+                views = []
+                for angle, frame in (("front", 36), ("three-quarter", 72), ("side", 12)):
+                    png = workdir / f"{name}_{d}_{angle}.png"
+                    png.unlink(missing_ok=True)
+                    try:
+                        r = _npx("still", str(bundle), "ObjectPreview", str(png), f"--props={json.dumps({'object': name, 'design': d, 'pending': True, 'angle': angle})}",
+                                 f"--frame={frame}", "--log=verbose", timeout=180)
+                    except subprocess.TimeoutExpired:
+                        res[name]["errors"][d] = f"{angle}: preview timed out"
+                        break
+                    log = (r.stdout or "") + (r.stderr or "")
+                    m = re.search(r"\[object-error\][^\n]*", log)
+                    if r.returncode != 0 or not png.is_file() or not png.stat().st_size or m:
+                        res[name]["errors"][d] = f"{angle}: render error — " + (m.group(0) if m else log[-1200:])
+                        break
+                    views.append(str(png))
+                if len(views) == 3:
                     res[name]["ok"].append(d)
-                    res[name]["previews"][d] = str(png)
+                    res[name]["previews"][d] = views[0]
+                    res[name]["views"][d] = views
         library.write_pending_registry({})
     return res
 

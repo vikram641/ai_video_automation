@@ -41,4 +41,4 @@ export type ShortProps = {
   watermark?: string;
 };
 
-export type PreviewProps = {object: string; design: string; pending?: boolean; text?: string};
+export type PreviewProps = {object: string; design: string; pending?: boolean; text?: string; angle?: "front" | "side" | "three-quarter"};
