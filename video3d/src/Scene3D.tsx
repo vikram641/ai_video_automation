@@ -4,7 +4,8 @@ import {ThreeCanvas} from '@remotion/three';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {Person} from './characters/Person';
-import {ease, Lights, palette, Sky, Stars, V3, FitBox, ClearZone} from './kit';
+import {ease, palette, Sky, Stars, V3, FitBox, ClearZone} from './kit';
+import {CinematicLights, SpaceDepth, GroundContact} from './CinematicLights';
 import {Safe} from './Safe';
 import {fitDistance} from './cameraFit';
 import {resolveObject} from './objects/lookup';
@@ -260,7 +261,7 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number; fla
     if (!resolveObject(p.name, p.design)) return [];
     const slot = sideOf(p, i);
     const {pos, scale} = SLOT[slot];
-    const [w, d, h] = FOOT[slot];
+    const [w, d, h] = p.name === 'rocket' && slot === 'hero' ? [2.6, 2.6, 5.8] : FOOT[slot];
     return [{min: [pos[0]-w*scale/2, pos[1], pos[2]-d*scale/2], max: [pos[0]+w*scale/2, pos[1]+h*scale, pos[2]+d*scale/2]} as SubjectBounds];
   });
   placed.forEach(({focus: f}, i) => {
@@ -273,9 +274,10 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number; fla
       {!Set && (
         <>
           <color attach="background" args={[scene.background ?? '#070b1d']} />
-          {(mood === 'space' || mood === 'night') && <Stars t={t} />}
+          {mood === 'space' && <SpaceDepth t={t} background={scene.background} />}
+          {mood === 'night' && <Stars t={t} />}
           {mood !== 'space' && mood !== 'night' && <Sky top={scene.background ?? '#9fd4ff'} bottom={palette.offWhite} />}
-          <Lights mood={mood ?? 'studio'} t={t} />
+          <CinematicLights mood={mood ?? 'studio'} t={t} />
         </>
       )}
       {Set && (
@@ -285,7 +287,7 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number; fla
           </Safe>
         </ClearZone>
       )}
-      {Set && scene.mood && <Lights mood={scene.mood} t={t} />}
+      {Set && scene.mood && <CinematicLights mood={scene.mood} t={t} />}
       {props.map((p, i) => {
         const Obj = resolveObject(p.name, p.design);
         if (!Obj) return null;
@@ -303,6 +305,7 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number; fla
           </group>
         );
       })}
+      {Set && mood !== 'space' && placed.map((c,i) => <GroundContact key={`contact-${i}`} x={c.focus.x} z={0} r={0.65}/>)}
       {/* characters hamesha roshan rahein (dark sets mein bhi) */}
       {chars.length > 0 && <directionalLight position={[0, 3, 10]} intensity={1.1} color={'#ffffff'} />}
       {chars.map((c, i) => (

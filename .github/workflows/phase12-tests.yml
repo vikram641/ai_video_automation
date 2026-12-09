@@ -33,6 +33,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Camera framing math tests
         run: node --experimental-strip-types --test tests/cameraFit.test.ts
+      - name: Lighting preset tests
+        run: node --experimental-strip-types --test tests/lighting.test.ts
       - name: Strict TypeScript compilation
         run: npx --no-install tsc --noEmit --pretty false
   render-smoke:
