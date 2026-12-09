@@ -1,0 +1,2 @@
+# Phase 3A.2
+Preload trusted bundled GLB before mounting the canvas; synchronous model clones allow parent bounds effects to see geometry. Add isolated satellite preview with existing mesh validation. No new dependencies. All Short and ObjectPreview compositions preload the single bundled model, including those not using it; this is a deliberate conservative tradeoff. Live TypeScript and Remotion tests pending CI. Visual inspection still required; PNG existence is not proof of visible pixels.

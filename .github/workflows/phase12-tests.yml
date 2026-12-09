@@ -55,8 +55,9 @@ jobs:
           cat > src/objects_pending/registry.ts <<'EOF'
           import rocket, {meta as rocketMeta} from '../objects/rocket/v1';
           import studio, {meta as studioMeta} from '../objects/news_studio/v1';
-          export const PENDING = {rocket: {v1: rocket}, news_studio: {v1: studio}};
-          export const PENDING_META = {rocket: rocketMeta, news_studio: studioMeta};
+          import satellite, {meta as satelliteMeta} from '../objects/orbital_satellite/v1';
+          export const PENDING = {rocket: {v1: rocket}, news_studio: {v1: studio}, orbital_satellite: {v1: satellite}};
+          export const PENDING_META = {rocket: rocketMeta, news_studio: studioMeta, orbital_satellite: satelliteMeta};
           EOF
       - name: Render isolated previews and sample video
         shell: bash
@@ -80,6 +81,9 @@ jobs:
           npx remotion still src/index.ts ObjectPreview out/smoke/orbital_satellite.png --props='{"object":"orbital_satellite","design":"v1","pending":false}' --frame=36 --gl=swangle --log=verbose 2>&1 | tee out/smoke/orbital_satellite.log
           ! grep -F '[object-error]' out/smoke/orbital_satellite.log || exit 1
           test -s out/smoke/orbital_satellite.png
+          npx remotion still src/index.ts ObjectPreview out/smoke/orbital_satellite_isolated.png --props='{"object":"orbital_satellite","design":"v1","pending":true}' --frame=36 --gl=swangle --log=verbose 2>&1 | tee out/smoke/orbital_satellite_isolated.log
+          ! grep -F '[object-error]' out/smoke/orbital_satellite_isolated.log || exit 1
+          test -s out/smoke/orbital_satellite_isolated.png
           npx remotion render src/index.ts Short out/smoke/demo.mp4 --scale=0.5 --concurrency=2 --gl=swangle --log=verbose 2>&1 | tee out/smoke/demo.log
           ! grep -F '[object-error]' out/smoke/demo.log || exit 1
           test -s out/smoke/demo.mp4

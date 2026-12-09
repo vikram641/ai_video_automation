@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Short} from './Short';
+import {ModelGate} from './kit/LocalModel';
 import {ObjectPreview} from './ObjectPreview';
 import {Lineup} from './Lineup';
 import {Banner, Logo} from './Brand';
@@ -18,11 +19,14 @@ const demo: ShortProps = {
   ],
 };
 
+const GatedShort: React.FC<ShortProps> = props => <ModelGate><Short {...props}/></ModelGate>;
+const GatedPreview: React.FC<PreviewProps> = props => <ModelGate><ObjectPreview {...props}/></ModelGate>;
+
 export const Root: React.FC = () => (
   <>
     <Composition
       id="Short"
-      component={Short}
+      component={GatedShort}
       width={1080}
       height={1920}
       fps={30}
@@ -32,7 +36,7 @@ export const Root: React.FC = () => (
     />
     <Composition
       id="ObjectPreview"
-      component={ObjectPreview}
+      component={GatedPreview}
       width={1080}
       height={1080}
       fps={30}

@@ -1,36 +1,59 @@
-import React, {useEffect, useState} from 'react';
-import {Box3, Group, Vector3} from 'three';
+import React, {useEffect, useMemo, useState} from 'react';
+import {Box3, Group, Mesh, Vector3} from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {staticFile, delayRender, continueRender, cancelRender} from 'remotion';
 
-// Trusted, bundled GLB only. No arbitrary remote URLs or external textures.
-export function LocalModel({file, size = 3}: {file: string; size?: number}) {
-  const [model, setModel] = useState<Group | null>(null);
-  const [handle] = useState(() => delayRender(`Load model ${file}`));
+const files = ['orbital_satellite.glb'];
+const models = new Map<string, Group>();
+let loading: Promise<void> | undefined;
+function preload(): Promise<void> {
+  if (!loading) loading = Promise.all(files.map(async file => {
+    const gltf = await new GLTFLoader().loadAsync(staticFile(`models/${file}`));
+    const obj = gltf.scene;
+    obj.updateMatrixWorld(true);
+    const bounds = new Box3().setFromObject(obj);
+    const dims = bounds.getSize(new Vector3());
+    let meshes = 0;
+    obj.traverseVisible(node => { if (node instanceof Mesh && node.geometry.getAttribute('position')?.count >= 3) meshes++; });
+    if (!meshes || bounds.isEmpty() || !dims.toArray().every(Number.isFinite) || dims.length() <= 0) {
+      throw new Error(`[object-error] invalid GLB geometry: ${file}`);
+    }
+    models.set(file, obj);
+  })).then(() => undefined);
+  return loading;
+}
+
+// Gate the DOM composition, not a child inside the asynchronous R3F canvas.
+export function ModelGate({children}: React.PropsWithChildren) {
+  const [ready, setReady] = useState(() => files.every(file => models.has(file)));
+  const [handle] = useState(() => delayRender('Preload bundled GLB models'));
   useEffect(() => {
     let active = true;
-    if (!/^[a-z0-9_]+\.glb$/.test(file) || !Number.isFinite(size) || size <= 0) {
-      cancelRender(new Error('Invalid local model parameters')); return;
-    }
-    new GLTFLoader().load(staticFile(`models/${file}`), (gltf) => {
-      if (!active) return;
-      try {
-        const obj = gltf.scene;
-        obj.updateMatrixWorld(true);
-        const bounds = new Box3().setFromObject(obj);
-        const dims = bounds.getSize(new Vector3());
-        const max = Math.max(dims.x, dims.y, dims.z);
-        if (bounds.isEmpty() || !Number.isFinite(max) || max <= 0) throw new Error('Invalid model bounds');
-        const center = bounds.getCenter(new Vector3());
-        const wrapper = new Group();
-        wrapper.add(obj);
-        wrapper.scale.setScalar(size / max);
-        obj.position.sub(new Vector3(center.x, bounds.min.y, center.z));
-        setModel(wrapper);
-      } catch (error) { cancelRender(error instanceof Error ? error : new Error(String(error))); }
-    }, undefined, (error) => { if (active) cancelRender(new Error(`Model load failed: ${String(error)}`)); });
-    return () => { active = false; continueRender(handle); };
-  }, [file, size, handle]);
-  useEffect(() => { if (model) continueRender(handle); }, [model, handle]);
-  return model ? <primitive object={model} /> : null;
+    preload().then(() => { if (active) setReady(true); }, error => {
+      if (active) cancelRender(new Error(`[object-error] GLB preload failed: ${String(error)}`));
+    });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => { if (ready) continueRender(handle); }, [ready, handle]);
+  return ready ? <>{children}</> : null;
+}
+
+export function LocalModel({file, size = 3}: {file: string; size?: number}) {
+  const model = useMemo(() => {
+    const source = models.get(file);
+    if (!source || !Number.isFinite(size) || size <= 0) throw new Error(`[object-error] invalid or unloaded GLB: ${file}`);
+    const obj = source.clone(true);
+    obj.updateMatrixWorld(true);
+    const bounds = new Box3().setFromObject(obj);
+    const dims = bounds.getSize(new Vector3());
+    const max = Math.max(dims.x, dims.y, dims.z);
+    const center = bounds.getCenter(new Vector3());
+    const wrapper = new Group();
+    wrapper.add(obj);
+    obj.position.sub(new Vector3(center.x, bounds.min.y, center.z));
+    wrapper.scale.setScalar(size / max);
+    wrapper.updateMatrixWorld(true);
+    return wrapper;
+  }, [file, size]);
+  return <primitive object={model} />;
 }
