@@ -35,7 +35,14 @@ def _gemini(prompt: str) -> Image.Image:
         conf = types.GenerateContentConfig(image_config=types.ImageConfig(aspect_ratio="4:3"), **cfg_kw)
     except Exception:  # noqa: BLE001  (older SDK without ImageConfig)
         conf = types.GenerateContentConfig(**cfg_kw)
-    resp = gemini.make_client(timeout=180_000).models.generate_content(model=CFG["models"]["gemini_image"], contents=prompt, config=conf)
+    for attempt in range(2):
+        try:
+            with gemini.make_client(timeout=180_000) as client:
+                resp = client.models.generate_content(model=CFG["models"]["gemini_image"], contents=prompt, config=conf)
+            break
+        except Exception as e:
+            if attempt or "client has been closed" not in str(e).lower():
+                raise
     for part in resp.candidates[0].content.parts:
         if part.inline_data and part.inline_data.data:
             return Image.open(io.BytesIO(part.inline_data.data))
@@ -77,6 +84,8 @@ def generate_photos(script: dict, work: Path) -> dict[int, Path]:
     for sid, prompt in todo:
         for prov in dict.fromkeys(providers):
             try:
+                if prov not in {"gemini", "cloudflare"}:
+                    raise ValueError(f"Unknown photo provider: {prov}")
                 fn = _gemini if prov == "gemini" else _cloudflare
                 img = fn(STYLE + prompt)
                 path = folder / f"photo_{sid}.jpg"

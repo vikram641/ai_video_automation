@@ -631,7 +631,7 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
     if not fresh:  # explainer: only new, story-specific objects — never swap in library sets
         _fix_relevance(scenes, lib)
     for o in new_objects.values():  # fallback zaroor ho
-        if not o["fallback"]:
+        if not fresh and not o["fallback"]:
             o["fallback"] = {"set": "news_studio", "hero": "globe"}.get(o["kind"])
     return {"title": str(script.get("title") or "")[:100], "description": str(script.get("description") or ""),
             "tags": [str(t) for t in (script.get("tags") or [])][:15], "topic": str(script.get("topic") or ""), "tone": tone,

@@ -35,7 +35,7 @@ def cfg() -> dict:
 
 
 def _cache_path(o: dict) -> Path:
-    key = hashlib.sha256(json.dumps(["qa-v1", o, cfg().get("min_score", 8)], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps(["qa-v2-phase13", o, cfg().get("min_score", 8)], sort_keys=True).encode()).hexdigest()
     return Path(os.environ.get("SHORTS_OBJECT_CACHE", "state/shorts/object_cache")) / (key + ".json")
 
 
@@ -72,6 +72,7 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
     p += ("\n\nIMPORTANT: output ONLY ```tsx code blocks (one per design), no prose. The code is compiled and rendered "
           "automatically; it must work on the first try: import ONLY from 'react', 'three' and '../../kit'; use only "
           "components/helpers listed above with exactly those prop names; never `new` a three.js object per frame; "
+          "In JSX text escape literal angle brackets using entities or string expressions. Never use raw > or < in JSX text. "
           "no text longer than a few words. Make it look rich and specific to the description (props, details, colour "
           "accents, a bit of `t` animation) — it must read clearly in a vertical 9:16 frame. For sets put recognizable focal geometry behind z=-2 or above y=4; ClearZone hides central geometry. For props use opaque visible meshes with lighting-independent accents and a recognizable silhouette. Keep the centre of the frame "
           "clear for the characters. NEVER put large transparent / glowing spheres, discs or light cones in front of "
@@ -88,13 +89,12 @@ called "{name}" that must look like this brief:
 
 {description}
 
-In the preview two flat 2D cartoon characters stand in the centre front; props sit behind them to the side. Check, as the
-viewer of a vertical 9:16 video would:
+This is an isolated square preview of the generated object, without characters. Ignore the preview label. Check:
 1. Does it clearly show the brief (recognisable, specific, detailed enough — not an empty box or a toy)?
-2. Evaluate only the generated object geometry. The flat characters, preview labels and intentional centre clearance are NOT defects. Flag only unintended object intersections, unsupported floating parts or floor clipping.
+2. Reject cropped props, missing required features, tiny subjects, excessive blank space, invisible geometry, unintended intersections or floor clipping. For sets, intentional room boundaries outside the frame are acceptable.
 3. Is any text unreadable, cut off or irrelevant to the brief? Are colours muddy or the whole image too dark/empty?
-Answer ONLY JSON: {{"score": 1-10, "problems": ["concrete, fixable problem described in terms of the code (what to move/resize/add/remove)"]}}
-Score 8+ = good enough to use."""
+Answer ONLY JSON: {{"score": 1-10, "critical": true or false, "problems": ["concrete, fixable problem described in terms of the code (what to move/resize/add/remove)"]}}
+Set critical=true for any missing required feature, semantic mismatch, cropped prop or unusable framing, regardless of score. Score 8+ and critical=false are required."""
 
 
 def review(png: Path, o: dict) -> tuple[int, list[str]]:
@@ -109,6 +109,10 @@ def review(png: Path, o: dict) -> tuple[int, list[str]]:
         score = d["score"]
         if type(score) is not int or not 1 <= score <= 10 or not isinstance(d.get("problems"), list):
             raise ValueError("invalid visual review")
+        if type(d.get("critical")) is not bool:
+            raise ValueError("missing critical verdict")
+        if d["critical"]:
+            score = 0
         return score, [str(x) for x in d["problems"]][:5]
     except Exception as e:  # noqa: BLE001
         print(f"objgen: review skipped ({str(e)[:120]})", flush=True)
@@ -165,11 +169,13 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
         if not open_ or (k > 0 and time.time() - t0 > budget):
             break
         names = list(open_)
+        cached = {n for n in names if k == 0 and _restore_cached(open_[n])}
         with ThreadPoolExecutor(max_workers=3) as ex:
-            written = list(ex.map(lambda n: ([], "cache-hit") if k == 0 and _restore_cached(open_[n]) else _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k), names))
+            written = list(ex.map(lambda n: ([], "cache-hit") if n in cached else _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k), names))
         ready: list[str] = []
         for n, (files, err) in zip(names, written):
             if err == "cache-hit":
+                prev[n] = (library.PENDING_DIR / n / "v1.tsx").read_text(encoding="utf-8")
                 print(f"objgen: cache hit {n}; revalidating", flush=True)
                 ready.append(n)
                 continue
@@ -197,7 +203,10 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
                     r["errors"][design] = f"VISUAL REVIEW {score}/10: " + ("; ".join(problems) or "Object not recognizable; improve geometry and framing")
             cached_files = [(f"{d}.tsx", (library.PENDING_DIR / n / f"{d}.tsx").read_text(encoding="utf-8")) for d in approved]
             if approved and library.approve(n, approved):
-                _save_cached(open_[n], cached_files)
+                try:
+                    _save_cached(open_[n], cached_files)
+                except OSError as e:
+                    print(f"objgen: cache write failed: {e}", flush=True)
                 out["made"].append(n)
                 out["failed"].pop(n, None)
                 open_.pop(n, None)
@@ -215,7 +224,7 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
         library.discard(n)
     if notify:
         for n in open_:
-            tg.send(f"⚠️ <b>{tg.esc(n)}</b> nahi bana — render blocked (unverified object).\n<code>{tg.esc(out['failed'].get(n, ''))[:400]}</code>")
+            tg.send(f"⚠️ <b>{tg.esc(n)}</b> nahi bana — object unverified; render eligibility will be checked.\n<code>{tg.esc(out['failed'].get(n, ''))[:400]}</code>")
     print(f"objgen: {len(out['made'])} made, {len(open_)} failed in {round((time.time() - t0) / 60, 1)} min", flush=True)
     library.sync()
     return out

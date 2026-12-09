@@ -650,6 +650,13 @@ def _fit_length(audio: Path, work: Path) -> Path:
     return out
 
 
+def require_verified_assets(script: dict, lib: dict) -> None:
+    used = {sc.get("set") for sc in script["scenes"]} | {p["name"] for sc in script["scenes"] for p in sc.get("props", [])}
+    missing = sorted(n for n in used if n and not lib.get(n, {}).get("designs"))
+    if missing:
+        raise RuntimeError("Object QA blocked render (no verified semantic replacement): " + ", ".join(missing))
+
+
 def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
     from . import render, voice
 
@@ -675,18 +682,7 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
                 made = [o["name"] for o in script.get("new_objects", []) if o["name"] not in before and o["name"] in library.sync()]
         lib = library.sync()
         if explainer():
-            declared = {o["name"]: o for o in script.get("new_objects", [])}
-            used = {sc.get("set") for sc in script["scenes"]} | {p["name"] for sc in script["scenes"] for p in sc.get("props", [])}
-            missing = {n for n in used if n and n not in lib}
-            unsafe = []
-            for n in sorted(missing):
-                o = declared.get(n, {})
-                fallback = o.get("fallback")
-                entry = lib.get(fallback, {}) if isinstance(fallback, str) else {}
-                if not entry.get("designs") or entry.get("kind") != o.get("kind") or not o.get("kind"):
-                    unsafe.append(n)
-            if unsafe:
-                raise RuntimeError("Object QA blocked render (no compatible library fallback): " + ", ".join(unsafe))
+            require_verified_assets(script, lib)
         script2, notes = render.substitute(script, lib)
         if explainer() and notes:
             rs["fallbacks"] = notes
@@ -698,7 +694,7 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
         try:
             from . import photos as photos_mod
             photos = photos_mod.generate_photos(script2, work)
-            tg.send(f"📷 {len(photos)} photos ready — ab video render ho rahi hai (~20–45 min).")
+            tg.send(f"📷 {len(photos)} photos ready — ab video render ho rahi hai (~20–45 min)." if photos else "📷 No usable photos; rendering with 3D scenes only.")
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             print(f"photos failed: {e}", flush=True)

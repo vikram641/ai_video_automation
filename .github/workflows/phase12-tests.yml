@@ -1,7 +1,7 @@
-name: Phase 1.2 tests
+name: Phase 1.3 regression tests
 on:
   push:
-    branches: [phase-1.2]
+    branches: [main, phase-1.2, phase-1.3]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m compileall -q pipeline
-      - run: python -m unittest discover -s tests -p test_phase12.py -v
+      - run: python -m unittest discover -s tests -p "test_phase1*.py" -v
   typescript:
     runs-on: ubuntu-latest
     defaults:

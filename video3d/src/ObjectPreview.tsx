@@ -13,7 +13,7 @@ import {PENDING_META} from './objects_pending/registry';
 import type {PreviewProps} from './types';
 
 /** Fit the isolated object's world bounds, excluding the preview floor and lights. */
-const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean}>> = ({enabled, children}) => {
+const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: boolean}>> = ({enabled, fitCamera, children}) => {
   const root = useRef<Group>(null);
   const {camera, size} = useThree();
   useLayoutEffect(() => {
@@ -41,6 +41,7 @@ const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean}>> = ({enabl
     if (!meshCount || extent.length() < 0.0001) {
       throw new Error('[object-error] no usable visible mesh geometry');
     }
+    if (!fitCamera) return;
     const vertical = Math.tan(camera.fov * Math.PI / 360);
     const horizontal = vertical * size.width / Math.max(1, size.height);
     const distance = Math.max(extent.y / (2 * vertical), extent.x / (2 * horizontal), 0.1) * 1.25 + extent.z / 2;
@@ -70,7 +71,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
   const cam: [number, number, number] = kind === 'set' ? [0, 2.9, 12.5] : kind === 'hero' ? [0, 3.2, 14] : [0, 2.9, 12.5];
   return (
     <AbsoluteFill style={{background: '#20263a'}}>
-      <ThreeCanvas width={width} height={height} camera={{fov: 42, position: cam}} onCreated={({camera}) => camera.lookAt(0, 2.6, -1)}>
+      <ThreeCanvas width={width} height={height} camera={{fov: 42, position: cam}} onCreated={({camera}) => { if (!isolated || kind === 'set') camera.lookAt(0, 2.6, -1); }}>
         {kind !== 'set' && (
           <>
             <color attach="background" args={['#2a3350']} />
@@ -78,7 +79,7 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
             <Lights mood="studio" />
           </>
         )}
-        <AutoFrame enabled={isolated}>
+        <AutoFrame enabled={isolated} fitCamera={kind !== 'set'}>
         {Obj && kind === 'set' && (
           <React.Fragment>
             <Safe name={object}>
@@ -88,11 +89,11 @@ export const ObjectPreview: React.FC<PreviewProps> = ({object, design, pending, 
         )}
         {Obj && kind !== 'set' && (
           <group position={isolated ? [0, 0, 0] : kind === 'hero' ? [0, 0, -0.6] : [1.9, 0, -1.0]} scale={kind === 'hero' ? 1.25 : 0.85}>
-            <FitBox maxW={kind === 'hero' ? 4 : 1.9} maxD={kind === 'hero' ? 4 : 1.9} maxH={kind === 'hero' ? 5.8 : 3.2}>
+            {isolated ? <Safe name={object}><Obj t={t} text={text ?? 'WELCOME'} accent={palette.orange} /></Safe> : <FitBox maxW={kind === 'hero' ? 4 : 1.9} maxD={kind === 'hero' ? 4 : 1.9} maxH={kind === 'hero' ? 5.8 : 3.2}>
               <Safe name={object}>
                 <Obj t={t} text={text ?? 'WELCOME'} accent={palette.orange} />
               </Safe>
-            </FitBox>
+            </FitBox>}
           </group>
         )}
         </AutoFrame>
