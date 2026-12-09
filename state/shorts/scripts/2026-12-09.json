@@ -1,0 +1,671 @@
+{
+  "title": "Why Pineapple Stings Your Tongue",
+  "description": "A fresh pineapple fights back while you chew, thanks to powerful enzymes that dissolve your tongue's shield. The sting stops the moment you swallow because stomach acid shuts the enzyme down. Sources: McGill University Office for Science and Society, Cleveland Clinic. #shorts #science #foodfacts #biology #pineapple",
+  "tags": [
+    "pineapple",
+    "bromelain",
+    "tongue",
+    "enzyme",
+    "digestion",
+    "foodscience",
+    "shorts",
+    "education",
+    "curiosity",
+    "health"
+  ],
+  "topic": "pineapple bromelain tongue sting",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#FF6B6B",
+      "outfit": "hoodie",
+      "hair": "short",
+      "hairColor": "#333333",
+      "hold": "none",
+      "tag": "",
+      "extra": "none",
+      "extra2": "none",
+      "hat": "none",
+      "outfitColor": "#FF6B6B",
+      "preset": "everyday_person"
+    },
+    "scientist": {
+      "body": "#4A90E9",
+      "outfit": "labcoat",
+      "hair": "short",
+      "hairColor": "#333333",
+      "extra": "glasses",
+      "hold": "pointer",
+      "tag": "SCIENTIST",
+      "extra2": "none",
+      "hat": "none",
+      "outfitColor": "#FFFFFF",
+      "preset": "scientist"
+    },
+    "chef": {
+      "body": "#F5A623",
+      "outfit": "apron",
+      "hat": "chef",
+      "extra": "none",
+      "hairColor": "#333333",
+      "hold": "none",
+      "tag": "CHEF",
+      "hair": "short",
+      "extra2": "none",
+      "outfitColor": "#FFFFFF",
+      "preset": "chef"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "When you eat pineapple it eats you",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "PINEAPPLE",
+      "stat": "YOU ARE EATEN",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 2,
+      "narration": "You bite a fresh juicy slice now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BITE",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 3,
+      "narration": "Your tongue feels a sharp tingling now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "TONGUE",
+      "stat": "",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 4,
+      "narration": "Enzymes attack the protective mucus layer quickly",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "MUCUS",
+      "stat": "MUCUS GONE",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 5,
+      "narration": "Bromelain cuts protein bonds very fast now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BROMELAIN",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 6,
+      "narration": "The mucus layer disappears very quickly now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "LAYER GONE",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 7,
+      "narration": "Nerve endings become exposed and raw now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "NERVES",
+      "stat": "NERVES EXPOSED",
+      "photo": "",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 8,
+      "narration": "Burning sensation spreads across the tongue now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BURN",
+      "stat": "",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 9,
+      "narration": "You swallow and stomach acid stops it",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "SWALLOW",
+      "stat": "",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 10,
+      "narration": "Acid denatures bromelain instantly in seconds now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "enzyme_diagram",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ACID",
+      "stat": "PH 1.5",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 11,
+      "narration": "Heat also kills the enzyme completely now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "chef",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "HEAT",
+      "stat": "",
+      "photo": "",
+      "camera": "drone",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#F5A623"
+    },
+    {
+      "id": 12,
+      "narration": "Canned pineapple causes no sting at all",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "CANNED",
+      "stat": "NO STING",
+      "photo": "",
+      "camera": "static",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 13,
+      "narration": "Meat tenderizer uses the same enzyme now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "enzyme_diagram",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "TENDERIZER",
+      "stat": "",
+      "photo": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 14,
+      "narration": "Your mouth heals completely in hours now",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "HEALING",
+      "stat": "HEALS FAST",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#FF6B6B"
+    },
+    {
+      "id": 15,
+      "narration": "New mucus forms rapidly after damage now",
+      "set": "mouth_interior",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "MUCIN",
+      "stat": "",
+      "photo": "realistic close-up of human tongue surface with mucin layer",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 16,
+      "narration": "Epithelial cells regenerate quickly each time now",
+      "set": "mouth_interior",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CELLS",
+      "stat": "",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 17,
+      "narration": "Science explains the weird feeling clearly now",
+      "set": "mouth_interior",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SCIENCE",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 18,
+      "narration": "Enzyme breaks peptide bonds like scissors now",
+      "set": "mouth_interior",
+      "props": [
+        {
+          "name": "enzyme_diagram",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "PEPTIDE",
+      "stat": "PEPTIDE BONDS",
+      "photo": "proteins dissolving in enzyme solution",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "left",
+      "mood": "studio",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 19,
+      "narration": "Proteins dissolve like sugar in water now",
+      "set": "mouth_interior",
+      "props": [
+        {
+          "name": "enzyme_diagram",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "DISSOLVE",
+      "stat": "",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 20,
+      "narration": "Stomach acid ends the enzyme attack now",
+      "set": "mouth_interior",
+      "props": [
+        {
+          "name": "stomach_acid",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "STOMACH",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "right",
+      "mood": "studio",
+      "accent": "#4A90E9"
+    },
+    {
+      "id": 21,
+      "narration": "Cooked pineapple is safe forever after heating",
+      "set": "kitchen_counter",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "chef",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "COOKED",
+      "stat": "",
+      "photo": "",
+      "camera": "static",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#F5A623"
+    },
+    {
+      "id": 22,
+      "narration": "Next bite you know exactly why now",
+      "set": "mouth_interior",
+      "props": [
+        {
+          "name": "pineapple_slice",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "WHY",
+      "stat": "YOU KNOW",
+      "photo": "person smiling while eating pineapple slice",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#FF6B6B"
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "kitchen_counter",
+      "kind": "set",
+      "description": "Bright kitchen countertop with a wooden cutting board, a knife, and a bowl of fresh pineapple chunks under soft daylight",
+      "fallback": "fast_food_counter"
+    },
+    {
+      "name": "mouth_interior",
+      "kind": "set",
+      "description": "Stylized 3D view inside a human mouth showing tongue surface, mucin layer, and epithelial cells with subtle lighting",
+      "fallback": "lab"
+    },
+    {
+      "name": "pineapple_slice",
+      "kind": "prop",
+      "description": "Yellow pineapple slice with juicy texture and visible bromelain droplets, placed on a white plate",
+      "fallback": "burger"
+    },
+    {
+      "name": "enzyme_diagram",
+      "kind": "prop",
+      "description": "Animated diagram of bromelain enzyme cutting peptide bonds, labeled with simple arrows and molecular shapes",
+      "fallback": "blackboard"
+    },
+    {
+      "name": "stomach_acid",
+      "kind": "prop",
+      "description": "Beaker with swirling clear liquid representing hydrochloric acid at pH 1.5, faint steam rising",
+      "fallback": "medicine"
+    }
+  ],
+  "research": "HEADLINE: Why Pineapple Stings Your Tongue\nHOOK IDEA: When you eat a pineapple, the pineapple is actually eating you.\nWHY IT'S INTERESTING: Fresh pineapples contain active digestive enzymes so powerful they break down your oral tissue while you chew.\nFACTS:\n1. Fresh pineapple (*Ananas comosus*) contains high concentrations of a protease enzyme mixture known as bromelain.\n2. Protease enzymes work by breaking peptide bonds that bind amino acids together, effectively dissolving proteins.\n3. The human mouth and tongue are coated with a protective mucus layer made of specialized glycoproteins called mucins.\n4. When chewing raw pineapple, bromelain rapidly hydrolyzes and degrades this protective mucin layer.\n5. With the mucin barrier gone, bromelain begins breaking down proteins on the surface of the tongue's epithelial cells.\n6. This enzymatic breakdown directly exposes micro-nerve endings in the tongue, creating the familiar stinging, prickly, or burning sensation.\n7. Bromelain stops digesting tissue once swallowed because stomach acid (hydrochloric acid at pH 1.5 to 2.0) and pepsin denature the enzyme immediately.\n8. The human mouth heals remarkably fast, synthesizing new mucin and regenerating surface epithelial cells within a few hours.\n9. Heat permanently denatures bromelain at temperatures above 60°C to 70°C (140°F to 158°F), deactivating its protein-cleaving function.\n10. Because of heat pasteurization, canned, grilled, or cooked pineapples do not cause any tingling or burning in the mouth.\n11. Bromelain is so effective at breaking down muscle fibers that industrial food manufacturers extract it to sell as commercial powdered meat tenderizer.\nSOURCES:\n- McGill University Office for Science and Society — https://www.mcgill.ca/oss/article/did-you-know/pineapples-eat-you-back\n- Cleveland Clinic — https://health.clevelandclinic.org/benefits-of-pineapple",
+  "style": "explainer"
+}
