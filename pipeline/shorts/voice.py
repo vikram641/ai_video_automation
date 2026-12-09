@@ -212,7 +212,8 @@ def synthesize(scenes: list[dict], workdir: Path, user_audio: Path | None = None
     if not heard:
         heard = _whisper_words(audio) or []
         engine += "+whisper" if heard else "+estimate"
-    words = align(script_words, heard, total)
+    from .scene_plan import normalize_words
+    words = normalize_words(align(script_words, heard, total), total)
     for w, sid in zip(words, owner):
         w["scene"] = sid
     (workdir / "words.json").write_text(json.dumps(words, indent=1))

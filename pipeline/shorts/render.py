@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 from ..config import ASSETS_DIR, CFG
-from . import library
+from . import library, scene_plan
 
 V3D = library.V3D
 FPS = 30
@@ -99,19 +99,9 @@ def pick_designs(script: dict, seed: str) -> dict[str, str]:
 def build_props(script: dict, words: list[dict], audio_rel: str, total: float, music_rel: str | None, seed: str = "") -> dict:
     scenes = script["scenes"]
     designs = pick_designs(script, seed)
-    starts = {}
-    for w in words:
-        starts.setdefault(w["scene"], w["start"])
     end_time = total + TAIL
     out_scenes = []
-    for i, sc in enumerate(scenes):
-        t0 = 0.0 if i == 0 else starts.get(sc["id"], 0.0) - 0.08
-        t1 = end_time if i == len(scenes) - 1 else starts.get(scenes[i + 1]["id"], end_time) - 0.08
-        f0, f1 = round(t0 * FPS), round(t1 * FPS)
-        if f1 - f0 < 12:  # bahut chhota scene → pichhle mein mila do
-            if out_scenes:
-                out_scenes[-1]["duration"] += max(0, f1 - f0)
-            continue
+    for sc, (f0, f1) in zip(scenes, scene_plan.scene_frames(scenes, words, total, FPS, TAIL)):
         cast = script.get("cast", {})
         out_scenes.append({
             "id": sc["id"], "from": f0, "duration": f1 - f0,

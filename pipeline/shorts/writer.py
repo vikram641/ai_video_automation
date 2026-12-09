@@ -11,7 +11,7 @@ from google.genai import types
 from .. import gemini
 from ..llm import router
 from ..config import CFG
-from . import library, story_quality
+from . import library, story_quality, scene_plan
 
 ACTIONS = ["idle", "talk", "point", "wave", "walk", "run", "jump", "panic", "think", "celebrate", "shrug", "sit"]
 EXPRESSIONS = ["neutral", "happy", "sad", "shocked", "angry", "worried", "smug", "excited"]
@@ -707,6 +707,17 @@ def write_script(research_text: str, feedback: str = "") -> dict:
     if errors:
         raise RuntimeError("Cleaned script failed QA: " + "; ".join(errors))
     script["story_quality"] = {**report, "source_urls": urls, "verification": "model_review_against_research_not_independent_fact_check"}
+    if quality.get("direction_enabled", True):
+        direction = scene_plan.direction_prompt(script, research_text, urls, CAMERAS, MOODS)
+        for attempt in range(2):
+            try:
+                result = router.generate("script_critic", direction, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2))
+                scene_plan.apply_direction(script, result.text, research_text, urls, CAMERAS, MOODS)
+                break
+            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                if attempt == 1:
+                    raise RuntimeError("Scene direction failed validation") from exc
+                direction += "\nPrevious response invalid; correct schema and evidence: " + str(exc)[:300]
     script["research"] = research_text
     script["style"] = style()
     return script
