@@ -611,9 +611,7 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
         for c in (sc.get("characters") or [])[:3]:
             who = str((c or {}).get("who", ""))
             if who not in cast:
-                if not cast:
-                    continue
-                who = next(iter(cast))
+                continue
             chars.append({"who": who, "expression": pick(c.get("expression"), EXPRESSIONS, "neutral"),
                           "action": pick(c.get("action"), ACTIONS, "idle")})
         scenes.append({"id": i, "narration": narration, "set": obj(sc.get("set"), "set"), "props": props,

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import random
 import re
@@ -101,14 +102,15 @@ def build_props(script: dict, words: list[dict], audio_rel: str, total: float, m
     designs = pick_designs(script, seed)
     end_time = total + TAIL
     out_scenes = []
+    cast = script.get("cast", {})
+    identities = {who: int.from_bytes(hashlib.sha256(who.encode()).digest()[:2], "big") for who in cast}
     for sc, (f0, f1) in zip(scenes, scene_plan.scene_frames(scenes, words, total, FPS, TAIL)):
-        cast = script.get("cast", {})
         out_scenes.append({
             "id": sc["id"], "from": f0, "duration": f1 - f0,
             "set": {"name": sc["set"], "design": designs.get(sc["set"])} if sc.get("set") else None,
             "props": [{**{k: v for k, v in p.items() if v}, "design": designs.get(p["name"])} for p in sc.get("props", [])],
             "focus": int(sc.get("focus") or 0), "target": sc.get("target") or None,
-            "characters": [{"look": cast.get(c["who"], {}), "expression": c["expression"], "action": c["action"]}
+            "characters": [{"identity": c["who"], "seed": identities[c["who"]], "look": dict(cast[c["who"]]), "expression": c["expression"], "action": c["action"]}
                            for c in sc.get("characters", [])],
             "screen_text": sc.get("screen_text") or None, "stat": sc.get("stat") or None,
             "camera": sc.get("camera") or "static", "mood": sc.get("mood") or None, "accent": sc.get("accent") or None,

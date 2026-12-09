@@ -35,7 +35,7 @@ def cfg() -> dict:
 
 
 def _cache_path(o: dict) -> Path:
-    key = hashlib.sha256(json.dumps(["qa-v3-phase13b", o, cfg().get("min_score", 8)], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps(["qa-v4-phase3b3", o, cfg().get("min_score", 8), cfg().get("designs", 1)], sort_keys=True).encode()).hexdigest()
     return Path(os.environ.get("SHORTS_OBJECT_CACHE", "state/shorts/object_cache")) / (key + ".json")
 
 
@@ -43,7 +43,7 @@ def _restore_cached(o: dict) -> bool:
     path = _cache_path(o)
     try:
         files = json.loads(path.read_text(encoding="utf-8"))
-        if not files or any(not re.fullmatch(r"v[0-9]+\.tsx", n) or library.check_code(code) for n, code in files):
+        if not isinstance(files, list) or not files or any(not isinstance(row, list) or len(row) != 2 or not all(isinstance(v, str) for v in row) for row in files) or any(not re.fullmatch(r"v[0-9]+\.tsx", n) or library.check_code(code) for n, code in files):
             return False
         library.discard(o["name"])
         return bool(library.add_pending(o["name"], files, replace=True))

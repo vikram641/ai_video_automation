@@ -6,7 +6,7 @@ export type CameraMove = 'static' | 'push_in' | 'pull_out' | 'orbit' | 'pan_left
   | 'crane_up' | 'whip_pan' | 'drone' | 'orbit_close';
 
 export type SceneProp = {name: string; design?: string; slot?: Slot; text?: string};
-export type SceneCharacter = {look?: Look; expression?: Expression; action?: Action; facing?: number};
+export type SceneCharacter = {identity?: string; seed?: number; look?: Look; expression?: Expression; action?: Action; facing?: number};
 
 export type Scene = {
   id: number;
