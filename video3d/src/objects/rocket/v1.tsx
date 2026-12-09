@@ -1,5 +1,6 @@
+import {exhaustParticle} from '../../motion';
 import React from 'react';
-import {Box, Cone, Cyl, Glow, Label, ObjectMeta, ObjectProps, palette, Particles, Sphere, wave} from '../../kit';
+import {Box, Cone, Cyl, Glow, Label, ObjectMeta, ObjectProps, palette, Sphere, wave} from '../../kit';
 
 export const meta: ObjectMeta = {name: 'rocket', kind: 'hero', description: 'Classic white-and-orange rocket with fins, round window and a flickering engine flame (launching)'};
 
@@ -24,8 +25,14 @@ export default function Rocket({t, text, accent}: ObjectProps) {
         <Cone r={0.32} h={1.1} position={[0, -0.5, 0]} rotation={[Math.PI, 0, 0]} color={'#ffffff'} flat />
         <Glow r={0.7} position={[0, -0.4, 0]} color={palette.orange} intensity={0.5} />
       </group>
-      <group position={[0, -1.6 - rise, 0]}>
-        <Particles t={t} count={60} area={[3, 1.5, 2]} color={'#d8d8d8'} size={0.25} fall={-0.8} seed={4} />
+      <group position={[0, -0.8, 0]}>
+        {Array.from({length: 28}, (_, i) => {
+          const p = exhaustParticle(i, t, 28);
+          return <mesh key={i} position={[p.x, p.y, p.z]} scale={p.radius}>
+            <sphereGeometry args={[1, 10, 8]} />
+            <meshBasicMaterial color={i % 3 === 0 ? "#ffd1a0" : "#c5cbd5"} transparent opacity={p.opacity} depthWrite={false} />
+          </mesh>;
+        })}
       </group>
     </group>
   );

@@ -1,0 +1,2 @@
+# Phase 4C
+Deterministic travel with eased gait start/stop, camera tracking using the same travel function, rounded fading rocket exhaust particles, shorter FPS-aware cut effects. Existing GLB clips and other actions preserved. No new dependencies. Run CI and inspect demo. No skeletal animation or general-purpose new object animation system is included. Full TypeScript and render verification pending.

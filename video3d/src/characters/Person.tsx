@@ -1,3 +1,4 @@
+import {travel} from '../motion';
 /**
  * The show's character: big round white head, coloured pill body, stick arms/legs (reference style).
  * Everything is driven by props so one component covers anchors, scientists, astronauts, workers…
@@ -87,13 +88,15 @@ export const Person: React.FC<PersonProps> = ({look = {}, expression = 'neutral'
     case 'walk':
     case 'run': {
       const sp = action === 'run' ? 2.4 : 1.3;
-      legSwing = wave(t, sp, action === 'run' ? 0.55 : 0.35);
-      const s = wave(t, sp, 1);
+      const motion = travel(t, walkFrom);
+      const gait = motion.gait;
+      legSwing = wave(t, sp, (action === 'run' ? 0.55 : 0.35) * gait);
+      const s = wave(t, sp, gait);
       handL = [-0.55, 0.95, -0.25 * s];
       handR = [0.55, 0.95, 0.25 * s];
-      bob = Math.abs(wave(t, sp, 0.06));
-      x = (walkFrom ?? 0) * (1 - ease(t, 0, 2.5));
-      lean = action === 'run' ? 0.12 : 0.03;
+      bob = Math.abs(wave(t, sp, 0.06 * gait));
+      x = motion.x;
+      lean = (action === 'run' ? 0.12 : 0.03) * gait;
       break;
     }
     case 'jump': {

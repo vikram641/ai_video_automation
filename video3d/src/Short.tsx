@@ -1,3 +1,4 @@
+import {cutProgress} from './motion';
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring} from 'remotion';
 import {Scene3D} from './Scene3D';
@@ -85,16 +86,17 @@ const PhotoCard: React.FC<{src: string; seed: number}> = ({src, seed}) => {
 // from the side with motion blur over the dark background). The very first shot has none.
 const SceneWrap: React.FC<{index: number; children: React.ReactNode}> = ({index, children}) => {
   const frame = useCurrentFrame();
-  if (index === 0 || frame >= 9) return <AbsoluteFill>{children}</AbsoluteFill>;
-  const e = 1 - Math.pow(1 - frame / 9, 3);
+  const {fps, durationInFrames} = useVideoConfig();
+  const e = cutProgress(frame, fps, durationInFrames);
+  if (index === 0 || e >= 1) return <AbsoluteFill>{children}</AbsoluteFill>;
   if (index % 3 === 0) {
     const dir = index % 2 === 0 ? 1 : -1;
     return (
-      <AbsoluteFill style={{transform: `translateX(${(1 - e) * 55 * dir}%)`, filter: `blur(${(1 - e) * 9}px)`}}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{transform: `translateX(${(1 - e) * 12 * dir}%)`, filter: `blur(${(1 - e) * 4}px)`}}>{children}</AbsoluteFill>
     );
   }
   return (
-    <AbsoluteFill style={{transform: `scale(${1 + (1 - e) * 0.14})`, filter: `brightness(${1 + (1 - e) * 0.55})`}}>{children}</AbsoluteFill>
+    <AbsoluteFill style={{transform: `scale(${1 + (1 - e) * 0.035})`, filter: `brightness(${1 + (1 - e) * 0.12})`}}>{children}</AbsoluteFill>
   );
 };
 

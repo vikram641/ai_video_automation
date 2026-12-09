@@ -1,3 +1,4 @@
+import {travel} from './motion';
 import React, {useLayoutEffect} from 'react';
 import {useThree} from '@react-three/fiber';
 import {ThreeCanvas} from '@remotion/three';
@@ -221,7 +222,7 @@ const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: b
 };
 
 const SIZE: Record<string, number> = {kid: 0.72, big: 1.12};
-const walkX = (from: number | undefined, t: number) => (from ?? 0) * (1 - ease(t, 0, 2.5));
+const walkX = (from: number | undefined, t: number) => travel(t, from).x;
 
 export const Scene3D: React.FC<{scene: Scene; width: number; height: number; flat?: boolean}> = ({scene, width, height, flat = false}) => {
   const frame = useCurrentFrame();

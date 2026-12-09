@@ -35,6 +35,8 @@ jobs:
         run: node --experimental-strip-types --test tests/cameraFit.test.ts
       - name: Lighting preset tests
         run: node --experimental-strip-types --test tests/lighting.test.ts
+      - name: Motion timeline tests
+        run: node --experimental-strip-types --test tests/motion.test.ts
       - name: Strict TypeScript compilation
         run: npx --no-install tsc --noEmit --pretty false
   render-smoke:
