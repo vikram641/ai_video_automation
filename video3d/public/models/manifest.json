@@ -1,0 +1,14 @@
+{
+  "orbital_satellite": {
+    "file": "orbital_satellite.glb",
+    "sha256": "c9bb59ba0fa3de4116d1d7dc1aa3ccbb07748b2d6e7123343bfcc45fcdb0e5fc",
+    "license": "CC0-1.0",
+    "source": "Original procedural model created for this patch",
+    "kind": "hero",
+    "tags": [
+      "satellite",
+      "solar panels",
+      "antenna"
+    ]
+  }
+}

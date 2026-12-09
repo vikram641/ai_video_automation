@@ -962,6 +962,17 @@
       "oil_drum"
     ]
   },
+  "orbital_satellite": {
+    "kind": "hero",
+    "description": "Orbital satellite with blue solar cell arrays, gold instrument bus and antenna; not a crewed space station",
+    "designs": [
+      "v1"
+    ],
+    "design_notes": {
+      "v1": "Orbital satellite with blue solar cell arrays, gold instrument bus and antenna; not a crewed space station"
+    },
+    "aliases": []
+  },
   "parade_balloon": {
     "kind": "hero",
     "description": "Giant inflatable cartoon bear-pup balloon with a star on its belly floating over the street, held down by handlers with ropes, bobbing",

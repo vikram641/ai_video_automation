@@ -15,7 +15,7 @@ jobs:
           python-version: '3.12'
       - run: python -m compileall -q pipeline
       - run: python -m unittest discover -s tests -p "test_phase1*.py" -v
-      - run: python -m unittest tests.test_phase2 tests.test_phase2b -v
+      - run: python -m unittest tests.test_phase2 tests.test_phase2b tests.test_phase3a -v
   typescript:
     runs-on: ubuntu-latest
     defaults:
@@ -75,6 +75,9 @@ jobs:
               test -s "out/smoke/${object}_${angle}.png"
             done
           done
+          npx remotion still src/index.ts ObjectPreview out/smoke/orbital_satellite.png --props='{"object":"orbital_satellite","design":"v1","pending":false}' --frame=36 --gl=swangle --log=verbose 2>&1 | tee out/smoke/orbital_satellite.log
+          ! grep -F '[object-error]' out/smoke/orbital_satellite.log || exit 1
+          test -s out/smoke/orbital_satellite.png
           npx remotion render src/index.ts Short out/smoke/demo.mp4 --scale=0.5 --concurrency=2 --gl=swangle --log=verbose 2>&1 | tee out/smoke/demo.log
           ! grep -F '[object-error]' out/smoke/demo.log || exit 1
           test -s out/smoke/demo.mp4

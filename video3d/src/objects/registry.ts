@@ -66,40 +66,41 @@ import o62, {meta as m62} from './night_street/v2';
 import o63, {meta as m63} from './ocean/v1';
 import o64, {meta as m64} from './office/v1';
 import o65, {meta as m65} from './oil_barrel/v1';
-import o66, {meta as m66} from './parade_balloon/v1';
-import o67, {meta as m67} from './parade_route/v1';
-import o68, {meta as m68} from './phone/v1';
-import o69, {meta as m69} from './podium/v1';
-import o70, {meta as m70} from './police_car/v1';
-import o71, {meta as m71} from './popcorn/v1';
-import o72, {meta as m72} from './red_carpet/v1';
-import o73, {meta as m73} from './robot/v1';
-import o74, {meta as m74} from './rocket/v1';
-import o75, {meta as m75} from './rocket/v2';
-import o76, {meta as m76} from './satellite/v1';
-import o77, {meta as m77} from './school/v1';
-import o78, {meta as m78} from './school/v2';
-import o79, {meta as m79} from './security_camera/v1';
-import o80, {meta as m80} from './semi_truck/v1';
-import o81, {meta as m81} from './server_room/v1';
-import o82, {meta as m82} from './shop_counter/v1';
-import o83, {meta as m83} from './shopping_cart/v1';
-import o84, {meta as m84} from './snowy_town/v1';
-import o85, {meta as m85} from './soda_cup/v1';
-import o86, {meta as m86} from './space/v1';
-import o87, {meta as m87} from './sports_ball_set/v1';
-import o88, {meta as m88} from './stack_documents/v1';
-import o89, {meta as m89} from './stadium/v1';
-import o90, {meta as m90} from './supermarket/v1';
-import o91, {meta as m91} from './supermarket/v2';
-import o92, {meta as m92} from './toilet/v1';
-import o93, {meta as m93} from './tokens/v1';
-import o94, {meta as m94} from './tornado/v1';
-import o95, {meta as m95} from './trophy/v1';
-import o96, {meta as m96} from './tv_set_studio/v1';
-import o97, {meta as m97} from './vending_machine/v1';
-import o98, {meta as m98} from './voting_booth/v1';
-import o99, {meta as m99} from './weather_center/v1';
+import o66, {meta as m66} from './orbital_satellite/v1';
+import o67, {meta as m67} from './parade_balloon/v1';
+import o68, {meta as m68} from './parade_route/v1';
+import o69, {meta as m69} from './phone/v1';
+import o70, {meta as m70} from './podium/v1';
+import o71, {meta as m71} from './police_car/v1';
+import o72, {meta as m72} from './popcorn/v1';
+import o73, {meta as m73} from './red_carpet/v1';
+import o74, {meta as m74} from './robot/v1';
+import o75, {meta as m75} from './rocket/v1';
+import o76, {meta as m76} from './rocket/v2';
+import o77, {meta as m77} from './satellite/v1';
+import o78, {meta as m78} from './school/v1';
+import o79, {meta as m79} from './school/v2';
+import o80, {meta as m80} from './security_camera/v1';
+import o81, {meta as m81} from './semi_truck/v1';
+import o82, {meta as m82} from './server_room/v1';
+import o83, {meta as m83} from './shop_counter/v1';
+import o84, {meta as m84} from './shopping_cart/v1';
+import o85, {meta as m85} from './snowy_town/v1';
+import o86, {meta as m86} from './soda_cup/v1';
+import o87, {meta as m87} from './space/v1';
+import o88, {meta as m88} from './sports_ball_set/v1';
+import o89, {meta as m89} from './stack_documents/v1';
+import o90, {meta as m90} from './stadium/v1';
+import o91, {meta as m91} from './supermarket/v1';
+import o92, {meta as m92} from './supermarket/v2';
+import o93, {meta as m93} from './toilet/v1';
+import o94, {meta as m94} from './tokens/v1';
+import o95, {meta as m95} from './tornado/v1';
+import o96, {meta as m96} from './trophy/v1';
+import o97, {meta as m97} from './tv_set_studio/v1';
+import o98, {meta as m98} from './vending_machine/v1';
+import o99, {meta as m99} from './voting_booth/v1';
+import o100, {meta as m100} from './weather_center/v1';
 
 export const REGISTRY: Record<string, Record<string, any>> = {
   a_frame_sign: {v1: o0},
@@ -161,37 +162,38 @@ export const REGISTRY: Record<string, Record<string, any>> = {
   ocean: {v1: o63},
   office: {v1: o64},
   oil_barrel: {v1: o65},
-  parade_balloon: {v1: o66},
-  parade_route: {v1: o67},
-  phone: {v1: o68},
-  podium: {v1: o69},
-  police_car: {v1: o70},
-  popcorn: {v1: o71},
-  red_carpet: {v1: o72},
-  robot: {v1: o73},
-  rocket: {v1: o74, v2: o75},
-  satellite: {v1: o76},
-  school: {v1: o77, v2: o78},
-  security_camera: {v1: o79},
-  semi_truck: {v1: o80},
-  server_room: {v1: o81},
-  shop_counter: {v1: o82},
-  shopping_cart: {v1: o83},
-  snowy_town: {v1: o84},
-  soda_cup: {v1: o85},
-  space: {v1: o86},
-  sports_ball_set: {v1: o87},
-  stack_documents: {v1: o88},
-  stadium: {v1: o89},
-  supermarket: {v1: o90, v2: o91},
-  toilet: {v1: o92},
-  tokens: {v1: o93},
-  tornado: {v1: o94},
-  trophy: {v1: o95},
-  tv_set_studio: {v1: o96},
-  vending_machine: {v1: o97},
-  voting_booth: {v1: o98},
-  weather_center: {v1: o99},
+  orbital_satellite: {v1: o66},
+  parade_balloon: {v1: o67},
+  parade_route: {v1: o68},
+  phone: {v1: o69},
+  podium: {v1: o70},
+  police_car: {v1: o71},
+  popcorn: {v1: o72},
+  red_carpet: {v1: o73},
+  robot: {v1: o74},
+  rocket: {v1: o75, v2: o76},
+  satellite: {v1: o77},
+  school: {v1: o78, v2: o79},
+  security_camera: {v1: o80},
+  semi_truck: {v1: o81},
+  server_room: {v1: o82},
+  shop_counter: {v1: o83},
+  shopping_cart: {v1: o84},
+  snowy_town: {v1: o85},
+  soda_cup: {v1: o86},
+  space: {v1: o87},
+  sports_ball_set: {v1: o88},
+  stack_documents: {v1: o89},
+  stadium: {v1: o90},
+  supermarket: {v1: o91, v2: o92},
+  toilet: {v1: o93},
+  tokens: {v1: o94},
+  tornado: {v1: o95},
+  trophy: {v1: o96},
+  tv_set_studio: {v1: o97},
+  vending_machine: {v1: o98},
+  voting_booth: {v1: o99},
+  weather_center: {v1: o100},
 };
 export const META: Record<string, any> = {
   a_frame_sign: m0,
@@ -253,35 +255,36 @@ export const META: Record<string, any> = {
   ocean: m63,
   office: m64,
   oil_barrel: m65,
-  parade_balloon: m66,
-  parade_route: m67,
-  phone: m68,
-  podium: m69,
-  police_car: m70,
-  popcorn: m71,
-  red_carpet: m72,
-  robot: m73,
-  rocket: m74,
-  satellite: m76,
-  school: m77,
-  security_camera: m79,
-  semi_truck: m80,
-  server_room: m81,
-  shop_counter: m82,
-  shopping_cart: m83,
-  snowy_town: m84,
-  soda_cup: m85,
-  space: m86,
-  sports_ball_set: m87,
-  stack_documents: m88,
-  stadium: m89,
-  supermarket: m90,
-  toilet: m92,
-  tokens: m93,
-  tornado: m94,
-  trophy: m95,
-  tv_set_studio: m96,
-  vending_machine: m97,
-  voting_booth: m98,
-  weather_center: m99,
+  orbital_satellite: m66,
+  parade_balloon: m67,
+  parade_route: m68,
+  phone: m69,
+  podium: m70,
+  police_car: m71,
+  popcorn: m72,
+  red_carpet: m73,
+  robot: m74,
+  rocket: m75,
+  satellite: m77,
+  school: m78,
+  security_camera: m80,
+  semi_truck: m81,
+  server_room: m82,
+  shop_counter: m83,
+  shopping_cart: m84,
+  snowy_town: m85,
+  soda_cup: m86,
+  space: m87,
+  sports_ball_set: m88,
+  stack_documents: m89,
+  stadium: m90,
+  supermarket: m91,
+  toilet: m93,
+  tokens: m94,
+  tornado: m95,
+  trophy: m96,
+  tv_set_studio: m97,
+  vending_machine: m98,
+  voting_booth: m99,
+  weather_center: m100,
 };
