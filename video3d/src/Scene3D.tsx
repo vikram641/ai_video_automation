@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import {Person} from './characters/Person';
 import {ease, Lights, palette, Sky, Stars, V3, FitBox, ClearZone} from './kit';
 import {Safe} from './Safe';
+import {fitDistance} from './cameraFit';
 import {resolveObject} from './objects/lookup';
 import type {CameraMove, Scene, Slot} from './types';
 
@@ -34,10 +35,11 @@ const charX = (n: number, i: number, hasSide: {left: boolean; right: boolean}) =
 };
 
 type Focus = {x: number; headY: number};
+type SubjectBounds = {min: V3; max: V3};
 
 /** Shot grammar (from reference videos): establishing (wide/corridor/street_low) → medium → close_up /
  *  over_shoulder → reaction (extreme_close_up). Every move drifts a little so no shot is ever frozen. */
-const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: boolean; focus: Focus; other?: Focus; targetX?: number}> = ({move, t, dur, heroOnly, focus, other, targetX}) => {
+const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: boolean; focus: Focus; other?: Focus; targetX?: number; bounds: SubjectBounds[]; aspect: number}> = ({move, t, dur, heroOnly, focus, other, targetX, bounds, aspect}) => {
   const {camera} = useThree();
   useLayoutEffect(() => {
     const p = ease(t, 0, dur);
@@ -185,13 +187,35 @@ const CameraRig: React.FC<{move: CameraMove; t: number; dur: number; heroOnly: b
       look.x += (targetX - look.x) * 0.5;
       pos.x += (targetX - pos.x) * 0.2;
     }
+    // Keep deliberate portrait shots and environment fly-throughs intact. For subject shots,
+    // center the actual occupied layout and solve the perspective fit for every box corner.
+    const deliberate = ['close_up', 'extreme_close_up', 'over_shoulder', 'corridor', 'street_low', 'drone'].includes(move);
+    if (!deliberate && bounds.length) {
+      const box = new THREE.Box3();
+      for (const b of bounds) { box.expandByPoint(new THREE.Vector3(...b.min)); box.expandByPoint(new THREE.Vector3(...b.max)); }
+      const center = box.getCenter(new THREE.Vector3());
+      const direction = pos.clone().sub(look).normalize();
+      // Preserve shot direction and movement, but remove excess empty space.
+      const drift = move === 'pan_left' || move === 'pan_right' || move === 'whip_pan' ? (look.x - center.x) * 0.18 : 0;
+      look = center.clone().add(new THREE.Vector3(drift, 0.15, 0));
+      const distance = move === 'wide' ? 7.5 : move === 'push_in' ? 5.8 - 1.4 * p : move === 'pull_out' ? 4.5 + 1.8 * p : 5.5;
+      pos = look.clone().addScaledVector(direction, distance);
+      const view = new THREE.Matrix4().lookAt(pos, look, new THREE.Vector3(0, 1, 0));
+      const inverse = view.clone().transpose();
+      const points = bounds.flatMap(b => [b.min[0], b.max[0]].flatMap(x => [b.min[1], b.max[1]].flatMap(y => [b.min[2], b.max[2]].map(z => {
+        const v = new THREE.Vector3(x, y, z).sub(pos).applyMatrix4(inverse);
+        return {x: v.x, y: v.y, depth: -v.z};
+      }))));
+      pos.addScaledVector(direction, fitDistance(points, fov, aspect));
+      roll = 0; // avoid rotating fitted corners outside the safe frame
+    }
     const cam = camera as THREE.PerspectiveCamera;
     cam.fov = fov;
     camera.position.copy(pos);
     camera.lookAt(look);
     if (roll) camera.rotateZ(roll);
     cam.updateProjectionMatrix();
-  }, [camera, move, t, dur, heroOnly, focus.x, focus.headY, other?.x, other?.headY, targetX]);
+  }, [camera, move, t, dur, heroOnly, focus.x, focus.headY, other?.x, other?.headY, targetX, bounds, aspect]);
   return null;
 };
 
@@ -231,9 +255,21 @@ export const Scene3D: React.FC<{scene: Scene; width: number; height: number; fla
   const focus = placed[fi]?.focus ?? {x: 0, headY: 2.05};
   const other = placed.length > 1 ? placed[fi === 0 ? 1 : 0].focus : undefined;
 
+  // Conservative slot envelopes, not environment geometry: backgrounds must not drive zoom.
+  const bounds: SubjectBounds[] = props.flatMap((p, i) => {
+    if (!resolveObject(p.name, p.design)) return [];
+    const slot = sideOf(p, i);
+    const {pos, scale} = SLOT[slot];
+    const [w, d, h] = FOOT[slot];
+    return [{min: [pos[0]-w*scale/2, pos[1], pos[2]-d*scale/2], max: [pos[0]+w*scale/2, pos[1]+h*scale, pos[2]+d*scale/2]} as SubjectBounds];
+  });
+  placed.forEach(({focus: f}, i) => {
+    const sc = SIZE[chars[i].look?.size ?? ''] ?? 1;
+    bounds.push({min: [f.x-1.05*sc, -0.1, -0.8*sc], max: [f.x+1.05*sc, 3.1*sc, 0.8*sc]});
+  });
   return (
     <ThreeCanvas width={width} height={height} camera={{fov: 42, near: 0.1, far: 200, position: [0, 2.3, 9.2]}} gl={{antialias: true, preserveDrawingBuffer: true}}>
-      <CameraRig move={scene.camera ?? 'static'} t={t} dur={dur} heroOnly={heroOnly} focus={focus} other={other} targetX={scene.target ? SLOT[scene.target].pos[0] : undefined} />
+      <CameraRig bounds={bounds} aspect={width / height} move={scene.camera ?? 'static'} t={t} dur={dur} heroOnly={heroOnly} focus={focus} other={other} targetX={scene.target ? SLOT[scene.target].pos[0] : undefined} />
       {!Set && (
         <>
           <color attach="background" args={[scene.background ?? '#070b1d']} />

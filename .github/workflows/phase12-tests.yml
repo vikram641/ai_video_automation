@@ -31,6 +31,8 @@ jobs:
           cache: npm
           cache-dependency-path: video3d/package-lock.json
       - run: npm ci --no-audit --no-fund
+      - name: Camera framing math tests
+        run: node --experimental-strip-types --test tests/cameraFit.test.ts
       - name: Strict TypeScript compilation
         run: npx --no-install tsc --noEmit --pretty false
   render-smoke:
