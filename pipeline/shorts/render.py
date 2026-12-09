@@ -33,29 +33,51 @@ def _npx(*args: str, timeout: int = 7200) -> subprocess.CompletedProcess:
 def _render_streaming(*args: str) -> tuple[int, str]:
     """Remotion render with live progress in the Actions log (every ~10%) — a running job showed nothing for 90 min."""
     import time
+    import threading
+    from .runtime import settings
+    _, timeout = settings(cfg())
 
     env = dict(os.environ)
     if os.environ.get("GITHUB_ACTIONS"):
         env.setdefault("REMOTION_GL", "swangle")
     p = subprocess.Popen(["npx", "--no-install", "remotion", *args], cwd=V3D, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, text=True, env=env)
+                         stderr=subprocess.STDOUT, text=True, env=env, start_new_session=(os.name != "nt"))
+    expired = threading.Event()
+    def stop():
+        if p.poll() is None:
+            expired.set()
+            if os.name != "nt":
+                import signal
+                try: os.killpg(p.pid, signal.SIGKILL)
+                except ProcessLookupError: pass
+            else:
+                subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, timeout=30)
+    timer = threading.Timer(timeout, stop)
+    timer.daemon = True
+    timer.start()
     tail: list[str] = []
     last_pct, t0 = -10, time.time()
     object_errors = set()
-    for line in p.stdout:  # type: ignore[union-attr]
-        line = line.rstrip()
-        tail = (tail + [line])[-60:]
-        if "[object-error]" in line:
-            object_errors.add(line[:500])
-        m = re.search(r"Rendered (\d+)/(\d+)", line)
-        if m:
-            pct = int(m.group(1)) * 100 // max(1, int(m.group(2)))
-            if pct >= last_pct + 10:
-                last_pct = pct
-                print(f"render: {pct}% ({m.group(1)}/{m.group(2)} frames, {round((time.time() - t0) / 60, 1)} min)", flush=True)
-        elif "Encoded" in line or "Bundling done" in line:
-            print(f"render: {line[:120]} ({round((time.time() - t0) / 60, 1)} min)", flush=True)
-    code = p.wait()
+    try:
+        for line in p.stdout:  # type: ignore[union-attr]
+            line = line.rstrip()
+            tail = (tail + [line])[-60:]
+            if "[object-error]" in line:
+                object_errors.add(line[:500])
+            m = re.search(r"Rendered (\d+)/(\d+)", line)
+            if m:
+                pct = int(m.group(1)) * 100 // max(1, int(m.group(2)))
+                if pct >= last_pct + 10:
+                    last_pct = pct
+                    print(f"render: {pct}% ({m.group(1)}/{m.group(2)} frames, {round((time.time() - t0) / 60, 1)} min)", flush=True)
+            elif "Encoded" in line or "Bundling done" in line:
+                print(f"render: {line[:120]} ({round((time.time() - t0) / 60, 1)} min)", flush=True)
+        code = p.wait()
+    finally:
+        timer.cancel()
+        if p.poll() is None: stop()
+    if expired.is_set():
+        return 1, "Render exceeded configured timeout"
     if object_errors:
         return 1, "\n".join(sorted(object_errors))
     return code, "\n".join(tail)
@@ -206,7 +228,8 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
     from . import video_qa
     out.parent.mkdir(parents=True, exist_ok=True)
     scale = str(cfg().get("render_scale", 1))
-    conc = str(cfg().get("concurrency", os.cpu_count() or 2))
+    from .runtime import settings
+    conc = str(settings(cfg())[0])
     report = out.with_suffix(".qa.json")
     candidate = out.with_name(out.stem + ".candidate.mp4")
     out.unlink(missing_ok=True)
@@ -218,7 +241,11 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
             if code or not candidate.is_file():
                 raise RuntimeError("Remotion render failed: " + tail[-2500:])
             errors = video_qa.technical(candidate, props, float(scale))
-            reviews = [] if errors else video_qa.visual(candidate, props, script, pub)
+            try:
+                reviews = [] if errors else video_qa.visual(candidate, props, script, pub)
+            except Exception as exc:
+                report.write_text(json.dumps({"attempt": attempt+1, "passed": False, "error_type": type(exc).__name__}))
+                raise
             failed = video_qa.failures(reviews)
             passed = not errors and bool(reviews) and not failed
             report.write_text(json.dumps({"attempt":attempt+1,"technical":errors,"reviews":reviews,"passed":passed},indent=2))

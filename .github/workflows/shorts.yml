@@ -67,7 +67,19 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           REMOTION_GL: swangle
+          SHORTS_PROFILE: cloud
+          SHORTS_CONCURRENCY: "2"
+          SHORTS_RENDER_TIMEOUT: "5400"
         run: python -m pipeline shorts
+
+      - name: Upload QA diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-qa-${{ github.run_id }}
+          path: "**/*.qa.json"
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Notify on failure / timeout   # job beech mein kat jaye to bhi Telegram par khabar aaye
         if: failure() || cancelled()
