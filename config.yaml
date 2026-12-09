@@ -127,6 +127,9 @@ shorts:
     count: 6                # max photos per video (4–6 shots)
     provider: gemini        # models.gemini_image — image generation paid ho sakta hai
     fallback: cloudflare    # Gemini fail/quota → free FLUX; wo bhi fail → us shot mein photo nahi
+  story_quality:
+    min_score: 8
+    attempts: 3
   min_new_objects: 4        # HAR video ke liye kam se kam itne NAYE 3D object (2 sets + props) — library ke purane nahi
   object_gen:
     enabled: true           # naye object Gemini render ke waqt likhta hai (runner par) → check → render → DELETE; kuch store/commit nahi
@@ -160,6 +163,10 @@ llm:
       provider: openrouter
       model: "openrouter/free"
       model_env: OPENROUTER_SCRIPT_MODEL
+    script_critic:
+      provider: openrouter
+      model: "openrouter/free"
+      model_env: OPENROUTER_CRITIC_MODEL
     object_generation:
       provider: openrouter
       model: "openrouter/free"
