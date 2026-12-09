@@ -284,7 +284,7 @@ def validate_many(names: list[str], workdir: Path) -> dict[str, dict]:
         for name, ds in good.items():
             for d in ds:
                 views = []
-                for angle, frame in (("front", 36), ("three-quarter", 72), ("side", 12)):
+                for angle, frame in (("front", 36), ("three-quarter", 54), ("side", 12)):
                     png = workdir / f"{name}_{d}_{angle}.png"
                     png.unlink(missing_ok=True)
                     try:

@@ -66,8 +66,10 @@ jobs:
             test -s "out/smoke/$object.png"
           done
           for angle in three-quarter side; do
+            frame=54
+            if [[ "$angle" == side ]]; then frame=12; fi
             for object in rocket news_studio; do
-              npx remotion still src/index.ts ObjectPreview "out/smoke/${object}_${angle}.png" --props="{\"object\":\"$object\",\"design\":\"v1\",\"pending\":true,\"angle\":\"$angle\"}" --frame=72 --gl=swangle --log=verbose 2>&1 | tee "out/smoke/${object}_${angle}.log"
+              npx remotion still src/index.ts ObjectPreview "out/smoke/${object}_${angle}.png" --props="{\"object\":\"$object\",\"design\":\"v1\",\"pending\":true,\"angle\":\"$angle\"}" --frame="$frame" --gl=swangle --log=verbose 2>&1 | tee "out/smoke/${object}_${angle}.log"
               ! grep -F '[object-error]' "out/smoke/${object}_${angle}.log" || exit 1
               test -s "out/smoke/${object}_${angle}.png"
             done
