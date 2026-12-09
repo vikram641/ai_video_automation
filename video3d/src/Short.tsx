@@ -8,7 +8,7 @@ import type {ShortProps, Word} from './types';
 
 // One word at a time (reference "The Instinct That Makes You Crash"): bold white, thick black outline, no box, ~70 % height.
 type Chunk = {text: string; start: number; end: number};
-const clean = (s: string) => s.replace(/^[^\w$£€#%]+|[^\w%!?.,'’$]+$/g, '');
+const clean = (s: string) => s.trim();
 const toChunks = (words: Word[]): Chunk[] => words.map((w) => ({text: clean(w.text), start: w.start, end: w.end})).filter((c) => c.text);
 
 const Caption: React.FC<{words: Word[]}> = ({words}) => {
@@ -23,7 +23,7 @@ const Caption: React.FC<{words: Word[]}> = ({words}) => {
   }
   if (idx < 0) return null;
   const w = chunks[idx];
-  if (t > w.end + 0.6) return null; // long pause → no stale text
+  if (t > w.end + 0.15) return null; // long pause → no stale text
   const pop = spring({frame: frame - Math.round(w.start * fps), fps, config: {damping: 12, stiffness: 220, mass: 0.5}});
   const scale = interpolate(pop, [0, 1], [0.75, 1]);
   const text = w.text;
@@ -35,7 +35,7 @@ const Caption: React.FC<{words: Word[]}> = ({words}) => {
           fontFamily: FONT,
           fontWeight: 900,
           fontSize: size,
-          color: 'white',
+          color: '#ffe36b',
           transform: `scale(${scale})`,
           WebkitTextStroke: '14px #0b0b12',
           paintOrder: 'stroke fill',
@@ -131,7 +131,13 @@ const StatCard: React.FC<{text: string; accent?: string}> = ({text, accent}) => 
 };
 
 export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicVolume = 0.1, sfx, sfxVolume = 0.9, flat = false, watermark}) => {
-  const {width, height} = useVideoConfig();
+  const {width, height, fps, durationInFrames} = useVideoConfig();
+  const duck = (f: number) => {
+    const t = f / fps;
+    const speech = words.some(w => t >= w.start - 0.12 && t <= w.end + 0.25);
+    const fade = Math.max(0, Math.min(1, f / (fps * 0.35), (durationInFrames - f) / (fps * 0.5)));
+    return musicVolume * (speech ? 0.45 : 1) * fade;
+  };
   const ready = useFont();
   if (!ready) return null;
   return (
@@ -159,7 +165,7 @@ export const Short: React.FC<ShortProps> = ({scenes, words, audio, music, musicV
         </AbsoluteFill>
       )}
       {audio && <Audio src={staticFile(audio)} />}
-      {music && <Audio src={staticFile(music)} volume={musicVolume} loop />}
+      {music && <Audio src={staticFile(music)} volume={duck} loop />}
       {sfx && <Audio src={staticFile(sfx)} volume={sfxVolume} />}
     </AbsoluteFill>
   );

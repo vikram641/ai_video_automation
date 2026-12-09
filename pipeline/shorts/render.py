@@ -185,6 +185,10 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
         from . import sfx
         sfx.make_bgm("suspense" if script.get("style") == "explainer" and script.get("tone") in (None, "", "light") else (script.get("tone") or "light"), total + 1.0, pub / "music.wav")
         m_rel = f"run/{run_id}/music.wav"
+    # Normalize narration without altering its timeline.
+    normalized = pub / "voice_normalized.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(a_dst), "-af", "loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000", str(normalized)], check=True, timeout=300)
+    a_dst = normalized
     props = build_props(script, words, f"run/{run_id}/{a_dst.name}", total, m_rel, seed=run_id + script.get("title", ""))
     props["flat"] = str(cfg().get("character_style", "flat")) == "flat"  # 2D flat sprite characters in the 3D world
     for sc in props["scenes"]:  # story photos (Gemini) → photo card in the shot (needs ≥ 1.2 s on screen)
@@ -199,16 +203,34 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
         props["sfx"] = f"run/{run_id}/sfx.wav"
         props["sfxVolume"] = float(cfg().get("sfx_volume", 0.9))
     props_file = pub / "props.json"
-    props_file.write_text(json.dumps(props, indent=1))
+    from . import video_qa
     out.parent.mkdir(parents=True, exist_ok=True)
     scale = str(cfg().get("render_scale", 1))
     conc = str(cfg().get("concurrency", os.cpu_count() or 2))
-    code, tail = _render_streaming("render", "Short", str(out.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}",
-                                   f"--concurrency={conc}", "--codec=h264", "--crf=20", "--audio-codec=aac", "--log=info")
-    if code != 0 or not out.exists():
-        raise RuntimeError("Remotion render fail:\n" + tail[-2500:])
-    shutil.rmtree(pub, ignore_errors=True)
-    return out
+    report = out.with_suffix(".qa.json")
+    candidate = out.with_name(out.stem + ".candidate.mp4")
+    out.unlink(missing_ok=True)
+    try:
+        for attempt in range(2):
+            candidate.unlink(missing_ok=True)
+            props_file.write_text(json.dumps(props, indent=1))
+            code, tail = _render_streaming("render", "Short", str(candidate.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}", f"--concurrency={conc}", "--codec=h264", "--crf=20", "--audio-codec=aac", "--log=info")
+            if code or not candidate.is_file():
+                raise RuntimeError("Remotion render failed: " + tail[-2500:])
+            errors = video_qa.technical(candidate, props, float(scale))
+            reviews = [] if errors else video_qa.visual(candidate, props, script, pub)
+            failed = video_qa.failures(reviews)
+            passed = not errors and bool(reviews) and not failed
+            report.write_text(json.dumps({"attempt":attempt+1,"technical":errors,"reviews":reviews,"passed":passed},indent=2))
+            if passed:
+                candidate.replace(out)
+                return out
+            if attempt or (not errors and not video_qa.repair(props, failed)):
+                raise RuntimeError("Final video QA rejected: " + str(errors or failed)[:1500])
+        raise RuntimeError("Final video QA exhausted")
+    finally:
+        candidate.unlink(missing_ok=True)
+        shutil.rmtree(pub, ignore_errors=True)
 
 
 # ───────────────────────────── pending object check ─────────────────────────────
