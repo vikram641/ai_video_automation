@@ -128,7 +128,7 @@
       "status": "scripted",
       "title": "Why Pineapple Stings Your Tongue",
       "research": "HEADLINE: Why Pineapple Stings Your Tongue\nHOOK IDEA: When you eat a pineapple, the pineapple is actually eating you.\nWHY IT'S INTERESTING: Fresh pineapples contain active digestive enzymes so powerful they break down your oral tissue while you chew.\nFACTS:\n1. Fresh pineapple (*Ananas comosus*) contains high concentrations of a protease enzyme mixture known as bromelain.\n2. Protease enzymes work by breaking peptide bonds that bind amino acids together, effectively dissolving proteins.\n3. The human mouth and tongue are coated with a protective mucus layer made of specialized glycoproteins called mucins.\n4. When chewing raw pineapple, bromelain rapidly hydrolyzes and degrades this protective mucin layer.\n5. With the mucin barrier gone, bromelain begins breaking down proteins on the surface of the tongue's epithelial cells.\n6. This enzymatic breakdown directly exposes micro-nerve endings in the tongue, creating the familiar stinging, prickly, or burning sensation.\n7. Bromelain stops digesting tissue once swallowed because stomach acid (hydrochloric acid at pH 1.5 to 2.0) and pepsin denature the enzyme immediately.\n8. The human mouth heals remarkably fast, synthesizing new mucin and regenerating surface epithelial cells within a few hours.\n9. Heat permanently denatures bromelain at temperatures above 60°C to 70°C (140°F to 158°F), deactivating its protein-cleaving function.\n10. Because of heat pasteurization, canned, grilled, or cooked pineapples do not cause any tingling or burning in the mouth.\n11. Bromelain is so effective at breaking down muscle fibers that industrial food manufacturers extract it to sell as commercial powdered meat tenderizer.\nSOURCES:\n- McGill University Office for Science and Society — https://www.mcgill.ca/oss/article/did-you-know/pineapples-eat-you-back\n- Cleveland Clinic — https://health.clevelandclinic.org/benefits-of-pineapple",
-      "force": false,
+      "force": true,
       "category": "body",
       "reminded": true
     }
@@ -136,5 +136,5 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-08"
+  "force_today": "2026-12-09"
 }
