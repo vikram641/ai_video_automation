@@ -84,6 +84,11 @@ jobs:
           npx remotion still src/index.ts ObjectPreview out/smoke/orbital_satellite_isolated.png --props='{"object":"orbital_satellite","design":"v1","pending":true}' --frame=36 --gl=swangle --log=verbose 2>&1 | tee out/smoke/orbital_satellite_isolated.log
           ! grep -F '[object-error]' out/smoke/orbital_satellite_isolated.log || exit 1
           test -s out/smoke/orbital_satellite_isolated.png
+          for angle in side three-quarter; do
+            npx remotion still src/index.ts ObjectPreview "out/smoke/orbital_satellite_${angle}.png" --props="{\"object\":\"orbital_satellite\",\"design\":\"v1\",\"pending\":true,\"angle\":\"${angle}\"}" --frame=12 --gl=swangle 2>&1 | tee "out/smoke/orbital_satellite_${angle}.log"
+            ! grep -F '[object-error]' "out/smoke/orbital_satellite_${angle}.log" || exit 1
+            test -s "out/smoke/orbital_satellite_${angle}.png"
+          done
           npx remotion render src/index.ts Short out/smoke/demo.mp4 --scale=0.5 --concurrency=2 --gl=swangle --log=verbose 2>&1 | tee out/smoke/demo.log
           ! grep -F '[object-error]' out/smoke/demo.log || exit 1
           test -s out/smoke/demo.mp4

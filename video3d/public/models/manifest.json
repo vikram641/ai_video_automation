@@ -1,7 +1,7 @@
 {
   "orbital_satellite": {
     "file": "orbital_satellite.glb",
-    "sha256": "c9bb59ba0fa3de4116d1d7dc1aa3ccbb07748b2d6e7123343bfcc45fcdb0e5fc",
+    "sha256": "d98cd7460e1150442149bc03456fda8bb06b7b39af6641081d41b1be16d97c8a",
     "license": "CC0-1.0",
     "source": "Original procedural model created for this patch",
     "kind": "hero",
@@ -14,6 +14,9 @@
       "artificial orbital satellite",
       "solar powered satellite",
       "communications satellite"
+    ],
+    "clips": [
+      "AntennaSweep"
     ]
   }
 }

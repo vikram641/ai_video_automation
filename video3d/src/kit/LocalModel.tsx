@@ -1,10 +1,11 @@
 import React, {useEffect, useMemo, useState} from 'react';
-import {Box3, Group, Mesh, Vector3} from 'three';
+import {AnimationClip, AnimationMixer, Box3, Group, Mesh, Vector3} from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {staticFile, delayRender, continueRender, cancelRender} from 'remotion';
 
 const files = ['orbital_satellite.glb'];
 const models = new Map<string, Group>();
+const clips = new Map<string, AnimationClip[]>();
 let loading: Promise<void> | undefined;
 function preload(): Promise<void> {
   if (!loading) loading = Promise.all(files.map(async file => {
@@ -19,6 +20,7 @@ function preload(): Promise<void> {
       throw new Error(`[object-error] invalid GLB geometry: ${file}`);
     }
     models.set(file, obj);
+    clips.set(file, gltf.animations);
   })).then(() => undefined);
   return loading;
 }
@@ -38,7 +40,7 @@ export function ModelGate({children}: React.PropsWithChildren) {
   return ready ? <>{children}</> : null;
 }
 
-export function LocalModel({file, size = 3}: {file: string; size?: number}) {
+export function LocalModel({file, size = 3, clip, time = 0}: {file: string; size?: number; clip?: string; time?: number}) {
   const model = useMemo(() => {
     const source = models.get(file);
     if (!source || !Number.isFinite(size) || size <= 0) throw new Error(`[object-error] invalid or unloaded GLB: ${file}`);
@@ -53,7 +55,18 @@ export function LocalModel({file, size = 3}: {file: string; size?: number}) {
     obj.position.sub(new Vector3(center.x, bounds.min.y, center.z));
     wrapper.scale.setScalar(size / max);
     wrapper.updateMatrixWorld(true);
-    return wrapper;
-  }, [file, size]);
-  return <primitive object={model} />;
+    const mixer = new AnimationMixer(obj);
+    const animation = clip ? clips.get(file)?.find(c => c.name === clip) : undefined;
+    if (clip && !animation) throw new Error(`[object-error] missing GLB clip: ${clip}`);
+    if (animation) mixer.clipAction(animation).play();
+    return {wrapper, mixer, animation};
+  }, [file, size, clip]);
+  // Absolute timeline sampling: independent of frame order and render concurrency.
+  if (model.animation) {
+    const duration = model.animation.duration;
+    if (!Number.isFinite(time) || duration <= 0) throw new Error("[object-error] invalid animation time");
+    model.mixer.setTime(((time % duration) + duration) % duration);
+    model.wrapper.updateMatrixWorld(true);
+  }
+  return <primitive object={model.wrapper} />;
 }
