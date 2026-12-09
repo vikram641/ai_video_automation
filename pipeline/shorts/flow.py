@@ -192,11 +192,10 @@ def category_for(t: dict, d: str) -> str | None:
 def make_script(t: dict, d: str, feedback: str = "") -> None:
     from . import writer
 
-    topic = t.pop("topic", None)
+    topic = t.get("topic")
     day = t["days"].get(d) or {}
     category = day.get("category") if feedback else None
     category = category or (None if topic else category_for(t, d))
-    t.pop("category", None)
     tg.send((f"🎬 <b>Aaj ka 3D explainer</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
              f"Gemini curiosity research + script likh raha hai…") if explainer() else
             (f"📰 <b>Aaj ka news short</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
@@ -207,6 +206,8 @@ def make_script(t: dict, d: str, feedback: str = "") -> None:
     _write(script_path(d), script)
     t["days"][d] = {"status": "scripted", "title": script["title"], "research": research, "force": t.get("force_today") == d,
                     "category": category}
+    t.pop("topic", None)
+    t.pop("category", None)
     t["history"] = (t.get("history", []) + [script.get("topic") or script["title"]])[-60:]
     words = writer.word_count(script)
     missing = still_missing(script)

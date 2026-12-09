@@ -296,11 +296,10 @@ def research_explainer(done_topics: list[str], topic: str | None = None, categor
     except Exception as e:  # noqa: BLE001
         print(f"research: Google Search unavailable ({str(e)[:120]}) → independent source retrieval", flush=True)
     selected = topic or EXPLAINER_CATEGORY_DESC.get(category or "", "science curiosities")
-    sources = research_sources.retrieve(selected)
     def generate_notes(p):
         return gemini.generate(p, types.GenerateContentConfig(
             response_mime_type="application/json", temperature=0.2)).text
-    return research_sources.notes(selected, sources, generate_notes)
+    return research_sources.research(selected, generate_notes)
 
 
 # category → RSS feeds (2026-11-29 checked). "_general" = always mixed in as backup.
