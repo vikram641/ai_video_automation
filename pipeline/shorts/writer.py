@@ -527,10 +527,16 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
     fresh=True (explainer): a declared new object whose name already exists in the library is RENAMED (name_MMDD) so
     every video really gets a brand-new object instead of silently re-using the old one."""
     pick = lambda v, opts, d: v if v in opts else d  # noqa: E731
+    from .assets import validate_models, match_asset
+    manifest = validate_models(library.V3D / "public/models")
     new_objects = {}
     renamed: dict[str, str] = {}
     for o in script.get("new_objects") or []:
         n = library.slug(str(o.get("name", "")))
+        asset = match_asset(n, pick(o.get("kind"), library.KINDS, "prop"), lib, manifest)
+        if asset:
+            renamed[n] = asset
+            continue
         if n and n in lib and fresh:
             n2 = library.slug(f"{n}_{date.today():%m%d}")
             renamed[n] = n2
@@ -545,8 +551,8 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
             return None
         if library.slug(str(name)) in renamed:
             return renamed[library.slug(str(name))]
-        r = library.resolve(str(name), lib)
-        if r:
+        r = match_asset(str(name), kind_hint, lib, manifest) or library.resolve(str(name), lib)
+        if r and lib[r].get("kind") == kind_hint:
             return r
         n = library.slug(str(name))
         if n not in new_objects:

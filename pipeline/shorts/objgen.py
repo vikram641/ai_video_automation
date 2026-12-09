@@ -56,9 +56,14 @@ def _save_cached(o: dict, files: list) -> None:
         return
     path = _cache_path(o)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(files), encoding="utf-8")
-    tmp.replace(path)
+    import tempfile
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+        tmp = Path(f.name)
+        json.dump(files, f)
+    try:
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def parse_files(text: str) -> list[tuple[str, str]]:
