@@ -136,5 +136,610 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-10"
+  "force_today": "2026-12-10",
+  "script_checkpoint": {
+    "key": {
+      "date": "2026-12-10",
+      "topic": null,
+      "category": "history",
+      "feedback": "",
+      "style": "explainer",
+      "version": 1
+    },
+    "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Ancient Engineering and the History of the Antikythera Mechanism\nFACTS:\n1. The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n2. It is the oldest known example of an analogue computer. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n3. It could be used to predict astronomical positions and eclipses decades in advance. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n4. It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n5. The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\nSOURCES:\nhttps://en.wikipedia.org/wiki/1518\nhttps://en.wikipedia.org/wiki/Antikythera_mechanism\nhttps://en.wikipedia.org/wiki/Charles_Sanders_Peirce\nhttps://en.wikipedia.org/wiki/Concrete",
+    "draft": {
+      "title": "The 2,000-Year-Old Analog Computer Found Underwater",
+      "description": "In 1901, divers discovered a corroded bronze artifact off the coast of Antikythera. It turned out to be an ancient Greek analogue computer capable of predicting eclipses and tracking the Olympics. Sources: Wikipedia #shorts #news #history #science #technology",
+      "tags": [
+        "antikythera mechanism",
+        "ancient computer",
+        "history",
+        "greece",
+        "archaeology",
+        "science",
+        "technology",
+        "olympics"
+      ],
+      "topic": "antikythera mechanism",
+      "tone": "light",
+      "cast": {
+        "you": {
+          "preset": "everyday_person",
+          "tag": "YOU",
+          "body": "#3B82F6"
+        },
+        "diver": {
+          "preset": "sailor",
+          "tag": "DIVER",
+          "body": "#0EA5E9"
+        },
+        "scientist": {
+          "preset": "scientist",
+          "tag": "EXPERT",
+          "body": "#10B981"
+        }
+      },
+      "new_objects": [
+        {
+          "name": "greek_museum",
+          "kind": "set",
+          "description": "Bright museum hall with white marble pillars, glass display cases showing ancient artifacts, and warm spotlighting",
+          "fallback": "lab"
+        },
+        {
+          "name": "underwater_shipwreck",
+          "kind": "set",
+          "description": "Sunken wooden ship hull on murky sea floor with blue underwater light rays and floating bubbles",
+          "fallback": "ocean"
+        },
+        {
+          "name": "antikythera_box",
+          "kind": "prop",
+          "description": "Corroded wooden and bronze casing containing visible ancient clockwork gears",
+          "fallback": "briefcase"
+        },
+        {
+          "name": "bronze_gears",
+          "kind": "prop",
+          "description": "Detailed bronze gear assembly with interlocking triangular teeth and central axle",
+          "fallback": "chart"
+        },
+        {
+          "name": "gear_diagram",
+          "kind": "prop",
+          "description": "Large wooden stand displaying a scientific schematic diagram of planetary gear cycles",
+          "fallback": "blackboard"
+        }
+      ],
+      "scenes": [
+        {
+          "narration": "Ancient Greeks built a working computer over two thousand years ago.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "200 BC"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "shocked",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "2000 YRS AGO",
+          "stat": "ANCIENT TECH",
+          "photo": "",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "In nineteen hundred and one,",
+          "set": "underwater_shipwreck",
+          "props": [],
+          "characters": [
+            {
+              "who": "diver",
+              "expression": "neutral",
+              "action": "walk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "1901",
+          "stat": "",
+          "photo": "",
+          "camera": "drone",
+          "mood": "night",
+          "accent": "#0EA5E9"
+        },
+        {
+          "narration": "divers explored a deep Mediterranean shipwreck.",
+          "set": "underwater_shipwreck",
+          "props": [],
+          "characters": [
+            {
+              "who": "diver",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "WRECK",
+          "stat": "",
+          "photo": "",
+          "camera": "street_low",
+          "mood": "night",
+          "accent": "#0EA5E9"
+        },
+        {
+          "narration": "Off the Greek island of Antikythera,",
+          "set": "underwater_shipwreck",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "left",
+              "text": "GREECE"
+            }
+          ],
+          "characters": [
+            {
+              "who": "diver",
+              "expression": "shocked",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "GREECE",
+          "stat": "",
+          "photo": "Corroded bronze fragment of the Antikythera mechanism recovered from seabed",
+          "camera": "low_angle",
+          "mood": "night",
+          "accent": "#0EA5E9"
+        },
+        {
+          "narration": "they pulled up ancient wreckage.",
+          "set": "underwater_shipwreck",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "diver",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "orbit",
+          "mood": "night",
+          "accent": "#0EA5E9"
+        },
+        {
+          "narration": "Among the debris sat a lump of corroded bronze.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "BRONZE"
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "BRONZE",
+          "stat": "",
+          "photo": "",
+          "camera": "close_up",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "At first, no one understood what the metal chunk was.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "worried",
+              "action": "shrug"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "UNKNOWN",
+          "stat": "",
+          "photo": "",
+          "camera": "high_angle",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "But detailed scans revealed a secret hidden inside.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "gear_diagram",
+              "slot": "right",
+              "text": "SCAN"
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "X-RAY",
+          "stat": "",
+          "photo": "",
+          "camera": "crane_up",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "Inside were dozens of interlocking bronze gear wheels.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "bronze_gears",
+              "slot": "center",
+              "text": "GEARS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "shocked",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "X-ray microtomography image showing internal bronze gears inside Antikythera mechanism",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "This artifact was named the Antikythera mechanism.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "GREECE"
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "smug",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "ANTIKYTHERA",
+          "stat": "",
+          "photo": "Front display reconstruction of the ancient Greek Antikythera mechanism",
+          "camera": "pan_left",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "Built in the second century BC,",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "gear_diagram",
+              "slot": "left",
+              "text": "2ND C BC"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "2ND CENT BC",
+          "stat": "2ND CENT BC",
+          "photo": "",
+          "camera": "over_shoulder",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "it stunned modern researchers.",
+          "set": "greek_museum",
+          "props": [],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "excited",
+              "action": "celebrate"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "dolly_right",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "It is the oldest known analogue computer in history.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "COMPUTER"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "ANALOGUE",
+          "stat": "FIRST COMPUTER",
+          "photo": "",
+          "camera": "orbit_close",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "So how did this hand-powered device operate?",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "HOW"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "HOW IT WORKS",
+          "stat": "",
+          "photo": "",
+          "camera": "whip_pan",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "A user turned a brass crank on the frame.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "CRANK"
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "This motion spun internal gearwork in sync.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "bronze_gears",
+              "slot": "center",
+              "text": "GEARS"
+            }
+          ],
+          "characters": [],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "The machine functioned as a solar system model.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "gear_diagram",
+              "slot": "right",
+              "text": "ORRERY"
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "ORRERY",
+          "stat": "ORRERY MODEL",
+          "photo": "Close-up model of ancient Greek astronomical clockwork with gear teeth",
+          "camera": "pull_out",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "Front dials calculated movements of sun and moon.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "SUN MOON"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "SUN AND MOON",
+          "stat": "",
+          "photo": "",
+          "camera": "follow",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "It predicted solar and lunar eclipses decades in advance.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "gear_diagram",
+              "slot": "left",
+              "text": "ECLIPSE"
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "smug",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "ECLIPSES",
+          "stat": "",
+          "photo": "Diagram showing eclipse cycles on an ancient Greek astronomical calendar",
+          "camera": "low_angle",
+          "mood": "day",
+          "accent": "#10B981"
+        },
+        {
+          "narration": "Another dial tracked four-year cycles of athletic games.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "GAMES"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "4 YEAR CYCLE",
+          "stat": "4-YEAR CYCLE",
+          "photo": "",
+          "camera": "pan_right",
+          "mood": "day",
+          "accent": "#3B82F6"
+        },
+        {
+          "narration": "This scheduled events like the ancient Olympic Games.",
+          "set": "greek_museum",
+          "props": [
+            {
+              "name": "antikythera_box",
+              "slot": "center",
+              "text": "OLYMPICS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "celebrate"
+            },
+            {
+              "who": "scientist",
+              "expression": "smug",
+              "action": "idle"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "OLYMPICS",
+          "stat": "",
+          "photo": "",
+          "camera": "crane_up",
+          "mood": "day",
+          "accent": "#3B82F6"
+        }
+      ]
+    }
+  }
 }
