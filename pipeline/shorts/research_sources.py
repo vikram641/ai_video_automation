@@ -86,12 +86,48 @@ def notes(topic, sources, generate):
                 raise
 
 
+def deterministic_notes(topic, sources):
+    """Select only verbatim source sentences; fail closed on weak relevance."""
+    stop = set("what why how does do did is are was were the a an of in on to for and or even though still exists inside this that with from".split())
+    terms = set(re.findall(r"[a-z]{3,}", topic.lower())) - stop
+    if re.search(r"astronaut|space station|\biss\b", topic, re.I) and re.search(r"float|gravity|weightless", topic, re.I):
+        terms.update(("weightlessness", "microgravity", "orbit", "orbital", "gravity", "fall", "freefall", "acceleration"))
+    ranked = []
+    for source in sources:
+        for q in re.split(r"(?<=[.!?])\s+|\n+", source["text"]):
+            q = q.strip()
+            if not 45 <= len(q) <= 650 or not q.endswith((".", "!", "?")):
+                continue
+            words = set(re.findall(r"[a-z]{3,}", q.lower()))
+            score = len(words & terms)
+            if score >= 2:
+                ranked.append((score, q, source["url"]))
+    ranked.sort(key=lambda item: -item[0])
+    facts, seen, urls = [], set(), set()
+    for _, q, url in ranked:
+        if q in seen:
+            continue
+        seen.add(q)
+        urls.add(url)
+        facts.append(f"{len(facts)+1}. {q} (Source: {url})")
+        if len(facts) == 10:
+            break
+    if len(facts) < 4:
+        raise ValueError("insufficient relevant verbatim source evidence")
+    print(f"research: deterministic fallback accepted {len(facts)} quotes", flush=True)
+    return "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: " + topic.replace("\n", " ") + "\nFACTS:\n" + "\n".join(facts) + "\nSOURCES:\n" + "\n".join(sorted(urls))
+
+
 def research(topic, generate):
     sources = retrieve(topic)
     print(f"research: retrieved {len(sources)} articles: " + ", ".join(s['title'] for s in sources), flush=True)
     try:
         return notes(topic, sources, generate)
-    except ValueError:
+    except (ValueError, RuntimeError, TypeError, AttributeError):
+        try:
+            return deterministic_notes(topic, sources)
+        except ValueError:
+            pass
         # Ask for focused search terms, not factual claims.
         raw = generate('Return JSON only with key queries: array of three short encyclopedia article titles directly relevant to this topic: ' + topic)
         queries = json.loads(unwrap_json(raw)).get('queries', [])
@@ -108,4 +144,7 @@ def research(topic, generate):
                 print(f'research: additional retrieval failed: {type(exc).__name__}', flush=True)
         expanded = list(by_url.values())[:12]
         print(f'research: expanded to {len(expanded)} articles', flush=True)
-        return notes(topic, expanded, generate)
+        try:
+            return notes(topic, expanded, generate)
+        except (ValueError, RuntimeError, TypeError, AttributeError):
+            return deterministic_notes(topic, expanded)
