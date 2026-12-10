@@ -112,6 +112,21 @@
         "space_station_cabin → living_room"
       ],
       "photos": 0
+    },
+    "2026-12-10": {
+      "tries": 1,
+      "status": "retry",
+      "objects": {
+        "made": [
+          "iss_command_module",
+          "earth_orbit_view",
+          "gravity_diagram_board"
+        ],
+        "failed": {
+          "space_station_hull": "v1: VISUAL REVIEW 0/10: front: The space station model is extremely tiny in the center of the image, surrounded by excessive blank space.; front: The scale and framing make it hard to distinguish details like blue solar array panels, metallic modules, and docking ports as requested in the brief.; three-quarter: The subject is rendered extremely small in the center, making it completely invisible as a detailed space station model.; three-quarter: Excessive blank space surrounding the minuscule object, failing the framing requirements.; three-quarter: The space station lacks the required clear modular geometry, readable blue solar array panels, and docking ports due to extreme scale reduction.; side: The subject (space station hull) is rendered extremely small in the center, appearing as a tiny horizontal line with excessive blank space surrounding it.; side: The model lacks visible modular International Space Station details like solar array panels and docking ports due to being viewed from too far away.; side: The composition fails the framing requirements by making the hero asset a microscopic detail amidst vast empty background."
+        }
+      },
+      "error": "Object QA blocked render (no verified semantic replacement): space_station_hull"
     }
   },
   "validations": {}
