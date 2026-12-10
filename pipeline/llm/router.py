@@ -5,6 +5,7 @@ import logging
 import os
 import time
 import requests
+from ..shorts.story_quality import unwrap_json
 from .. import gemini
 from ..config import CFG
 
@@ -22,7 +23,7 @@ def _openrouter(contents, config, model):
     if getattr(config, 'response_mime_type', None) == 'application/json':
         payload['response_format'] = {'type': 'json_object'}
     response = requests.post('https://openrouter.ai/api/v1/chat/completions',
-                             headers={'Authorization': 'Bearer ' + key}, json=payload, timeout=(15, 180))
+                             headers={'Authorization': 'Bearer ' + key}, json=payload, timeout=(10, 90))
     if not response.ok:
         raise RuntimeError(f'OpenRouter HTTP {response.status_code}')
     data = response.json()
@@ -31,6 +32,7 @@ def _openrouter(contents, config, model):
     if choice.get('finish_reason') in ('length', 'content_filter', 'error') or not isinstance(text, str) or not text.strip():
         raise ValueError('Incomplete or empty model response')
     if getattr(config, 'response_mime_type', None) == 'application/json':
+        text = unwrap_json(text)
         json.loads(text)
     return SimpleNamespace(text=text)
 

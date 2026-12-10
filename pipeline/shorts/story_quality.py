@@ -61,8 +61,16 @@ def story_problems(script, *, min_words, max_words, min_shots, min_new=0):
     return errors
 
 
+def unwrap_json(text):
+    if not isinstance(text, str):
+        raise ValueError('expected JSON text')
+    text = text.strip().lstrip('\ufeff').strip()
+    match = re.fullmatch(r'```(?:json)?\s*(.*?)\s*```', text, re.S | re.I)
+    return match.group(1) if match else text
+
+
 def parse_review(text, threshold):
-    data = json.loads(text)
+    data = json.loads(unwrap_json(text))
     if not isinstance(data, dict) or not isinstance(data.get('scores'), dict):
         raise ValueError('invalid critic response')
     scores = data['scores']
@@ -82,7 +90,7 @@ def review_prompt(script, research):
             'Compare each factual claim against the supplied research only; do not invent evidence. '
             'Flag unsupported claims, misleading hooks, weak payoff, repetitive narration and irrelevant visuals. '
             'Check that the explanation resolves the opening question and that each scene can depict its narration. '
-            'Return JSON only: scores (integer 0–10 for each of ' + ', '.join(DIMENSIONS) + '), '
+            'Return one JSON object, not an array or wrapper: scores (integer 0–10 for each of ' + ', '.join(DIMENSIONS) + '), '
             'issues (list of actionable blocking problems, empty if none), unsupported_claims (list, empty if none).\n' +
             json.dumps({'research': research, 'script': script}, ensure_ascii=False))
 
@@ -95,7 +103,14 @@ def editorial_loop(draft, critique, validate, *, attempts=3, threshold=8):
         if errors:
             feedback = '; '.join(errors)
             continue
-        report = parse_review(critique(candidate), threshold)
+        for review_attempt in range(2):
+            try:
+                report = parse_review(critique(candidate), threshold)
+                break
+            except ValueError as exc:
+                print(f"critic schema rejected: {exc}; attempt={review_attempt+1}", flush=True)
+                if review_attempt == 1:
+                    raise RuntimeError("Critic unavailable: invalid response after retry") from exc
         if report['passed']:
             return candidate, report
         feedback = json.dumps(report, ensure_ascii=False)

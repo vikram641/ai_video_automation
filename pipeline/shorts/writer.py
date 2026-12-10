@@ -701,11 +701,12 @@ def write_script(research_text: str, feedback: str = "") -> dict:
     def draft(revision):
         text = prompt + ("\nRevise the complete script using this editorial feedback: " + revision if revision else "")
         result = router.generate("script", text, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.7))
-        return json.loads(result.text)
+        return json.loads(story_quality.unwrap_json(result.text))
 
     def critique(candidate):
         return router.generate("script_critic", story_quality.review_prompt(candidate, research_text),
-                               types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2)).text
+                               types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
+                               validate=lambda text: story_quality.parse_review(text, threshold)).text
 
     raw, report = story_quality.editorial_loop(draft, critique, validate, attempts=attempts, threshold=threshold)
     script = _clean(raw, lib, fresh=expl)
