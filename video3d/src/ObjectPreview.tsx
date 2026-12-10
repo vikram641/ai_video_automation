@@ -1,5 +1,5 @@
 import React, {useRef, useLayoutEffect} from 'react';
-import {useThree} from '@react-three/fiber';
+import {useThree, useFrame} from '@react-three/fiber';
 import {Box3, Group, Mesh, PerspectiveCamera, Vector3} from 'three';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
@@ -16,7 +16,7 @@ import type {PreviewProps} from './types';
 const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: boolean; angle: string}>> = ({enabled, fitCamera, angle, children}) => {
   const root = useRef<Group>(null);
   const {camera, size} = useThree();
-  useLayoutEffect(() => {
+  const fit = () => {
     if (!enabled || !root.current || !(camera instanceof PerspectiveCamera)) return;
     root.current.updateWorldMatrix(true, true);
     const bounds = new Box3().setFromObject(root.current);
@@ -50,18 +50,26 @@ const AutoFrame: React.FC<React.PropsWithChildren<{enabled: boolean; fitCamera: 
     if (!fitCamera) return;
     const vertical = Math.tan(camera.fov * Math.PI / 360);
     const horizontal = vertical * size.width / Math.max(1, size.height);
-    const distance = Math.max(extent.y / (2 * vertical), extent.x / (2 * horizontal), 0.1) * 1.25 + extent.z / 2;
     const yaw = angle === 'side' ? Math.PI / 2 : angle === 'three-quarter' ? Math.PI / 4 : 0;
-    // A bounding sphere conservatively fits rotated views, including depth.
+    // Fit projected box corners instead of a sphere that wastes space on elongated objects.
     const radius = extent.length() / 2;
-    const fitDistance = yaw === 0 ? distance : radius * 1.15 / Math.sin(Math.atan(Math.min(vertical, horizontal)));
+    const direction = new Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+    const right = new Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+    let fitDistance = 0.1;
+    for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) {
+      const corner = new Vector3(x * extent.x / 2, y * extent.y / 2, z * extent.z / 2);
+      fitDistance = Math.max(fitDistance, corner.dot(direction) + 1.18 * Math.max(Math.abs(corner.dot(right)) / horizontal, Math.abs(corner.y) / vertical));
+    }
     camera.position.set(center.x + Math.sin(yaw) * fitDistance, center.y, center.z + Math.cos(yaw) * fitDistance);
     camera.near = Math.max(0.001, (fitDistance - radius) / 100);
     camera.far = Math.max(100, fitDistance + extent.length() * 4);
     camera.lookAt(center);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
-  });
+  };
+  useLayoutEffect(fit);
+  // Reapply after animated transforms and renderer camera updates, before drawing.
+  useFrame(() => { if (enabled && fitCamera) fit(); });
   return <group ref={root}>{children}</group>;
 };
 
