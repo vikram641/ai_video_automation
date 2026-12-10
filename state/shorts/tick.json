@@ -140,7 +140,13 @@
       "force": true,
       "category": null,
       "requested_topic": "Why do astronauts float inside the International Space Station even though Earth's gravity still exists?",
-      "reminded": true
+      "reminded": true,
+      "audio": {
+        "file_id": "CQACAgUAAxkBAAID42san1d5YLM177_Skk1Gu9GQupeRAAJuJwACThvZVHoi9ngegqENPQQ",
+        "name": "ElevenLabs_audio_elevenlabs_v4_Astronauts_do_n_2026_12_10T12_45.mp3",
+        "duration": 68,
+        "at": 1796906920.2113147
+      }
     }
   },
   "prompt_msgs": {},
