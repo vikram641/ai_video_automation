@@ -76,6 +76,44 @@ def unwrap_json(text):
     return match.group(1) if match else text
 
 
+def parse_script(text):
+    """Accept only an unambiguous complete script, never invent missing fields."""
+    data = json.loads(unwrap_json(text))
+    for _ in range(3):
+        if isinstance(data, str):
+            data = json.loads(unwrap_json(data))
+        elif isinstance(data, list) and len(data) == 1:
+            data = data[0]
+        elif isinstance(data, dict) and set(data) == {'script'}:
+            data = data['script']
+        else:
+            break
+    if not isinstance(data, dict):
+        raise ValueError(f'script must be an object; received {type(data).__name__}')
+    for key, kind in [('title', str), ('cast', dict), ('scenes', list), ('new_objects', list)]:
+        if not isinstance(data.get(key), kind):
+            raise ValueError(f'invalid script field: {key}; expected {kind.__name__}')
+    return data
+
+
+def parse_script(text):
+    data = json.loads(unwrap_json(text))
+    # Accept only unambiguous wrappers; never select one of multiple drafts.
+    for _ in range(3):
+        if isinstance(data, list) and len(data) == 1:
+            data = data[0]
+        elif isinstance(data, dict) and len(data) == 1 and next(iter(data)) in ('script', 'draft', 'result'):
+            data = next(iter(data.values()))
+        else:
+            break
+    if not isinstance(data, dict):
+        raise ValueError(f'script must be an object; received {type(data).__name__}')
+    for key, kind in (('title', str), ('cast', dict), ('scenes', list), ('new_objects', list)):
+        if not isinstance(data.get(key), kind):
+            raise ValueError(f'invalid script field: {key}')
+    return data
+
+
 def parse_review(text, threshold):
     data = json.loads(unwrap_json(text))
     if not isinstance(data, dict) or not isinstance(data.get('scores'), dict):

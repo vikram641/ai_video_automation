@@ -2,6 +2,14 @@ name: apply-patch
 
 on: workflow_dispatch
 
+concurrency:
+  group: repository-state-main
+  cancel-in-progress: false
+
+concurrency:
+  group: pipeline-state-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -12,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: main
           token: ${{ secrets.PATCH_TOKEN }}
+          ref: main
 
       - name: Apply patch.zip
         run: |
