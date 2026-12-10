@@ -709,9 +709,21 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
 
     def draft(revision):
         text = prompt + ("\nRevise the complete script using this editorial feedback: " + revision if revision else "")
-        result = router.generate("script", text, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4),
-                                 validate=validate_response)
-        return story_quality.parse_script(result.text)
+        # Preserve structurally valid drafts so the next request can repair actual deficits.
+        for attempt in range(3):
+            result = router.generate("script", text, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4),
+                                     validate=story_quality.parse_script)
+            candidate = story_quality.parse_script(result.text)
+            errors = validate(candidate)
+            if not errors:
+                return candidate
+            print("script: draft validation attempt %d: %s" % (attempt + 1, "; ".join(errors)), flush=True)
+            text = (prompt + "\nRepair the following draft. Return the entire corrected JSON, not a summary. "
+                    + f"Required narration words: {min_words}–{max_words}; scenes: {min_shots} minimum; "
+                    + f"new objects: {min_new if expl else 0} minimum. "
+                    + "Correct every validation error: " + "; ".join(errors)
+                    + "\nPrevious draft: " + json.dumps(candidate, ensure_ascii=False))
+        raise RuntimeError("Script structural repair exhausted: " + "; ".join(errors))
 
     def critique(candidate):
         return router.generate("script_critic", story_quality.review_prompt(candidate, research_text) + ("\nReject if not directly answering owner topic: " + json.dumps(topic) if topic else ""),
