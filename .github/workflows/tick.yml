@@ -22,8 +22,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
-        with:
-          ref: main
 
       - uses: actions/setup-python@v6
         with:
@@ -55,7 +53,6 @@ jobs:
         run: python -m pipeline tick
 
       - name: State commit
-        id: state_commit
         id: state_commit
         if: always()
         run: |
