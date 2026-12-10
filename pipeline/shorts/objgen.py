@@ -127,7 +127,16 @@ def review(png: Path, o: dict) -> tuple[int, list[str]]:
 def review_views(views: list[str], o: dict) -> tuple[int, list[str]]:
     if len(views) != 3:
         return 0, ["Missing required multi-angle previews"]
-    results = [review(Path(p), o) for p in views]
+    results = []
+    for p in views:
+        result = review(Path(p), o)
+        # Retry transient reviewer failures on the same image, not new geometry.
+        for delay in (2, 5):
+            if result != (0, ["Visual review unavailable; retry validation"]):
+                break
+            time.sleep(delay)
+            result = review(Path(p), o)
+        results.append(result)
     return min(s for s, _ in results), [f"{angle}: {problem}" for angle, (_, problems) in zip(("front", "three-quarter", "side"), results) for problem in problems]
 
 
