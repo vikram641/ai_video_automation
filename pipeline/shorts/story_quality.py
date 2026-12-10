@@ -7,7 +7,14 @@ DIMENSIONS = ('hook', 'clarity', 'engagement', 'factual_consistency', 'narrative
 
 
 def source_urls(research):
-    return sorted({u.rstrip('.,);]') for u in re.findall(r'https?://[^\s<>"\']+', research) if urlsplit(u).hostname})
+    urls = set()
+    for u in re.findall(r'https?://[^\s<>"\']+', research):
+        try:
+            if urlsplit(u).hostname:
+                urls.add(u.rstrip('.,);]'))
+        except ValueError:
+            continue
+    return sorted(urls)
 
 
 def story_problems(script, *, min_words, max_words, min_shots, min_new=0):
@@ -95,14 +102,29 @@ def review_prompt(script, research):
             json.dumps({'research': research, 'script': script}, ensure_ascii=False))
 
 
-def editorial_loop(draft, critique, validate, *, attempts=3, threshold=8):
+def editorial_loop(draft, critique, validate, *, attempts=3, threshold=8, repair=None, initial=None, checkpoint=None):
     feedback = ''
-    for _ in range(attempts):
-        candidate = draft(feedback)
+    candidate = initial
+    report = None
+    for attempt in range(attempts):
+        try:
+            if attempt == 0 and candidate is not None:
+                pass
+            elif repair is not None and candidate is not None and report is not None:
+                candidate = repair(candidate, report)
+            else:
+                candidate = draft(feedback)
+        except (ValueError, TypeError, KeyError) as exc:
+            feedback = 'Invalid draft schema: ' + str(exc)[:300]
+            candidate, report = None, None
+            continue
         errors = validate(candidate)
         if errors:
             feedback = '; '.join(errors)
+            candidate, report = None, None
             continue
+        if checkpoint:
+            checkpoint(candidate)
         for review_attempt in range(2):
             try:
                 report = parse_review(critique(candidate), threshold)

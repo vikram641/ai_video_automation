@@ -4,6 +4,7 @@ import re
 import time
 from urllib.parse import quote
 import requests
+from .story_quality import unwrap_json
 
 API = 'https://en.wikipedia.org/w/api.php'
 HEADERS = {'User-Agent': 'AI-video-automation/1.0 (educational research; https://github.com/vikram641/ai_video_automation)'}
@@ -55,7 +56,7 @@ def _notes(topic, sources, generate):
               'Each quote must be a verbatim complete relevant sentence from the indexed source, no paraphrase. '
               'Choose 4–10 distinct sentences that directly explain the mechanism. If insufficient evidence return empty facts.\n'
               + json.dumps({'topic':topic,'sources':sources}, ensure_ascii=False))
-    data = json.loads(generate(prompt))
+    data = json.loads(unwrap_json(generate(prompt)))
     headline = data.get('headline')
     if not isinstance(headline,str) or not headline.strip():
         raise ValueError('missing headline')
@@ -93,7 +94,7 @@ def research(topic, generate):
     except ValueError:
         # Ask for focused search terms, not factual claims.
         raw = generate('Return JSON only with key queries: array of three short encyclopedia article titles directly relevant to this topic: ' + topic)
-        queries = json.loads(raw).get('queries', [])
+        queries = json.loads(unwrap_json(raw)).get('queries', [])
         if not isinstance(queries, list):
             raise ValueError('invalid research queries')
         by_url = {s['url']: s for s in sources}

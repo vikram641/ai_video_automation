@@ -4,6 +4,7 @@ import json
 import subprocess
 from fractions import Fraction
 from pathlib import Path
+from .story_quality import unwrap_json
 
 
 def run(*args):
@@ -34,7 +35,9 @@ def technical(path, props, scale):
 
 
 def parse_review(text):
-    d = json.loads(text)
+    d = json.loads(unwrap_json(text))
+    if not isinstance(d, dict):
+        raise ValueError("invalid visual verdict")
     if type(d.get('score')) is not int or not 1 <= d['score'] <= 10 or type(d.get('critical')) is not bool or not isinstance(d.get('problems'), list):
         raise ValueError('invalid visual verdict')
     if d.get('repair') not in ('wide','remove_photo','none'):

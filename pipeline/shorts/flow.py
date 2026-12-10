@@ -76,7 +76,19 @@ def _read(path: Path, default):
 
 def _write(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+        tmp = Path(f.name)
+        try:
+            f.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        except BaseException:
+            tmp.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def load_tick() -> dict:
@@ -192,22 +204,35 @@ def category_for(t: dict, d: str) -> str | None:
 def make_script(t: dict, d: str, feedback: str = "") -> None:
     from . import writer
 
-    topic = t.get("topic")
     day = t["days"].get(d) or {}
+    topic = day.get("requested_topic") if feedback else t.get("topic")
     category = day.get("category") if feedback else None
-    category = category or (None if topic else category_for(t, d))
+    category = None if topic else (category or category_for(t, d))
     tg.send((f"🎬 <b>Aaj ka 3D explainer</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
              f"Gemini curiosity research + script likh raha hai…") if explainer() else
             (f"📰 <b>Aaj ka news short</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
              f"Gemini latest US news research kar raha hai…"))
-    research = day.get("research") if feedback else None
-    research = research or writer.research(t.get("history", []), topic, category)
-    script = writer.write_script(research, feedback)
+    key = {"date": d, "topic": topic, "category": category, "feedback": feedback, "style": writer.style(), "version": 1}
+    pending = t.get("script_checkpoint") or {}
+    if pending.get("key") != key:
+        pending = {"key": key}
+        t["script_checkpoint"] = pending
+    research = pending.get("research") or (day.get("research") if feedback else None)
+    if not research:
+        research = writer.research(t.get("history", []), topic, category)
+    pending["research"] = research
+    save_tick(t)
+    def checkpoint(candidate):
+        pending["draft"] = candidate
+        save_tick(t)
+    script = writer.write_script(research, feedback, initial=pending.get("draft"), checkpoint=checkpoint, topic=topic)
     _write(script_path(d), script)
     t["days"][d] = {"status": "scripted", "title": script["title"], "research": research, "force": t.get("force_today") == d,
-                    "category": category}
-    t.pop("topic", None)
-    t.pop("category", None)
+                    "category": category, "requested_topic": topic}
+    t.pop("script_checkpoint", None)
+    if not feedback:
+        t.pop("topic", None)
+        t.pop("category", None)
     t["history"] = (t.get("history", []) + [script.get("topic") or script["title"]])[-60:]
     words = writer.word_count(script)
     missing = still_missing(script)
@@ -316,7 +341,7 @@ def handle_message(msg: dict) -> bool:
         if msg.get("media_group_id"):
             t.setdefault("groups", {})[msg["media_group_id"]] = name
         with tempfile.TemporaryDirectory() as tmp:
-            p = tg.download(doc["file_id"], Path(tmp) / fname)
+            p = tg.download(doc["file_id"], Path(tmp) / Path(fname.replace("\\", "/")).name)
             files = library.extract_files(fname, p.read_bytes())
         if not files:
             tg.send("⚠️ Is file mein code nahi mila (.tsx/.ts/.js ya .zip bhejo).", reply_to=msg["message_id"])
@@ -336,6 +361,17 @@ def handle_message(msg: dict) -> bool:
         t = load_tick()
         d = today().isoformat()
         t["force_today"] = d
+        if t.get("topic") and d in t["days"]:
+            day = t["days"][d]
+            if day.get("status") == "render_requested":
+                tg.send("Render pending hai; naya topic agle short ke liye saved hai.")
+                return True
+            if day.get("requested_topic") != t["topic"]:
+                t["days"].pop(d)
+                t.pop("pending_redo", None)
+                r = load_run()
+                r["renders"].pop(d, None)
+                save_run(r)
         if d in t["days"]:
             t["days"][d]["force"] = True
             if t["days"][d].get("status") in ("sent", "failed"):
@@ -346,6 +382,7 @@ def handle_message(msg: dict) -> bool:
     if cmd == "/shorttopic":
         t = load_tick()
         t["topic"] = arg or None
+        t.pop("script_checkpoint", None)
         save_tick(t)
         tg.send(f"📰 Agle short ka topic: <b>{tg.esc(arg) or 'Gemini ki marzi (trending)'}</b>")
         return True
@@ -357,6 +394,7 @@ def handle_message(msg: dict) -> bool:
             tg.send(f"Category ye ho sakti hai: {', '.join(cats)}")
             return True
         t["category"] = c or None
+        t.pop("script_checkpoint", None)
         save_tick(t)
         tg.send(f"🗂 Agle short ki category: <b>{c or 'rotation (din ke hisaab se)'}</b>")
         return True
@@ -376,7 +414,7 @@ def handle_message(msg: dict) -> bool:
     if cmd == "/voiceover":
         d = today().isoformat()
         script = _read(script_path(d), None)
-        if not script:
+        if not script or d not in load_tick()["days"]:
             tg.send("Aaj ka script abhi bana nahi. Pehle /short bhejo.")
         else:
             tg.send("🎙 <b>Voiceover script</b>\n\n<code>" + tg.esc(voiceover_text(script)) + "</code>")
@@ -429,6 +467,9 @@ def handle_audio(msg: dict, aud: dict) -> bool:
     t = load_tick()
     d = today().isoformat()
     day = t["days"].get(d)
+    if not day and t.get("force_today") == d:
+        tg.send("Aaj ka script abhi ready nahi hai. Naya voiceover aane ke baad audio bhejo.")
+        return True
     if not day:  # aaj ka script nahi bana → sabse naya bina-audio wala scripted din
         cands = [k for k, v in sorted(t["days"].items()) if v.get("status") == "scripted" and not v.get("audio")]
         d = cands[-1] if cands else d
@@ -508,11 +549,12 @@ def pre_tick() -> None:
     if not enabled():
         return
     t = load_tick()
-    fb = t.pop("pending_redo", None)
+    fb = t.get("pending_redo")
     if fb:
         d = today().isoformat()
         try:
             make_script(t, d, fb)
+            t.pop("pending_redo", None)
         finally:
             save_tick(t)
         return
@@ -621,7 +663,7 @@ def _fetch_user_audio(day: dict, work: Path) -> Path | None:
     raw = tg.download(a["file_id"], work / ("user_audio_raw" + (Path(a.get("name") or "").suffix or ".ogg")))
     out = work / "user_audio.mp3"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-vn", "-ac", "1", "-ar", "44100",
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-b:a", "160k", str(out)], check=True)
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-b:a", "160k", str(out)], check=True, timeout=180)
     return _fit_length(out, work)
 
 
@@ -646,7 +688,7 @@ def _fit_length(audio: Path, work: Path) -> Path:
                 f"Jaisi hai waisi use kar raha hoon (video ~{round(dur + render.TAIL)} sec). Exact 60 chahiye to script chhoti/lambi karwa ke nayi audio bhejo.")
         return audio
     out = work / "user_audio_fit.mp3"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-af", f"atempo={ratio:.5f}", "-b:a", "160k", str(out)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-af", f"atempo={ratio:.5f}", "-b:a", "160k", str(out)], check=True, timeout=180)
     print(f"audio fit: {round(dur, 2)} s → {round(voice.duration(out), 2)} s (atempo {ratio:.3f})", flush=True)
     return out
 
