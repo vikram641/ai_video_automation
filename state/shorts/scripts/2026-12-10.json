@@ -1,0 +1,669 @@
+{
+  "title": "Why Astronauts Really Float in Space",
+  "description": "Earth's gravity still pulls on the International Space Station. Here is the physics behind why astronauts drift weightlessly in orbit.\n\nSources: Wikipedia - International Space Station\n\n#shorts #space #physics #science #iss #education",
+  "tags": [
+    "international space station",
+    "why astronauts float",
+    "microgravity",
+    "space physics",
+    "orbital mechanics",
+    "nasa",
+    "science explainer",
+    "how space works"
+  ],
+  "topic": "why astronauts float in space",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#E6E6E6",
+      "outfit": "spacesuit",
+      "hat": "helmet",
+      "hold": "none",
+      "tag": "ASTRONAUT",
+      "preset": "astronaut"
+    },
+    "scientist": {
+      "body": "#4A90E2",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "SCIENTIST",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Astronauts do not float in space because gravity disappears.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "GRAVITY STILL EXISTS",
+      "stat": "GRAVITY EXISTS",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#4A90E2",
+      "direction": {
+        "visual_objective": "Establish that gravity still exists in space.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The station operates high above in low Earth orbit,",
+      "set": "earth_orbit_view",
+      "props": [
+        {
+          "name": "space_station_hull",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "LOW EARTH ORBIT",
+      "stat": "LOW EARTH ORBIT",
+      "photo": "Photorealistic orbital photograph of Earth's blue horizon and atmosphere from low Earth orbit, high detail.",
+      "camera": "drone",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Show the International Space Station in low Earth orbit.",
+        "claim": "The International Space Station (ISS) is a space station in low Earth orbit (LEO).",
+        "evidence_quote": "The International Space Station (ISS) is a space station in low Earth orbit (LEO).",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "drone",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Here, scientific experiments in microgravity are conducted every day.",
+      "set": "iss_command_module",
+      "props": [
+        {
+          "name": "gravity_diagram_board",
+          "slot": "right",
+          "text": "EXPERIMENTS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "MICROGRAVITY",
+      "stat": "MICROGRAVITY",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "right",
+      "mood": "space",
+      "accent": "#FFD700",
+      "direction": {
+        "visual_objective": "Highlight microgravity scientific experiments aboard the station.",
+        "claim": "It is an orbital research station, where scientific experiments in microgravity are conducted and the space environment is studied.",
+        "evidence_quote": "It is an orbital research station, where scientific experiments in microgravity are conducted and the space environment is studied.",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "close_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Inside the International Space Station, astronauts drift weightlessly.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "FLOAT MODE",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Depict astronauts drifting weightlessly inside.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "This station is the largest human spacecraft ever built.",
+      "set": "iss_command_module",
+      "props": [
+        {
+          "name": "space_station_hull",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "LARGEST SHIP",
+      "stat": "LARGEST CRAFT",
+      "photo": "Documentary photograph of the International Space Station showing its solar panels and modular segments against dark space.",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#FFFFFF",
+      "direction": {
+        "visual_objective": "Showcase the scale of the largest human spacecraft.",
+        "claim": "It is the first space station built, maintained and crewed through international cooperation, and the largest human spacecraft ever constructed.",
+        "evidence_quote": "It is the first space station built, maintained and crewed through international cooperation, and the largest human spacecraft ever constructed.",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "low_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "Five space agencies operate its modular research segments.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "5 AGENCIES",
+      "stat": "5 AGENCIES",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#4A90E2",
+      "direction": {
+        "visual_objective": "Mention the five space agencies operating the modular segments.",
+        "claim": "It is the product of the International Space Station program and is operated by five partner space agencies: NASA (United States), Roscosmos (Russia), ESA (Europe), JAXA (Japan), and CSA (Canada).",
+        "evidence_quote": "It is the product of the International Space Station program and is operated by five partner space agencies: NASA (United States), Roscosmos (Russia), ESA (Europe), JAXA (Japan), and CSA (Canada).",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "orbit",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "So why do astronauts float inside?",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "WHY FLOAT",
+      "stat": "",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#FFD700",
+      "direction": {
+        "visual_objective": "Pose the central question about why astronauts float.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "street_low",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "The secret is extreme orbital speed.",
+      "set": "iss_command_module",
+      "props": [
+        {
+          "name": "gravity_diagram_board",
+          "slot": "left",
+          "text": "SPEED"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ORBIT SPEED",
+      "stat": "",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Introduce orbital speed as the secret to floating.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "high_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "It flies at twenty eight thousand two hundred kilometers per hour.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "28,200 KM/H",
+      "stat": "28,200 KM/H",
+      "photo": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#FF3D00",
+      "direction": {
+        "visual_objective": "Display the speed of 28,200 kilometers per hour.",
+        "claim": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "evidence_quote": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "pan_right",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "That equals seventeen thousand five hundred miles per hour.",
+      "set": "earth_orbit_view",
+      "props": [
+        {
+          "name": "space_station_hull",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "17,500 MPH",
+      "stat": "17,500 MPH",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#FF3D00",
+      "direction": {
+        "visual_objective": "Translate the speed into 17,500 miles per hour.",
+        "claim": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "evidence_quote": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "over_shoulder",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "It completes one orbit every ninety three minutes.",
+      "set": "earth_orbit_view",
+      "props": [],
+      "characters": [],
+      "screen_text": "93 MINS",
+      "stat": "93 MINUTES",
+      "photo": "Astronaut photograph of a vibrant sunrise over Earth's blue atmosphere viewed from low Earth orbit.",
+      "camera": "follow",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Show one orbit completed every 93 minutes.",
+        "claim": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "evidence_quote": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "follow",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "The crew travels around Earth fifteen point five times a day.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "15.5 ORBITS",
+      "stat": "15.5 A DAY",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#FFD700",
+      "direction": {
+        "visual_objective": "Illustrate 15.5 orbits around Earth each day.",
+        "claim": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "evidence_quote": "Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.",
+        "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+        "camera": "crane_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Because the station moves sideways so fast,",
+      "set": "earth_orbit_view",
+      "props": [
+        {
+          "name": "gravity_diagram_board",
+          "slot": "center",
+          "text": "VELOCITY"
+        }
+      ],
+      "characters": [],
+      "screen_text": "SIDEWAYS",
+      "stat": "",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Demonstrate the sideways movement of the station.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "gravity continuously pulls it downward.",
+      "set": "earth_orbit_view",
+      "props": [
+        {
+          "name": "gravity_diagram_board",
+          "slot": "center",
+          "text": "PULL"
+        }
+      ],
+      "characters": [],
+      "screen_text": "FREE FALL",
+      "stat": "",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#FF3D00",
+      "direction": {
+        "visual_objective": "Visualize gravity pulling the station downward.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pull_out",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "As it falls, Earth's surface curves away.",
+      "set": "earth_orbit_view",
+      "props": [],
+      "characters": [],
+      "screen_text": "EARTH CURVE",
+      "stat": "",
+      "photo": "Diagram photo illustration showing a satellite falling along Earth's curved gravitational orbit.",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Show Earth's surface curving away as the station falls.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "The spacecraft is constantly falling around Earth.",
+      "set": "earth_orbit_view",
+      "props": [
+        {
+          "name": "space_station_hull",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "PERPETUAL FALL",
+      "stat": "",
+      "photo": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#FFFFFF",
+      "direction": {
+        "visual_objective": "Depict the spacecraft constantly falling around Earth.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "dolly_left",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "It keeps missing the planet over and over.",
+      "set": "earth_orbit_view",
+      "props": [
+        {
+          "name": "space_station_hull",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "MISSING EARTH",
+      "stat": "",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Show the station continually missing the planet.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pan_left",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "Astronauts fall at the exact same rate.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "SAME RATE",
+      "stat": "",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#4A90E2",
+      "direction": {
+        "visual_objective": "Explain that astronauts fall at the exact same rate.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "medium",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "No floor pushes up against their feet.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "ZERO PUSH",
+      "stat": "",
+      "photo": "High resolution interior photograph of an astronaut floating inside a modular space station science laboratory.",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#FFD700",
+      "direction": {
+        "visual_objective": "Emphasize the absence of a floor pushing up.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "extreme_close_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "They float inside due to continuous free fall.",
+      "set": "iss_command_module",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "talk"
+        },
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "FREE FALL",
+      "stat": "PERPETUAL FALL",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#00E5FF",
+      "direction": {
+        "visual_objective": "Conclude with floating due to continuous free fall.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "space"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "iss_command_module",
+      "kind": "set",
+      "description": "Modular metal interior of a space station with white wall racks, glowing buttons, floating handrails, and a central hatch.",
+      "fallback": "lab"
+    },
+    {
+      "name": "earth_orbit_view",
+      "kind": "set",
+      "description": "Outer space view with the curving blue edge of Earth below, bright atmospheric glow, and distant stars.",
+      "fallback": "space"
+    },
+    {
+      "name": "space_station_hull",
+      "kind": "hero",
+      "description": "Large modular International Space Station with blue solar array panels, metallic modules, and docking ports in orbit.",
+      "fallback": "satellite"
+    },
+    {
+      "name": "gravity_diagram_board",
+      "kind": "prop",
+      "description": "Holographic display showing Earth with a curved orbital arrow vector and downward gravity pull arrows.",
+      "fallback": "chart"
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "engagement": 10,
+      "factual_consistency": 10,
+      "narrative_flow": 10,
+      "visual_relevance": 10
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/International_Space_Station"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Why do astronauts float inside the International Space Station even though Earth's gravity still exists?\nFACTS:\n1. The International Space Station (ISS) is a space station in low Earth orbit (LEO). (Source: https://en.wikipedia.org/wiki/International_Space_Station)\n2. It is an orbital research station, where scientific experiments in microgravity are conducted and the space environment is studied. (Source: https://en.wikipedia.org/wiki/International_Space_Station)\n3. It is the product of the International Space Station program and is operated by five partner space agencies: NASA (United States), Roscosmos (Russia), ESA (Europe), JAXA (Japan), and CSA (Canada). (Source: https://en.wikipedia.org/wiki/International_Space_Station)\n4. It is the first space station built, maintained and crewed through international cooperation, and the largest human spacecraft ever constructed. (Source: https://en.wikipedia.org/wiki/International_Space_Station)\n5. The ISS is a modular space station divided into two main sections: the Russian Orbital Segment (ROS) and the US Orbital Segment (USOS). (Source: https://en.wikipedia.org/wiki/International_Space_Station)\n6. Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day. (Source: https://en.wikipedia.org/wiki/International_Space_Station)\nSOURCES:\nhttps://en.wikipedia.org/wiki/International_Space_Station",
+  "style": "explainer"
+}
