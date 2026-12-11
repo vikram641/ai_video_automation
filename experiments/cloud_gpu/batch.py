@@ -1,4 +1,4 @@
-"""Two-stage offline still-video batch runner; explicit visual approval required."""
+"""Offline image and motion batch runner; explicit visual approval required."""
 import argparse
 import json
 from pathlib import Path
@@ -38,7 +38,29 @@ def run(manifest, work, stage):
                 im.verify()
         else:
             verified_reference(path, approval)
-        rows.append({"image":str(path),"approval":str(approval),"seconds":row["seconds"]})
+        mode = row.get("mode", "still")
+        if mode not in ("still", "motion"):
+            raise ValueError("Unknown scene mode")
+        seconds = float(row["seconds"])
+        if not 0 < seconds <= 30:
+            raise ValueError("Invalid scene duration")
+        if mode == "motion" and seconds > 5:
+            raise ValueError("Motion scenes currently support up to five seconds")
+        if mode == "motion" and stage in ("animate", "assemble"):
+            clip = path.with_suffix(".mp4")
+            clip_approval = clip.with_suffix(".video.approval.json")
+            if stage == "animate" and not clip.exists():
+                from . import video
+                video.generate(prompts["motion_prompt"], clip, reference=path,
+                               approval=approval, seed=42+i)
+            if stage == "assemble":
+                assemble.approved_clip(clip, clip_approval)
+            rows.append({"video":str(clip),"approval":str(clip_approval),"seconds":seconds})
+        else:
+            rows.append({"image":str(path),"approval":str(approval),"seconds":seconds})
+    if stage == "animate":
+        print("Review motion clips and create matching .video.approval.json files.")
+        return
     audio = work / "narration.wav"
     if stage == "prepare":
         budget.check()
@@ -75,7 +97,7 @@ def run(manifest, work, stage):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage",choices=["prepare","assemble"])
+    p.add_argument("stage",choices=["prepare","animate","assemble"])
     p.add_argument("manifest")
     p.add_argument("work")
     a=p.parse_args()
