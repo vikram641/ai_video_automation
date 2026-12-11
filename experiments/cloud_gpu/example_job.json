@@ -1,0 +1,19 @@
+{
+  "engine": "sdxl",
+  "voice_engine": "voxcpm2",
+  "language": "en",
+  "narration": "A small satellite circles Earth.",
+  "scenes": [
+    {
+      "mode": "motion",
+      "seconds": 5,
+      "scene": {
+        "subject": "A stylized satellite",
+        "environment": "Earth orbit",
+        "action": "Slowly circles Earth",
+        "camera": "wide",
+        "movement": "tracking"
+      }
+    }
+  ]
+}
