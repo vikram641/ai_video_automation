@@ -1,0 +1,43 @@
+name: Kaggle video smoke result
+on:
+  push:
+    branches: [feature/cloud-gpu-pipeline]
+    paths: [.github/workflows/kaggle-smoke-result.yml]
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install kaggle==2.2.5 six
+      - name: Wait for completed video test
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          for i in $(seq 1 40); do
+            status=$(kaggle kernels status vikram0101/cloud-video-smoke)
+            echo "$status"
+            case "$status" in
+              *COMPLETE*) exit 0 ;;
+              *ERROR*|*CANCEL*) exit 1 ;;
+            esac
+            sleep 60
+          done
+          exit 1
+      - name: Retrieve and validate video
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels output vikram0101/cloud-video-smoke -p result
+          test -s result/smoke.mp4
+          ffprobe -v error -show_streams -show_format result/smoke.mp4
+          ffmpeg -v error -xerror -i result/smoke.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wan-smoke-video
+          path: result/smoke.mp4
+          retention-days: 3
