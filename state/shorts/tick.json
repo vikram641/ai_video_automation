@@ -170,8 +170,8 @@
       "description": "Artificial intelligence systems",
       "tags": [
         "artificial intelligence",
-        "ai science",
-        "machine learning",
+        "computer science",
+        "robotics",
         "research"
       ],
       "topic": "artificial intelligence mechanisms",
@@ -216,7 +216,7 @@
           "accent": "#3498db"
         },
         {
-          "narration": "Artificial intelligence performs tasks like learning and reasoning.",
+          "narration": "Artificial intelligence is the capability to perform these tasks.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -242,7 +242,7 @@
           "accent": "#3498db"
         },
         {
-          "narration": "This includes problem solving, perception, and decision making.",
+          "narration": "Tasks include learning, reasoning, problem-solving, perception, and decision-making.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -268,7 +268,7 @@
           "accent": "#e74c3c"
         },
         {
-          "narration": "Machines perceive environments and take goal driven actions.",
+          "narration": "Artificial intelligence is also a field of research.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -294,7 +294,7 @@
           "accent": "#e74c3c"
         },
         {
-          "narration": "Researchers build systems across engineering and mathematics fields.",
+          "narration": "This field spans computer science, engineering, and mathematics.",
           "set": "math_workshop",
           "props": [
             {
@@ -320,7 +320,7 @@
           "accent": "#2ecc71"
         },
         {
-          "narration": "Traditional research goals cover planning and natural language processing.",
+          "narration": "It develops and studies methods and software for machines.",
           "set": "math_workshop",
           "props": [
             {
@@ -346,7 +346,7 @@
           "accent": "#2ecc71"
         },
         {
-          "narration": "Knowledge representation helps systems understand structured information.",
+          "narration": "Methods enable machines to perceive their environment.",
           "set": "math_workshop",
           "props": [
             {
@@ -372,7 +372,7 @@
           "accent": "#2ecc71"
         },
         {
-          "narration": "Perception and robotics support physical world interactions.",
+          "narration": "Machines use learning and intelligence to take actions.",
           "set": "math_workshop",
           "props": [
             {
@@ -398,7 +398,7 @@
           "accent": "#2ecc71"
         },
         {
-          "narration": "How do developers actually reach these research goals?",
+          "narration": "These actions maximize chances of achieving defined goals.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -424,7 +424,7 @@
           "accent": "#9b59b6"
         },
         {
-          "narration": "They use state space search methods for problem solving.",
+          "narration": "Traditional research goals include learning and reasoning.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -450,7 +450,7 @@
           "accent": "#9b59b6"
         },
         {
-          "narration": "Mathematical optimization finds the best possible outcome.",
+          "narration": "Goals also include knowledge representation and planning.",
           "set": "math_workshop",
           "props": [
             {
@@ -476,7 +476,7 @@
           "accent": "#f1c40f"
         },
         {
-          "narration": "Formal logic builds rules for valid logical reasoning.",
+          "narration": "Further goals include natural language processing and perception.",
           "set": "math_workshop",
           "props": [
             {
@@ -502,7 +502,7 @@
           "accent": "#f1c40f"
         },
         {
-          "narration": "Artificial neural networks serve as key computational techniques.",
+          "narration": "Traditional goals also include support for robotics.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -528,7 +528,7 @@
           "accent": "#e67e22"
         },
         {
-          "narration": "Statistics help systems handle uncertainty in data.",
+          "narration": "To reach these goals, researchers use specific techniques.",
           "set": "math_workshop",
           "props": [
             {
@@ -554,7 +554,7 @@
           "accent": "#e67e22"
         },
         {
-          "narration": "Operations research and economics guide efficient choices.",
+          "narration": "These include state space search and mathematical optimization.",
           "set": "math_workshop",
           "props": [
             {
@@ -580,7 +580,7 @@
           "accent": "#e67e22"
         },
         {
-          "narration": "Economics and operations research also support smart decisions.",
+          "narration": "Researchers also use formal logic to reach goals.",
           "set": "math_workshop",
           "props": [
             {
@@ -606,7 +606,7 @@
           "accent": "#2980b9"
         },
         {
-          "narration": "All these combined techniques create modern intelligent machines.",
+          "narration": "Artificial neural networks serve as another used technique.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -637,7 +637,7 @@
           "accent": "#1abc9c"
         },
         {
-          "narration": "Mathematics and logic turn raw data into smart decisions.",
+          "narration": "AI researchers also use methods based on statistics.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -663,7 +663,7 @@
           "accent": "#1abc9c"
         },
         {
-          "narration": "Computation unlocks the future of problem solving today.",
+          "narration": "Additional methods are based on operations research.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -689,7 +689,7 @@
           "accent": "#8e44ad"
         },
         {
-          "narration": "Science makes digital systems truly capable of reasoning.",
+          "narration": "Finally, researchers use methods based on economics.",
           "set": "ai_research_lab",
           "props": [
             {
