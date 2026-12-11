@@ -52,7 +52,7 @@ jobs:
           key: shorts-cache-v1
 
       - name: Persistent validated object cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: state/shorts/object_cache
           key: shorts-objects-v4-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -73,6 +73,13 @@ jobs:
           SHORTS_CONCURRENCY: "2"
           SHORTS_RENDER_TIMEOUT: "5400"
         run: python -m pipeline shorts
+
+      - name: Save validated object cache even on render failure
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state/shorts/object_cache
+          key: shorts-objects-v4-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload QA diagnostics
         if: always()
