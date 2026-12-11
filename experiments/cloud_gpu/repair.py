@@ -33,7 +33,7 @@ def repair_images(manifest, work, max_attempts=2):
         prompt = prompts["image_prompt"] + ", clear recognizable subject, accurate shapes, uncluttered composition"
         counter.write_text(json.dumps({"attempts":attempts+1}))
         generate(prompt, asset, engine=job.get("engine","sdxl"), seed=42+i+100*(attempts+1),
-                 negative_prompt=prompts["negative_prompt"])
+                 negative_prompt=prompts["negative_prompt"], reference=row["scene"].get("character_reference") or None)
         approval.unlink(missing_ok=True)
         asset.with_suffix(".mp4").unlink(missing_ok=True)
         asset.with_suffix(".video.approval.json").unlink(missing_ok=True)
