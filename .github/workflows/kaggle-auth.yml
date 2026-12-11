@@ -1,0 +1,22 @@
+name: Kaggle authentication check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authenticate:
+    if: github.ref == 'refs/heads/feature/cloud-gpu-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'kaggle>=1.8.0'
+      - name: Verify authenticated notebook listing
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          test -n "$KAGGLE_API_TOKEN" || { echo "Missing Kaggle secret"; exit 1; }
+          kaggle kernels list --mine >/dev/null
+          echo "Kaggle authentication succeeded"
