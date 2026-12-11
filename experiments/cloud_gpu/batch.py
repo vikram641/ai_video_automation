@@ -1,0 +1,66 @@
+"""Two-stage offline still-video batch runner; explicit visual approval required."""
+import argparse
+import json
+from pathlib import Path
+from .cinema import Scene, build_prompts
+from .policy import Budget
+from .references import digest, verified_reference
+
+def run(manifest, work, stage):
+    from . import image, voice, assemble
+    job = json.loads(Path(manifest).read_text(encoding="utf-8"))
+    scenes = job["scenes"]
+    if not isinstance(scenes, list) or not 1 <= len(scenes) <= 30:
+        raise ValueError("Expected 1–30 scenes")
+    narration = job["narration"]
+    if not isinstance(narration, str) or not narration.strip():
+        raise ValueError("Missing narration")
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    fingerprint = digest(manifest)
+    marker = work / "job.sha256"
+    if marker.exists() and marker.read_text().strip() != fingerprint:
+        raise ValueError("Manifest changed; use a new work directory")
+    marker.write_text(fingerprint)
+    budget = Budget()
+    rows = []
+    for i, row in enumerate(scenes):
+        budget.check()
+        prompts = build_prompts(Scene(**row["scene"]))
+        path = work / f"scene_{i:03d}.png"
+        approval = path.with_suffix(".approval.json")
+        if stage == "prepare" and not path.exists():
+            image.generate(prompts["image_prompt"], path, engine=job.get("engine","sdxl"),
+                           seed=42+i, negative_prompt=prompts["negative_prompt"])
+        if stage == "prepare":
+            from PIL import Image
+            with Image.open(path) as im:
+                im.verify()
+        else:
+            verified_reference(path, approval)
+        rows.append({"image":str(path),"approval":str(approval),"seconds":row["seconds"]})
+    audio = work / "narration.wav"
+    if stage == "prepare":
+        budget.check()
+        if not audio.exists():
+            voice.synthesize(narration, audio)
+        print("Review each scene PNG; create matching approval JSON with approved=true and its SHA256.")
+        return
+    budget.check()
+    if not audio.is_file():
+        raise ValueError("Run prepare first")
+    import wave
+    with wave.open(str(audio)) as wav:
+        duration = wav.getnframes()/wav.getframerate()
+    total = sum(float(row["seconds"]) for row in rows)
+    if duration > total:
+        raise ValueError("Narration exceeds scene duration; adjust manifest and prepare in new directory")
+    return assemble.assemble(rows,audio,work/"final.mp4")
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("stage",choices=["prepare","assemble"])
+    p.add_argument("manifest")
+    p.add_argument("work")
+    a=p.parse_args()
+    print(run(a.manifest,a.work,a.stage))
