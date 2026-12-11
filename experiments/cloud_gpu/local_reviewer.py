@@ -20,6 +20,11 @@ class LocalReviewer:
         from PIL import Image
         import torch
         images = []
+        expected = dict(expected)
+        reference = expected.pop("_approved_reference", None)
+        if reference:
+            with Image.open(reference) as im:
+                images.append(im.convert("RGB"))
         for path in paths:
             with Image.open(path) as im:
                 images.append(im.convert("RGB"))
@@ -28,6 +33,7 @@ class LocalReviewer:
                        "scores: relevance, clarity, character_consistency, composition (integers 0-10); "
                        "critical (boolean); issues (list of blocking problems). "
                        "Do not claim identity consistency across scenes without reference evidence. "
+                       ("First image is the approved identity reference; compare subsequent images against it. " if reference else "") +
                        "Expected: " + json.dumps(expected, ensure_ascii=False))
         messages = [{"role":"user","content":[{"type":"image","image":im} for im in images]+
                      [{"type":"text","text":instruction}]}]
