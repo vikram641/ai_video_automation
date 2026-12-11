@@ -1,0 +1,13 @@
+{
+  "id": "vikram0101/cloud-video-smoke",
+  "title": "Cloud Video Smoke",
+  "code_file": "smoke.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
