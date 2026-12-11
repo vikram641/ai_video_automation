@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import time
+import os
 from pathlib import Path
 from .references import digest
 
@@ -15,7 +16,9 @@ def run(manifest, work, seconds=7200):
         remaining = deadline-time.monotonic()
         if remaining <= 0:
             raise TimeoutError("Session budget exhausted")
-        return subprocess.run([sys.executable,"-m","experiments.cloud_gpu.batch",name,str(manifest),str(work)],
+        key = "CLOUD_GPU_PYTHON_" + name.upper().replace("-", "_")
+        interpreter = os.environ.get(key, sys.executable)
+        return subprocess.run([interpreter,"-m","experiments.cloud_gpu.batch",name,str(manifest),str(work)],
                               timeout=remaining).returncode
     def required(name):
         if stage(name):
