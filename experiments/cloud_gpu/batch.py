@@ -23,6 +23,9 @@ def run(manifest, work, stage):
         raise ValueError("Manifest changed; use a new work directory")
     marker.write_text(fingerprint)
     budget = Budget()
+    if stage == "repair-motion":
+        from .repair import repair_motion
+        return repair_motion(manifest, work)
     if stage == "repair-images":
         from .repair import repair_images
         return repair_images(manifest, work)
@@ -137,7 +140,7 @@ def run(manifest, work, stage):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage",choices=["prepare","review-images","repair-images","animate","review-motion","assemble"])
+    p.add_argument("stage",choices=["prepare","review-images","repair-images","animate","review-motion","repair-motion","assemble"])
     p.add_argument("manifest")
     p.add_argument("work")
     a=p.parse_args()
