@@ -154,5 +154,599 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-10"
+  "force_today": "2026-12-10",
+  "script_checkpoint": {
+    "key": {
+      "date": "2026-12-11",
+      "topic": null,
+      "category": "tech",
+      "feedback": "",
+      "style": "explainer",
+      "version": 1
+    },
+    "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Mechanisms and Applications of Artificial Intelligence\nFACTS:\n1. Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n2. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n3. The traditional goals of AI research include learning, reasoning, knowledge representation, planning, natural language processing, and perception, as well as support for robotics. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n4. To reach these goals, AI researchers use techniques including state space search and mathematical optimization, formal logic, artificial neural networks, and methods based on statistics, operations research, and economics. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Artificial_intelligence",
+    "draft": {
+      "title": "Artificial Intelligence",
+      "description": "Artificial intelligence systems",
+      "tags": [
+        "artificial intelligence",
+        "ai science",
+        "machine learning",
+        "research"
+      ],
+      "topic": "artificial intelligence mechanisms",
+      "tone": "light",
+      "cast": {
+        "scientist": {
+          "preset": "scientist",
+          "tag": "RESEARCHER",
+          "body": "#3498db"
+        },
+        "coder": {
+          "preset": "programmer",
+          "tag": "DEV",
+          "body": "#e74c3c"
+        }
+      },
+      "scenes": [
+        {
+          "narration": "Can computational systems perform tasks associated with human intelligence?",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "curious",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "digital rendering of glowing interconnected artificial neural network nodes on a dark background",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#3498db"
+        },
+        {
+          "narration": "Artificial intelligence performs tasks like learning and reasoning.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "pan_left",
+          "mood": "day",
+          "accent": "#3498db"
+        },
+        {
+          "narration": "This includes problem solving, perception, and decision making.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "data_server",
+              "slot": "right",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "focus": 1,
+          "target": "right",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "orbit",
+          "mood": "day",
+          "accent": "#e74c3c"
+        },
+        {
+          "narration": "Machines perceive environments and take goal driven actions.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "data_server",
+              "slot": "right",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 1,
+          "target": "right",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "close_up",
+          "mood": "day",
+          "accent": "#e74c3c"
+        },
+        {
+          "narration": "Researchers build systems across engineering and mathematics fields.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "complex mathematical equations and calculus formulas written on a dark green chalkboard",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#2ecc71"
+        },
+        {
+          "narration": "Traditional research goals cover planning and natural language processing.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "over_shoulder",
+          "mood": "day",
+          "accent": "#2ecc71"
+        },
+        {
+          "narration": "Knowledge representation helps systems understand structured information.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 1,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "low_angle",
+          "mood": "day",
+          "accent": "#2ecc71"
+        },
+        {
+          "narration": "Perception and robotics support physical world interactions.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "focus": 1,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#2ecc71"
+        },
+        {
+          "narration": "How do developers actually reach these research goals?",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "curious",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "high_angle",
+          "mood": "day",
+          "accent": "#9b59b6"
+        },
+        {
+          "narration": "They use state space search methods for problem solving.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#9b59b6"
+        },
+        {
+          "narration": "Mathematical optimization finds the best possible outcome.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 1,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "3d graph showing mathematical optimization curve reaching a peak value",
+          "camera": "orbit",
+          "mood": "day",
+          "accent": "#f1c40f"
+        },
+        {
+          "narration": "Formal logic builds rules for valid logical reasoning.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "focus": 0,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "close_up",
+          "mood": "day",
+          "accent": "#f1c40f"
+        },
+        {
+          "narration": "Artificial neural networks serve as key computational techniques.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "happy",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "digital rendering of glowing interconnected artificial neural network nodes on a dark background",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#e67e22"
+        },
+        {
+          "narration": "Statistics help systems handle uncertainty in data.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 1,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "pan_right",
+          "mood": "day",
+          "accent": "#e67e22"
+        },
+        {
+          "narration": "Operations research and economics guide efficient choices.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#e67e22"
+        },
+        {
+          "narration": "Economics and operations research also support smart decisions.",
+          "set": "math_workshop",
+          "props": [
+            {
+              "name": "math_formula_board",
+              "slot": "back",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "neutral",
+              "action": "think"
+            }
+          ],
+          "focus": 1,
+          "target": "back",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#2980b9"
+        },
+        {
+          "narration": "All these combined techniques create modern intelligent machines.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "happy",
+              "action": "wave"
+            },
+            {
+              "who": "coder",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "pull_out",
+          "mood": "day",
+          "accent": "#1abc9c"
+        },
+        {
+          "narration": "Mathematics and logic turn raw data into smart decisions.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "happy",
+              "action": "idle"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "static",
+          "mood": "day",
+          "accent": "#1abc9c"
+        },
+        {
+          "narration": "Computation unlocks the future of problem solving today.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "coder",
+              "expression": "happy",
+              "action": "point"
+            }
+          ],
+          "focus": 1,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "crane_up",
+          "mood": "day",
+          "accent": "#8e44ad"
+        },
+        {
+          "narration": "Science makes digital systems truly capable of reasoning.",
+          "set": "ai_research_lab",
+          "props": [
+            {
+              "name": "neural_screen",
+              "slot": "center",
+              "text": ""
+            }
+          ],
+          "characters": [
+            {
+              "who": "scientist",
+              "expression": "happy",
+              "action": "wave"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "",
+          "stat": "",
+          "photo": "",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#16a085"
+        }
+      ],
+      "new_objects": [
+        {
+          "name": "ai_research_lab",
+          "kind": "set",
+          "description": "Modern science lab",
+          "fallback": "lab"
+        },
+        {
+          "name": "math_workshop",
+          "kind": "set",
+          "description": "Academic math workshop",
+          "fallback": "school"
+        },
+        {
+          "name": "neural_screen",
+          "kind": "prop",
+          "description": "Digital display screen",
+          "fallback": "laptop"
+        },
+        {
+          "name": "math_formula_board",
+          "kind": "prop",
+          "description": "Mathematical board",
+          "fallback": "blackboard"
+        },
+        {
+          "name": "data_server",
+          "kind": "prop",
+          "description": "Server rack",
+          "fallback": "server_room"
+        }
+      ]
+    }
+  }
 }
