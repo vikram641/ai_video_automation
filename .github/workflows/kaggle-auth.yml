@@ -1,6 +1,9 @@
 name: Kaggle authentication check
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/cloud-gpu-pipeline]
+    paths: [.github/workflows/kaggle-auth.yml]
 permissions:
   contents: read
 jobs:
