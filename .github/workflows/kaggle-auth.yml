@@ -21,5 +21,5 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           test -n "$KAGGLE_API_TOKEN" || { echo "Missing Kaggle secret"; exit 1; }
-          kaggle kernels list --mine >/dev/null
+          kaggle kernels list --mine --csv
           echo "Kaggle authentication succeeded"
