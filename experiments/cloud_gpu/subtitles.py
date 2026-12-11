@@ -45,3 +45,23 @@ def write_srt(words, output):
     for i, group in enumerate(groups,1):
         lines.append(f"{i}\n{timestamp(group[0]['start'])} --> {timestamp(group[-1]['end'])}\n"+" ".join(w["word"] for w in group))
     Path(output).write_text("\n\n".join(lines)+"\n",encoding="utf-8")
+
+
+def burn_srt(video, srt, output):
+    """Burn captions using a fixed relative subtitle filename to avoid filter escaping."""
+    import shutil
+    import subprocess
+    output = Path(output).resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as folder:
+        root = Path(folder)
+        shutil.copyfile(srt, root / "captions.srt")
+        temp = root / "captioned.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(Path(video).resolve()),
+                        "-vf", "subtitles=captions.srt:force_style='FontSize=20,Outline=2,Alignment=2,MarginV=45'",
+                        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
+                        "-c:a", "copy", str(temp)], cwd=root, check=True, timeout=600)
+        subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", str(temp),
+                        "-f", "null", "-"], check=True, timeout=180)
+        os.replace(temp, output)
+    return output
