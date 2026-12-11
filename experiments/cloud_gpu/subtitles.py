@@ -4,10 +4,10 @@ import json
 import os
 import tempfile
 
-def transcribe(audio, output, model_name="base.en"):
+def transcribe(audio, output, model_name="base.en", language="en"):
     import whisper
     model = whisper.load_model(model_name, device="cpu")
-    result = model.transcribe(str(audio), word_timestamps=True, fp16=False, language="en")
+    result = model.transcribe(str(audio), word_timestamps=True, fp16=False, language=language)
     words = []
     for segment in result.get("segments", []):
         for word in segment.get("words", []):
