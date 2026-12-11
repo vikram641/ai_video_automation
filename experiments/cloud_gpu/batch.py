@@ -44,6 +44,10 @@ def run(manifest, work, stage):
         budget.check()
         if not audio.exists():
             voice.synthesize(narration, audio)
+        budget.check()
+        from . import subtitles
+        words = subtitles.transcribe(audio, work / "words.json")
+        subtitles.write_srt(words, work / "subtitles.srt")
         print("Review each scene PNG; create matching approval JSON with approved=true and its SHA256.")
         return
     budget.check()
@@ -55,7 +59,9 @@ def run(manifest, work, stage):
     total = sum(float(row["seconds"]) for row in rows)
     if duration > total:
         raise ValueError("Narration exceeds scene duration; adjust manifest and prepare in new directory")
-    return assemble.assemble(rows,audio,work/"final.mp4")
+    base = assemble.assemble(rows,audio,work/"base.mp4")
+    from .subtitles import burn_srt
+    return burn_srt(base, work/"subtitles.srt", work/"final.mp4")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
