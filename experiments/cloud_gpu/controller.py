@@ -10,6 +10,10 @@ from .references import digest
 
 def run(manifest, work, seconds=7200):
     manifest, work = Path(manifest).resolve(), Path(work).resolve()
+    ledger_path = os.environ.get("CLOUD_GPU_USAGE_LEDGER")
+    if ledger_path:
+        from .usage import UsageLedger
+        UsageLedger(ledger_path, int(os.environ["CLOUD_GPU_WEEKLY_SECONDS"])).reserve(seconds)
     deadline = time.monotonic() + seconds
     job = json.loads(manifest.read_text(encoding="utf-8"))
     def stage(name):
