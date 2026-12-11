@@ -732,7 +732,7 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
 
     def repair(candidate, report):
         # Keep the original draft and explicitly constrain factual corrections to supplied evidence.
-        request = ("Repair the existing script, not a new story. Preserve valid narration, cast, scene order and assets. "
+        request = ("Rewrite weak narration and restructure scene order when the editorial report identifies weak hook, engagement or narrative flow. Preserve the owner topic, supported facts and valid asset references, not defective wording. "
                    "Remove or replace every unsupported claim including title, description and screen text. "
                    "Use only supplied evidence; omit unsupported numbers and comparisons. "
                    f"Keep {min_words}–{max_words} narration words and at least {min_shots} scenes. "
