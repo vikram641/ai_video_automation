@@ -23,11 +23,15 @@ def run(manifest, work, seconds=7200):
     def required(name):
         if stage(name):
             raise RuntimeError("Stage failed: "+name)
-    def explicit_rejections():
+    def explicit_rejections(motion=False):
         rejected = False
         for i in range(len(job["scenes"])):
+            if motion and job["scenes"][i].get("mode","still") != "motion":
+                continue
             asset = work/f"scene_{i:03d}.png"
-            approval = asset.with_suffix(".approval.json")
+            if motion:
+                asset = asset.with_suffix(".mp4")
+            approval = asset.with_suffix(".video.approval.json" if motion else ".approval.json")
             if not approval.is_file() or not asset.is_file():
                 return False
             record = json.loads(approval.read_text())
@@ -44,7 +48,12 @@ def run(manifest, work, seconds=7200):
         required("repair-images")
     if any(row.get("mode","still") == "motion" for row in job["scenes"]):
         required("animate")
-        required("review-motion")
+        for attempt in range(3):
+            if stage("review-motion") == 0:
+                break
+            if attempt == 2 or not explicit_rejections(motion=True):
+                raise RuntimeError("Motion review failed or repair budget exhausted")
+            required("repair-motion")
     required("assemble")
     return work/"final.mp4"
 
