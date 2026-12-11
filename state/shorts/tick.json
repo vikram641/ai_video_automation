@@ -242,7 +242,7 @@
           "accent": "#3498db"
         },
         {
-          "narration": "Tasks include learning, reasoning, problem-solving, perception, and decision-making.",
+          "narration": "These tasks include learning, reasoning, problem-solving, perception, and decision-making.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -424,7 +424,7 @@
           "accent": "#9b59b6"
         },
         {
-          "narration": "Traditional research goals include learning and reasoning.",
+          "narration": "The traditional goals of AI research include learning and reasoning.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -470,7 +470,7 @@
           "target": "back",
           "screen_text": "",
           "stat": "",
-          "photo": "3d graph showing mathematical optimization curve reaching a peak value",
+          "photo": "",
           "camera": "orbit",
           "mood": "day",
           "accent": "#f1c40f"
@@ -522,7 +522,7 @@
           "target": "center",
           "screen_text": "",
           "stat": "",
-          "photo": "digital rendering of glowing interconnected artificial neural network nodes on a dark background",
+          "photo": "",
           "camera": "wide",
           "mood": "day",
           "accent": "#e67e22"
@@ -574,7 +574,7 @@
           "target": "back",
           "screen_text": "",
           "stat": "",
-          "photo": "",
+          "photo": "3d graph showing mathematical optimization curve reaching a peak value",
           "camera": "medium",
           "mood": "day",
           "accent": "#e67e22"
@@ -606,7 +606,7 @@
           "accent": "#2980b9"
         },
         {
-          "narration": "Artificial neural networks serve as another used technique.",
+          "narration": "Artificial neural networks serve as another technique.",
           "set": "ai_research_lab",
           "props": [
             {
@@ -637,7 +637,7 @@
           "accent": "#1abc9c"
         },
         {
-          "narration": "AI researchers also use methods based on statistics.",
+          "narration": "Researchers also use methods based on statistics.",
           "set": "ai_research_lab",
           "props": [
             {
