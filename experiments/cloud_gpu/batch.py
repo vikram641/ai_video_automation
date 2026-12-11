@@ -101,8 +101,11 @@ def run(manifest, work, stage):
                     raise ValueError("KittenTTS supports English only")
                 voice.synthesize(narration, audio, voice=job.get("voice", "expr-voice-2-m"))
             elif engine == "voxcpm2":
-                from . import voxvoice
-                voxvoice.synthesize(narration, audio, description=job.get("voice_description", ""))
+                import os, sys, subprocess
+                interpreter = os.environ.get("CLOUD_GPU_PYTHON_VOICE", sys.executable)
+                text_path = work / "narration.txt"
+                text_path.write_text(narration, encoding="utf-8")
+                subprocess.run([interpreter, "-m", "experiments.cloud_gpu.voxvoice", str(text_path), str(audio), "--description", job.get("voice_description", "")], check=True)
             else:
                 raise ValueError("Unsupported local voice engine")
         budget.check()
