@@ -43,10 +43,20 @@ def run(manifest, work, stage):
     if stage == "prepare":
         budget.check()
         if not audio.exists():
-            voice.synthesize(narration, audio)
+            engine = job.get("voice_engine", "kitten")
+            if engine == "kitten":
+                if job.get("language", "en") != "en":
+                    raise ValueError("KittenTTS supports English only")
+                voice.synthesize(narration, audio, voice=job.get("voice", "expr-voice-2-m"))
+            elif engine == "voxcpm2":
+                from . import voxvoice
+                voxvoice.synthesize(narration, audio, description=job.get("voice_description", ""))
+            else:
+                raise ValueError("Unsupported local voice engine")
         budget.check()
         from . import subtitles
-        words = subtitles.transcribe(audio, work / "words.json")
+        language = job.get("language", "en")
+        words = subtitles.transcribe(audio, work / "words.json", model_name="base.en" if language == "en" else "base", language=language)
         subtitles.write_srt(words, work / "subtitles.srt")
         print("Review each scene PNG; create matching approval JSON with approved=true and its SHA256.")
         return
