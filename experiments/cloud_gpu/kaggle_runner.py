@@ -15,12 +15,19 @@ def execute(bundle, work, seconds):
     os.environ.setdefault("CLOUD_GPU_USAGE_LEDGER",str(work.parent/"gpu_usage.json"))
     if "CLOUD_GPU_WEEKLY_SECONDS" not in os.environ:
         raise RuntimeError("Configure budget according to available Kaggle quota")
+    repo_root = str(Path(__file__).resolve().parents[2])
+    previous_pythonpath = os.environ.get('PYTHONPATH')
+    os.environ['PYTHONPATH'] = repo_root + (os.pathsep + previous_pythonpath if previous_pythonpath else '')
     previous=Path.cwd()
     try:
         os.chdir(bundle)
         return run(bundle/"job.json",work,seconds)
     finally:
         os.chdir(previous)
+        if previous_pythonpath is None:
+            os.environ.pop('PYTHONPATH', None)
+        else:
+            os.environ['PYTHONPATH'] = previous_pythonpath
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
