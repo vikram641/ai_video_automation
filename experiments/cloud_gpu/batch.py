@@ -47,7 +47,14 @@ def run(manifest, work, stage):
                 raise ValueError(f"Missing asset: {asset.name}")
             # Invalidate stale approval before a new review; errors must not approve.
             approval.unlink(missing_ok=True)
-            report = review_asset(asset, approval, reviewer, expected=row["scene"])
+            expected = dict(row["scene"])
+            reference = expected.get("character_reference")
+            if reference:
+                ref = Path(reference)
+                verified_reference(ref, ref.with_suffix(".approval.json"))
+                expected["_approved_reference"] = str(ref.resolve())
+                expected["reference_sha256"] = digest(ref)
+            report = review_asset(asset, approval, reviewer, expected=expected)
             if not report["approved"]:
                 rejected.append(asset.name)
         if rejected:
