@@ -23,6 +23,33 @@ def run(manifest, work, stage):
         raise ValueError("Manifest changed; use a new work directory")
     marker.write_text(fingerprint)
     budget = Budget()
+    if stage in ("review-images", "review-motion"):
+        from .local_reviewer import LocalReviewer
+        from .visual_qa import review_asset
+        reviewer = LocalReviewer()
+        rejected = []
+        for i, row in enumerate(scenes):
+            budget.check()
+            if stage == "review-motion" and row.get("mode", "still") != "motion":
+                continue
+            image_path = work / f"scene_{i:03d}.png"
+            if stage == "review-images":
+                asset = image_path
+                approval = asset.with_suffix(".approval.json")
+            else:
+                verified_reference(image_path, image_path.with_suffix(".approval.json"))
+                asset = image_path.with_suffix(".mp4")
+                approval = asset.with_suffix(".video.approval.json")
+            if not asset.is_file():
+                raise ValueError(f"Missing asset: {asset.name}")
+            # Invalidate stale approval before a new review; errors must not approve.
+            approval.unlink(missing_ok=True)
+            report = review_asset(asset, approval, reviewer, expected=row["scene"])
+            if not report["approved"]:
+                rejected.append(asset.name)
+        if rejected:
+            raise RuntimeError("Visual QA rejected: " + ", ".join(rejected))
+        return
     rows = []
     for i, row in enumerate(scenes):
         budget.check()
@@ -97,7 +124,7 @@ def run(manifest, work, stage):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage",choices=["prepare","animate","assemble"])
+    p.add_argument("stage",choices=["prepare","review-images","animate","review-motion","assemble"])
     p.add_argument("manifest")
     p.add_argument("work")
     a=p.parse_args()
