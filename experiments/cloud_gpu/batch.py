@@ -68,7 +68,7 @@ def run(manifest, work, stage):
         approval = path.with_suffix(".approval.json")
         if stage == "prepare" and not path.exists():
             image.generate(prompts["image_prompt"], path, engine=job.get("engine","sdxl"),
-                           seed=42+i, negative_prompt=prompts["negative_prompt"])
+                           seed=42+i, negative_prompt=prompts["negative_prompt"], reference=row["scene"].get("character_reference") or None)
         if stage == "prepare":
             from PIL import Image
             with Image.open(path) as im:
