@@ -85,7 +85,7 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
           "stay fully readable. Screen/sign text must fit the story (no 'BREAKING NEWS' unless the story is news).")
     if feedback:
         p += (f"\n\nYOUR PREVIOUS ATTEMPT FAILED. Error:\n{feedback[:1500]}\n\nPrevious code:\n```tsx\n{prev[:14000]}\n```\n"
-              "Fix the error and return the complete corrected file(s).")
+              "Fix the error and return the complete corrected file(s). Prefer native React Three Fiber mesh, boxGeometry, sphereGeometry, cylinderGeometry and meshStandardMaterial instead of custom kit helpers when their signatures are uncertain. All position, rotation and scale vectors must have three numbers. transparent, castShadow and receiveShadow are booleans; opacity is numeric. Never reference undeclared components.")
     return p
 
 
@@ -151,7 +151,7 @@ def _write_code(o: dict, context: str, designs: int, feedback: str, prev: str, k
         r = router.generate("object_generation", _prompt(o["name"], o["kind"], o.get("description", ""), context, designs, feedback, prev),
                             types.GenerateContentConfig(temperature=0.7 if k == 0 else 0.4),
                             validate=_validate_code_response)
-        files = parse_files(r.text or "")
+        files = parse_files(r.text or "")[:designs]
         return (files, "") if files else ([], "Gemini returned no code block with `export default`")
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
