@@ -35,7 +35,7 @@ def cfg() -> dict:
 
 
 def _cache_path(o: dict) -> Path:
-    key = hashlib.sha256(json.dumps(["qa-v4-phase3b3", o, cfg().get("min_score", 8), cfg().get("designs", 1)], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps(["qa-v5-cinematic", o, cfg().get("min_score", 8), cfg().get("designs", 1)], sort_keys=True).encode()).hexdigest()
     return Path(os.environ.get("SHORTS_OBJECT_CACHE", "state/shorts/object_cache")) / (key + ".json")
 
 
@@ -83,6 +83,13 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
           "clear for the characters. NEVER put large transparent / glowing spheres, discs or light cones in front of "
           "screens, signs or the centre (they wash out the text): lights are small fixtures above or behind, screens "
           "stay fully readable. Screen/sign text must fit the story (no 'BREAKING NEWS' unless the story is news).")
+    p += ("\nCINEMATIC ART DIRECTION: build a coherent environment with foreground, middle ground and distant layers; "
+          "use bevel-like edge details, structural seams, panels, fasteners and recognizable functional parts where appropriate. "
+          "Use physically plausible meshStandardMaterial roughness and metalness, restrained saturated accents, and contrasting "
+          "materials instead of uniform plastic colors. Keep silhouettes readable on mobile. Animate the actual mechanism "
+          "described in the brief with deterministic time-based motion, not arbitrary spinning or bouncing. "
+          "For sets, use repeated architectural details and depth cues without obstructing the central action. "
+          "Reuse geometry through groups or bounded arrays; avoid expensive shaders, external textures and excessive mesh counts.")
     if feedback:
         p += (f"\n\nYOUR PREVIOUS ATTEMPT FAILED. Error:\n{feedback[:1500]}\n\nPrevious code:\n```tsx\n{prev[:14000]}\n```\n"
               "Fix the error and return the complete corrected file(s). Prefer native React Three Fiber mesh, boxGeometry, sphereGeometry, cylinderGeometry and meshStandardMaterial instead of custom kit helpers when their signatures are uncertain. All position, rotation and scale vectors must have three numbers. transparent, castShadow and receiveShadow are booleans; opacity is numeric. Never reference undeclared components.")
@@ -97,7 +104,8 @@ called "{name}" that must look like this brief:
 This is an isolated square preview of the generated object, without characters. Ignore the preview label. Check:
 1. Does it clearly show the brief (recognisable, specific, detailed enough — not an empty box or a toy)?
 2. Reject cropped props, missing required features, tiny subjects, excessive blank space, invisible geometry, unintended intersections or floor clipping. For sets, intentional room boundaries outside the frame are acceptable.
-3. Is any text unreadable, cut off or irrelevant to the brief? Are colours muddy or the whole image too dark/empty?
+3. Check material differentiation, functional detail, depth and visual hierarchy; reject generic primitive-only substitutes when the brief requires a recognizable mechanism.
+4. Is any text unreadable, cut off or irrelevant to the brief? Are colours muddy or the whole image too dark/empty?
 Answer ONLY JSON: {{"score": 1-10, "critical": true or false, "problems": ["concrete, fixable problem described in terms of the code (what to move/resize/add/remove)"]}}
 Set critical=true for any missing required feature, semantic mismatch, cropped prop or unusable framing, regardless of score. Score 8+ and critical=false are required."""
 
