@@ -129,11 +129,11 @@ shorts:
     fallback: cloudflare    # Gemini fail/quota → free FLUX; wo bhi fail → us shot mein photo nahi
   story_quality:
     min_score: 8
-    attempts: 3
+    attempts: 2
   min_new_objects: 4        # HAR video ke liye kam se kam itne NAYE 3D object (2 sets + props) — library ke purane nahi
   object_gen:
     enabled: true           # naye object Gemini render ke waqt likhta hai (runner par) → check → render → DELETE; kuch store/commit nahi
-    attempts: 3             # error aaye to Gemini ko error dikhakar dobara likhwata hai (har round mein saare objects ek saath check)
+    attempts: 2             # error aaye to Gemini ko error dikhakar dobara likhwata hai (har round mein saare objects ek saath check)
     max_minutes: 30         # itne minute baad naye round nahi — baaki objects ko fallback, video render ko time milta hai
     review: true            # Gemini har object ka preview khud dekhta hai (overlap/khali/galat?) → score < min_score ho to sudharne ke liye wapas
     min_score: 8
