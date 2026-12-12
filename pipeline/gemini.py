@@ -3,6 +3,41 @@ the rest of this process instead of being retried with sleeps; 503/busy gets a s
 from __future__ import annotations
 
 import time
+import json
+import os
+import threading
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+_budget_lock = threading.Lock()
+_budget_path = Path("state/gemini_budget.json")
+
+
+def reserve_request(purpose: str = ""):
+    """Count attempted requests, including retries, before sending them."""
+    with _budget_lock:
+        day = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+        limit = int(os.getenv("GEMINI_DAILY_BUDGET", "40"))
+        reserve = int(os.getenv("GEMINI_FINAL_QA_RESERVE", "10"))
+        if not 0 <= reserve < limit:
+            raise ValueError("Invalid Gemini budget configuration")
+        data = json.loads(_budget_path.read_text()) if _budget_path.exists() else {}
+        if data.get("day") != day:
+            data = {"day": day, "used": 0, "by_purpose": {}}
+        ceiling = limit if purpose == "final_qa" else limit - reserve
+        if data["used"] >= ceiling:
+            raise RuntimeError(f"Gemini daily request budget reached ({data['used']}/{ceiling}, {purpose or 'general'})")
+        data["used"] += 1
+        counts = data["by_purpose"]
+        key = purpose or "general"
+        counts[key] = counts.get(key, 0) + 1
+        _budget_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = _budget_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=2))
+        tmp.replace(_budget_path)
+        print(f"[GEMINI BUDGET] {data['used']}/{limit} purpose={key}", flush=True)
+
 
 from .config import CFG, secret
 
@@ -37,12 +72,13 @@ def models(quota: str = "") -> list[str]:
     return [m for m in dict.fromkeys(chain) if quota + m not in _exhausted]
 
 
-def generate(contents, config, validate=None, quota: str = ""):
+def generate(contents, config, validate=None, quota: str = "", purpose: str = ""):
     """Try each model; returns the first response whose text passes validate(text) (if given).
     quota = alag limit wali calls ka tag (jaise "search:") — search ki limit khatam ho to normal calls na rukein."""
     last = None
     for model in models(quota):
         for attempt in range(2):
+            reserve_request(purpose)
             try:
                 r = client().models.generate_content(model=model, contents=contents, config=config)
                 if validate:
