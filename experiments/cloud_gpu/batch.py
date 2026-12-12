@@ -36,6 +36,8 @@ def run(manifest, work, stage):
         rejected = []
         for i, row in enumerate(scenes):
             budget.check()
+            if stage == "review-images" and job.get("motion_engine") == "wangp" and row.get("mode") == "motion" and not row["scene"].get("character_reference"):
+                continue
             if stage == "review-motion" and row.get("mode", "still") != "motion":
                 continue
             image_path = work / f"scene_{i:03d}.png"
@@ -43,7 +45,8 @@ def run(manifest, work, stage):
                 asset = image_path
                 approval = asset.with_suffix(".approval.json")
             else:
-                verified_reference(image_path, image_path.with_suffix(".approval.json"))
+                if not (job.get("motion_engine") == "wangp" and not row["scene"].get("character_reference")):
+                    verified_reference(image_path, image_path.with_suffix(".approval.json"))
                 asset = image_path.with_suffix(".mp4")
                 approval = asset.with_suffix(".video.approval.json")
             if not asset.is_file():
@@ -69,10 +72,13 @@ def run(manifest, work, stage):
         prompts = build_prompts(Scene(**row["scene"]))
         path = work / f"scene_{i:03d}.png"
         approval = path.with_suffix(".approval.json")
-        if stage == "prepare" and not path.exists():
+        direct = job.get("motion_engine") == "wangp" and row.get("mode") == "motion" and not row["scene"].get("character_reference")
+        if stage == "prepare" and not direct and not path.exists():
             image.generate(prompts["image_prompt"], path, engine=job.get("engine","sdxl"),
                            seed=42+i, negative_prompt=prompts["negative_prompt"], reference=row["scene"].get("character_reference") or None)
-        if stage == "prepare":
+        if direct:
+            pass
+        elif stage == "prepare":
             from PIL import Image
             with Image.open(path) as im:
                 im.verify()
