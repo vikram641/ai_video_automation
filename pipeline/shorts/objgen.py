@@ -101,7 +101,7 @@ called "{name}" that must look like this brief:
 
 {description}
 
-This is an isolated square preview of the generated object, without characters. Ignore the preview label. Check:
+These are multiple angles of the same isolated object, without characters. Judge all angles; use the worst angle for the verdict. Ignore the preview label. Check:
 1. Does it clearly show the brief (recognisable, specific, detailed enough — not an empty box or a toy)?
 2. Reject cropped props, missing required features, tiny subjects, excessive blank space, invisible geometry, unintended intersections or floor clipping. For sets, intentional room boundaries outside the frame are acceptable.
 3. Check material differentiation, functional detail, depth and visual hierarchy; reject generic primitive-only substitutes when the brief requires a recognizable mechanism.
@@ -110,13 +110,13 @@ Answer ONLY JSON: {{"score": 1-10, "critical": true or false, "problems": ["conc
 Set critical=true for any missing required feature, semantic mismatch, cropped prop or unusable framing, regardless of score. Score 8+ and critical=false are required."""
 
 
-def review(png: Path, o: dict) -> tuple[int, list[str]]:
+def review(png: Path | list[Path], o: dict) -> tuple[int, list[str]]:
     """Gemini looks at the rendered preview and scores it. Failure to review rejects the object."""
     try:
         from google.genai import types as T
 
-        part = T.Part.from_bytes(data=Path(png).read_bytes(), mime_type="image/png")
-        r = gemini.generate([part, REVIEW_PROMPT.format(kind=o.get("kind", "prop"), name=o["name"], description=o.get("description", ""))],
+        parts = [T.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in (png if isinstance(png, list) else [png])]
+        r = gemini.generate(parts + [REVIEW_PROMPT.format(kind=o.get("kind", "prop"), name=o["name"], description=o.get("description", ""))],
                             T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2))
         d = json.loads(r.text[r.text.find("{"): r.text.rfind("}") + 1])
         score = d["score"]
@@ -135,17 +135,8 @@ def review(png: Path, o: dict) -> tuple[int, list[str]]:
 def review_views(views: list[str], o: dict) -> tuple[int, list[str]]:
     if len(views) != 3:
         return 0, ["Missing required multi-angle previews"]
-    results = []
-    for p in views:
-        result = review(Path(p), o)
-        # Retry transient reviewer failures on the same image, not new geometry.
-        for delay in (2, 5):
-            if result != (0, ["Visual review unavailable; retry validation"]):
-                break
-            time.sleep(delay)
-            result = review(Path(p), o)
-        results.append(result)
-    return min(s for s, _ in results), [f"{angle}: {problem}" for angle, (_, problems) in zip(("front", "three-quarter", "side"), results) for problem in problems]
+    return review([Path(p) for p in views], o)
+
 
 
 def _validate_code_response(text: str) -> None:
