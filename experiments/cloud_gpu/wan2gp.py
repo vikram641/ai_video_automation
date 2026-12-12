@@ -22,7 +22,7 @@ def generate(settings, output, *, timeout=3600):
         config.write_text(json.dumps(settings),encoding="utf-8")
         out = work/"clips"
         out.mkdir()
-        cmd = [str(python),str(script),"--process",str(config)]
+        cmd = [str(python),str(script),"--process",str(config),"--fp16","--attention","sdpa","--max-ram","9","--perc-reserved-mem-max","0.3"]
         subprocess.run(cmd+["--dry-run"],cwd=root,check=True,timeout=120)
         subprocess.run(cmd+["--output-dir",str(out)],cwd=root,check=True,timeout=timeout)
         clips = list(out.rglob("*.mp4"))
@@ -33,3 +33,16 @@ def generate(settings, output, *, timeout=3600):
         shutil.copyfile(clips[0],temp)
         os.replace(temp,output)
     return output
+
+
+def text_to_video(prompt, output, *, seed=42, seconds=5, steps=25):
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise ValueError("Missing video prompt")
+    if not 0 < seconds <= 5:
+        raise ValueError("Scene duration must be between zero and five seconds")
+    import math
+    frames = min(121, 4 * math.ceil(seconds * 24 / 4) + 1)
+    return generate({"model_type":"ti2v_2_2","prompt":prompt,
+        "negative_prompt":"blurry, distorted geometry, flickering, unrelated objects, watermark",
+        "resolution":"480x832","video_length":frames,"num_inference_steps":steps,
+        "guidance_scale":5,"flow_shift":5,"seed":seed}, output)
