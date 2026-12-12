@@ -36,3 +36,20 @@ class RouterTests(unittest.TestCase):
         with patch.dict(router.os.environ, {'OPENROUTER_API_KEY': 'test'}), patch.object(router.requests, 'post', return_value=response) as post:
             self.assertEqual(router._openrouter('prompt', self.config, 'openrouter/free').text, '{}')
             self.assertEqual(post.call_args.kwargs['json']['response_format'], {'type':'json_object'})
+
+    def test_grok_opt_in(self):
+        self.cfg['llm']['routes']['script'] = {'provider': 'grok', 'model_env': 'XAI_MODEL'}
+        env = {'XAI_API_KEY': 'test', 'XAI_MODEL': 'test-model', 'XAI_ALLOW_PAID': 'true'}
+        with patch.dict(router.os.environ, env), patch.object(router, 'CFG', self.cfg), patch.object(router, '_grok', return_value=SimpleNamespace(text='{}')) as call:
+            self.assertEqual(router.generate('script', 'prompt', self.config).text, '{}')
+            call.assert_called_once()
+
+    def test_grok_disabled_or_failed(self):
+        self.cfg['llm']['routes']['script'] = {'provider': 'grok', 'model': 'test-model'}
+        with patch.object(router, 'CFG', self.cfg), patch.object(router, '_grok', side_effect=RuntimeError('failed')) as call, patch.object(router.gemini, 'generate', return_value='fallback'):
+            with patch.dict(router.os.environ, {'XAI_ALLOW_PAID': 'false', 'XAI_API_KEY': 'test'}):
+                self.assertEqual(router.generate('script', 'prompt', self.config), 'fallback')
+                call.assert_not_called()
+            with patch.dict(router.os.environ, {'XAI_ALLOW_PAID': 'true', 'XAI_API_KEY': 'test'}):
+                self.assertEqual(router.generate('script', 'prompt', self.config), 'fallback')
+                call.assert_called_once()
