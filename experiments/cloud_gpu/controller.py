@@ -30,6 +30,8 @@ def run(manifest, work, seconds=7200):
     def explicit_rejections(motion=False):
         rejected = False
         for i in range(len(job["scenes"])):
+            if not motion and job.get("motion_engine") == "wangp" and job["scenes"][i].get("mode") == "motion" and not job["scenes"][i]["scene"].get("character_reference"):
+                continue
             if motion and job["scenes"][i].get("mode","still") != "motion":
                 continue
             asset = work/f"scene_{i:03d}.png"
