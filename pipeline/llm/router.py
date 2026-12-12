@@ -12,20 +12,20 @@ from ..config import CFG
 log = logging.getLogger(__name__)
 
 
-def _openrouter(contents, config, model):
-    key = os.environ.get('OPENROUTER_API_KEY', '').strip()
+def _chat(contents, config, model, key_name, endpoint):
+    key = os.environ.get(key_name, '').strip()
     if not key:
-        raise RuntimeError('OPENROUTER_API_KEY missing')
+        raise RuntimeError(key_name + ' missing')
     payload = {'model': model, 'messages': [{'role': 'user', 'content': contents}]}
     temperature = getattr(config, 'temperature', None)
     if temperature is not None:
         payload['temperature'] = temperature
     if getattr(config, 'response_mime_type', None) == 'application/json':
         payload['response_format'] = {'type': 'json_object'}
-    response = requests.post('https://openrouter.ai/api/v1/chat/completions',
+    response = requests.post(endpoint,
                              headers={'Authorization': 'Bearer ' + key}, json=payload, timeout=(10, 90))
     if not response.ok:
-        raise RuntimeError(f'OpenRouter HTTP {response.status_code}')
+        raise RuntimeError(f'LLM HTTP {response.status_code}')
     data = response.json()
     choice = data['choices'][0]
     text = choice['message'].get('content')
@@ -37,14 +37,33 @@ def _openrouter(contents, config, model):
     return SimpleNamespace(text=text)
 
 
+def _openrouter(contents, config, model):
+    return _chat(contents, config, model, 'OPENROUTER_API_KEY', 'https://openrouter.ai/api/v1/chat/completions')
+
+
+def _grok(contents, config, model):
+    return _chat(contents, config, model, 'XAI_API_KEY', 'https://api.x.ai/v1/chat/completions')
+
+
 def generate(task, contents, config, validate=None, quota=''):
     settings = CFG.get('llm') or {}
     route = (settings.get('routes') or {}).get(task) or {}
     # Native search and image requests cannot be silently converted into text requests.
-    if (not settings.get('enabled') or route.get('provider') != 'openrouter'
+    if (not settings.get('enabled') or route.get('provider') not in ('openrouter', 'grok')
             or not isinstance(contents, str) or getattr(config, 'tools', None)):
         return gemini.generate(contents, config, validate=validate, quota=quota)
     model = os.environ.get(route.get('model_env', ''), '').strip() or route.get('model', '')
+    if route.get('provider') == 'grok':
+        if os.environ.get('XAI_ALLOW_PAID', '').lower() in ('1', 'true') and model and os.environ.get('XAI_API_KEY', '').strip():
+            try:
+                result = _grok(contents, config, model)
+                if validate:
+                    validate(result.text)
+                print(f'[LLM SUCCESS] task={task} provider=grok model={model}', flush=True)
+                return result
+            except Exception as exc:
+                log.warning('Grok fallback task=%s error=%s', task, type(exc).__name__)
+        return gemini.generate(contents, config, validate=validate, quota=quota)
     # Avoid accidental paid model selection; free router or explicit :free models only.
     if model and (model.endswith(':free') or model == 'openrouter/free' or settings.get('allow_paid', False)):
         try:
