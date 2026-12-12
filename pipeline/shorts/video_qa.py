@@ -72,7 +72,7 @@ def visual(path, props, script, work):
                   'Judge accuracy, visibility, clipping, character appearance, lighting and relevance. '
                   'Return JSON object with reviews array in input order, each with id, score integer 1-10, critical boolean, '
                   'problems array, repair wide/remove_photo/none. Only wide for clipping, remove_photo for obstructive photo.')
-        response = gemini.generate(parts+[prompt], T.GenerateContentConfig(response_mime_type='application/json',temperature=.1), validate=validate)
+        response = gemini.generate(parts+[prompt], T.GenerateContentConfig(response_mime_type='application/json',temperature=.1), validate=validate, purpose='final_qa')
         results.extend(validate(response.text))
     return results
 
