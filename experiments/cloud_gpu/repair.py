@@ -42,7 +42,7 @@ def repair_images(manifest, work, max_attempts=2):
 
 
 def repair_motion(manifest, work, max_attempts=2):
-    from .video import generate
+    from .motion import generate_scene
     from .references import verified_reference
     work = Path(work)
     if not 1 <= max_attempts <= 3 or (work/"job.sha256").read_text().strip() != digest(manifest):
@@ -70,8 +70,8 @@ def repair_motion(manifest, work, max_attempts=2):
         verified_reference(image,image_approval)
         prompts = build_prompts(Scene(**row["scene"]))
         counter.write_text(json.dumps({"attempts":attempts+1}))
-        generate(prompts["motion_prompt"]+", smooth controlled motion, preserve subject appearance",clip,
-                 reference=image,approval=image_approval,seed=42+i+100*(attempts+1))
+        prompts["motion_prompt"] += ", smooth controlled motion, preserve subject appearance"
+        generate_scene(job, row, prompts, clip, image, image_approval, seed=42+i+100*(attempts+1))
         approval.unlink(missing_ok=True)
         repaired.append(clip.name)
     return repaired
