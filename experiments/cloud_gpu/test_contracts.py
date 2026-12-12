@@ -55,5 +55,26 @@ class CloudContracts(unittest.TestCase):
         self.assertEqual(validate(job)["motion_engine"],"wangp")
         with self.assertRaises(ValueError):
             validate(dict(job,scenes=[row]))
+    def test_planner_ignores_llm_execution_metadata(self):
+        from experiments.cloud_gpu.planner import validate
+        scene={"subject":"ISS laboratory module","environment":"low Earth orbit",
+               "action":"orbits Earth","camera":"wide establishing shot",
+               "movement":"slow camera orbit"}
+        # Qwen often supplies descriptive camera/movement and durations as strings.
+        job={"narration":"word "*105,
+             "scenes":[{"mode":"still","seconds":"4 seconds","scene":scene} for _ in range(10)]}
+        out=validate(job)
+        self.assertEqual(len(out["scenes"]),12)
+        self.assertTrue(all(r["mode"]=="motion" and r["seconds"]==5 for r in out["scenes"]))
+        self.assertEqual(out["scenes"][0]["scene"]["camera"],"wide")
+        self.assertEqual(out["scenes"][0]["scene"]["movement"],"tracking")
+        self.assertEqual(out["scenes"][-1]["scene"]["subject"],"ISS laboratory module")
+    def test_planner_does_not_accept_fabricated_reference(self):
+        from experiments.cloud_gpu.planner import validate
+        scene={"subject":"ISS","environment":"space","action":"orbit",
+               "character_reference":"/tmp/not-approved.png"}
+        job={"narration":"word "*100,"scenes":[{"scene":scene} for _ in range(10)]}
+        with self.assertRaisesRegex(ValueError,"Reference paths"):
+            validate(job)
 if __name__=="__main__":
     unittest.main()
