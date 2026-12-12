@@ -67,7 +67,8 @@ def repair_motion(manifest, work, max_attempts=2):
             continue
         budget.check()
         image_approval = image.with_suffix(".approval.json")
-        verified_reference(image,image_approval)
+        if not (job.get("motion_engine") == "wangp" and not row["scene"].get("character_reference")):
+            verified_reference(image,image_approval)
         prompts = build_prompts(Scene(**row["scene"]))
         counter.write_text(json.dumps({"attempts":attempts+1}))
         prompts["motion_prompt"] += ", smooth controlled motion, preserve subject appearance"
