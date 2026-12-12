@@ -13,7 +13,21 @@ def execute(topic, facts_file, work, seconds=7200, model="qwen2.5:7b"):
     start = time.monotonic()
     work = Path(work).resolve()
     work.mkdir(parents=True, exist_ok=True)
-    facts = Path(facts_file).read_text(encoding="utf-8")
+    if facts_file == "auto":
+        research_path = work / "research.json"
+        if research_path.exists():
+            record = json.loads(research_path.read_text(encoding="utf-8"))
+            if record["topic"] != topic:
+                raise ValueError("Research topic changed; use a new output directory")
+        else:
+            from .research import collect
+            record = {"topic":topic,"sources":collect(topic)}
+            tmp = research_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(record,indent=2),encoding="utf-8")
+            tmp.replace(research_path)
+        facts = json.dumps(record["sources"],ensure_ascii=False)
+    else:
+        facts = Path(facts_file).read_text(encoding="utf-8")
     fingerprint = hashlib.sha256(json.dumps([topic,facts,model]).encode()).hexdigest()
     manifest = work / "manifest.json"
     if manifest.exists():
