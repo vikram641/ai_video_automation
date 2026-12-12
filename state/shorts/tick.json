@@ -155,7 +155,7 @@
       "status": "scripted",
       "title": "How Organisms Survive Freezing and Glow in the Dark",
       "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Mechanisms of Extraordinary Biological Adaptations and Phenomena in Nature\nFACTS:\n1. Bioluminescence is the production of light by an organism as the result of a chemiluminescence reaction. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n2. In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n3. In most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n4. In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n5. Cryptobiosis or anabiosis is a metabolic state in extremophilic organisms in response to adverse environmental conditions such as desiccation, freezing, and oxygen deficiency. (Source: https://en.wikipedia.org/wiki/Cryptobiosis)\n6. In the cryptobiotic state, all measurable metabolic processes stop, preventing reproduction, development, and repair. (Source: https://en.wikipedia.org/wiki/Cryptobiosis)\n7. When environmental conditions return to being hospitable, the organism will return to its metabolic state of life as it was prior to cryptobiosis. (Source: https://en.wikipedia.org/wiki/Cryptobiosis)\n8. Some anhydrobiotic organisms can survive for decades, even centuries, in the dry state. (Source: https://en.wikipedia.org/wiki/Cryptobiosis)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Bioluminescence\nhttps://en.wikipedia.org/wiki/Cryptobiosis\nhttps://en.wikipedia.org/wiki/Entomopathogenic_fungus\nhttps://en.wikipedia.org/wiki/Yaoguai",
-      "force": false,
+      "force": true,
       "category": "animals",
       "requested_topic": null,
       "reminded": true
@@ -164,5 +164,5 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-10"
+  "force_today": "2026-12-12"
 }
