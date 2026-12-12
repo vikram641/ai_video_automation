@@ -92,6 +92,38 @@ class CloudContracts(unittest.TestCase):
         self.assertEqual(len(result["narration"].split()),105)
         self.assertEqual(result["scenes"][0]["scene"]["subject"],"ISS laboratory")
         self.assertEqual(urlopen.call_count,2)
+    def test_planner_regenerates_missing_narration(self):
+        import io
+        from unittest.mock import patch
+        from experiments.cloud_gpu.planner import plan
+        scene={"subject":"ISS laboratory","environment":"low Earth orbit",
+               "action":"astronaut floating inside the station"}
+        draft={"scenes":[{"scene":scene} for _ in range(12)]}
+        repaired={"narration":"accurate " * 105}
+        replies=[{"response":json.dumps(draft)},{"response":json.dumps(repaired)}]
+        def fake_urlopen(request, timeout):
+            return io.BytesIO(json.dumps(replies.pop(0)).encode())
+        with patch("experiments.cloud_gpu.planner.urllib.request.urlopen",side_effect=fake_urlopen) as mocked:
+            out=plan("Why astronauts float","ISS is in continuous free fall")
+        self.assertEqual(len(out["narration"].split()),105)
+        self.assertEqual(out["scenes"][0]["scene"]["subject"],"ISS laboratory")
+        self.assertEqual(mocked.call_count,2)
+
+    def test_planner_regenerates_empty_narration(self):
+        import io
+        from unittest.mock import patch
+        from experiments.cloud_gpu.planner import plan
+        scene={"subject":"ISS","environment":"orbit","action":"floats"}
+        draft={"narration":"  ","scenes":[{"scene":scene} for _ in range(12)]}
+        repaired={"narration":"factual " * 103}
+        replies=[{"response":json.dumps(draft)},{"response":json.dumps(repaired)}]
+        def fake_urlopen(request, timeout):
+            return io.BytesIO(json.dumps(replies.pop(0)).encode())
+        with patch("experiments.cloud_gpu.planner.urllib.request.urlopen",side_effect=fake_urlopen) as mocked:
+            out=plan("Why astronauts float","ISS is in continuous free fall")
+        self.assertEqual(len(out["narration"].split()),103)
+        self.assertEqual(mocked.call_count,2)
+
     def test_planner_rejects_inadequate_script_word_count(self):
         from experiments.cloud_gpu.planner import validate
         row={"scene":{"subject":"ISS","environment":"orbit","action":"floats"}}
