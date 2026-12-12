@@ -76,5 +76,45 @@ class CloudContracts(unittest.TestCase):
         job={"narration":"word "*100,"scenes":[{"scene":scene} for _ in range(10)]}
         with self.assertRaisesRegex(ValueError,"Reference paths"):
             validate(job)
+    def test_planner_repairs_word_count_without_regenerating_scenes(self):
+        import io
+        from unittest.mock import patch
+        from experiments.cloud_gpu.planner import plan
+        scene={"subject":"ISS laboratory","environment":"orbit",
+               "action":"astronaut drifts inside ISS"}
+        bad={"narration":"short "*25, "scenes":[{"scene":scene} for _ in range(12)]}
+        fixed={"narration":"accurate "*105}
+        replies=[{"response":json.dumps(bad)}, {"response":json.dumps(fixed)}]
+        def fake_urlopen(request, timeout):
+            return io.BytesIO(json.dumps(replies.pop(0)).encode())
+        with patch("experiments.cloud_gpu.planner.urllib.request.urlopen", side_effect=fake_urlopen) as urlopen:
+            result=plan("Why astronauts float", "ISS is in continuous free fall")
+        self.assertEqual(len(result["narration"].split()),105)
+        self.assertEqual(result["scenes"][0]["scene"]["subject"],"ISS laboratory")
+        self.assertEqual(urlopen.call_count,2)
+    def test_planner_rejects_inadequate_script_word_count(self):
+        from experiments.cloud_gpu.planner import validate
+        row={"scene":{"subject":"ISS","environment":"orbit","action":"floats"}}
+        with self.assertRaisesRegex(ValueError,"received 20"):
+            validate({"narration":"word "*20,"scenes":[row]*12})
+    def test_entrypoint_caches_manifest_for_resume(self):
+        import importlib
+        from unittest.mock import patch
+        runner=importlib.import_module("experiments.cloud_gpu.run")
+        row={"scene":{"subject":"ISS","environment":"orbit","action":"floats"}}
+        job={"narration":"word "*100,"scenes":[row]*12}
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/"research.json").write_text(json.dumps({
+                "topic":"Why astronauts float",
+                "sources":[{"title":"ISS","excerpt":"continuous free fall"}]}))
+            with patch.object(runner,"plan",return_value=runner.validate(job)) as planner, \
+                 patch.object(runner,"run",return_value=root/"render"/"final.mp4") as controller:
+                a=runner.execute("Why astronauts float","auto",root,100)
+                b=runner.execute("Why astronauts float","auto",root,100)
+            self.assertEqual(a,b)
+            self.assertEqual(planner.call_count,1)
+            self.assertEqual(controller.call_count,2)
+            self.assertTrue((root/"manifest.json").exists())
 if __name__=="__main__":
     unittest.main()
