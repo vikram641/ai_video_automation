@@ -90,9 +90,8 @@ def run(manifest, work, stage):
             clip = path.with_suffix(".mp4")
             clip_approval = clip.with_suffix(".video.approval.json")
             if stage == "animate" and not clip.exists():
-                from . import video
-                video.generate(prompts["motion_prompt"], clip, reference=path,
-                               approval=approval, seed=42+i)
+                from .motion import generate_scene
+                generate_scene(job, row, prompts, clip, path, approval, seed=42+i)
             if stage == "assemble":
                 assemble.approved_clip(clip, clip_approval)
             rows.append({"video":str(clip),"approval":str(clip_approval),"seconds":seconds})
