@@ -126,8 +126,13 @@ def run(manifest, work, stage):
         budget.check()
         from . import subtitles
         language = job.get("language", "en")
-        words = subtitles.transcribe(audio, work / "words.json", model_name="base.en" if language == "en" else "base", language=language)
-        subtitles.write_srt(words, work / "subtitles.srt")
+        if not (work / "subtitles.srt").is_file():
+            words = subtitles.transcribe(audio, work / "words.json", model_name="base.en" if language == "en" else "base", language=language)
+            subtitles.write_srt(words, work / "subtitles.srt")
+        import wave
+        with wave.open(str(audio)) as wav:
+            if wav.getnframes()/wav.getframerate() > sum(float(row["seconds"]) for row in scenes):
+                raise ValueError("Narration too long; stop before expensive video generation")
         print("Review each scene PNG; create matching approval JSON with approved=true and its SHA256.")
         return
     budget.check()
