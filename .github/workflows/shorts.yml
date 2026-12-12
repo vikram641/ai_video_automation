@@ -64,6 +64,8 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_SCRIPT_MODEL: ${{ vars.OPENROUTER_SCRIPT_MODEL }}
           OPENROUTER_OBJECT_MODEL: ${{ vars.OPENROUTER_OBJECT_MODEL }}
+          GEMINI_DAILY_BUDGET: ${{ vars.GEMINI_DAILY_BUDGET || '40' }}
+          GEMINI_FINAL_QA_RESERVE: ${{ vars.GEMINI_FINAL_QA_RESERVE || '10' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -108,4 +110,5 @@ jobs:
           git config user.name "story-bot"
           git config user.email "story-bot@users.noreply.github.com"
           git add state/shorts/run.json   # video ke 3D objects store nahi hote
+          if [ -f state/gemini_budget.json ]; then git add -f state/gemini_budget.json; fi
           git diff --cached --quiet || (git commit -q -m "bot: shorts $(date -u +%FT%H:%MZ)" && git pull -q --rebase && git push -q)
