@@ -8,7 +8,7 @@ permissions:
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,3 +18,31 @@ jobs:
       - run: kaggle kernels push -p experiments/cloud_gpu/kaggle_smoke
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      - name: Wait for Kaggle result
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          for i in $(seq 1 48); do
+            status=$(kaggle kernels status vikram0101/cloud-video-smoke)
+            echo "$status"
+            case "$status" in
+              *COMPLETE*) exit 0 ;;
+              *ERROR*|*CANCEL*) exit 1 ;;
+            esac
+            sleep 180
+          done
+          echo "Remote result not ready; do not resubmit automatically"
+          exit 1
+      - name: Retrieve and validate MP4
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels output vikram0101/cloud-video-smoke -p result
+          test -s result/smoke.mp4
+          ffprobe -v error -show_format -show_streams result/smoke.mp4
+          ffmpeg -v error -xerror -i result/smoke.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wan-smoke-video
+          path: result/smoke.mp4
+          retention-days: 3
