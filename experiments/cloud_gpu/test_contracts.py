@@ -29,5 +29,31 @@ class CloudContracts(unittest.TestCase):
             m.write_text(json.dumps({"approved":False,"sha256":digest(p)}))
             with self.assertRaises(ValueError):
                 verified_reference(p,m)
+    def test_wangp_settings(self):
+        from unittest.mock import patch
+        from experiments.cloud_gpu.wan2gp import text_to_video
+        with patch("experiments.cloud_gpu.wan2gp.generate") as gen:
+            text_to_video("Satellite orbit", "out.mp4", seconds=5)
+            settings = gen.call_args.args[0]
+            self.assertEqual(settings["video_length"],121)
+            self.assertEqual(settings["num_inference_steps"],25)
+            self.assertEqual(settings["resolution"],"480x832")
+    def test_motion_route(self):
+        from unittest.mock import patch
+        from experiments.cloud_gpu.motion import generate_scene
+        with patch("experiments.cloud_gpu.wan2gp.text_to_video") as gen:
+            generate_scene({"motion_engine":"wangp"},{"scene":{},"seconds":5},
+                {"image_prompt":"Satellite","motion_prompt":"Orbit"},"out.mp4",None,None,seed=42)
+            self.assertIn("Satellite",gen.call_args.args[0])
+        with self.assertRaises(ValueError):
+            generate_scene({"motion_engine":"wangp"},{"scene":{"character_reference":"ref.png"},"seconds":5},
+                {},"out.mp4",None,None,seed=42)
+    def test_planner_contract(self):
+        from experiments.cloud_gpu.planner import validate
+        row={"mode":"motion","seconds":5,"scene":{"subject":"Satellite","environment":"Space","action":"Orbit"}}
+        job={"narration":"word "*100,"scenes":[row]*10}
+        self.assertEqual(validate(job)["motion_engine"],"wangp")
+        with self.assertRaises(ValueError):
+            validate(dict(job,scenes=[row]))
 if __name__=="__main__":
     unittest.main()
