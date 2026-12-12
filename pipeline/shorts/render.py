@@ -237,7 +237,7 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
         for attempt in range(2):
             candidate.unlink(missing_ok=True)
             props_file.write_text(json.dumps(props, indent=1))
-            code, tail = _render_streaming("render", "Short", str(candidate.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}", f"--concurrency={conc}", "--codec=h264", "--crf=20", "--audio-codec=aac", "--log=info")
+            code, tail = _render_streaming("render", "Short", str(candidate.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}", f"--concurrency={conc}", "--codec=h264", "--crf=18", "--audio-codec=aac", "--log=info")
             if code or not candidate.is_file():
                 raise RuntimeError("Remotion render failed: " + tail[-2500:])
             errors = video_qa.technical(candidate, props, float(scale))
