@@ -18,6 +18,15 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          kaggle kernels status vikram0101/cloud-pipeline-preflight
+          for i in $(seq 1 20); do
+            status=$(kaggle kernels status vikram0101/cloud-pipeline-preflight)
+            echo "$status"
+            case "$status" in
+              *COMPLETE*) break ;;
+              *ERROR*|*CANCEL*) exit 1 ;;
+            esac
+            if [ "$i" = 20 ]; then exit 1; fi
+            sleep 20
+          done
           kaggle kernels output vikram0101/cloud-pipeline-preflight -p result
           python -c 'import json; from pathlib import Path; r=json.loads(Path("result/preflight.json").read_text()); print(r); assert r["cuda"]'
