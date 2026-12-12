@@ -160,11 +160,9 @@ llm:
   allow_paid: false
   routes:
     script:
-      provider: grok
-      model_env: XAI_MODEL
+      provider: gemini
     script_critic:
-      provider: grok
-      model_env: XAI_MODEL
+      provider: gemini
     object_generation:
       provider: gemini
       model: "openrouter/free"
