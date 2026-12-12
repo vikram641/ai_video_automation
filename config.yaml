@@ -168,6 +168,6 @@ llm:
       model: "openrouter/free"
       model_env: OPENROUTER_CRITIC_MODEL
     object_generation:
-      provider: openrouter
+      provider: gemini
       model: "openrouter/free"
       model_env: OPENROUTER_OBJECT_MODEL
