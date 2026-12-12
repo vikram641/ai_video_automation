@@ -18,3 +18,5 @@ jobs:
       - run: kaggle kernels push -p experiments/cloud_gpu/kaggle_preflight
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+
+# Recheck GPU availability after Colab quota exhaustion.
