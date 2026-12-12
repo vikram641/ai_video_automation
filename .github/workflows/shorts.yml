@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
 
 concurrency:
-  group: pipeline-state-main
+  group: pipeline-state-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -18,10 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - name: Latest state
-        run: git pull -q --rebase origin main
+        run: git pull -q --rebase origin "$GITHUB_REF_NAME"
 
       - uses: actions/setup-python@v6
         with:
@@ -61,6 +61,9 @@ jobs:
 
       - name: Shorts
         env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ vars.XAI_MODEL }}
+          XAI_ALLOW_PAID: ${{ vars.XAI_ALLOW_PAID }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_SCRIPT_MODEL: ${{ vars.OPENROUTER_SCRIPT_MODEL }}
           OPENROUTER_OBJECT_MODEL: ${{ vars.OPENROUTER_OBJECT_MODEL }}
