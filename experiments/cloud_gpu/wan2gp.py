@@ -8,7 +8,7 @@ import tempfile
 
 def generate(settings, output, *, timeout=3600):
     root = Path(os.environ["CLOUD_GPU_WAN2GP_ROOT"]).resolve()
-    python = Path(os.environ.get("CLOUD_GPU_WAN2GP_PYTHON",str(root/"venv/bin/python"))).resolve()
+    python = Path(os.environ.get("CLOUD_GPU_WAN2GP_PYTHON",str(root/"venv/bin/python"))).absolute()
     script = root/"wgp.py"
     if not script.is_file() or not python.is_file():
         raise RuntimeError("Wan2GP installation unavailable")
