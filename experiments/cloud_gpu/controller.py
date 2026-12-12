@@ -22,8 +22,15 @@ def run(manifest, work, seconds=7200):
             raise TimeoutError("Session budget exhausted")
         key = "CLOUD_GPU_PYTHON_" + name.upper().replace("-", "_")
         interpreter = os.environ.get(key, sys.executable)
-        return subprocess.run([interpreter,"-m","experiments.cloud_gpu.batch",name,str(manifest),str(work)],
-                              timeout=remaining).returncode
+        import signal
+        proc = subprocess.Popen([interpreter,"-m","experiments.cloud_gpu.batch",name,str(manifest),str(work)], start_new_session=True)
+        try:
+            return proc.wait(timeout=remaining)
+        except BaseException:
+            if proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGKILL)
+                proc.wait()
+            raise
     def required(name):
         if stage(name):
             raise RuntimeError("Stage failed: "+name)
@@ -47,6 +54,8 @@ def run(manifest, work, seconds=7200):
         return rejected
     required("prepare")
     for attempt in range(3):
+        if all(job.get("motion_engine") == "wangp" and row.get("mode") == "motion" and not row["scene"].get("character_reference") for row in job["scenes"]):
+            break
         if stage("review-images") == 0:
             break
         if attempt == 2 or not explicit_rejections():
