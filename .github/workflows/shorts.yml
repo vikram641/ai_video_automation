@@ -61,9 +61,6 @@ jobs:
 
       - name: Shorts
         env:
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          XAI_MODEL: ${{ vars.XAI_MODEL }}
-          XAI_ALLOW_PAID: ${{ vars.XAI_ALLOW_PAID }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_SCRIPT_MODEL: ${{ vars.OPENROUTER_SCRIPT_MODEL }}
           OPENROUTER_OBJECT_MODEL: ${{ vars.OPENROUTER_OBJECT_MODEL }}
