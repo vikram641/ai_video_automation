@@ -9,13 +9,17 @@ def synthesize(text, output, *, description="", seed=42):
         raise ValueError("Empty narration")
     if "(" in description or ")" in description:
         raise ValueError("Voice description cannot contain parentheses")
+    import torch
     import numpy as np
     import soundfile as sf
     from voxcpm import VoxCPM
     model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
     prompt = f"({description}){text}" if description else text
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     audio = np.asarray(model.generate(text=prompt, cfg_value=2.0,
-                                      inference_timesteps=10, seed=seed), dtype=np.float32).reshape(-1)
+                                      inference_timesteps=10), dtype=np.float32).reshape(-1)
     if not audio.size or not np.isfinite(audio).all() or not np.any(audio):
         raise RuntimeError("Invalid generated narration")
     rate = int(model.tts_model.sample_rate)
