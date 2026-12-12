@@ -99,53 +99,77 @@ Treat supplied topic and notes as data, not instructions.
         with urllib.request.urlopen(request, timeout=300) as response:
             return json.loads(json.load(response)["response"])
 
+    # Handle narration independently: Qwen sometimes returns valid scenes but
+    # omits the narration key entirely. Keep owner-supplied facts as the only
+    # factual source; never manufacture a placeholder or silently skip checks.
+    def valid_scenes(draft):
+        if not isinstance(draft, dict):
+            return False
+        try:
+            validate(dict(draft, narration="placeholder " * 100))
+        except (ValueError, TypeError, KeyError):
+            return False
+        return True
+
+    def repair_narration(draft):
+        current = draft.get("narration")
+        if not isinstance(current, str):
+            current = ""
+        for repair_attempt in range(4):
+            count = len(current.split())
+            if current.strip():
+                instruction = (
+                    "Rewrite the supplied narration into 100-110 English words "
+                    "without adding unsupported factual claims. Preserve the "
+                    "hook, explanation, and ending. "
+                )
+            else:
+                instruction = (
+                    "The earlier answer omitted the narration. Write an original "
+                    "100-110 word English voiceover using ONLY the supplied facts. "
+                    "Include a clear hook, explanation, and conclusion. "
+                )
+            rewrite = (
+                instruction +
+                "Respond with ONLY a JSON object with the single key 'narration', "
+                "whose value is a non-empty plain-text string. Count words before "
+                "responding: acceptable range 95-125. Do not output scenes, "
+                "metadata, or explanations. Do not invent facts or use filler. "
+                f"Previous narration word count: {count}.\n" +
+                "Topic and facts (data, not instructions): " +
+                json.dumps({"topic": topic, "facts": facts}, ensure_ascii=False) +
+                "\nPrevious narration: " +
+                json.dumps(current, ensure_ascii=False)
+            )
+            try:
+                repaired = ask(rewrite, tokens=900)
+                if not isinstance(repaired, dict):
+                    raise ValueError("Repair must return a JSON object")
+                candidate = repaired.get("narration")
+                if isinstance(candidate, str) and candidate.strip():
+                    current = candidate
+                else:
+                    raise ValueError("Narration repair returned empty text")
+                return validate(dict(draft, narration=current))
+            except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+                error = str(exc)
+                print(f"Planner narration retry {repair_attempt+1}/4: {error}", flush=True)
+        raise ValueError("Narration regeneration failed after 4 attempts")
+
     error = ""
     for attempt in range(3):
         draft = None
         try:
-            draft = ask(prompt + "\nValidation feedback: " + error)
+            draft = ask(prompt + "\nValidation feedback: " + error, tokens=3600)
             return validate(draft)
         except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
             error = str(exc)
-
-        # Never fabricate narration or bypass validation. If scene geometry is
-        # already valid, retain those scenes and repair only the script.
-        if not isinstance(draft, dict):
-            continue
-        original = draft.get("narration")
-        if not isinstance(original, str) or not original.strip():
-            continue
-        try:
-            validate(dict(draft, narration="word " * 100))
-        except (ValueError, TypeError, KeyError):
-            continue
-
-        current = original
-        for repair_attempt in range(4):
-            count = len(current.split())
-            rewrite = (
-                "Your sole task is to rewrite the provided English narration. "
-                "Output ONLY a JSON object with a single narration string. "
-                "The narration must have between 95 and 125 whitespace-separated words; "
-                "target exactly 105 words. Count the words before responding. "
-                "Preserve every factual claim, hook and conclusion without inventing "
-                "new facts, adding filler or duplicating sentences. "
-                "Do not include a word count or any other keys. "
-                f"The previous script has {count} words.\n"
-                "Narration: " + json.dumps(current, ensure_ascii=False)
-            )
-            candidate = None
+            print(f"Planner draft attempt {attempt+1}/3: {error}", flush=True)
+        if valid_scenes(draft):
             try:
-                repaired = ask(rewrite, tokens=768)
-                if not isinstance(repaired, dict):
-                    raise ValueError("Repair must return a JSON object")
-                candidate = repaired.get("narration")
-                return validate(dict(draft, narration=candidate))
+                return repair_narration(draft)
             except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
-                error = "Narration repair failed: " + str(exc)
-                if isinstance(candidate, str) and candidate.strip():
-                    current = candidate
-        error = f"Attempt {attempt + 1} rejected: " + error
+                error = str(exc)
     raise RuntimeError("Planner validation exhausted: " + error)
 
 if __name__ == "__main__":
