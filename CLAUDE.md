@@ -431,3 +431,8 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - 2026-12-14 follow-up after the mixed-topic checkpoint persisted: `script_checkpoint` version bumped so stale research/drafts are discarded; story critics/repairs use the reserved final-QA request budget rather than exhausting the general pool.
 - Structural script repair now explicitly targets word/scene/hook limits, checkpoints each candidate for retry on the next tick, and sends repair attempts through the reserved QA budget.
 - Optional scene direction accepts either the documented `{scenes: [...]}` object or a top-level scene array; if direction remains invalid after retry, keep the already QA-approved camera/mood and record an explicit unavailable status instead of discarding the script.
+
+## 2026-12-14 — Object-generation budget blocker
+- Latest `news-short` failed because the shared Gemini counter reached 30/30 general requests before any of five render-time objects could be generated; the object LLM route is configured to Gemini (not OpenRouter).
+- Daily request budget is now 55 by default: 30 general, 15 reserved for object generation, and 10 reserved for final QA. The same allocation is configured in tick and shorts workflows; repo variables can override each limit.
+- Object source generation and visual review use the object-generation lane. Visual QA batches up to five generated designs into one Gemini vision request, preserving per-design verdicts while leaving budget for retries and final video QA. Missing or malformed verdicts still fail closed.

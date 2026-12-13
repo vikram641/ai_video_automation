@@ -18,14 +18,20 @@ def reserve_request(purpose: str = ""):
     """Count attempted requests, including retries, before sending them."""
     with _budget_lock:
         day = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
-        limit = int(os.getenv("GEMINI_DAILY_BUDGET", "40"))
-        reserve = int(os.getenv("GEMINI_FINAL_QA_RESERVE", "10"))
-        if not 0 <= reserve < limit:
+        limit = int(os.getenv("GEMINI_DAILY_BUDGET", "55"))
+        object_reserve = int(os.getenv("GEMINI_OBJECT_GEN_RESERVE", "15"))
+        final_qa_reserve = int(os.getenv("GEMINI_FINAL_QA_RESERVE", "10"))
+        if min(object_reserve, final_qa_reserve) < 0 or object_reserve + final_qa_reserve >= limit:
             raise ValueError("Invalid Gemini budget configuration")
         data = json.loads(_budget_path.read_text()) if _budget_path.exists() else {}
         if data.get("day") != day:
             data = {"day": day, "used": 0, "by_purpose": {}}
-        ceiling = limit if purpose == "final_qa" else limit - reserve
+        if purpose == "final_qa":
+            ceiling = limit
+        elif purpose == "object_generation":
+            ceiling = limit - final_qa_reserve
+        else:
+            ceiling = limit - object_reserve - final_qa_reserve
         if data["used"] >= ceiling:
             raise RuntimeError(f"Gemini daily request budget reached ({data['used']}/{ceiling}, {purpose or 'general'})")
         data["used"] += 1

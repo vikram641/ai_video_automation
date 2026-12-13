@@ -117,7 +117,8 @@ def review(png: Path | list[Path], o: dict) -> tuple[int, list[str]]:
 
         parts = [T.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in (png if isinstance(png, list) else [png])]
         r = gemini.generate(parts + [REVIEW_PROMPT.format(kind=o.get("kind", "prop"), name=o["name"], description=o.get("description", ""))],
-                            T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2))
+                            T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
+                            purpose="object_generation")
         d = json.loads(r.text[r.text.find("{"): r.text.rfind("}") + 1])
         score = d["score"]
         if type(score) is not int or not 1 <= score <= 10 or not isinstance(d.get("problems"), list):
@@ -138,6 +139,71 @@ def review_views(views: list[str], o: dict) -> tuple[int, list[str]]:
     return review([Path(p) for p in views], o)
 
 
+def review_batch(items: dict[str, tuple[list[str], dict]]) -> dict[str, tuple[int, list[str]]]:
+    """Review up to five generated designs in one Gemini request; missing verdicts fail closed."""
+    from google.genai import types as T
+
+    results: dict[str, tuple[int, list[str]]] = {}
+    valid = {}
+    for item_id, (views, obj) in items.items():
+        if len(views) != 3:
+            results[item_id] = (0, ["Missing required multi-angle previews"])
+        else:
+            valid[item_id] = (views, obj)
+    if not valid:
+        return results
+
+    prompt = (
+        "You are the art director for a 3D stick-figure explainer. Review each design independently using all three "
+        "views; judge every angle and use the worst view for the verdict. Check that it is recognizable and specific "
+        "to its brief. Reject missing required features, semantic mismatches, crops, tiny subjects, excessive blank "
+        "space, unusable framing, invisible geometry, unintended intersections, floor clipping, unreadable or "
+        "irrelevant text, muddy or empty appearance. Intentional room boundaries beyond the frame are acceptable "
+        "for sets. Check functional detail, material contrast, depth, and visual hierarchy. Generic primitives fail "
+        "when the brief needs a recognizable mechanism. Score each 1-10; critical must be true for any missing "
+        "required feature, semantic mismatch, crop, or unusable framing. Only score >=8 and critical=false passes. "
+        "Return ONLY JSON in this exact shape: "
+        '{"items":[{"id":"EXACT_INPUT_ID","score":8,"critical":false,"problems":[]}]} '
+        "Return exactly one item for every supplied id, with no duplicates."
+    )
+    try:
+        parts = []
+        for item_id, (views, obj) in valid.items():
+            parts.append(f"DESIGN id={item_id}; kind={obj.get('kind', 'prop')}; name={obj['name']}; "
+                         f"brief={obj.get('description', '')}. Following are its front, three-quarter, and side views, in order.")
+            parts.extend(T.Part.from_bytes(data=Path(path).read_bytes(), mime_type="image/png") for path in views)
+        response = gemini.generate(
+            parts + [prompt],
+            T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
+            purpose="object_generation",
+        )
+        text = response.text or ""
+        data = json.loads(text[text.find("{"):text.rfind("}") + 1])
+        rows = data.get("items")
+        if not isinstance(rows, list):
+            raise ValueError("visual review returned no items")
+        grouped = {}
+        for row in rows:
+            if not isinstance(row, dict) or row.get("id") not in valid:
+                continue
+            grouped.setdefault(row["id"], []).append(row)
+        for item_id in valid:
+            matching = grouped.get(item_id, [])
+            if len(matching) != 1:
+                results[item_id] = (0, ["Missing or duplicate visual-review verdict"])
+                continue
+            row = matching[0]
+            score, critical, problems = row.get("score"), row.get("critical"), row.get("problems")
+            if type(score) is not int or not 1 <= score <= 10 or type(critical) is not bool or not isinstance(problems, list):
+                results[item_id] = (0, ["Invalid visual-review verdict"])
+                continue
+            results[item_id] = (0 if critical else score, [str(problem) for problem in problems][:5])
+    except Exception as e:  # noqa: BLE001
+        print(f"objgen: batch review unavailable ({str(e)[:120]})", flush=True)
+        results.update({item_id: (0, ["Visual review unavailable; retry validation"]) for item_id in valid})
+    return results
+
+
 
 def _validate_code_response(text: str) -> None:
     if not parse_files(text or ""):
@@ -149,7 +215,7 @@ def _write_code(o: dict, context: str, designs: int, feedback: str, prev: str, k
     try:
         r = router.generate("object_generation", _prompt(o["name"], o["kind"], o.get("description", ""), context, designs, feedback, prev),
                             types.GenerateContentConfig(temperature=0.7 if k == 0 else 0.4),
-                            validate=_validate_code_response)
+                            validate=_validate_code_response, purpose="object_generation")
         files = parse_files(r.text or "")[:designs]
         return (files, "") if files else ([], "Gemini returned no code block with `export default`")
     except Exception as e:  # noqa: BLE001
@@ -210,13 +276,22 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
             else:
                 out["failed"][n] = feedback[n] = "no design with an `export` was written"
         res = render.validate_many(ready, work / f"round{k}") if ready else {}
+        review_inputs = {}
+        for n in ready:
+            r = res.get(n) or {"ok": [], "errors": {"all": "no result"}, "previews": {}}
+            for design in r["ok"]:
+                item_id = f"{n}::{design}"
+                review_inputs[item_id] = (r.get("views", {}).get(design, []), open_[n])
+        review_results = {}
+        review_items = list(review_inputs.items())
+        for start in range(0, len(review_items), 5):
+            review_results.update(review_batch(dict(review_items[start:start + 5])))
         for n in ready:
             r = res.get(n) or {"ok": [], "errors": {"all": "no result"}, "previews": {}}
             approved = []
             for design in r["ok"]:
                 png = r["previews"].get(design)
-                views = r.get("views", {}).get(design, [])
-                score, problems = review_views(views, open_[n])
+                score, problems = review_results.get(f"{n}::{design}", (0, ["Missing visual-review verdict"]))
                 print(f"objgen: {n}/{design} review {score}/10 {problems}", flush=True)
                 if score >= int(cfg().get("min_score", 8)):
                     approved.append(design)
