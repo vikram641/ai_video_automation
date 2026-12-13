@@ -1,7 +1,10 @@
 import json
 import unittest
 from unittest.mock import Mock
-from pipeline.shorts.story_quality import DIMENSIONS, editorial_loop, parse_review, repair_prompt, source_urls, story_problems
+from pipeline.shorts.story_quality import (
+    DIMENSIONS, editorial_loop, parse_review, repair_prompt, source_urls,
+    story_problems, structural_repair_prompt,
+)
 
 
 def review(score=9, claims=None):
@@ -34,6 +37,21 @@ class StoryTests(unittest.TestCase):
         self.assertIn('no markdown or commentary', prompt)
         self.assertIn('150–162 narration words', prompt)
         self.assertIn('a claim without evidence', prompt)
+
+    def test_structural_repair_targets_all_hard_limits(self):
+        prompt = structural_repair_prompt(
+            'base prompt', {'scenes': []}, [
+                'narration length 179; expected 150–162',
+                'need at least 20 scenes',
+                'opening hook exceeds 12 words',
+            ],
+            min_words=150, max_words=162, min_shots=20,
+        )
+        self.assertIn('150–162 words', prompt)
+        self.assertIn('at least 20 scenes', prompt)
+        self.assertIn('no longer than 12 words', prompt)
+        self.assertIn('narration length 179', prompt)
+        self.assertIn('add distinct story beats', prompt)
 
     def test_sources(self):
         self.assertEqual(source_urls('NASA — https://nasa.gov/a. https://nasa.gov/a'), ['https://nasa.gov/a'])

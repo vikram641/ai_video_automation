@@ -717,21 +717,31 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
             raise ValueError('; '.join(errors))
 
     def draft(revision):
-        text = prompt + ("\nRevise the complete script using this editorial feedback: " + revision if revision else "")
-        # Preserve structurally valid drafts so the next request can repair actual deficits.
-        for attempt in range(3):
+        initial_errors = validate(initial) if isinstance(initial, dict) else []
+        repairing = bool(revision or initial_errors)
+        if initial_errors:
+            text = story_quality.structural_repair_prompt(
+                prompt, initial, initial_errors,
+                min_words=min_words, max_words=max_words, min_shots=min_shots,
+            )
+        else:
+            text = prompt + ("\nRevise the complete script using this editorial feedback: " + revision if revision else "")
+        for attempt in range(4):
             result = router.generate("script", text, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4),
-                                     validate=story_quality.parse_script)
+                                     validate=story_quality.parse_script,
+                                     purpose="final_qa" if repairing or attempt > 0 else "")
             candidate = story_quality.parse_script(result.text)
+            if checkpoint:
+                checkpoint(candidate)
             errors = validate(candidate)
             if not errors:
                 return candidate
             print("script: draft validation attempt %d: %s" % (attempt + 1, "; ".join(errors)), flush=True)
-            text = (prompt + "\nRepair the following draft. Return the entire corrected JSON, not a summary. "
-                    + f"Required narration words: {min_words}–{max_words}; scenes: {min_shots} minimum; "
-                    + f"new objects: {min_new if expl else 0} minimum. "
-                    + "Correct every validation error: " + "; ".join(errors)
-                    + "\nPrevious draft: " + json.dumps(candidate, ensure_ascii=False))
+            text = story_quality.structural_repair_prompt(
+                prompt, candidate, errors,
+                min_words=min_words, max_words=max_words, min_shots=min_shots,
+            )
+            repairing = True
         raise RuntimeError("Script structural repair exhausted: " + "; ".join(errors))
 
     def critique(candidate):
