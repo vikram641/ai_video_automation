@@ -1,7 +1,7 @@
 import json
 import unittest
 from unittest.mock import Mock
-from pipeline.shorts.story_quality import DIMENSIONS, editorial_loop, parse_review, source_urls, story_problems
+from pipeline.shorts.story_quality import DIMENSIONS, editorial_loop, parse_review, repair_prompt, source_urls, story_problems
 
 
 def review(score=9, claims=None):
@@ -9,6 +9,24 @@ def review(score=9, claims=None):
 
 
 class StoryTests(unittest.TestCase):
+    def test_repair_prompt_makes_each_qa_issue_actionable(self):
+        issues = [
+            'Scenes 3 and 4 repeat the same fact.',
+            'Scenes 16–18 repeat adjudicator verification.',
+        ]
+        report = {'issues': issues, 'unsupported_claims': ['a claim without evidence']}
+        prompt = repair_prompt(
+            {'scenes': []}, report, 'verified research', 'record book',
+            min_words=150, max_words=162, min_shots=20,
+        )
+        for issue in issues:
+            self.assertIn(issue, prompt)
+        self.assertIn('review scores to strengthen weak hook', prompt)
+        self.assertIn('state that fact only once', prompt)
+        self.assertIn('Do not pad with repeated verification', prompt)
+        self.assertIn('150–162 narration words', prompt)
+        self.assertIn('a claim without evidence', prompt)
+
     def test_sources(self):
         self.assertEqual(source_urls('NASA — https://nasa.gov/a. https://nasa.gov/a'), ['https://nasa.gov/a'])
     def test_low_score(self):

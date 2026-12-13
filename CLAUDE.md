@@ -422,3 +422,7 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - Camera: new moves crane_up / whip_pan / drone / orbit_close, hand-held drift on every move, `scene.target` (camera leans toward the prop slot the sentence is about). Cut transitions (Short.tsx `SceneWrap`): zoom-punch + flash, every 3rd cut a whip.
 - Writer: story-specific characters (hat/outfit/outfitColor/hold overrides on a preset), "show what you say", explainer camera grammar replaces the news-style one.
 - Renders verified in the sandbox with real Remotion stills (see 2026-12-06 note for the command).
+
+## 2026-12-13 — Story QA repetition repair
+- `story_quality.repair_prompt` now requires a concrete fix for every critic issue, removes repeated facts/verification beats instead of paraphrasing them, and reuses freed scenes for distinct supported story beats.
+- `shorts.story_quality.attempts: 3` allows an initial draft plus up to two focused repair rounds.

@@ -129,7 +129,7 @@ shorts:
     fallback: cloudflare    # Gemini fail/quota → free FLUX; wo bhi fail → us shot mein photo nahi
   story_quality:
     min_score: 8
-    attempts: 2
+    attempts: 3             # initial draft + up to two issue-driven repairs
   min_new_objects: 4        # HAR video ke liye kam se kam itne NAYE 3D object (2 sets + props) — library ke purane nahi
   object_gen:
     enabled: true           # naye object Gemini render ke waqt likhta hai (runner par) → check → render → DELETE; kuch store/commit nahi
