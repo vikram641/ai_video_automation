@@ -772,11 +772,15 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
             try:
                 result = router.generate("script_critic", direction, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2))
                 scene_plan.apply_direction(script, story_quality.unwrap_json(result.text), research_text, urls, CAMERAS, MOODS)
+                script["scene_direction"] = {"status": "applied"}
                 break
-            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            except (ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
                 if attempt == 1:
-                    raise RuntimeError("Scene direction failed validation") from exc
-                direction += "\nPrevious response invalid; correct schema and evidence: " + str(exc)[:300]
+                    reason = str(exc)[:300]
+                    print("scene direction unavailable; retaining QA-approved scene camera/mood: " + reason, flush=True)
+                    script["scene_direction"] = {"status": "unavailable", "reason": reason}
+                else:
+                    direction += "\nPrevious response invalid; correct schema and evidence: " + str(exc)[:300]
     script["research"] = research_text
     script["style"] = style()
     return script

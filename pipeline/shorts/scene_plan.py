@@ -13,11 +13,19 @@ def direction_prompt(script, research, urls, cameras, moods):
 
 
 def apply_direction(script, text, research, urls, cameras, moods):
-    rows = json.loads(text)['scenes']
+    data = json.loads(text)
+    if isinstance(data, list):
+        rows = data
+    elif isinstance(data, dict):
+        rows = data.get('scenes')
+    else:
+        rows = None
     if not isinstance(rows, list) or len(rows) != len(script['scenes']):
         raise ValueError('direction scene count mismatch')
     plans = []
     for scene, row in zip(script['scenes'], rows):
+        if not isinstance(row, dict):
+            raise ValueError('invalid direction scene')
         if row.get('id') != scene['id'] or row.get('camera') not in cameras or row.get('mood') not in moods:
             raise ValueError('invalid direction id or enum')
         objective = row.get('visual_objective')

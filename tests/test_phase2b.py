@@ -12,6 +12,13 @@ class Phase2B(unittest.TestCase):
         row['evidence_quote']='invented'
         with self.assertRaises(ValueError):
             apply_direction(script,json.dumps({'scenes':[row]}),*args[2:])
+
+    def test_direction_accepts_scene_array(self):
+        script = {'scenes':[{'id':1,'narration':'Orbit'}]}
+        row = dict(id=1, camera='wide', mood='space', visual_objective='Show orbit',
+                   claim='', evidence_quote='', source_url='')
+        apply_direction(script, json.dumps([row]), '', [], ['wide'], ['space'])
+        self.assertEqual(script['scenes'][0]['direction']['visual_objective'], 'Show orbit')
     def test_timeline(self):
         scenes=[{'id':i} for i in range(3)]
         words=[{'scene':i,'start':i*.01} for i in range(3)]

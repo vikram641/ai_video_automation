@@ -430,3 +430,4 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 - Wikipedia fallback research now rejects facts mixed across unrelated articles and its deterministic fallback selects facts from one article only; explainer prompt enforces one through-line.
 - 2026-12-14 follow-up after the mixed-topic checkpoint persisted: `script_checkpoint` version bumped so stale research/drafts are discarded; story critics/repairs use the reserved final-QA request budget rather than exhausting the general pool.
 - Structural script repair now explicitly targets word/scene/hook limits, checkpoints each candidate for retry on the next tick, and sends repair attempts through the reserved QA budget.
+- Optional scene direction accepts either the documented `{scenes: [...]}` object or a top-level scene array; if direction remains invalid after retry, keep the already QA-approved camera/mood and record an explicit unavailable status instead of discarding the script.
