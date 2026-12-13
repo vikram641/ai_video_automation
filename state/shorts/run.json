@@ -128,8 +128,8 @@
       "error": "Object QA blocked render (no verified semantic replacement): earth_orbit_view, gravity_diagram_board, iss_command_module, space_station_hull"
     },
     "2026-12-14": {
-      "tries": 2,
-      "status": "failed",
+      "tries": 0,
+      "status": "retry",
       "objects": {
         "made": [],
         "failed": {
