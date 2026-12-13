@@ -91,6 +91,10 @@ RESEARCH:
 - Keep any text on signs SHORT (≤ 12 letters per word) so it fits a narrow vertical frame.
 - {n_min}–{n_max} SHOTS (each shot = one "scene" object). Each shot's narration is 4–11 words (one clause / short
   sentence); consecutive shots read as one flowing voiceover. The narration is the ONLY audio.
+- PACING: every scene adds a distinct fact, action, or consequence. Never spend adjacent scenes on alternate names,
+  titles, or wording for the same subject; choose one canonical name/title. Keep one factual thought in one scene:
+  combine a record's setting and result instead of splitting them. Merge scenes that only rename, restate, or set up
+  the same beat, then use freed shots for distinct research-backed details.
 
 {lib_header}
 {catalog}

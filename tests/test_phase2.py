@@ -24,6 +24,9 @@ class StoryTests(unittest.TestCase):
         self.assertIn('review scores to strengthen weak hook', prompt)
         self.assertIn('state that fact only once', prompt)
         self.assertIn('Do not pad with repeated verification', prompt)
+        self.assertIn('one canonical name or title', prompt)
+        self.assertIn('combine a record setting and result', prompt)
+        self.assertIn('every adjacent narration pair', prompt)
         self.assertIn('150–162 narration words', prompt)
         self.assertIn('a claim without evidence', prompt)
 
