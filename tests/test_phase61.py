@@ -27,6 +27,27 @@ class ResearchTests(unittest.TestCase):
         self.assertIn(self.quotes[0], r.notes('test',self.sources,generate))
         self.assertEqual(generate.call_count,2)
 
+    def test_notes_reject_multiple_article_topics(self):
+        second_quotes = [f'This is another sufficiently long factual source sentence number {i}.' for i in range(4)]
+        sources = self.sources + [{'url':'https://en.wikipedia.org/wiki/Other','title':'Other','text':' '.join(second_quotes)}]
+        mixed = json.dumps({'headline':'Two topics','facts':[
+            *({'source':0, 'quote':quote} for quote in self.quotes[:2]),
+            *({'source':1, 'quote':quote} for quote in second_quotes[:2]),
+        ]})
+        with self.assertRaisesRegex(ValueError, 'multiple article topics'):
+            r.notes('test', sources, lambda _: mixed)
+
+    def test_deterministic_notes_uses_one_article(self):
+        first = {'url':'https://en.wikipedia.org/wiki/First','title':'First topic','text':' '.join(
+            f'The record result number {i} shows a clearly documented outcome.' for i in range(4)
+        )}
+        second = {'url':'https://en.wikipedia.org/wiki/Second','title':'Second topic','text':' '.join(
+            f'The record result number {i} gives a separate documented outcome.' for i in range(4)
+        )}
+        result = r.deterministic_notes('record result', [first, second])
+        self.assertIn(first['url'], result)
+        self.assertNotIn(second['url'], result)
+
     def test_expanded_retrieval(self):
         from unittest.mock import Mock
         bad = json.dumps({'headline':'Test','facts':[]})

@@ -154,6 +154,9 @@ EXPLAINER_STYLE_GUIDE = """STYLE (3D explainer short — {words_min}–{words_ma
 - HOOK (first 3 seconds): shot 1 is ONE short, shocking or odd statement/question (≤ 12 words) that makes the viewer
   need the answer, e.g. "If you flush a toilet on a spaceship, you'll never make it back to Earth." Shot 1 uses camera
   push_in and a `stat` or `screen_text` that echoes the hook.
+- THROUGH-LINE: one central question/topic for the entire short. Every scene must answer that question or advance the
+  same story; ignore unrelated facts even if they appear elsewhere in the research. Never stitch separate curiosities
+  into one script.
 - WORLD: ONE main location (a `set`, e.g. a country road with a tree) used in at least 60 % of the shots, shown from many
   different angles, plus 1–2 small secondary sets (e.g. an office, the inside of a car). Characters are FLAT 2D cartoon
   sprites (white round head, bean body) with a distinct look per person (cap / hat / vest / glasses / mustache / colour)
