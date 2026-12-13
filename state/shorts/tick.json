@@ -232,7 +232,7 @@
       },
       "scenes": [
         {
-          "narration": "Can pub debates create an enduring reference book?",
+          "narration": "Can everyday debates spark a global phenomenon?",
           "set": "victorian_pub",
           "props": [
             {
@@ -258,7 +258,7 @@
           "accent": "#d4af37"
         },
         {
-          "narration": "Hugh Beaver created the concept for pub debates.",
+          "narration": "Sir Hugh Beaver created the concept to settle pub debates.",
           "set": "victorian_pub",
           "props": [],
           "characters": [
@@ -278,7 +278,27 @@
           "accent": "#2b4c7e"
         },
         {
-          "narration": "In London, twin brothers Norris and Ross joined.",
+          "narration": "Beaver sought knowledgeable collaborators to compile facts.",
+          "set": "victorian_pub",
+          "props": [],
+          "characters": [
+            {
+              "who": "beaver",
+              "expression": "excited",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "FACT FINDING",
+          "stat": "COLLABORATION",
+          "photo": "",
+          "camera": "close_up",
+          "mood": "day",
+          "accent": "#d4af37"
+        },
+        {
+          "narration": "Twin brothers Norris and Ross McWhirter joined him.",
           "set": "vintage_office",
           "props": [],
           "characters": [
@@ -295,21 +315,21 @@
           ],
           "focus": 0,
           "target": null,
-          "screen_text": "LONDON CO-FOUNDERS",
-          "stat": "MCWHIRTER TWINS",
+          "screen_text": "MCWHIRTER TWINS",
+          "stat": "NORRIS & ROSS",
           "photo": "",
           "camera": "wide",
           "mood": "day",
           "accent": "#554433"
         },
         {
-          "narration": "The McWhirter twins co-founded the book in London.",
+          "narration": "In London, the McWhirter twins co-founded the book.",
           "set": "vintage_office",
           "props": [
             {
               "name": "giant_record_book",
               "slot": "center",
-              "text": "1955"
+              "text": "LONDON"
             }
           ],
           "characters": [
@@ -327,20 +347,20 @@
           "focus": 0,
           "target": "center",
           "screen_text": "CO-FOUNDED IN LONDON",
-          "stat": "AUGUST 1955",
+          "stat": "LONDON 1955",
           "photo": "",
           "camera": "push_in",
           "mood": "day",
           "accent": "#d4af37"
         },
         {
-          "narration": "Their work launched in late August nineteen fifty-five.",
+          "narration": "They launched in late August nineteen fifty-five.",
           "set": "vintage_office",
           "props": [
             {
               "name": "giant_record_book",
               "slot": "left",
-              "text": "EDITION"
+              "text": "AUG 1955"
             }
           ],
           "characters": [
@@ -360,7 +380,7 @@
           "accent": "#2b4c7e"
         },
         {
-          "narration": "From nineteen fifty-five onward, it was published annually.",
+          "narration": "From inception, the volume was published annually.",
           "set": "vintage_office",
           "props": [
             {
@@ -386,7 +406,7 @@
           "accent": "#445533"
         },
         {
-          "narration": "The volume became a British reference book.",
+          "narration": "It quickly became a British reference book.",
           "set": "vintage_office",
           "props": [
             {
@@ -412,7 +432,7 @@
           "accent": "#2b4c7e"
         },
         {
-          "narration": "In Britain, it was The Guinness Book of Records.",
+          "narration": "Until nineteen ninety-nine, Britain knew it as The Guinness Book of Records.",
           "set": "vintage_office",
           "props": [
             {
@@ -423,62 +443,22 @@
           ],
           "characters": [
             {
-              "who": "norris",
-              "expression": "happy",
-              "action": "talk"
-            }
-          ],
-          "focus": 0,
-          "target": "center",
-          "screen_text": "THE GUINNESS BOOK OF RECORDS",
-          "stat": "UK TITLE",
-          "photo": "",
-          "camera": "close_up",
-          "mood": "day",
-          "accent": "#d4af37"
-        },
-        {
-          "narration": "That British title remained until nineteen ninety-nine.",
-          "set": "vintage_office",
-          "props": [],
-          "characters": [
-            {
               "who": "ross",
               "expression": "neutral",
               "action": "talk"
             }
           ],
           "focus": 0,
-          "target": null,
-          "screen_text": "1955 TO 1999",
-          "stat": "HISTORIC TITLE",
+          "target": "center",
+          "screen_text": "THE GUINNESS BOOK OF RECORDS",
+          "stat": "1955 TO 1999",
           "photo": "",
           "camera": "dolly_right",
           "mood": "day",
-          "accent": "#554433"
+          "accent": "#d4af37"
         },
         {
-          "narration": "United States editions used a different name.",
-          "set": "vintage_office",
-          "props": [],
-          "characters": [
-            {
-              "who": "norris",
-              "expression": "neutral",
-              "action": "point"
-            }
-          ],
-          "focus": 0,
-          "target": null,
-          "screen_text": "US EDITIONS",
-          "stat": "DISTINCT TITLE",
-          "photo": "",
-          "camera": "medium",
-          "mood": "day",
-          "accent": "#2b4c7e"
-        },
-        {
-          "narration": "America used The Guinness Book of World Records.",
+          "narration": "Previous United States editions read The Guinness Book of World Records.",
           "set": "vintage_office",
           "props": [
             {
@@ -489,15 +469,15 @@
           ],
           "characters": [
             {
-              "who": "ross",
-              "expression": "happy",
+              "who": "norris",
+              "expression": "neutral",
               "action": "point"
             }
           ],
           "focus": 0,
           "target": "right",
           "screen_text": "GUINNESS BOOK OF WORLD RECORDS",
-          "stat": "US TITLE",
+          "stat": "US EDITIONS",
           "photo": "",
           "camera": "push_in",
           "mood": "day",
@@ -530,7 +510,7 @@
           "accent": "#d4af37"
         },
         {
-          "narration": "The volume lists records across two major categories.",
+          "narration": "The volume catalogs two major record categories.",
           "set": "record_stadium",
           "props": [],
           "characters": [
@@ -570,7 +550,7 @@
           "accent": "#2b4c7e"
         },
         {
-          "narration": "Entries also catalog extremes of the natural world.",
+          "narration": "Next, entries document extremes of the natural world.",
           "set": "victorian_pub",
           "props": [
             {
@@ -596,13 +576,13 @@
           "accent": "#d4af37"
         },
         {
-          "narration": "The organisation employs dedicated official record adjudicators.",
+          "narration": "To evaluate claims, the organisation employs record adjudicators.",
           "set": "record_stadium",
           "props": [
             {
               "name": "adjudicator_clipboard",
               "slot": "right",
-              "text": "VERIFY"
+              "text": "OFFICIAL"
             }
           ],
           "characters": [
@@ -622,13 +602,13 @@
           "accent": "#1a1a2e"
         },
         {
-          "narration": "Adjudicators verify the setting and breaking of records.",
+          "narration": "Adjudicators directly verify authenticity across all submissions.",
           "set": "record_stadium",
           "props": [
             {
               "name": "adjudicator_clipboard",
               "slot": "center",
-              "text": "RECORDS"
+              "text": "AUTHENTIC"
             }
           ],
           "characters": [
@@ -640,7 +620,7 @@
           ],
           "focus": 0,
           "target": "center",
-          "screen_text": "SETTING AND BREAKING",
+          "screen_text": "VERIFYING AUTHENTICITY",
           "stat": "AUTHENTICITY",
           "photo": "An official clipboard with official documents and pen laid on a stadium surface.",
           "camera": "push_in",
@@ -648,9 +628,66 @@
           "accent": "#d4af37"
         },
         {
-          "narration": "They verify authenticity for every record entry.",
+          "narration": "Their duties include confirming the setting of records.",
           "set": "record_stadium",
           "props": [
+            {
+              "name": "adjudicator_clipboard",
+              "slot": "center",
+              "text": "SETTING"
+            }
+          ],
+          "characters": [
+            {
+              "who": "adjudicator",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "SETTING RECORDS",
+          "stat": "NEW RECORDS",
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#2b4c7e"
+        },
+        {
+          "narration": "They also confirm the breaking of records.",
+          "set": "record_stadium",
+          "props": [
+            {
+              "name": "adjudicator_clipboard",
+              "slot": "right",
+              "text": "BREAKING"
+            }
+          ],
+          "characters": [
+            {
+              "who": "adjudicator",
+              "expression": "excited",
+              "action": "celebrate"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "BREAKING RECORDS",
+          "stat": "BROKEN RECORDS",
+          "photo": "",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#d4af37"
+        },
+        {
+          "narration": "This scrutiny authenticates every entry within the pages.",
+          "set": "record_stadium",
+          "props": [
+            {
+              "name": "giant_record_book",
+              "slot": "left",
+              "text": "VERIFIED"
+            },
             {
               "name": "adjudicator_clipboard",
               "slot": "right",
@@ -665,47 +702,22 @@
             }
           ],
           "focus": 0,
-          "target": "right",
-          "screen_text": "VERIFIED AUTHENTICITY",
-          "stat": "OFFICIAL PROOF",
+          "target": "left",
+          "screen_text": "AUTHENTIC ENTRIES",
+          "stat": "SCRUTINY",
           "photo": "",
           "camera": "over_shoulder",
           "mood": "day",
           "accent": "#2b4c7e"
         },
         {
-          "narration": "Norris and Ross McWhirter built this reference foundation.",
-          "set": "vintage_office",
-          "props": [],
-          "characters": [
-            {
-              "who": "norris",
-              "expression": "happy",
-              "action": "wave"
-            },
-            {
-              "who": "ross",
-              "expression": "happy",
-              "action": "talk"
-            }
-          ],
-          "focus": 0,
-          "target": null,
-          "screen_text": "TWIN FOUNDERS",
-          "stat": "LONDON 1955",
-          "photo": "",
-          "camera": "dolly_left",
-          "mood": "day",
-          "accent": "#554433"
-        },
-        {
-          "narration": "Beaver's pub debate idea created an enduring institution.",
+          "narration": "Together, they built an enduring global institution.",
           "set": "victorian_pub",
           "props": [
             {
               "name": "giant_record_book",
               "slot": "center",
-              "text": "GWR"
+              "text": "LEGACY"
             }
           ],
           "characters": [
@@ -717,8 +729,8 @@
           ],
           "focus": 0,
           "target": "center",
-          "screen_text": "GUINNESS WORLD RECORDS",
-          "stat": "ANNUAL LEGACY",
+          "screen_text": "GLOBAL INSTITUTION",
+          "stat": "TIMELESS LEGACY",
           "photo": "",
           "camera": "crane_up",
           "mood": "day",
