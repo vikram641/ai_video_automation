@@ -27,6 +27,8 @@ class StoryTests(unittest.TestCase):
         self.assertIn('one canonical name or title', prompt)
         self.assertIn('combine a record setting and result', prompt)
         self.assertIn('every adjacent narration pair', prompt)
+        self.assertIn('syntactically valid JSON object', prompt)
+        self.assertIn('no markdown or commentary', prompt)
         self.assertIn('150–162 narration words', prompt)
         self.assertIn('a claim without evidence', prompt)
 

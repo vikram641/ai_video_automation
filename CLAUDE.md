@@ -426,4 +426,4 @@ Video Telegram par aati hai (title/description/tags ke saath); YouTube upload us
 ## 2026-12-13 — Story QA repetition repair
 - `story_quality.repair_prompt` now requires a concrete fix for every critic issue, removes repeated facts/verification beats instead of paraphrasing them, and reuses freed scenes for distinct supported story beats.
 - `shorts.story_quality.attempts: 3` allows an initial draft plus up to two focused repair rounds.
-- Follow-up pacing fix after a live record-story failure: prompt forbids adjacent title/name variations and requires record setting + result to stay in one scene; regression test verifies these instructions are included.
+- Follow-up pacing fix after a live record-story failure: prompt forbids adjacent title/name variations and requires record setting + result to stay in one scene. Repair output now explicitly requires strict JSON; regression test verifies these instructions are included.
