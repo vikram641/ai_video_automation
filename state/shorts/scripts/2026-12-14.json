@@ -1,0 +1,794 @@
+{
+  "title": "What Actually Happens When You Cross a Black Hole?",
+  "description": "If you crossed into a black hole, would you immediately notice? Albert Einstein's general relativity explains the bizarre truth about the event horizon and singularity. Sources: Wikipedia. #shorts #news #science #space #physics",
+  "tags": [
+    "black hole",
+    "event horizon",
+    "general relativity",
+    "einstein",
+    "singularity",
+    "physics",
+    "space exploration",
+    "spacetime",
+    "astrophysics",
+    "gravity"
+  ],
+  "topic": "black hole event horizon science",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#e2e8f0",
+      "outfit": "spacesuit",
+      "hat": "helmet",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "astronaut"
+    },
+    "physicist": {
+      "body": "#3b82f6",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "mustache",
+      "hold": "clipboard",
+      "tag": "PHYSICIST",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "If you fall into a black hole, you might not notice.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "BLACK HOLE",
+      "stat": "NO NOTICE",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#f59e0b",
+      "direction": {
+        "visual_objective": "Establish the premise of falling into a black hole unnoticed with a slow push in on the event horizon.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Imagine floating alone through deep space.",
+      "set": "deep_space_void",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Wide shot of a lone figure floating adrift in deep space.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Ahead sits an astronomical body of immense density.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "point"
+        }
+      ],
+      "screen_text": "MASSIVE",
+      "stat": "HIGH DENSITY",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Orbit around the character pointing toward a distant dense celestial body.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "This is a black hole, predicted by Einstein.",
+      "set": "physics_observatory",
+      "props": [
+        {
+          "name": "spacetime_grid_table",
+          "slot": "table",
+          "text": "CURVATURE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "EINSTEIN",
+      "stat": "",
+      "photo": "Realistic astronomical telescopic observation of curved spacetime lensing distant background starlight around a massive celestial object",
+      "camera": "dolly_left",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#6366f1",
+      "direction": {
+        "visual_objective": "Dolly left across an observatory desk showing spacetime lensing visual while a physicist presents Einstein's model.",
+        "claim": "Einstein's theory of general relativity predicts the formation of black holes.",
+        "evidence_quote": "Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "dolly_left",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Einstein described gravitation as the curvature of spacetime.",
+      "set": "physics_observatory",
+      "props": [
+        {
+          "name": "spacetime_grid_table",
+          "slot": "table",
+          "text": "GRID"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "CURVED",
+      "stat": "GRAVITY",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#6366f1",
+      "direction": {
+        "visual_objective": "Medium shot of a physicist demonstrating spacetime grid curvature on a tabletop model.",
+        "claim": "General relativity describes gravitation as the curvature of spacetime.",
+        "evidence_quote": "Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "medium",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "Any sufficiently compact mass forms a black hole.",
+      "set": "physics_observatory",
+      "props": [
+        {
+          "name": "spacetime_grid_table",
+          "slot": "table",
+          "text": "COLLAPSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "COMPACT",
+      "stat": "",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#8b5cf6",
+      "direction": {
+        "visual_objective": "High angle shot of the tabletop grid collapsing inward under high mass density.",
+        "claim": "Any sufficiently compact mass forms a black hole under general relativity.",
+        "evidence_quote": "Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "high_angle",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "Its gravity prevents everything from escaping.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "TRAPPED",
+      "stat": "NO ESCAPE",
+      "photo": "Hubble documentary photo of a supermassive black hole accretion disk glowing brightly in deep space against black cosmic background",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#f97316",
+      "direction": {
+        "visual_objective": "Low angle view of a glowing accretion disk wrapping a dark, inescapable mass.",
+        "claim": "A black hole is so compact that its gravity prevents anything from escaping.",
+        "evidence_quote": "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "low_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "Even light cannot break free from its pull.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "0 LIGHT",
+      "stat": "",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#eab308",
+      "direction": {
+        "visual_objective": "Follow shot as light beams bend sharply and disappear into the black sphere.",
+        "claim": "Light cannot escape from a black hole's gravitational pull.",
+        "evidence_quote": "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "follow",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "You drift closer to the boundary of no escape.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "BORDER",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#06b6d4",
+      "direction": {
+        "visual_objective": "Close orbit around the outer boundary line as the floating subject drifts closer.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "Physicists call this outer edge the event horizon.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "HORIZON",
+      "stat": "EVENT HORIZON",
+      "photo": "High resolution telescopic rendering of a black hole shadow with a thin glowing photon ring against darkness",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Extreme close up on the thin glowing photon ring marking the event horizon boundary.",
+        "claim": "The boundary of no escape around a black hole is called the event horizon.",
+        "evidence_quote": "The boundary of no escape is called the event horizon.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "extreme_close_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "You might expect a violent jolt or glowing wall.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "astronaut_hud_gauge",
+          "slot": "left",
+          "text": "ALERT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "WALL",
+      "stat": "",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "left",
+      "mood": "alarm",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Close up on flashing red astronaut HUD gauges indicating expected violent disruption.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "close_up",
+        "mood": "alarm"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Crossing produces no locally detectable change.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "astronaut_hud_gauge",
+          "slot": "left",
+          "text": "NORMAL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "CALM",
+      "stat": "NO CHANGE",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Crane up smoothly to show calm surroundings as the boundary is crossed without any physical jolt.",
+        "claim": "Crossing a black hole's event horizon produces no locally detectable change.",
+        "evidence_quote": "In general relativity, crossing a black hole's event horizon traps an object inside but produces no locally detectable change.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "crane_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Your instruments detect nothing out of the ordinary.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "astronaut_hud_gauge",
+          "slot": "center",
+          "text": "0 G GAP"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "ZERO",
+      "stat": "ALL CLEAR",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Over shoulder view of HUD readout displaying steady green zero-g parameters.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "over_shoulder",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "You simply float across into the dark interior.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "INSIDE",
+      "stat": "",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#64748b",
+      "direction": {
+        "visual_objective": "Whip pan into deep shadow as the subject smoothly passes beyond the horizon.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "Yet once inside, you are trapped forever.",
+      "set": "deep_space_void",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "TRAPPED",
+      "stat": "0 ESCAPES",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#dc2626",
+      "direction": {
+        "visual_objective": "Slow pull out revealing the total darkness enveloping the character inside.",
+        "claim": "Crossing the event horizon traps an object permanently inside.",
+        "evidence_quote": "In general relativity, crossing a black hole's event horizon traps an object inside but produces no locally detectable change.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "pull_out",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "Gravity pulls you onward without release.",
+      "set": "physics_observatory",
+      "props": [
+        {
+          "name": "spacetime_grid_table",
+          "slot": "table",
+          "text": "INWARD"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "INWARD",
+      "stat": "",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#8b5cf6",
+      "direction": {
+        "visual_objective": "Dolly right along a grid diagram depicting inescapable inward motion trajectories.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "dolly_right",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "Absolute confinement prevents return.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BLOCKED",
+      "stat": "ONE WAY",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#f43f5e",
+      "direction": {
+        "visual_objective": "Pan left showing the event horizon back-wall silhouette blocking any exit path.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pan_left",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "Gravity pulls you toward the central singularity.",
+      "set": "deep_space_void",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "CENTER",
+      "stat": "",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Dramatic push in toward the mysterious center point in complete darkness.",
+        "claim": "General relativity predicts that every black hole contains a central singularity.",
+        "evidence_quote": "General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "push_in",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "Here, general relativity predicts infinite spacetime curvature.",
+      "set": "physics_observatory",
+      "props": [
+        {
+          "name": "spacetime_grid_table",
+          "slot": "table",
+          "text": "INFINITE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "worried",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "INFINITE",
+      "stat": "INFINITY",
+      "photo": "Diagrammatic mathematical visualization of infinite gravitational curvature warping a cosmic coordinate mesh down to a point",
+      "camera": "medium",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#a855f7",
+      "direction": {
+        "visual_objective": "Medium shot of a math visualization showing spacetime curvature steepening to an infinite point.",
+        "claim": "The curvature of spacetime is infinite at a black hole's central singularity.",
+        "evidence_quote": "General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite.",
+        "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+        "camera": "medium",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "Theory points to this central limit.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "POINT",
+      "stat": "ALL MASS",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#ec4899",
+      "direction": {
+        "visual_objective": "Orbit around a dense point visualization representing the singular mass limit.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 21,
+      "narration": "Crossing was seamless, but escape is impossible.",
+      "set": "deep_space_void",
+      "props": [
+        {
+          "name": "event_horizon_sphere",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "FOREVER",
+      "stat": "TRAPPED",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#6366f1",
+      "direction": {
+        "visual_objective": "Final pull out from the dark interior fading out into cosmic silence.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pull_out",
+        "mood": "night"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "deep_space_void",
+      "kind": "set",
+      "description": "Infinite dark cosmic space background dotted with distant glowing star clusters and faint nebula dust",
+      "fallback": "space"
+    },
+    {
+      "name": "physics_observatory",
+      "kind": "set",
+      "description": "High tech astrophysics lab with curved glowing holographic walls, dark blue consoles, and relativity schematics",
+      "fallback": "lab"
+    },
+    {
+      "name": "event_horizon_sphere",
+      "kind": "hero",
+      "description": "Pitch black gravitational sphere surrounded by a swirling thin glowing orange accretion ring bending spacetime",
+      "fallback": "asteroid"
+    },
+    {
+      "name": "spacetime_grid_table",
+      "kind": "prop",
+      "description": "Luminous 3D coordinate mesh table demonstrating spacetime warping downwards into a steep gravitational funnel",
+      "fallback": "chart"
+    },
+    {
+      "name": "astronaut_hud_gauge",
+      "kind": "prop",
+      "description": "Translucent green holographic visor display floating in air with digital level gauges and calm telemetry text",
+      "fallback": "phone"
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "engagement": 8,
+      "factual_consistency": 10,
+      "narrative_flow": 8,
+      "visual_relevance": 9
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Black_hole"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Black Hole\nFACTS:\n1. A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping. (Source: https://en.wikipedia.org/wiki/Black_hole)\n2. Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole. (Source: https://en.wikipedia.org/wiki/Black_hole)\n3. The boundary of no escape is called the event horizon. (Source: https://en.wikipedia.org/wiki/Black_hole)\n4. In general relativity, crossing a black hole's event horizon traps an object inside but produces no locally detectable change. (Source: https://en.wikipedia.org/wiki/Black_hole)\n5. General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite. (Source: https://en.wikipedia.org/wiki/Black_hole)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Black_hole",
+  "style": "explainer"
+}
