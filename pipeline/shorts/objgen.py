@@ -90,9 +90,15 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
           "described in the brief with deterministic time-based motion, not arbitrary spinning or bouncing. "
           "For sets, use repeated architectural details and depth cues without obstructing the central action. "
           "Reuse geometry through groups or bounded arrays; avoid expensive shaders, external textures and excessive mesh counts.")
+    p += ("\nTYPESCRIPT TYPE SAFETY: roughness, metalness, opacity, emissiveIntensity, alphaTest, geometry args, "
+          "position, rotation and array scale values are numbers; never put booleans in them. transparent, depthWrite, "
+          "castShadow, receiveShadow, visible, wireframe and flatShading are booleans; never use 0/1 for these flags. "
+          "Mat's metal and flat props are booleans. Use only these palette keys: white, offWhite, ink, dark, navy, "
+          "blue, sky, teal, green, yellow, orange, red, pink, purple, brown, wood, gray, steel, black, screen, glow. "
+          "For compiler errors, correct the specific prop/value type and use an existing palette key; do not cast with `any`.")
     if feedback:
         p += (f"\n\nYOUR PREVIOUS ATTEMPT FAILED. Error:\n{feedback[:1500]}\n\nPrevious code:\n```tsx\n{prev[:14000]}\n```\n"
-              "Fix the error and return the complete corrected file(s). Prefer native React Three Fiber mesh, boxGeometry, sphereGeometry, cylinderGeometry and meshStandardMaterial instead of custom kit helpers when their signatures are uncertain. All position, rotation and scale vectors must have three numbers. transparent, castShadow and receiveShadow are booleans; opacity is numeric. Never reference undeclared components.")
+              "Fix every listed compiler error and return the complete corrected file(s). Inspect each failing JSX prop and correct both the prop name and value type: numeric material values must be numbers; boolean material/mesh flags must be true or false. Replace unknown palette properties with one of the listed keys. Prefer native React Three Fiber mesh, boxGeometry, sphereGeometry, cylinderGeometry and meshStandardMaterial instead of custom kit helpers when their signatures are uncertain. All position, rotation and scale vectors must have three numbers. Never reference undeclared components.")
     return p
 
 
@@ -199,8 +205,9 @@ def review_batch(items: dict[str, tuple[list[str], dict]]) -> dict[str, tuple[in
                 continue
             results[item_id] = (0 if critical else score, [str(problem) for problem in problems][:5])
     except Exception as e:  # noqa: BLE001
-        print(f"objgen: batch review unavailable ({str(e)[:120]})", flush=True)
-        results.update({item_id: (0, ["Visual review unavailable; retry validation"]) for item_id in valid})
+        detail = f"Visual review unavailable: {type(e).__name__}: {e}"[:350]
+        print(f"objgen: batch review unavailable ({detail})", flush=True)
+        results.update({item_id: (0, [detail]) for item_id in valid})
     return results
 
 
@@ -226,11 +233,9 @@ def _write_code(o: dict, context: str, designs: int, feedback: str, prev: str, k
 def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
     """Generate every missing object of this script. Returns {"made": [...], "failed": {name: error}}.
 
-    Rounds (≤ attempts): Gemini writes all open objects IN PARALLEL → ONE Remotion bundle + a still per design checks
+    Rounds (≤ attempts): Gemini writes open objects IN ORDER → ONE Remotion bundle + a still per design checks
     them all → good ones are approved, bad ones go to the next round with their error. A time budget
     (object_gen.max_minutes) stops the loop so the video render always gets its time."""
-    from concurrent.futures import ThreadPoolExecutor
-
     from . import render
 
     lib = library.sync()
@@ -256,8 +261,11 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
             break
         names = list(open_)
         cached = {n for n in names if k == 0 and _restore_cached(open_[n])}
-        with ThreadPoolExecutor(max_workers=3) as ex:
-            written = list(ex.map(lambda n: ([], "cache-hit") if n in cached else _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k), names))
+        written = [
+            ([], "cache-hit") if n in cached
+            else _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k)
+            for n in names
+        ]
         ready: list[str] = []
         for n, (files, err) in zip(names, written):
             if err == "cache-hit":

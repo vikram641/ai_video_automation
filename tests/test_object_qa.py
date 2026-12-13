@@ -6,6 +6,16 @@ import json
 from pipeline.shorts import objgen, render
 
 class ObjectQA(unittest.TestCase):
+    def test_type_error_repair_prompt_spells_out_common_prop_types(self):
+        prompt = objgen._prompt(
+            'event_horizon_sphere', 'prop', 'black hole visualization', 'short', 1,
+            "Type 'number' is not assignable to type 'boolean'; palette.cyan does not exist",
+            'export default function Wrong() { return null; }',
+        )
+        self.assertIn('boolean material/mesh flags must be true or false', prompt)
+        self.assertIn('Replace unknown palette properties with one of the listed keys', prompt)
+        self.assertIn('palette keys: white, offWhite', prompt)
+
     def test_review_unavailable(self):
         self.assertEqual(objgen.review(Path('/nonexistent-preview.png'), {'name':'x'})[0], 0)
 
@@ -41,3 +51,11 @@ class ObjectQA(unittest.TestCase):
         self.assertEqual(result['gauge::v1'], (0, ['missing dial']))
         self.assertEqual(generate.call_args.kwargs['purpose'], 'object_generation')
         generate.assert_called_once()
+
+    def test_batch_review_surfaces_budget_exhaustion(self):
+        items = {'station::v1': (['front.png', 'three-quarter.png', 'side.png'],
+                                 {'name': 'station', 'kind': 'set'})}
+        with patch.object(Path, 'read_bytes', return_value=b'png'), \
+                patch.object(objgen.gemini, 'generate', side_effect=RuntimeError('daily budget reached')):
+            result = objgen.review_batch(items)
+        self.assertIn('daily budget reached', result['station::v1'][1][0])
