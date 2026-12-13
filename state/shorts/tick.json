@@ -177,7 +177,7 @@
     "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Odd Laws, Record Cataloging, and 'What If' Historical Scenarios\nFACTS:\n1. As conjecture grounded in historical fact, alternate history stories explore \"what if?\" scenarios about pivotal events in human history and depict outcomes diverge significantly from the historical record. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n2. These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n3. Guinness World Records (), known from its inception in 1955 until 1999 as The Guinness Book of Records and in previous United States editions as The Guinness Book of World Records, is a British reference book published annually, listing world records both of human achievements and the extremes of the natural world. (Source: https://en.wikipedia.org/wiki/Guinness_World_Records)\n4. Sir Hugh Beaver created the concept in order to settle pub debates, and twin brothers Norris and Ross McWhirter co-founded the book in London in late August 1955. (Source: https://en.wikipedia.org/wiki/Guinness_World_Records)\n5. The organisation employs record adjudicators to verify the authenticity of the setting and breaking of records. (Source: https://en.wikipedia.org/wiki/Guinness_World_Records)\n6. Blue laws (also known as Sunday laws, Sunday trade laws, and Sunday closing laws) are laws restricting or banning certain activities on specified days, usually Sundays in the western world. (Source: https://en.wikipedia.org/wiki/Blue_law)\n7. The laws also place limitations on a range of other endeavors—including travel, fashions, hunting, professional sports, stage performances, movie showings, and gambling. (Source: https://en.wikipedia.org/wiki/Blue_law)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Alternate_history\nhttps://en.wikipedia.org/wiki/Blue_law\nhttps://en.wikipedia.org/wiki/Guinness_World_Records",
     "draft": {
       "title": "How Pub Debates Created Guinness World Records",
-      "description": "Discover how Sir Hugh Beaver and twin co-founders Norris and Ross McWhirter created Guinness World Records in 1955 to settle tavern debates.",
+      "description": "Discover how Sir Hugh Beaver and twin co-founders Norris and Ross McWhirter created Guinness World Records in 1955 to settle pub debates.",
       "tags": [
         "guinness world records",
         "history shorts",
@@ -238,7 +238,7 @@
             {
               "name": "giant_record_book",
               "slot": "center",
-              "text": "FACTS"
+              "text": "RECORDS"
             }
           ],
           "characters": [
@@ -258,93 +258,27 @@
           "accent": "#d4af37"
         },
         {
-          "narration": "Sir Hugh Beaver created a concept for taverns.",
+          "narration": "Sir Hugh Beaver created the concept for pub debates.",
           "set": "victorian_pub",
           "props": [],
           "characters": [
             {
               "who": "beaver",
-              "expression": "neutral",
-              "action": "think"
+              "expression": "happy",
+              "action": "talk"
             }
           ],
           "focus": 0,
           "target": null,
-          "screen_text": "BEAVER'S CONCEPT",
-          "stat": "",
+          "screen_text": "HUGH BEAVER'S CONCEPT",
+          "stat": "SETTLING DEBATES",
           "photo": "",
           "camera": "over_shoulder",
           "mood": "day",
           "accent": "#2b4c7e"
         },
         {
-          "narration": "He specifically wanted to settle lively pub debates.",
-          "set": "victorian_pub",
-          "props": [],
-          "characters": [
-            {
-              "who": "beaver",
-              "expression": "worried",
-              "action": "talk"
-            }
-          ],
-          "focus": 0,
-          "target": null,
-          "screen_text": "SETTLING ARGUMENTS",
-          "stat": "",
-          "photo": "",
-          "camera": "close_up",
-          "mood": "day",
-          "accent": "#d4af37"
-        },
-        {
-          "narration": "Tavern discussions lacked a reliable reference source.",
-          "set": "victorian_pub",
-          "props": [],
-          "characters": [
-            {
-              "who": "beaver",
-              "expression": "neutral",
-              "action": "idle"
-            }
-          ],
-          "focus": 0,
-          "target": null,
-          "screen_text": "NO REFERENCE",
-          "stat": "",
-          "photo": "",
-          "camera": "medium",
-          "mood": "day",
-          "accent": "#2b4c7e"
-        },
-        {
-          "narration": "Beaver envisioned a guide to resolve arguments.",
-          "set": "victorian_pub",
-          "props": [
-            {
-              "name": "giant_record_book",
-              "slot": "right",
-              "text": "GUIDE"
-            }
-          ],
-          "characters": [
-            {
-              "who": "beaver",
-              "expression": "happy",
-              "action": "point"
-            }
-          ],
-          "focus": 0,
-          "target": "right",
-          "screen_text": "NEW GUIDE",
-          "stat": "",
-          "photo": "",
-          "camera": "orbit",
-          "mood": "day",
-          "accent": "#d4af37"
-        },
-        {
-          "narration": "In London, twin brothers joined the project.",
+          "narration": "In London, twin brothers Norris and Ross McWhirter joined.",
           "set": "vintage_office",
           "props": [],
           "characters": [
@@ -361,37 +295,12 @@
           ],
           "focus": 0,
           "target": null,
-          "screen_text": "LONDON",
-          "stat": "TWIN BROTHERS",
+          "screen_text": "LONDON CO-FOUNDERS",
+          "stat": "MCWHIRTER TWINS",
           "photo": "",
           "camera": "wide",
           "mood": "day",
           "accent": "#554433"
-        },
-        {
-          "narration": "Norris and Ross McWhirter became co-founders.",
-          "set": "vintage_office",
-          "props": [],
-          "characters": [
-            {
-              "who": "norris",
-              "expression": "neutral",
-              "action": "point"
-            },
-            {
-              "who": "ross",
-              "expression": "neutral",
-              "action": "talk"
-            }
-          ],
-          "focus": 0,
-          "target": null,
-          "screen_text": "MCWHIRTER TWINS",
-          "stat": "CO-FOUNDERS",
-          "photo": "",
-          "camera": "over_shoulder",
-          "mood": "day",
-          "accent": "#445533"
         },
         {
           "narration": "They co-founded it in late August nineteen fifty-five.",
@@ -417,21 +326,21 @@
           ],
           "focus": 0,
           "target": "center",
-          "screen_text": "AUGUST 1955",
-          "stat": "LATE AUGUST 1955",
+          "screen_text": "LATE AUGUST 1955",
+          "stat": "CO-FOUNDED",
           "photo": "",
           "camera": "push_in",
           "mood": "day",
           "accent": "#d4af37"
         },
         {
-          "narration": "From nineteen fifty-five, it debuted under historic titles.",
+          "narration": "From nineteen fifty-five, the inaugural edition launched.",
           "set": "vintage_office",
           "props": [
             {
               "name": "giant_record_book",
               "slot": "left",
-              "text": "RECORDS"
+              "text": "EDITION"
             }
           ],
           "characters": [
@@ -443,12 +352,38 @@
           ],
           "focus": 0,
           "target": "left",
-          "screen_text": "DEBUT EDITION",
-          "stat": "1955",
+          "screen_text": "FIRST EDITION",
+          "stat": "1955 INCEPTION",
           "photo": "A pristine vintage 1950s hardcover book with aged paper pages and worn leather spine on a dark mahogany table under soft museum lighting.",
-          "camera": "close_up",
+          "camera": "medium",
           "mood": "day",
           "accent": "#2b4c7e"
+        },
+        {
+          "narration": "This British reference book was published annually.",
+          "set": "vintage_office",
+          "props": [
+            {
+              "name": "giant_record_book",
+              "slot": "center",
+              "text": "ANNUAL"
+            }
+          ],
+          "characters": [
+            {
+              "who": "ross",
+              "expression": "happy",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "ANNUAL REFERENCE",
+          "stat": "PUBLISHED ANNUALLY",
+          "photo": "",
+          "camera": "orbit",
+          "mood": "day",
+          "accent": "#445533"
         },
         {
           "narration": "In Britain, it was The Guinness Book of Records.",
@@ -457,101 +392,147 @@
             {
               "name": "giant_record_book",
               "slot": "center",
-              "text": "UK"
+              "text": "UK TITLE"
             }
           ],
           "characters": [
             {
               "who": "norris",
               "expression": "happy",
-              "action": "point"
+              "action": "talk"
             }
           ],
           "focus": 0,
           "target": "center",
-          "screen_text": "GUINNESS BOOK OF RECORDS",
-          "stat": "UK TITLE",
+          "screen_text": "THE GUINNESS BOOK OF RECORDS",
+          "stat": "BRITISH TITLE",
           "photo": "",
-          "camera": "push_in",
+          "camera": "close_up",
           "mood": "day",
           "accent": "#d4af37"
         },
         {
           "narration": "United States editions used The Guinness Book of World Records.",
-          "set": "victorian_pub",
+          "set": "vintage_office",
           "props": [
             {
               "name": "giant_record_book",
               "slot": "right",
-              "text": "US"
+              "text": "US TITLE"
             }
           ],
           "characters": [
             {
-              "who": "beaver",
+              "who": "ross",
               "expression": "happy",
-              "action": "talk"
-            }
-          ],
-          "focus": 0,
-          "target": "right",
-          "screen_text": "US EDITIONS",
-          "stat": "WORLD RECORDS",
-          "photo": "",
-          "camera": "orbit",
-          "mood": "day",
-          "accent": "#2b4c7e"
-        },
-        {
-          "narration": "This British reference book was published annually for readers.",
-          "set": "victorian_pub",
-          "props": [
-            {
-              "name": "giant_record_book",
-              "slot": "left",
-              "text": "ANNUAL"
-            }
-          ],
-          "characters": [
-            {
-              "who": "beaver",
-              "expression": "neutral",
               "action": "point"
             }
           ],
           "focus": 0,
-          "target": "left",
-          "screen_text": "ANNUAL REFERENCE",
-          "stat": "ANNUALLY",
+          "target": "right",
+          "screen_text": "US TITLE",
+          "stat": "WORLD RECORDS",
           "photo": "",
-          "camera": "high_angle",
+          "camera": "push_in",
           "mood": "day",
-          "accent": "#d4af37"
+          "accent": "#2b4c7e"
         },
         {
-          "narration": "It listed world records of incredible human achievements.",
-          "set": "victorian_pub",
+          "narration": "Those original titles remained until nineteen ninety-nine.",
+          "set": "vintage_office",
           "props": [],
           "characters": [
             {
-              "who": "beaver",
-              "expression": "excited",
+              "who": "norris",
+              "expression": "neutral",
               "action": "talk"
             }
           ],
           "focus": 0,
           "target": null,
+          "screen_text": "1955 TO 1999",
+          "stat": "HISTORIC TITLES",
+          "photo": "",
+          "camera": "dolly_right",
+          "mood": "day",
+          "accent": "#554433"
+        },
+        {
+          "narration": "In nineteen ninety-nine, it became Guinness World Records.",
+          "set": "victorian_pub",
+          "props": [
+            {
+              "name": "giant_record_book",
+              "slot": "center",
+              "text": "GWR"
+            }
+          ],
+          "characters": [
+            {
+              "who": "beaver",
+              "expression": "excited",
+              "action": "celebrate"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "GUINNESS WORLD RECORDS",
+          "stat": "1999 TITLE",
+          "photo": "",
+          "camera": "orbit",
+          "mood": "day",
+          "accent": "#d4af37"
+        },
+        {
+          "narration": "The volume lists records across two amazing categories.",
+          "set": "record_stadium",
+          "props": [],
+          "characters": [
+            {
+              "who": "adjudicator",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "TWO RECORD DOMAINS",
+          "stat": "COMPREHENSIVE",
+          "photo": "",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#1a1a2e"
+        },
+        {
+          "narration": "It lists world records of remarkable human achievements.",
+          "set": "record_stadium",
+          "props": [],
+          "characters": [
+            {
+              "who": "adjudicator",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": null,
           "screen_text": "HUMAN ACHIEVEMENTS",
-          "stat": "",
+          "stat": "WORLD RECORDS",
           "photo": "",
           "camera": "medium",
           "mood": "day",
           "accent": "#2b4c7e"
         },
         {
-          "narration": "Entries also cataloged extremes of the natural world.",
+          "narration": "Entries also catalog extremes of the natural world.",
           "set": "victorian_pub",
-          "props": [],
+          "props": [
+            {
+              "name": "giant_record_book",
+              "slot": "right",
+              "text": "NATURE"
+            }
+          ],
           "characters": [
             {
               "who": "beaver",
@@ -560,16 +541,16 @@
             }
           ],
           "focus": 0,
-          "target": null,
+          "target": "right",
           "screen_text": "NATURAL EXTREMES",
-          "stat": "",
+          "stat": "NATURE RECORDS",
           "photo": "",
-          "camera": "dolly_right",
+          "camera": "close_up",
           "mood": "day",
           "accent": "#d4af37"
         },
         {
-          "narration": "The organisation employed dedicated record adjudicators.",
+          "narration": "The organisation employs dedicated record adjudicators.",
           "set": "record_stadium",
           "props": [
             {
@@ -588,7 +569,7 @@
           "focus": 0,
           "target": "right",
           "screen_text": "RECORD ADJUDICATORS",
-          "stat": "VERIFICATION",
+          "stat": "EMPLOYED OFFICIALS",
           "photo": "",
           "camera": "low_angle",
           "mood": "day",
@@ -634,14 +615,91 @@
           "focus": 0,
           "target": null,
           "screen_text": "BREAKING RECORDS",
-          "stat": "AUTHENTICITY",
+          "stat": "VERIFIED PROOF",
           "photo": "An official clipboard with official documents and pen laid on a stadium surface.",
           "camera": "extreme_close_up",
           "mood": "day",
           "accent": "#1a1a2e"
         },
         {
-          "narration": "In nineteen ninety-nine, it became Guinness World Records.",
+          "narration": "Strict verification preserves the authenticity of every entry.",
+          "set": "record_stadium",
+          "props": [
+            {
+              "name": "adjudicator_clipboard",
+              "slot": "right",
+              "text": "VALID"
+            }
+          ],
+          "characters": [
+            {
+              "who": "adjudicator",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "AUTHENTIC ENTRIES",
+          "stat": "STRICT STANDARDS",
+          "photo": "",
+          "camera": "over_shoulder",
+          "mood": "day",
+          "accent": "#2b4c7e"
+        },
+        {
+          "narration": "Beaver turned pub debates into record history.",
+          "set": "victorian_pub",
+          "props": [
+            {
+              "name": "giant_record_book",
+              "slot": "center",
+              "text": "FACTS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "beaver",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "BEAVER'S VISION",
+          "stat": "PUB DEBATES",
+          "photo": "",
+          "camera": "high_angle",
+          "mood": "day",
+          "accent": "#d4af37"
+        },
+        {
+          "narration": "The McWhirter twins built this reference legacy.",
+          "set": "vintage_office",
+          "props": [],
+          "characters": [
+            {
+              "who": "norris",
+              "expression": "happy",
+              "action": "wave"
+            },
+            {
+              "who": "ross",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "TWIN FOUNDERS",
+          "stat": "LONDON 1955",
+          "photo": "",
+          "camera": "dolly_left",
+          "mood": "day",
+          "accent": "#554433"
+        },
+        {
+          "narration": "Pub debates created the iconic Guinness World Records!",
           "set": "victorian_pub",
           "props": [
             {
@@ -653,68 +711,16 @@
           "characters": [
             {
               "who": "beaver",
-              "expression": "excited",
+              "expression": "smug",
               "action": "celebrate"
             }
           ],
           "focus": 0,
           "target": "center",
-          "screen_text": "1999 TITLE",
-          "stat": "GUINNESS WORLD RECORDS",
-          "photo": "",
-          "camera": "orbit",
-          "mood": "day",
-          "accent": "#d4af37"
-        },
-        {
-          "narration": "Today, this British reference book is still published annually.",
-          "set": "victorian_pub",
-          "props": [
-            {
-              "name": "giant_record_book",
-              "slot": "left",
-              "text": "ANNUAL"
-            }
-          ],
-          "characters": [
-            {
-              "who": "beaver",
-              "expression": "happy",
-              "action": "point"
-            }
-          ],
-          "focus": 0,
-          "target": "left",
-          "screen_text": "PUBLISHED ANNUALLY",
-          "stat": "BRITISH REFERENCE",
+          "screen_text": "GUINNESS WORLD RECORDS",
+          "stat": "ANNUAL LEGACY",
           "photo": "",
           "camera": "crane_up",
-          "mood": "day",
-          "accent": "#2b4c7e"
-        },
-        {
-          "narration": "Sir Hugh Beaver turned pub debates into record history.",
-          "set": "victorian_pub",
-          "props": [
-            {
-              "name": "giant_record_book",
-              "slot": "center",
-              "text": "HISTORY"
-            }
-          ],
-          "characters": [
-            {
-              "who": "beaver",
-              "expression": "smug",
-              "action": "wave"
-            }
-          ],
-          "focus": 0,
-          "target": "center",
-          "screen_text": "PUB DEBATES TO HISTORY",
-          "stat": "",
-          "photo": "",
-          "camera": "push_in",
           "mood": "day",
           "accent": "#d4af37"
         }
