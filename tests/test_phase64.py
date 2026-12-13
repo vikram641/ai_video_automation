@@ -9,6 +9,13 @@ def review(claims=()):
     return json.dumps(dict(scores=dict.fromkeys(q.DIMENSIONS, 9), issues=[], unsupported_claims=list(claims)))
 
 class Stability(unittest.TestCase):
+    def test_old_script_checkpoint_is_invalidated(self):
+        state = {'script_checkpoint': {'key': {'version': 1}, 'research': 'mixed', 'draft': {'title': 'old'}}}
+        pending = flow.checkpoint_for(state, {'version': flow.SCRIPT_CHECKPOINT_VERSION})
+        self.assertEqual(pending, {'key': {'version': flow.SCRIPT_CHECKPOINT_VERSION}})
+        pending['research'] = 'fresh'
+        self.assertIs(flow.checkpoint_for(state, {'version': flow.SCRIPT_CHECKPOINT_VERSION}), pending)
+
     def test_targeted_repair(self):
         draft = Mock(return_value={'original': True})
         repair = Mock(return_value={'corrected': True})

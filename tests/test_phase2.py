@@ -13,6 +13,7 @@ class StoryTests(unittest.TestCase):
         issues = [
             'Scenes 3 and 4 repeat the same fact.',
             'Scenes 16–18 repeat adjudicator verification.',
+            'The script stitches unrelated topics together.',
         ]
         report = {'issues': issues, 'unsupported_claims': ['a claim without evidence']}
         prompt = repair_prompt(
@@ -27,6 +28,8 @@ class StoryTests(unittest.TestCase):
         self.assertIn('one canonical name or title', prompt)
         self.assertIn('combine a record setting and result', prompt)
         self.assertIn('every adjacent narration pair', prompt)
+        self.assertIn('one research-supported through-line', prompt)
+        self.assertIn('Do not keep unrelated facts', prompt)
         self.assertIn('syntactically valid JSON object', prompt)
         self.assertIn('no markdown or commentary', prompt)
         self.assertIn('150–162 narration words', prompt)

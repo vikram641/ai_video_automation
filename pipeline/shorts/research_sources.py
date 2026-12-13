@@ -75,11 +75,14 @@ def _notes(topic, sources, generate):
             source_indexes.add(idx)
             facts.append(f'{len(facts)+1}. {q} (Source: {sources[idx]["url"]})')
     print(f"research: accepted {len(facts)} distinct quotes from {len(sources)} retrieved articles", flush=True)
-    if len(source_indexes) != 1:
+    if not facts:
+        raise ValueError('insufficient distinct source evidence')
+    if len(source_indexes) > 1:
         raise ValueError('research facts mix multiple article topics')
     if not 4 <= len(facts) <= 10:
         raise ValueError('insufficient distinct source evidence')
-    return 'RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: '+headline.replace('\n',' ')+'\nFACTS:\n'+'\n'.join(facts)+'\nSOURCES:\n'+'\n'.join(sorted({s['url'] for s in sources}))
+    source_url = sources[next(iter(source_indexes))]['url']
+    return 'RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: '+headline.replace('\n',' ')+'\nFACTS:\n'+'\n'.join(facts)+'\nSOURCES:\n'+source_url
 
 
 def notes(topic, sources, generate):

@@ -39,6 +39,7 @@ TICK = DIR / "tick.json"
 RUN = DIR / "run.json"
 SCRIPTS = DIR / "scripts"
 CODE_EXT = (".tsx", ".ts", ".jsx", ".js", ".zip", ".txt")
+SCRIPT_CHECKPOINT_VERSION = 2
 
 
 def cfg() -> dict:
@@ -201,6 +202,14 @@ def category_for(t: dict, d: str) -> str | None:
     return rot[_date.fromisoformat(d).weekday() % len(rot)]
 
 
+def checkpoint_for(t: dict, key: dict) -> dict:
+    pending = t.get("script_checkpoint") or {}
+    if pending.get("key") != key:
+        pending = {"key": key}
+        t["script_checkpoint"] = pending
+    return pending
+
+
 def make_script(t: dict, d: str, feedback: str = "") -> None:
     from . import writer
 
@@ -212,11 +221,9 @@ def make_script(t: dict, d: str, feedback: str = "") -> None:
              f"Gemini curiosity research + script likh raha hai…") if explainer() else
             (f"📰 <b>Aaj ka news short</b> — {('category: <b>' + category + '</b> · ') if category else ''}"
              f"Gemini latest US news research kar raha hai…"))
-    key = {"date": d, "topic": topic, "category": category, "feedback": feedback, "style": writer.style(), "version": 1}
-    pending = t.get("script_checkpoint") or {}
-    if pending.get("key") != key:
-        pending = {"key": key}
-        t["script_checkpoint"] = pending
+    key = {"date": d, "topic": topic, "category": category, "feedback": feedback,
+           "style": writer.style(), "version": SCRIPT_CHECKPOINT_VERSION}
+    pending = checkpoint_for(t, key)
     research = pending.get("research") or (day.get("research") if feedback else None)
     if not research:
         research = writer.research(t.get("history", []), topic, category)

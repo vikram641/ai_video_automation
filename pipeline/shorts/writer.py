@@ -209,6 +209,8 @@ Rules:
 - Pick ONE counter-intuitive curiosity: a "what would happen if…", "why does…" or "how does X really work" with a
   surprising answer and a clear mechanism that can be explained in ~20 seconds, and that can be DRAWN as a story in
   2–3 locations with simple objects.
+- The headline, hook idea, and every fact must be about that SAME curiosity. Do not combine examples from separate
+  category ideas (for example records, laws, and alternate history); select one and omit the others.
 - AVOID: tragedies/deaths as the main topic, graphic content, politics, medical advice, anything disputed.
 - Already covered recently (do NOT repeat): {done}
 
@@ -735,7 +737,8 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
     def critique(candidate):
         return router.generate("script_critic", story_quality.review_prompt(candidate, research_text) + ("\nReject if not directly answering owner topic: " + json.dumps(topic) if topic else ""),
                                types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
-                               validate=lambda text: story_quality.parse_review(text, threshold)).text
+                               validate=lambda text: story_quality.parse_review(text, threshold),
+                               purpose="final_qa").text
 
     def repair(candidate, report):
         request = story_quality.repair_prompt(
@@ -743,7 +746,7 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
             min_words=min_words, max_words=max_words, min_shots=min_shots,
         )
         result = router.generate("script", request, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
-                                 validate=validate_response)
+                                 validate=validate_response, purpose="final_qa")
         return story_quality.parse_script(result.text)
 
     raw, report = story_quality.editorial_loop(draft, critique, validate, attempts=attempts, threshold=threshold,

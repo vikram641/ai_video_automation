@@ -18,6 +18,11 @@ class RouterTests(unittest.TestCase):
             self.assertEqual(router.generate('script', 'prompt', self.config, validate=lambda t: int(t)), 'fallback')
             fallback.assert_called_once()
 
+    def test_fallback_preserves_budget_purpose(self):
+        with patch.object(router, 'CFG', self.cfg), patch.object(router, '_openrouter', side_effect=RuntimeError('offline')), patch.object(router.gemini, 'generate', return_value='fallback') as fallback:
+            router.generate('script_critic', 'prompt', self.config, purpose='final_qa')
+            self.assertEqual(fallback.call_args.kwargs['purpose'], 'final_qa')
+
     def test_native_tools(self):
         self.config.tools = ['search']
         with patch.object(router, 'CFG', self.cfg), patch.object(router, '_openrouter') as call, patch.object(router.gemini, 'generate', return_value='native'):

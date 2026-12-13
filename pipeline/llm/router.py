@@ -37,13 +37,13 @@ def _openrouter(contents, config, model):
     return SimpleNamespace(text=text)
 
 
-def generate(task, contents, config, validate=None, quota=''):
+def generate(task, contents, config, validate=None, quota='', purpose=''):
     settings = CFG.get('llm') or {}
     route = (settings.get('routes') or {}).get(task) or {}
     # Native search and image requests cannot be silently converted into text requests.
     if (not settings.get('enabled') or route.get('provider') != 'openrouter'
             or not isinstance(contents, str) or getattr(config, 'tools', None)):
-        return gemini.generate(contents, config, validate=validate, quota=quota)
+        return gemini.generate(contents, config, validate=validate, quota=quota, purpose=purpose)
     model = os.environ.get(route.get('model_env', ''), '').strip() or route.get('model', '')
     # Avoid accidental paid model selection; free router or explicit :free models only.
     if model and (model.endswith(':free') or model == 'openrouter/free' or settings.get('allow_paid', False)):
@@ -61,4 +61,4 @@ def generate(task, contents, config, validate=None, quota=''):
             print(f'[LLM FALLBACK] task={task} provider=openrouter error={type(exc).__name__}: ' + str(exc).replace(os.environ.get('OPENROUTER_API_KEY') or '\x00', '[REDACTED]')[:300], flush=True)
     else:
         log.warning('LLM task=%s no permitted OpenRouter model; Gemini fallback', task)
-    return gemini.generate(contents, config, validate=validate, quota=quota)
+    return gemini.generate(contents, config, validate=validate, quota=quota, purpose=purpose)

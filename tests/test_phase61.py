@@ -11,6 +11,15 @@ class ResearchTests(unittest.TestCase):
         result = r.notes('test', self.sources, lambda _:json.dumps({'headline':'Test','facts':[{'source':0,'quote':q} for q in self.quotes]}))
         self.assertIn('RETRIEVED_SOURCE_EXCERPTS',result)
         self.assertIn(self.quotes[0],result)
+
+    def test_notes_only_publish_selected_source(self):
+        second_quotes = [f'This is another sufficiently long factual source sentence number {i}.' for i in range(4)]
+        sources = self.sources + [{'url':'https://en.wikipedia.org/wiki/Other','title':'Other','text':' '.join(second_quotes)}]
+        result = r.notes('test', sources, lambda _: json.dumps({
+            'headline':'Test', 'facts':[{'source':0, 'quote':quote} for quote in self.quotes]
+        }))
+        self.assertIn(self.sources[0]['url'], result)
+        self.assertNotIn(sources[1]['url'], result)
     def test_invented_quote(self):
         with self.assertRaises(ValueError):
             r.notes('test',self.sources,lambda _:json.dumps({'headline':'Test','facts':[{'source':0,'quote':'Invented claim that is definitely not in the article.'}]}))
