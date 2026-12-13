@@ -176,8 +176,8 @@
     },
     "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Odd Laws, Record Cataloging, and 'What If' Historical Scenarios\nFACTS:\n1. As conjecture grounded in historical fact, alternate history stories explore \"what if?\" scenarios about pivotal events in human history and depict outcomes diverge significantly from the historical record. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n2. These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n3. Guinness World Records (), known from its inception in 1955 until 1999 as The Guinness Book of Records and in previous United States editions as The Guinness Book of World Records, is a British reference book published annually, listing world records both of human achievements and the extremes of the natural world. (Source: https://en.wikipedia.org/wiki/Guinness_World_Records)\n4. Sir Hugh Beaver created the concept in order to settle pub debates, and twin brothers Norris and Ross McWhirter co-founded the book in London in late August 1955. (Source: https://en.wikipedia.org/wiki/Guinness_World_Records)\n5. The organisation employs record adjudicators to verify the authenticity of the setting and breaking of records. (Source: https://en.wikipedia.org/wiki/Guinness_World_Records)\n6. Blue laws (also known as Sunday laws, Sunday trade laws, and Sunday closing laws) are laws restricting or banning certain activities on specified days, usually Sundays in the western world. (Source: https://en.wikipedia.org/wiki/Blue_law)\n7. The laws also place limitations on a range of other endeavors—including travel, fashions, hunting, professional sports, stage performances, movie showings, and gambling. (Source: https://en.wikipedia.org/wiki/Blue_law)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Alternate_history\nhttps://en.wikipedia.org/wiki/Blue_law\nhttps://en.wikipedia.org/wiki/Guinness_World_Records",
     "draft": {
-      "title": "Records, Blue Laws, and Alternate Histories",
-      "description": "Discover how Guinness World Records began from pub debates, how Sunday blue laws restricted society, and how alternate history imagines divergent realities.",
+      "title": "The Guinness Book of Records, Blue Laws, and Alternate History",
+      "description": "Explore how The Guinness Book of Records originated, how Sunday blue laws set legal limits, and how alternate history examines speculative realities.",
       "tags": [
         "guinness world records",
         "blue laws",
@@ -232,33 +232,7 @@
       },
       "scenes": [
         {
-          "narration": "How do records, blue laws, and alternate histories connect?",
-          "set": "record_stadium",
-          "props": [
-            {
-              "name": "giant_record_book",
-              "slot": "center",
-              "text": "RECORDS"
-            }
-          ],
-          "characters": [
-            {
-              "who": "adjudicator",
-              "expression": "neutral",
-              "action": "point"
-            }
-          ],
-          "focus": 0,
-          "target": "center",
-          "screen_text": "THREE PERSPECTIVES",
-          "stat": "HISTORIC RECORDS",
-          "photo": "",
-          "camera": "push_in",
-          "mood": "day",
-          "accent": "#d4af37"
-        },
-        {
-          "narration": "Hugh Beaver created the concept for pub debates.",
+          "narration": "Hugh Beaver created a guide settling pub debates.",
           "set": "victorian_pub",
           "props": [],
           "characters": [
@@ -271,14 +245,14 @@
           "focus": 0,
           "target": null,
           "screen_text": "PUB DEBATES",
-          "stat": "BEAVER'S CONCEPT",
+          "stat": "1951 CONCEPT",
           "photo": "",
           "camera": "over_shoulder",
           "mood": "day",
           "accent": "#2b4c7e"
         },
         {
-          "narration": "Norris and Ross McWhirter co-founded the book in London.",
+          "narration": "Norris and Ross McWhirter founded it in 1955.",
           "set": "vintage_office",
           "props": [],
           "characters": [
@@ -295,21 +269,21 @@
           ],
           "focus": 0,
           "target": null,
-          "screen_text": "MCWHIRTER TWINS",
-          "stat": "CO-FOUNDERS",
+          "screen_text": "LONDON 1955",
+          "stat": "MCWHIRTER TWINS",
           "photo": "",
           "camera": "wide",
           "mood": "day",
           "accent": "#554433"
         },
         {
-          "narration": "Originally titled The Guinness Book of Records, it catalogs achievements.",
+          "narration": "Titled The Guinness Book of Records, it cataloged achievements.",
           "set": "vintage_office",
           "props": [
             {
               "name": "giant_record_book",
               "slot": "left",
-              "text": "AUG 1955"
+              "text": "RECORDS"
             }
           ],
           "characters": [
@@ -321,15 +295,15 @@
           ],
           "focus": 0,
           "target": "left",
-          "screen_text": "LONDON 1955",
-          "stat": "1955 LAUNCH",
+          "screen_text": "HUMAN ACHIEVEMENTS",
+          "stat": "ANNUAL CATALOG",
           "photo": "A pristine vintage 1950s hardcover reference book bound in blue cloth on an oak desk under soft archive lighting.",
           "camera": "medium",
           "mood": "day",
           "accent": "#d4af37"
         },
         {
-          "narration": "It also documents natural world extremes.",
+          "narration": "This British reference book also documented natural extremes.",
           "set": "vintage_office",
           "props": [
             {
@@ -348,14 +322,14 @@
           "focus": 0,
           "target": "center",
           "screen_text": "NATURAL EXTREMES",
-          "stat": "WORLD RECORDS",
+          "stat": "WORLD DATA",
           "photo": "",
           "camera": "close_up",
           "mood": "day",
           "accent": "#2b4c7e"
         },
         {
-          "narration": "Official adjudicators verify setting and breaking records.",
+          "narration": "Official adjudicators verified setting and breaking records.",
           "set": "record_stadium",
           "props": [
             {
@@ -373,7 +347,7 @@
           ],
           "focus": 0,
           "target": "right",
-          "screen_text": "ADJUDICATION",
+          "screen_text": "VERIFICATION",
           "stat": "VERIFIED FEATS",
           "photo": "",
           "camera": "low_angle",
@@ -381,7 +355,7 @@
           "accent": "#1a1a2e"
         },
         {
-          "narration": "While records track achievements, blue laws set societal boundaries.",
+          "narration": "Beyond cataloged records, societies enforced strict legal boundaries.",
           "set": "vintage_office",
           "props": [
             {
@@ -399,16 +373,16 @@
           ],
           "focus": 0,
           "target": "right",
-          "screen_text": "BLUE LAWS",
-          "stat": "SOCIETAL RULES",
+          "screen_text": "STATUTORY LIMITS",
+          "stat": "LEGAL BOUNDARIES",
           "photo": "",
-          "camera": "medium",
+          "camera": "over_shoulder",
           "mood": "day",
           "accent": "#554433"
         },
         {
-          "narration": "These statutes restrict activities on Sundays in western nations.",
-          "set": "vintage_office",
+          "narration": "Blue laws restricted or banned activities on Sundays.",
+          "set": "victorian_pub",
           "props": [
             {
               "name": "vintage_law_gavel",
@@ -425,15 +399,15 @@
           ],
           "focus": 0,
           "target": "center",
-          "screen_text": "SUNDAY RESTRICTIONS",
-          "stat": "WESTERN LAWS",
+          "screen_text": "BLUE LAWS",
+          "stat": "SUNDAY BANS",
           "photo": "",
-          "camera": "close_up",
+          "camera": "push_in",
           "mood": "day",
           "accent": "#2b4c7e"
         },
         {
-          "narration": "They place limitations on trade and travel.",
+          "narration": "These statutes placed legal limitations on commercial trade.",
           "set": "vintage_office",
           "props": [
             {
@@ -451,17 +425,23 @@
           ],
           "focus": 0,
           "target": "left",
-          "screen_text": "TRADE & TRAVEL",
-          "stat": "LIMITATIONS",
+          "screen_text": "COMMERCIAL LIMITS",
+          "stat": "TRADE RESTRICTIONS",
           "photo": "",
-          "camera": "push_in",
+          "camera": "medium",
           "mood": "day",
           "accent": "#1a1a2e"
         },
         {
-          "narration": "Statutes also restricted fashions and hunting.",
-          "set": "vintage_office",
-          "props": [],
+          "narration": "Related statutes restricted travel, personal fashions, and hunting.",
+          "set": "victorian_pub",
+          "props": [
+            {
+              "name": "vintage_law_gavel",
+              "slot": "right",
+              "text": "TRAVEL"
+            }
+          ],
           "characters": [
             {
               "who": "adjudicator",
@@ -470,21 +450,21 @@
             }
           ],
           "focus": 0,
-          "target": null,
-          "screen_text": "FASHION & HUNTING",
-          "stat": "STATUTORY LIMITS",
+          "target": "right",
+          "screen_text": "PERSONAL CODES",
+          "stat": "FASHIONS & HUNTING",
           "photo": "",
           "camera": "wide",
           "mood": "day",
           "accent": "#445533"
         },
         {
-          "narration": "Blue laws banned professional sports and performances.",
-          "set": "vintage_office",
+          "narration": "Sunday laws banned professional sports and stage performances.",
+          "set": "record_stadium",
           "props": [
             {
               "name": "vintage_law_gavel",
-              "slot": "right",
+              "slot": "left",
               "text": "SPORTS"
             }
           ],
@@ -496,22 +476,22 @@
             }
           ],
           "focus": 0,
-          "target": "right",
-          "screen_text": "SPORTS & STAGE",
-          "stat": "PERFORMANCE BANS",
+          "target": "left",
+          "screen_text": "PUBLIC ENTERTAINMENT",
+          "stat": "STAGE & SPORTS BANS",
           "photo": "",
-          "camera": "medium",
+          "camera": "low_angle",
           "mood": "day",
           "accent": "#d4af37"
         },
         {
-          "narration": "Movie showings and gambling were also prohibited.",
+          "narration": "Additional restrictions prohibited movie showings and gambling.",
           "set": "vintage_office",
           "props": [
             {
               "name": "vintage_law_gavel",
               "slot": "center",
-              "text": "BANNED"
+              "text": "CINEMA"
             }
           ],
           "characters": [
@@ -524,67 +504,41 @@
           "focus": 0,
           "target": "center",
           "screen_text": "MOVIES & GAMBLING",
-          "stat": "PROHIBITED ACTIVITIES",
+          "stat": "PROHIBITED ACTS",
           "photo": "",
           "camera": "close_up",
           "mood": "day",
           "accent": "#2b4c7e"
         },
         {
-          "narration": "Beyond legal boundaries, alternate history reimagines reality.",
+          "narration": "Beyond legal codes, alternate history explores speculative scenarios.",
           "set": "record_stadium",
           "props": [
             {
               "name": "history_timeline_map",
               "slot": "center",
-              "text": "REIMAGINE"
-            }
-          ],
-          "characters": [
-            {
-              "who": "adjudicator",
-              "expression": "neutral",
-              "action": "point"
-            }
-          ],
-          "focus": 0,
-          "target": "center",
-          "screen_text": "REIMAGINED PAST",
-          "stat": "SPECULATIVE FICTION",
-          "photo": "",
-          "camera": "medium",
-          "mood": "day",
-          "accent": "#554433"
-        },
-        {
-          "narration": "These works explore what if scenarios about historical events.",
-          "set": "record_stadium",
-          "props": [
-            {
-              "name": "history_timeline_map",
-              "slot": "left",
               "text": "WHAT IF"
             }
           ],
           "characters": [
             {
               "who": "adjudicator",
-              "expression": "neutral",
+              "expression": "excited",
               "action": "talk"
             }
           ],
           "focus": 0,
-          "target": "left",
-          "screen_text": "WHAT IF SCENARIOS",
-          "stat": "PIVOTAL EVENTS",
+          "target": "center",
+          "screen_text": "SPECULATIVE PAST",
+          "stat": "WHAT IF SCENARIOS",
           "photo": "",
-          "camera": "push_in",
+          "camera": "dolly_right",
           "mood": "day",
-          "accent": "#1a1a2e"
+          "accent": "#554433"
         },
         {
-          "narration": "They represent conjecture grounded in historical fact.",
-          "set": "record_stadium",
+          "narration": "These works present conjecture grounded in historical fact.",
+          "set": "vintage_office",
           "props": [
             {
               "name": "history_timeline_map",
@@ -594,49 +548,49 @@
           ],
           "characters": [
             {
-              "who": "adjudicator",
-              "expression": "neutral",
+              "who": "norris",
+              "expression": "happy",
               "action": "talk"
             }
           ],
           "focus": 0,
           "target": "left",
-          "screen_text": "HISTORICAL FACT",
-          "stat": "GROUNDED CONJECTURE",
+          "screen_text": "GROUNDED CONJECTURE",
+          "stat": "HISTORICAL FACT",
           "photo": "",
           "camera": "medium",
           "mood": "day",
-          "accent": "#d4af37"
+          "accent": "#1a1a2e"
         },
         {
-          "narration": "Outcomes diverge significantly from the recorded past.",
-          "set": "record_stadium",
+          "narration": "Stories reexamine pivotal events, depicting divergent human realities.",
+          "set": "victorian_pub",
           "props": [
             {
               "name": "history_timeline_map",
               "slot": "right",
-              "text": "DIVERGE"
+              "text": "PIVOTAL"
             }
           ],
           "characters": [
             {
-              "who": "adjudicator",
-              "expression": "neutral",
-              "action": "point"
+              "who": "ross",
+              "expression": "happy",
+              "action": "talk"
             }
           ],
           "focus": 0,
           "target": "right",
-          "screen_text": "DIVERGENT OUTCOMES",
-          "stat": "RECORDED PAST",
+          "screen_text": "PIVOTAL EVENTS",
+          "stat": "DIVERGENT REALITIES",
           "photo": "",
-          "camera": "dolly_right",
+          "camera": "over_shoulder",
           "mood": "day",
-          "accent": "#2b4c7e"
+          "accent": "#d4af37"
         },
         {
-          "narration": "Works feature a point of divergence altering history.",
-          "set": "record_stadium",
+          "narration": "Each narrative features a clear point of divergence.",
+          "set": "vintage_office",
           "props": [
             {
               "name": "history_timeline_map",
@@ -646,40 +600,40 @@
           ],
           "characters": [
             {
-              "who": "adjudicator",
-              "expression": "excited",
-              "action": "talk"
+              "who": "norris",
+              "expression": "neutral",
+              "action": "point"
             }
           ],
           "focus": 0,
           "target": "center",
           "screen_text": "POINT OF DIVERGENCE",
-          "stat": "ALTERED HISTORY",
+          "stat": "KEY TURNING POINT",
           "photo": "",
           "camera": "crane_up",
           "mood": "day",
           "accent": "#554433"
         },
         {
-          "narration": "That change alters the course of events.",
-          "set": "record_stadium",
+          "narration": "This change alters the subsequent course of events.",
+          "set": "victorian_pub",
           "props": [
             {
               "name": "history_timeline_map",
-              "slot": "center",
+              "slot": "right",
               "text": "COURSE"
             }
           ],
           "characters": [
             {
-              "who": "adjudicator",
-              "expression": "excited",
-              "action": "point"
+              "who": "ross",
+              "expression": "happy",
+              "action": "talk"
             }
           ],
           "focus": 0,
-          "target": "center",
-          "screen_text": "SUBSEQUENT COURSE",
+          "target": "right",
+          "screen_text": "ALTERED COURSE",
           "stat": "EVENT SHIFT",
           "photo": "",
           "camera": "push_in",
@@ -687,12 +641,12 @@
           "accent": "#1a1a2e"
         },
         {
-          "narration": "Resulting ramifications unfold across alternate timelines.",
+          "narration": "Resulting ramifications unfold across imaginary timelines, reshaping society.",
           "set": "record_stadium",
           "props": [
             {
               "name": "history_timeline_map",
-              "slot": "right",
+              "slot": "left",
               "text": "TIMELINES"
             }
           ],
@@ -704,39 +658,91 @@
             }
           ],
           "focus": 0,
-          "target": "right",
+          "target": "left",
           "screen_text": "RAMIFICATIONS",
-          "stat": "TIMELINE EFFECTS",
+          "stat": "SOCIETAL IMPACT",
           "photo": "",
-          "camera": "dolly_right",
+          "camera": "low_angle",
           "mood": "day",
           "accent": "#d4af37"
         },
         {
-          "narration": "Together, records, statutes, and alternate histories map reality.",
+          "narration": "Divergent paths reveal how recorded history can shift.",
           "set": "record_stadium",
           "props": [
             {
-              "name": "giant_record_book",
+              "name": "history_timeline_map",
               "slot": "center",
-              "text": "REALITY"
+              "text": "PATHS"
             }
           ],
           "characters": [
             {
               "who": "adjudicator",
               "expression": "excited",
-              "action": "celebrate"
+              "action": "point"
             }
           ],
           "focus": 0,
           "target": "center",
-          "screen_text": "MAPPING REALITY",
-          "stat": "HUMAN HISTORY",
+          "screen_text": "HISTORICAL SHIFTS",
+          "stat": "SPECULATIVE PATHS",
           "photo": "",
           "camera": "wide",
           "mood": "day",
           "accent": "#2b4c7e"
+        },
+        {
+          "narration": "Examining achievements, rules, and alternate timelines deepens perspective.",
+          "set": "vintage_office",
+          "props": [
+            {
+              "name": "giant_record_book",
+              "slot": "left",
+              "text": "INSIGHT"
+            }
+          ],
+          "characters": [
+            {
+              "who": "norris",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "THREE PERSPECTIVES",
+          "stat": "CULTURAL INSIGHT",
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#554433"
+        },
+        {
+          "narration": "Together, these elements record, restrict, and reimagine history.",
+          "set": "record_stadium",
+          "props": [
+            {
+              "name": "giant_record_book",
+              "slot": "center",
+              "text": "HISTORY"
+            }
+          ],
+          "characters": [
+            {
+              "who": "adjudicator",
+              "expression": "happy",
+              "action": "wave"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "HUMAN HISTORY",
+          "stat": "FACT & FICTION",
+          "photo": "",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#d4af37"
         }
       ],
       "new_objects": [
