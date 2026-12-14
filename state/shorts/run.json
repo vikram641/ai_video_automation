@@ -128,8 +128,35 @@
       "error": "Object QA blocked render (no verified semantic replacement): earth_orbit_view, gravity_diagram_board, iss_command_module, space_station_hull"
     },
     "2026-12-14": {
-      "tries": 0,
-      "status": "retry"
+      "tries": 1,
+      "status": "sent",
+      "objects": {
+        "made": [
+          "deep_space_void"
+        ],
+        "failed": {
+          "physics_observatory": "v1: VISUAL REVIEW 0/10: Unreadable and irrelevant generic placeholder text 'WELCOME'; Low material contrast and empty floor space; Generic primitive composition fails to represent a rich physics observatory set",
+          "event_horizon_sphere": "v1: VISUAL REVIEW 0/10: Uncontrolled floating random colored sticks and tiny dots instead of proper accretion disk geometry; Muddy and sparse visual hierarchy; Lacks detailed black hole lensing effects",
+          "spacetime_grid_table": "v1: VISUAL REVIEW 0/10: Unreadable placeholder text 'WELCOME' and 'HORIZON CAPTURE'; Clunky, misaligned geometry with awkward intersecting struts; Poor visual fidelity and muddy styling",
+          "astronaut_hud_gauge": "v1: VISUAL REVIEW 0/10: Unreadable and irrelevant placeholder text 'WELCOME'; Crude floating lines and primitive pedestal geometry; Does not match brief for a translucent green holographic visor display"
+        }
+      },
+      "fallbacks": [
+        "astronaut_hud_gauge → phone",
+        "event_horizon_sphere → (skipped)",
+        "physics_observatory → lab",
+        "spacetime_grid_table → chart"
+      ],
+      "voice": "user+whisper",
+      "seconds": 75.6,
+      "render_min": 44.7,
+      "notes": [
+        "astronaut_hud_gauge → phone",
+        "event_horizon_sphere → (skipped)",
+        "physics_observatory → lab",
+        "spacetime_grid_table → chart"
+      ],
+      "photos": 0
     }
   },
   "validations": {}
