@@ -35,7 +35,7 @@ def cfg() -> dict:
 
 
 def _cache_path(o: dict) -> Path:
-    key = hashlib.sha256(json.dumps(["qa-v5-cinematic", o, cfg().get("min_score", 8), cfg().get("designs", 1)], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps(["qa-v6-typed-kit", o, cfg().get("min_score", 8), cfg().get("designs", 1)], sort_keys=True).encode()).hexdigest()
     return Path(os.environ.get("SHORTS_OBJECT_CACHE", "state/shorts/object_cache")) / (key + ".json")
 
 
@@ -75,30 +75,37 @@ def parse_files(text: str) -> list[tuple[str, str]]:
 def _prompt(name: str, kind: str, description: str, context: str, designs: int, feedback: str, prev: str) -> str:
     p = library.prompt_text(name, kind, description, context, n_designs=designs)
     p += ("\n\nIMPORTANT: output ONLY ```tsx code blocks (one per design), no prose. The code is compiled and rendered "
-          "automatically; it must work on the first try: import ONLY from 'react', 'three' and '../../kit'; use only "
-          "components/helpers listed above with exactly those prop names; never `new` a three.js object per frame; "
+          "automatically; import ONLY from 'react' and '../../kit'. Use the listed kit components and <group> "
+          "containers only; do not import "
+          "three, write raw <mesh>/<geometry>/<material> JSX, or invent component props. The code must type-check; "
           "In JSX text escape literal angle brackets using entities or string expressions. Never use raw > or < in JSX text. "
-          "no text longer than a few words. Make it look rich and specific to the description (props, details, colour "
-          "accents, a bit of `t` animation) — it must read clearly in a vertical 9:16 frame. For sets put recognizable focal geometry behind z=-2 or above y=4; ClearZone hides central geometry. For props use opaque visible meshes with lighting-independent accents and a recognizable silhouette. Keep the centre of the frame "
+          "No text longer than a few words. Make it specific and immediately recognizable: build a strong silhouette "
+          "first, then add a small number of functional details and contrasting materials. Use roughly 8–24 purposeful "
+          "kit pieces, not piles of unrelated primitives. Keep it readable in a vertical 9:16 frame. For sets put "
+          "recognizable focal geometry behind z=-2 or above y=4; ClearZone hides central geometry. For props use "
+          "opaque pieces and a recognizable silhouette. Keep the centre of the frame "
           "clear for the characters. NEVER put large transparent / glowing spheres, discs or light cones in front of "
           "screens, signs or the centre (they wash out the text): lights are small fixtures above or behind, screens "
           "stay fully readable. Screen/sign text must fit the story (no 'BREAKING NEWS' unless the story is news).")
     p += ("\nCINEMATIC ART DIRECTION: build a coherent environment with foreground, middle ground and distant layers; "
           "use bevel-like edge details, structural seams, panels, fasteners and recognizable functional parts where appropriate. "
-          "Use physically plausible meshStandardMaterial roughness and metalness, restrained saturated accents, and contrasting "
-          "materials instead of uniform plastic colors. Keep silhouettes readable on mobile. Animate the actual mechanism "
+          "Use the kit's metal/emissive/opacity props sparingly, with restrained saturated accents and contrasting materials. "
+          "Keep silhouettes readable on mobile. Animate the actual mechanism "
           "described in the brief with deterministic time-based motion, not arbitrary spinning or bouncing. "
           "For sets, use repeated architectural details and depth cues without obstructing the central action. "
           "Reuse geometry through groups or bounded arrays; avoid expensive shaders, external textures and excessive mesh counts.")
-    p += ("\nTYPESCRIPT TYPE SAFETY: roughness, metalness, opacity, emissiveIntensity, alphaTest, geometry args, "
-          "position, rotation and array scale values are numbers; never put booleans in them. transparent, depthWrite, "
-          "castShadow, receiveShadow, visible, wireframe and flatShading are booleans; never use 0/1 for these flags. "
-          "Mat's metal and flat props are booleans. Use only these palette keys: white, offWhite, ink, dark, navy, "
+    p += ("\nTYPESCRIPT TYPE SAFETY: position, rotation, Stick.from/to, and Box.size are three-number arrays; Plane.size "
+          "is a two-number array; scale is a number or a three-number array. Dimensions, radius, height, opacity, and "
+          "emissiveIntensity are numbers. Kit flags such as metal, flat, and open are booleans, never 0/1. "
+          "Use only these palette keys: white, offWhite, ink, dark, navy, "
           "blue, sky, teal, green, yellow, orange, red, pink, purple, brown, wood, gray, steel, black, screen, glow. "
-          "For compiler errors, correct the specific prop/value type and use an existing palette key; do not cast with `any`.")
+          "Examples: <Box position={[0, 1, 0]} size={[1, 0.5, 0.2]} color={palette.dark} metal />; "
+          "<Cyl position={[0, 0.5, 0]} r={0.4} h={1} sides={24} color={palette.steel} />; "
+          "<Stick from={[-0.5, 0, 0]} to={[0.5, 1, 0]} r={0.03} color={palette.ink} />. "
+          "For compiler errors, correct the specific prop/value type; do not cast with `any`.")
     if feedback:
         p += (f"\n\nYOUR PREVIOUS ATTEMPT FAILED. Error:\n{feedback[:1500]}\n\nPrevious code:\n```tsx\n{prev[:14000]}\n```\n"
-              "Fix every listed compiler error and return the complete corrected file(s). Inspect each failing JSX prop and correct both the prop name and value type: numeric material values must be numbers; boolean material/mesh flags must be true or false. Replace unknown palette properties with one of the listed keys. Prefer native React Three Fiber mesh, boxGeometry, sphereGeometry, cylinderGeometry and meshStandardMaterial instead of custom kit helpers when their signatures are uncertain. All position, rotation and scale vectors must have three numbers. Never reference undeclared components.")
+              "Fix every listed compiler error and return the complete corrected file(s). Inspect each failing JSX prop and correct both the prop name and value type. Replace unknown palette properties with one of the listed keys. Use documented kit helpers instead of raw React Three Fiber elements when a signature is uncertain. All position, rotation, from/to and Box size vectors must have three numbers. Never reference undeclared components.")
     return p
 
 
@@ -221,7 +228,7 @@ def _write_code(o: dict, context: str, designs: int, feedback: str, prev: str, k
     """One Gemini call → ([(file, source)], error)."""
     try:
         r = router.generate("object_generation", _prompt(o["name"], o["kind"], o.get("description", ""), context, designs, feedback, prev),
-                            types.GenerateContentConfig(temperature=0.7 if k == 0 else 0.4),
+                            types.GenerateContentConfig(temperature=0.25 if k == 0 else 0.15),
                             validate=_validate_code_response, purpose="object_generation")
         files = parse_files(r.text or "")[:designs]
         return (files, "") if files else ([], "Gemini returned no code block with `export default`")

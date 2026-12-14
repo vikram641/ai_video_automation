@@ -701,10 +701,20 @@ def _fit_length(audio: Path, work: Path) -> Path:
 
 
 def require_verified_assets(script: dict, lib: dict) -> None:
-    used = {sc.get("set") for sc in script["scenes"]} | {p["name"] for sc in script["scenes"] for p in sc.get("props", [])}
-    missing = sorted(n for n in used if n and not lib.get(n, {}).get("designs"))
+    missing = set()
+    for sc in script["scenes"]:
+        name = sc.get("set")
+        if name:
+            asset = lib.get(name) or {}
+            if asset.get("kind") != "set" or not asset.get("designs"):
+                missing.add(name)
+        for prop in sc.get("props", []):
+            name = prop.get("name")
+            asset = lib.get(name) or {}
+            if asset.get("kind") != "prop" or not asset.get("designs"):
+                missing.add(name)
     if missing:
-        raise RuntimeError("Object QA blocked render (no verified semantic replacement): " + ", ".join(missing))
+        raise RuntimeError("Object QA blocked render (unverified final scene assets): " + ", ".join(sorted(missing)))
 
 
 def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
@@ -731,9 +741,9 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
             finally:
                 made = [o["name"] for o in script.get("new_objects", []) if o["name"] not in before and o["name"] in library.sync()]
         lib = library.sync()
-        if explainer():
-            require_verified_assets(script, lib)
         script2, notes = render.substitute(script, lib)
+        if explainer():
+            require_verified_assets(script2, lib)
         if explainer() and notes:
             rs["fallbacks"] = notes
             tg.send("⚠️ Compatible library fallbacks used: " + tg.esc("; ".join(notes)))

@@ -12,9 +12,11 @@ class ObjectQA(unittest.TestCase):
             "Type 'number' is not assignable to type 'boolean'; palette.cyan does not exist",
             'export default function Wrong() { return null; }',
         )
-        self.assertIn('boolean material/mesh flags must be true or false', prompt)
+        self.assertIn('Kit flags such as metal, flat, and open are booleans, never 0/1', prompt)
         self.assertIn('Replace unknown palette properties with one of the listed keys', prompt)
         self.assertIn('palette keys: white, offWhite', prompt)
+        self.assertIn('do not import three, write raw <mesh>/<geometry>/<material> JSX', prompt)
+        self.assertIn('8–24 purposeful kit pieces', prompt)
 
     def test_review_unavailable(self):
         self.assertEqual(objgen.review(Path('/nonexistent-preview.png'), {'name':'x'})[0], 0)

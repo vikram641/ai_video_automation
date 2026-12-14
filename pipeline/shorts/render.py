@@ -93,20 +93,29 @@ def substitute(script: dict, lib: dict) -> tuple[dict, list[str]]:
     fb = {o["name"]: o.get("fallback") for o in script.get("new_objects", [])}
     notes = []
     out = json.loads(json.dumps(script))
+
+    def verified(name: str | None, kind: str) -> bool:
+        asset = lib.get(name) or {}
+        return asset.get("kind") == kind and bool(asset.get("designs"))
+
     for sc in out["scenes"]:
-        if sc.get("set") and sc["set"] not in lib:
-            new = fb.get(sc["set"]) if fb.get(sc["set"]) in lib else None
-            notes.append(f"{sc['set']} → {new or 'plain background'}")
+        if sc.get("set") and not verified(sc["set"], "set"):
+            old = sc["set"]
+            candidate = fb.get(old)
+            new = candidate if verified(candidate, "set") else None
+            notes.append(f"{old} → {new or 'plain background'}")
             sc["set"] = new
         keep = []
         for p in sc.get("props", []):
-            if p["name"] in lib:
+            if verified(p["name"], "prop"):
                 keep.append(p)
-            elif fb.get(p["name"]) in lib:
-                notes.append(f"{p['name']} → {fb[p['name']]}")
-                keep.append({**p, "name": fb[p["name"]]})
             else:
-                notes.append(f"{p['name']} → (skipped)")
+                candidate = fb.get(p["name"])
+                if verified(candidate, "prop"):
+                    notes.append(f"{p['name']} → {candidate}")
+                    keep.append({**p, "name": candidate})
+                else:
+                    notes.append(f"{p['name']} → (skipped)")
         sc["props"] = keep
     return out, sorted(set(notes))
 

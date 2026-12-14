@@ -37,7 +37,7 @@ class Phase12Tests(unittest.TestCase):
     def test_substitution_does_not_mutate_input(self):
         env = load_functions("pipeline/shorts/render.py", {"substitute"}, dict(json=json))
         script = {"new_objects": [{"name": "a", "fallback": "b"}], "scenes": [{"set": None, "props": [{"name": "a"}]}]}
-        result, notes = env["substitute"](script, {"b": {"kind": "prop"}})
+        result, notes = env["substitute"](script, {"b": {"kind": "prop", "designs": ["v1"]}})
         self.assertEqual(result["scenes"][0]["props"][0]["name"], "b")
         self.assertEqual(script["scenes"][0]["props"][0]["name"], "a")
         self.assertTrue(notes)
@@ -47,7 +47,9 @@ class Phase12Tests(unittest.TestCase):
         first.models.generate_content.side_effect = RuntimeError("Cannot send a request, as the client has been closed.")
         response = Mock()
         second.models.generate_content.return_value = response
-        env = load_functions("pipeline/gemini.py", {"generate"}, dict(models=lambda quota: ["test"], client=Mock(side_effect=[first, second]), _client=first))
+        env = load_functions("pipeline/gemini.py", {"generate"}, dict(
+            models=lambda quota: ["test"], client=Mock(side_effect=[first, second]), _client=first,
+            reserve_request=lambda purpose: None))
         self.assertIs(env["generate"]("prompt", {}), response)
         self.assertIsNone(env["_client"])
 

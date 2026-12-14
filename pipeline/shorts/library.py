@@ -362,7 +362,8 @@ Each file must be complete and self-contained, in exactly this shape:
 ```tsx
 import React from 'react';
 import {{Box, Cyl, Sphere, Cone, Capsule, Torus, Plane, Stick, Screen, Label, Glow,
-        Floor, Sky, Stars, Lights, Particles, Shadow, palette, wave, ease, rand,
+        Floor, Sky, Stars, Lights, Particles, Shadow, Tree, Road, Grass, Cloud, Car, Fence,
+        palette, wave, ease, rand,
         ObjectMeta, ObjectProps}} from '../../kit';
 
 export const meta: ObjectMeta = {{name: '{name}', kind: '{kind}', description: 'one line: what this design looks like'}};
@@ -376,7 +377,7 @@ export default function {comp}({{t, text, accent}}: ObjectProps) {{
 }}
 ```
 
-KIT (the ONLY things you may import; every piece takes position/rotation/scale, color, emissive, opacity, metal):
+KIT (the ONLY things you may import; use these helpers instead of raw meshes or geometry):
 - Box({{size:[w,h,d], radius}})   rounded box — main building block (radius 0.03–0.2 = toy look)
 - Cyl({{r | rTop,rBottom, h, sides, open}})   Cone({{r,h,sides}})   Sphere({{r}})   Capsule({{r,h}})   Torus({{r,tube,arc}})   Plane({{size:[w,h]}})
 - Stick({{from:[x,y,z], to:[x,y,z], r, color}})   thin rod between two points (legs, poles, cables, antennas)
@@ -387,24 +388,28 @@ KIT (the ONLY things you may import; every piece takes position/rotation/scale, 
 - WORLD BLOCKS (plain 3D, for outdoor/realistic sets — use them, then add your own story-specific pieces):
   Tree({{position,scale,leaf,leaf2,trunk,seed}}) ~7 tall   Road({{length,width,z0,dashed}}) runs away along −z   Grass({{center,area:[w,d],count,color,avoidX}})
   Cloud({{position,scale}}) (y 12–30, z −25…−55)   Car({{position,rotation,scale,color,kind:'sedan'|'police'|'truck',t}})   Fence({{position,length}})
-  Fog for depth: <fog attach="fog" args={{['#cfe6f7', 30, 110]}} />
 - Lights({{mood:'day'|'night'|'space'|'studio'|'alarm'|'sunset'|'storm', t}})   — ONLY sets add lights/floor/sky/background
 - palette.{{white, offWhite, ink, dark, navy, blue, sky, teal, green, yellow, orange, red, pink, purple, brown, wood, gray, steel, black, screen, glow}}
 - wave(t, speed, amount, phase)  ease(t, t0, t1) → 0..1   rand(seed) → 0..1 deterministic
-- You may also use raw R3F elements: <group>, <mesh> with three.js geometries/materials.
+
+TYPE RULES: position, rotation, Stick.from/to, and Box.size are [number, number, number]. Plane.size is
+[number, number]. scale is a number or [number, number, number]. Dimensions and material values are numbers;
+metal, flat, and geometry open flags are booleans. Example:
+<Box position={{[0, 1, 0]}} size={{[1, 0.5, 0.2]}} color={{palette.dark}} metal />
+<Stick from={{[-0.5, 0, 0]}} to={{[0.5, 1, 0]}} r={{0.03}} color={{palette.ink}} />
 
 WORLD RULES:
 - y is up, ground is y = 0, 1 unit ≈ 0.5 m. A character is ~2.6 units tall (big round white head, stick limbs).
 - Camera looks from +z toward -z, frame is VERTICAL 9:16 (narrow!) — keep things compact horizontally.
 - prop: sits on the ground centred on the origin, footprint ≤ 1.6 × 1.6, height 0.4–2.6.
 - hero: big subject centred on origin, ≤ 4 wide, ≤ 6 tall (may float above ground).
-- set: whole environment. Add <color attach="background" args={{['#hex']}} />, <Lights mood=…/>, <Floor/> (or Sky/Stars).
+- set: whole environment. Use <Lights mood="day" t={{t}} />, <Floor/> (or Sky/Stars).
   Keep x ∈ [-2, 2], z ∈ [-1, 3] EMPTY (characters stand there). Walls/backdrop at z ≤ -3, height up to y ≈ 7.
   If the set has a screen/sign, show `text` on it (headline of the scene).
 - Animate ONLY with `t` (seconds). Subtle life: blinking lights, gentle bob, rotating parts. No Math.random,
   no Date, no useFrame, no fetch, no external files/URLs/textures, no other imports.
-- Style: STYLISED-REALISTIC 3D world (think Unreal-engine cartoon realism: soft sun light, sky with clouds, fog for depth,
-  real-looking roads / buildings / vehicles / nature with layered detail and some wear) — NOT a toy set. 60–250 meshes.
+- Style: STYLISED-REALISTIC 3D world (soft light, depth, real-looking forms and restrained wear) — not a toy set.
+  Prioritize a recognizable silhouette and functional detail; use 8–24 purposeful kit pieces, not piles of primitives.
   The characters on top are flat 2D cartoon sprites with a black outline, so keep the ground and background in mid-tones
   and avoid pure white/pure black large areas right behind the characters. No text longer than a few words.
 - The {n_designs} designs must look clearly different (shape, colour scheme, era/style), all fitting the description.
