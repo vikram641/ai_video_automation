@@ -162,7 +162,7 @@
       "reminded": true
     },
     "2026-12-14": {
-      "status": "failed",
+      "status": "render_requested",
       "title": "What Actually Happens When You Cross a Black Hole?",
       "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Black Hole\nFACTS:\n1. A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping. (Source: https://en.wikipedia.org/wiki/Black_hole)\n2. Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole. (Source: https://en.wikipedia.org/wiki/Black_hole)\n3. The boundary of no escape is called the event horizon. (Source: https://en.wikipedia.org/wiki/Black_hole)\n4. In general relativity, crossing a black hole's event horizon traps an object inside but produces no locally detectable change. (Source: https://en.wikipedia.org/wiki/Black_hole)\n5. General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite. (Source: https://en.wikipedia.org/wiki/Black_hole)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Black_hole",
       "force": true,
@@ -174,7 +174,7 @@
         "duration": 74,
         "at": 1797198052.457039
       },
-      "requested_at": 1797218283.1135297,
+      "requested_at": 1797245728.790968,
       "attempts": 1
     }
   },

@@ -128,19 +128,8 @@
       "error": "Object QA blocked render (no verified semantic replacement): earth_orbit_view, gravity_diagram_board, iss_command_module, space_station_hull"
     },
     "2026-12-14": {
-      "tries": 2,
-      "status": "failed",
-      "objects": {
-        "made": [],
-        "failed": {
-          "deep_space_void": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
-          "physics_observatory": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
-          "event_horizon_sphere": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
-          "spacetime_grid_table": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
-          "astronaut_hud_gauge": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)"
-        }
-      },
-      "error": "Object QA blocked render (no verified semantic replacement): astronaut_hud_gauge, deep_space_void, event_horizon_sphere, physics_observatory, spacetime_grid_table"
+      "tries": 0,
+      "status": "retry"
     }
   },
   "validations": {}
