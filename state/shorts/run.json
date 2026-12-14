@@ -128,16 +128,16 @@
       "error": "Object QA blocked render (no verified semantic replacement): earth_orbit_view, gravity_diagram_board, iss_command_module, space_station_hull"
     },
     "2026-12-14": {
-      "tries": 1,
-      "status": "retry",
+      "tries": 2,
+      "status": "failed",
       "objects": {
         "made": [],
         "failed": {
-          "deep_space_void": "v1: VISUAL REVIEW 0/10: Unprofessional crude 3D model quality; Floating random geometric primitives that lack context or functional design; Unreadable text layout floating in space; Lack of detailed textures or cohesive theme matching the brief",
-          "physics_observatory": "v1: TypeScript error — src/objects_pending/physics_observatory/v1.tsx(27,29): error TS2322: Type 'number' is not assignable to type '[number, number, number]'.\nsrc/objects_pending/physics_observatory/v1.tsx(27,77): error TS2322: Type 'boolean' is not assignable to type 'number'.\n",
-          "event_horizon_sphere": "v1: TypeScript error — src/objects_pending/event_horizon_sphere/v1.tsx(51,87): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/objects_pending/event_horizon_sphere/v1.tsx(52,93): error TS2322: Type 'boolean' is not assignable to type 'number'.\n",
-          "spacetime_grid_table": "v1: TypeScript error — src/objects_pending/spacetime_grid_table/v1.tsx(20,77): error TS2322: Type 'number' is not assignable to type 'boolean | undefined'.\nsrc/objects_pending/spacetime_grid_table/v1.tsx(21,78): error TS2322: Type 'number' is not assignable to type 'boolean | undefined'.\nsrc/objects_pending/spacetime_grid_table/v1.tsx(22,78): error TS2322: Type 'number' is not assignable to type 'boolean | undefined'.\nsrc/objects_pending/spacetime_grid_table/v1.tsx(29,76): error TS2322: Type 'number' is not assignable to type 'boolean | undefined'.\nsrc/objects_pending/spacetime_grid_table/v1.tsx(35,80): error TS2322: Type 'number' is not assignable to type 'boolean | undefined'.\nsrc/objects_pending/spacetime_grid_table/v1.tsx(39,65): error TS2322: Type 'number' is not assignable to type 'boolean | undefined'.\nsrc/objects_pending/spacetime_grid_table/v1.tsx(56,50): error TS2322: Type 'number' is not assignable to type 'boolean | undefined'.\n",
-          "astronaut_hud_gauge": "v1: TypeScript error — src/objects_pending/astronaut_hud_gauge/v1.tsx(99,11): error TS2322: Type 'boolean' is not assignable to type 'number'.\n"
+          "deep_space_void": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
+          "physics_observatory": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
+          "event_horizon_sphere": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
+          "spacetime_grid_table": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)",
+          "astronaut_hud_gauge": "RuntimeError: Gemini daily request budget reached (45/45, object_generation)"
         }
       },
       "error": "Object QA blocked render (no verified semantic replacement): astronaut_hud_gauge, deep_space_void, event_horizon_sphere, physics_observatory, spacetime_grid_table"
