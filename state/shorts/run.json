@@ -128,20 +128,19 @@
       "error": "Object QA blocked render (no verified semantic replacement): earth_orbit_view, gravity_diagram_board, iss_command_module, space_station_hull"
     },
     "2026-12-14": {
-      "tries": 1,
-      "status": "retry",
+      "tries": 2,
+      "status": "failed",
       "objects": {
-        "made": [
-          "deep_space_void",
-          "physics_observatory"
-        ],
+        "made": [],
         "failed": {
-          "event_horizon_sphere": "v1: TypeScript error — src/objects_pending/event_horizon_sphere/v1.tsx(58,87): error TS2322: Type 'boolean' is not assignable to type 'number'.\nsrc/objects_pending/event_horizon_sphere/v1.tsx(59,87): error TS2322: Type 'boolean' is not assignable to type 'number'.\n",
-          "spacetime_grid_table": "v1: TypeScript error — src/objects_pending/spacetime_grid_table/v1.tsx(50,90): error TS2322: Type 'boolean' is not assignable to type 'number'.\n",
-          "astronaut_hud_gauge": "v1: TypeScript error — src/objects_pending/astronaut_hud_gauge/v1.tsx(54,92): error TS2322: Type 'boolean' is not assignable to type 'number'.\n"
+          "deep_space_void": "RuntimeError: Gemini daily request budget reached (62/45, object_generation)",
+          "physics_observatory": "RuntimeError: Gemini daily request budget reached (62/45, object_generation)",
+          "event_horizon_sphere": "RuntimeError: Gemini daily request budget reached (62/45, object_generation)",
+          "spacetime_grid_table": "RuntimeError: Gemini daily request budget reached (62/45, object_generation)",
+          "astronaut_hud_gauge": "RuntimeError: Gemini daily request budget reached (62/45, object_generation)"
         }
       },
-      "error": "Render blocked; scene assets are missing verified generated objects: astronaut_hud_gauge, event_horizon_sphere, spacetime_grid_table"
+      "error": "Render blocked; scene assets are missing verified generated objects: astronaut_hud_gauge, deep_space_void, event_horizon_sphere, physics_observatory, spacetime_grid_table"
     }
   },
   "validations": {}
