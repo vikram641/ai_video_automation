@@ -6,13 +6,10 @@ For each object the script declared but the library doesn't have:
     good   → written to video3d/src/objects/<name>/ ONLY for this render (library.approve is the mechanism the renderer
              needs), preview photo to Telegram
 After the video is rendered `cleanup(names)` deletes them again — nothing of a video is stored or committed.
-Runs on the runner (needs Node + Chrome). Objects that never pass keep their `fallback` (render.substitute).
+Runs on the runner (needs Node + Chrome). Only compiler- and render-validated designs are used; explainer objects are never visually scored or reused.
 """
 from __future__ import annotations
 
-import hashlib
-import json
-import os
 import re
 import shutil
 import time
@@ -21,7 +18,6 @@ from pathlib import Path
 
 from google.genai import types
 
-from .. import gemini
 from ..llm import router
 from .. import telegram as tg
 from ..config import CFG
@@ -32,38 +28,6 @@ FENCE = re.compile(r"```(?:tsx|ts|jsx|js|javascript|typescript)?\s*\n(.*?)```", 
 
 def cfg() -> dict:
     return (CFG.get("shorts") or {}).get("object_gen") or {}
-
-
-def _cache_path(o: dict) -> Path:
-    key = hashlib.sha256(json.dumps(["qa-v6-typed-kit", o, cfg().get("min_score", 8), cfg().get("designs", 1)], sort_keys=True).encode()).hexdigest()
-    return Path(os.environ.get("SHORTS_OBJECT_CACHE", "state/shorts/object_cache")) / (key + ".json")
-
-
-def _restore_cached(o: dict) -> bool:
-    path = _cache_path(o)
-    try:
-        files = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(files, list) or not files or any(not isinstance(row, list) or len(row) != 2 or not all(isinstance(v, str) for v in row) for row in files) or any(not re.fullmatch(r"v[0-9]+\.tsx", n) or library.check_code(code) for n, code in files):
-            return False
-        library.discard(o["name"])
-        return bool(library.add_pending(o["name"], files, replace=True))
-    except (OSError, ValueError, TypeError):
-        return False
-
-
-def _save_cached(o: dict, files: list) -> None:
-    if not files:
-        return
-    path = _cache_path(o)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    import tempfile
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
-        tmp = Path(f.name)
-        json.dump(files, f)
-    try:
-        tmp.replace(path)
-    finally:
-        tmp.unlink(missing_ok=True)
 
 
 def parse_files(text: str) -> list[tuple[str, str]]:
@@ -107,116 +71,6 @@ def _prompt(name: str, kind: str, description: str, context: str, designs: int, 
         p += (f"\n\nYOUR PREVIOUS ATTEMPT FAILED. Error:\n{feedback[:1500]}\n\nPrevious code:\n```tsx\n{prev[:14000]}\n```\n"
               "Fix every listed compiler error and return the complete corrected file(s). Inspect each failing JSX prop and correct both the prop name and value type. Replace unknown palette properties with one of the listed keys. Use documented kit helpers instead of raw React Three Fiber elements when a signature is uncertain. All position, rotation, from/to and Box size vectors must have three numbers. Never reference undeclared components.")
     return p
-
-
-REVIEW_PROMPT = """You are the art director of a 3D stick-figure explainer channel. The image is a preview of ONE new 3D {kind}
-called "{name}" that must look like this brief:
-
-{description}
-
-These are multiple angles of the same isolated object, without characters. Judge all angles; use the worst angle for the verdict. Ignore the preview label. Check:
-1. Does it clearly show the brief (recognisable, specific, detailed enough — not an empty box or a toy)?
-2. Reject cropped props, missing required features, tiny subjects, excessive blank space, invisible geometry, unintended intersections or floor clipping. For sets, intentional room boundaries outside the frame are acceptable.
-3. Check material differentiation, functional detail, depth and visual hierarchy; reject generic primitive-only substitutes when the brief requires a recognizable mechanism.
-4. Is any text unreadable, cut off or irrelevant to the brief? Are colours muddy or the whole image too dark/empty?
-Answer ONLY JSON: {{"score": 1-10, "critical": true or false, "problems": ["concrete, fixable problem described in terms of the code (what to move/resize/add/remove)"]}}
-Set critical=true for any missing required feature, semantic mismatch, cropped prop or unusable framing, regardless of score. Score 8+ and critical=false are required."""
-
-
-def review(png: Path | list[Path], o: dict) -> tuple[int, list[str]]:
-    """Gemini looks at the rendered preview and scores it. Failure to review rejects the object."""
-    try:
-        from google.genai import types as T
-
-        parts = [T.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in (png if isinstance(png, list) else [png])]
-        r = gemini.generate(parts + [REVIEW_PROMPT.format(kind=o.get("kind", "prop"), name=o["name"], description=o.get("description", ""))],
-                            T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
-                            purpose="object_generation")
-        d = json.loads(r.text[r.text.find("{"): r.text.rfind("}") + 1])
-        score = d["score"]
-        if type(score) is not int or not 1 <= score <= 10 or not isinstance(d.get("problems"), list):
-            raise ValueError("invalid visual review")
-        if type(d.get("critical")) is not bool:
-            raise ValueError("missing critical verdict")
-        if d["critical"]:
-            score = 0
-        return score, [str(x) for x in d["problems"]][:5]
-    except Exception as e:  # noqa: BLE001
-        print(f"objgen: review skipped ({str(e)[:120]})", flush=True)
-        return 0, ["Visual review unavailable; retry validation"]
-
-
-def review_views(views: list[str], o: dict) -> tuple[int, list[str]]:
-    if len(views) != 3:
-        return 0, ["Missing required multi-angle previews"]
-    return review([Path(p) for p in views], o)
-
-
-def review_batch(items: dict[str, tuple[list[str], dict]]) -> dict[str, tuple[int, list[str]]]:
-    """Review up to five generated designs in one Gemini request; missing verdicts fail closed."""
-    from google.genai import types as T
-
-    results: dict[str, tuple[int, list[str]]] = {}
-    valid = {}
-    for item_id, (views, obj) in items.items():
-        if len(views) != 3:
-            results[item_id] = (0, ["Missing required multi-angle previews"])
-        else:
-            valid[item_id] = (views, obj)
-    if not valid:
-        return results
-
-    prompt = (
-        "You are the art director for a 3D stick-figure explainer. Review each design independently using all three "
-        "views; judge every angle and use the worst view for the verdict. Check that it is recognizable and specific "
-        "to its brief. Reject missing required features, semantic mismatches, crops, tiny subjects, excessive blank "
-        "space, unusable framing, invisible geometry, unintended intersections, floor clipping, unreadable or "
-        "irrelevant text, muddy or empty appearance. Intentional room boundaries beyond the frame are acceptable "
-        "for sets. Check functional detail, material contrast, depth, and visual hierarchy. Generic primitives fail "
-        "when the brief needs a recognizable mechanism. Score each 1-10; critical must be true for any missing "
-        "required feature, semantic mismatch, crop, or unusable framing. Only score >=8 and critical=false passes. "
-        "Return ONLY JSON in this exact shape: "
-        '{"items":[{"id":"EXACT_INPUT_ID","score":8,"critical":false,"problems":[]}]} '
-        "Return exactly one item for every supplied id, with no duplicates."
-    )
-    try:
-        parts = []
-        for item_id, (views, obj) in valid.items():
-            parts.append(f"DESIGN id={item_id}; kind={obj.get('kind', 'prop')}; name={obj['name']}; "
-                         f"brief={obj.get('description', '')}. Following are its front, three-quarter, and side views, in order.")
-            parts.extend(T.Part.from_bytes(data=Path(path).read_bytes(), mime_type="image/png") for path in views)
-        response = gemini.generate(
-            parts + [prompt],
-            T.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
-            purpose="object_generation",
-        )
-        text = response.text or ""
-        data = json.loads(text[text.find("{"):text.rfind("}") + 1])
-        rows = data.get("items")
-        if not isinstance(rows, list):
-            raise ValueError("visual review returned no items")
-        grouped = {}
-        for row in rows:
-            if not isinstance(row, dict) or row.get("id") not in valid:
-                continue
-            grouped.setdefault(row["id"], []).append(row)
-        for item_id in valid:
-            matching = grouped.get(item_id, [])
-            if len(matching) != 1:
-                results[item_id] = (0, ["Missing or duplicate visual-review verdict"])
-                continue
-            row = matching[0]
-            score, critical, problems = row.get("score"), row.get("critical"), row.get("problems")
-            if type(score) is not int or not 1 <= score <= 10 or type(critical) is not bool or not isinstance(problems, list):
-                results[item_id] = (0, ["Invalid visual-review verdict"])
-                continue
-            results[item_id] = (0 if critical else score, [str(problem) for problem in problems][:5])
-    except Exception as e:  # noqa: BLE001
-        detail = f"Visual review unavailable: {type(e).__name__}: {e}"[:350]
-        print(f"objgen: batch review unavailable ({detail})", flush=True)
-        results.update({item_id: (0, [detail]) for item_id in valid})
-    return results
-
 
 
 def _validate_code_response(text: str) -> None:
@@ -267,19 +121,9 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
         if not open_ or (k > 0 and time.time() - t0 > budget):
             break
         names = list(open_)
-        cached = {n for n in names if k == 0 and _restore_cached(open_[n])}
-        written = [
-            ([], "cache-hit") if n in cached
-            else _write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k)
-            for n in names
-        ]
+        written = [_write_code(open_[n], context, designs, feedback.get(n, ""), prev.get(n, ""), k) for n in names]
         ready: list[str] = []
         for n, (files, err) in zip(names, written):
-            if err == "cache-hit":
-                prev[n] = next((library.PENDING_DIR / n).glob("v*.tsx")).read_text(encoding="utf-8")
-                print(f"objgen: cache hit {n}; revalidating", flush=True)
-                ready.append(n)
-                continue
             if not files:
                 out["failed"][n] = err
                 feedback[n] = err
@@ -291,39 +135,17 @@ def ensure_objects(script: dict, work: Path, notify: bool = True) -> dict:
             else:
                 out["failed"][n] = feedback[n] = "no design with an `export` was written"
         res = render.validate_many(ready, work / f"round{k}") if ready else {}
-        review_inputs = {}
         for n in ready:
             r = res.get(n) or {"ok": [], "errors": {"all": "no result"}, "previews": {}}
-            for design in r["ok"]:
-                item_id = f"{n}::{design}"
-                review_inputs[item_id] = (r.get("views", {}).get(design, []), open_[n])
-        review_results = {}
-        review_items = list(review_inputs.items())
-        for start in range(0, len(review_items), 5):
-            review_results.update(review_batch(dict(review_items[start:start + 5])))
-        for n in ready:
-            r = res.get(n) or {"ok": [], "errors": {"all": "no result"}, "previews": {}}
-            approved = []
-            for design in r["ok"]:
-                png = r["previews"].get(design)
-                score, problems = review_results.get(f"{n}::{design}", (0, ["Missing visual-review verdict"]))
-                print(f"objgen: {n}/{design} review {score}/10 {problems}", flush=True)
-                if score >= int(cfg().get("min_score", 8)):
-                    approved.append(design)
-                else:
-                    r["errors"][design] = f"VISUAL REVIEW {score}/10: " + ("; ".join(problems) or "Object not recognizable; improve geometry and framing")
-            cached_files = [(f"{d}.tsx", (library.PENDING_DIR / n / f"{d}.tsx").read_text(encoding="utf-8")) for d in approved]
+            approved = list(r["ok"])
             if approved and library.approve(n, approved):
-                try:
-                    _save_cached(open_[n], cached_files)
-                except OSError as e:
-                    print(f"objgen: cache write failed: {e}", flush=True)
                 out["made"].append(n)
                 out["failed"].pop(n, None)
                 open_.pop(n, None)
                 if notify:
                     for _d, png in [(d, r["previews"][d]) for d in approved][:1]:
-                        tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(n)}</b> ({open_.get(n, {}).get('kind') or next((o['kind'] for o in todo if o['name'] == n), '')}) ✅ visual QA passed")
+                        kind = next((o["kind"] for o in todo if o["name"] == n), "")
+                        tg.send_photo(Path(png).read_bytes(), f"🧩 <b>{tg.esc(n)}</b> ({kind}) ✅ syntax + render checks passed")
             else:
                 # Feed the actual failing design back to the bounded repair round.
                 for d in r["errors"]:

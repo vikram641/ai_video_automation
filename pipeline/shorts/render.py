@@ -88,11 +88,14 @@ def ensure_node_modules() -> None:
         subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=V3D, check=True)
 
 
-def substitute(script: dict, lib: dict) -> tuple[dict, list[str]]:
-    """Objects not in the library → their fallback (or dropped). Returns (script copy, notes)."""
+def substitute(script: dict, lib: dict, allow_fallback: bool = True) -> tuple[dict, list[str]]:
+    """Resolve missing assets for legacy news scripts; explainer renders can forbid substitutions."""
+    out = json.loads(json.dumps(script))
+    if not allow_fallback:
+        return out, []
+
     fb = {o["name"]: o.get("fallback") for o in script.get("new_objects", [])}
     notes = []
-    out = json.loads(json.dumps(script))
 
     def verified(name: str | None, kind: str) -> bool:
         asset = lib.get(name) or {}

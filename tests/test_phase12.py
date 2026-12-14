@@ -1,9 +1,5 @@
 import ast
-import hashlib
 import json
-import os
-import re
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -17,23 +13,6 @@ def load_functions(path, names, env):
     return env
 
 class Phase12Tests(unittest.TestCase):
-    def test_cache_roundtrip(self):
-        lib = Mock()
-        lib.check_code.return_value = []
-        lib.add_pending.return_value = True
-        env = load_functions("pipeline/shorts/objgen.py", {"_cache_path", "_save_cached", "_restore_cached"},
-                             dict(Path=Path, hashlib=hashlib, json=json, os=os, re=re, cfg=lambda: {}, library=lib))
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"SHORTS_OBJECT_CACHE": tmp}):
-            obj = {"name": "earth", "kind": "prop", "description": "blue globe"}
-            files = [("v1.tsx", "export default function Earth() {}")]
-            self.assertFalse(env["_restore_cached"](obj))
-            env["_save_cached"](obj, files)
-            self.assertTrue(env["_restore_cached"](obj))
-            lib.add_pending.assert_called_once_with("earth", [list(files[0])], replace=True)
-            self.assertFalse(env["_restore_cached"]({**obj, "description": "red globe"}))
-            lib.check_code.return_value = ["invalid"]
-            self.assertFalse(env["_restore_cached"](obj))
-
     def test_substitution_does_not_mutate_input(self):
         env = load_functions("pipeline/shorts/render.py", {"substitute"}, dict(json=json))
         script = {"new_objects": [{"name": "a", "fallback": "b"}], "scenes": [{"set": None, "props": [{"name": "a"}]}]}

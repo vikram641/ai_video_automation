@@ -100,8 +100,9 @@ RESEARCH:
 {catalog}
 
 SCENE RULES:
-- `set`: one SET name from the library, or null (then the scene is an empty background — use for space/sky shots
-  with a hero object). Vary sets; don't use the same set more than 4 scenes in a row.
+- `set`: for explainer, a new SET declared in `new_objects` or null; for news, a library SET or null (then the
+  scene is an empty background — use for space/sky shots with a hero object). Vary sets; don't use the same set
+  more than 4 scenes in a row.
 - `props`: 0–2 items. Each {{name, slot, text}}; slot ∈ {slots}. Use slot "hero" for big HERO objects
   (rocket, airplane, house, satellite) — then use at most 1 character or none.
 {new_rule}
@@ -133,7 +134,7 @@ Return ONLY JSON:
   "scenes": [{{"narration": "...", "set": "name or null", "props": [{{"name": "...", "slot": "...", "text": "..."}}],
                "characters": [{{"who": "key", "expression": "...", "action": "..."}}], "focus": 0, "target": "prop slot the sentence is about or null",
                "screen_text": "...", "stat": "...", "photo": "optional realistic photo prompt", "camera": "...", "mood": "...", "accent": "#hex"}}],
-  "new_objects": [{{"name": "snake_case", "kind": "set|prop|hero", "description": "visual description", "fallback": "existing name"}}]
+  "new_objects": [{{"name": "snake_case", "kind": "set|prop|hero", "description": "visual description", "fallback": "news only; omit for explainer"}}]
 }}"""
 
 
@@ -186,13 +187,14 @@ EXPLAINER_CAMERA = """  CAMERA GRAMMAR (explainer): every shot has its OWN motio
   orbit_close, whip_pan, push_in, pull_out, over_shoulder, close_up (reactions only), follow (walking), medium, pan_left /
   pan_right. Never the same camera twice in a row; `static` at most twice in the whole video."""
 
-EXPLAINER_LIB_HEADER = ("EXISTING 3D LIBRARY — do NOT use these names in scenes. They are only valid as the `fallback` of a new "
-                        "object (used if Gemini fails to build it):")
+EXPLAINER_LIB_HEADER = ("EXISTING 3D LIBRARY — do NOT use these objects in scenes or as fallbacks. This list is only "
+                        "provided to avoid reusing existing names:")
 EXPLAINER_NEW_RULE = """- EVERY VIDEO GETS A BRAND-NEW 3D WORLD, built from scratch by an AI code writer right after this script. Do NOT
-  reuse library objects in scenes. Declare ALL sets and all key props/heroes in `new_objects`: at least {min_new}
-  (max {max_new}), with at least 2 different `set`s (the locations) and the rest `prop` / `hero`. Each has a unique
-  snake_case name (e.g. "space_toilet_cabin", "urine_recycler", "ice_crystals"), a rich visual description (shapes,
-  colours, details, what a screen/sign says, ≤ 6 letters per word of any text) and `fallback` = closest library name.
+  reuse library objects in scenes or declare any fallback. Declare ALL sets and all key props/heroes in `new_objects`:
+  at least {min_new} (max {max_new}), with at least 2 different `set`s (the locations) and the rest `prop` / `hero`.
+  Each has a unique snake_case name (e.g. "space_toilet_cabin", "urine_recycler", "ice_crystals"), a rich visual
+  description (shapes, colours, details, what a screen/sign says, ≤ 6 letters per word of any text). Every declared
+  object must be generated for this video; if generation fails, the render will stop instead of substituting an old asset.
   Scenes use ONLY these new names (plus characters). Use each new set in several shots; props where they matter.
 - PHOTOS: on {photos_min}–{photos_max} shots where a REAL-WORLD picture helps (the real thing the story is about, e.g. "a
   real space-station toilet", "ice crystals under a microscope", "a tardigrade"), add `photo`: a photographer-style
@@ -542,26 +544,46 @@ def _clean(script: dict, lib: dict, fresh: bool = False) -> dict:
     manifest = validate_models(library.V3D / "public/models")
     new_objects = {}
     renamed: dict[str, str] = {}
+
+    def fresh_name(name: str, kind: str) -> str:
+        stem = library.slug(name)
+        stamp = f"_{date.today():%m%d}"
+        candidate = library.slug(stem[:40 - len(stamp)] + stamp)
+        suffix = 2
+        while candidate in lib or match_asset(candidate, kind, lib, manifest):
+            extra = f"_{suffix}"
+            candidate = library.slug(stem[:40 - len(stamp) - len(extra)] + stamp + extra)
+            suffix += 1
+        return candidate
+
     for o in script.get("new_objects") or []:
         n = library.slug(str(o.get("name", "")))
-        asset = match_asset(n, pick(o.get("kind"), library.KINDS, "prop"), lib, manifest)
-        if asset:
+        kind = pick(o.get("kind"), library.KINDS, "prop")
+        asset = match_asset(n, kind, lib, manifest)
+        if fresh and n and (asset or n in lib):
+            renamed[n] = fresh_name(n, kind)
+            n = renamed[n]
+        elif asset:
             renamed[n] = asset
             continue
-        if n and n in lib and fresh:
-            n2 = library.slug(f"{n}_{date.today():%m%d}")
-            renamed[n] = n2
-            n = n2
         if n and n not in lib:
-            new_objects[n] = {"name": n, "kind": pick(o.get("kind"), library.KINDS, "prop"),
+            new_objects[n] = {"name": n, "kind": kind,
                               "description": str(o.get("description", ""))[:600],
-                              "fallback": library.resolve(o.get("fallback"), lib)}
+                              "fallback": None if fresh else library.resolve(o.get("fallback"), lib)}
 
     def obj(name, kind_hint):
         if not name or str(name).lower() in ("null", "none"):
             return None
         if library.slug(str(name)) in renamed:
             return renamed[library.slug(str(name))]
+        if fresh:
+            n = library.slug(str(name))
+            if n in lib or match_asset(n, kind_hint, lib, manifest):
+                n = fresh_name(n, kind_hint)
+                renamed[library.slug(str(name))] = n
+            if n not in new_objects:
+                new_objects[n] = {"name": n, "kind": kind_hint, "description": str(name), "fallback": None}
+            return n
         r = match_asset(str(name), kind_hint, lib, manifest) or library.resolve(str(name), lib)
         if r and lib[r].get("kind") == kind_hint:
             return r

@@ -13,7 +13,7 @@ Tick side (hourly story tick, `tick_step` / `handle_message` / `handle_button`):
                          Missing 3D objects → bot sends a Claude prompt .txt per object; user replies with code files
     code files arrive    saved to video3d/src/objects_pending/<name>/ → runner checks + renders previews → ✅/❌ buttons
     ✅                    pending → library (video3d/src/objects/<name>/vN.tsx), committed by tick.yml
-    shorts.render_time   runner renders the video (missing objects → fallback) → Telegram with title/description/tags
+    shorts.render_time   runner renders the video (news: fallback; explainer: missing fresh objects block render) → Telegram
 Runner side (`python -m pipeline shorts`, shorts.yml — needs Node + Chrome): validations + renders.
 
 State (separate owners so the two workflows never conflict):
@@ -714,7 +714,15 @@ def require_verified_assets(script: dict, lib: dict) -> None:
             if asset.get("kind") != "prop" or not asset.get("designs"):
                 missing.add(name)
     if missing:
-        raise RuntimeError("Object QA blocked render (unverified final scene assets): " + ", ".join(sorted(missing)))
+        raise RuntimeError("Render blocked; scene assets are missing verified generated objects: " + ", ".join(sorted(missing)))
+
+
+def require_fresh_objects(script: dict, existing_names: set[str]) -> None:
+    used = {sc.get("set") for sc in script["scenes"] if sc.get("set")}
+    used.update(p.get("name") for sc in script["scenes"] for p in sc.get("props", []) if p.get("name"))
+    reused = used & existing_names
+    if reused:
+        raise RuntimeError("Fresh-only render blocked; script references existing library objects: " + ", ".join(sorted(reused)))
 
 
 def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
@@ -734,19 +742,16 @@ def render_day(d: str, rs: dict, work: Path, day: dict | None = None) -> None:
         if explainer():
             from . import objgen
             before = set(library.sync())
+            require_fresh_objects(script, before)
             try:
                 res = objgen.ensure_objects(script, work / "objects")
                 rs["objects"] = {"made": res["made"], "failed": res["failed"]}
-                # Failed objects may only be replaced by explicitly declared, compatible library assets.
             finally:
                 made = [o["name"] for o in script.get("new_objects", []) if o["name"] not in before and o["name"] in library.sync()]
         lib = library.sync()
-        script2, notes = render.substitute(script, lib)
+        script2, notes = render.substitute(script, lib, allow_fallback=not explainer())
         if explainer():
             require_verified_assets(script2, lib)
-        if explainer() and notes:
-            rs["fallbacks"] = notes
-            tg.send("⚠️ Compatible library fallbacks used: " + tg.esc("; ".join(notes)))
         user_audio = _fetch_user_audio(day or {}, work)
         audio, words, engine = voice.synthesize(script2["scenes"], work, user_audio=user_audio)
         print(f"voice: {engine}, {round(voice.duration(audio), 1)} s audio, {round((time.time() - t0) / 60, 1)} min", flush=True)
