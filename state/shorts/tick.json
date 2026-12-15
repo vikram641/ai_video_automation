@@ -16,7 +16,8 @@
     "pineapple bromelain tongue sting",
     "why astronauts float in space",
     "biological mechanisms cryptobiosis bioluminescence",
-    "black hole event horizon science"
+    "black hole event horizon science",
+    "non newtonian fluid mechanics"
   ],
   "days": {
     "2026-11-29": {
@@ -162,7 +163,7 @@
       "reminded": true
     },
     "2026-12-14": {
-      "status": "render_requested",
+      "status": "failed",
       "title": "What Actually Happens When You Cross a Black Hole?",
       "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Black Hole\nFACTS:\n1. A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping. (Source: https://en.wikipedia.org/wiki/Black_hole)\n2. Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole. (Source: https://en.wikipedia.org/wiki/Black_hole)\n3. The boundary of no escape is called the event horizon. (Source: https://en.wikipedia.org/wiki/Black_hole)\n4. In general relativity, crossing a black hole's event horizon traps an object inside but produces no locally detectable change. (Source: https://en.wikipedia.org/wiki/Black_hole)\n5. General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite. (Source: https://en.wikipedia.org/wiki/Black_hole)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Black_hole",
       "force": true,
@@ -176,20 +177,19 @@
       },
       "requested_at": 1797261500.8227563,
       "attempts": 1
+    },
+    "2026-12-15": {
+      "status": "scripted",
+      "title": "Why Punching This Liquid Breaks Your Hand",
+      "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Mechanics and Variable Viscosity of Non-Newtonian Fluids\nFACTS:\n1. In physical chemistry and fluid mechanics, a non-Newtonian fluid is a fluid that does not follow Newton's law of viscosity; that is, it has variable viscosity dependent on stress. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n2. In particular, the viscosity of non-Newtonian fluids can change when subjected to force. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n3. Ketchup, for example, becomes runnier when shaken and is thus a non-Newtonian fluid. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n4. With slow motions it is a moderately viscous fluid, increases in viscosity as disturbed, and briefly transforms into a near solid mass upon a sudden impact. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n5. Most commonly, the viscosity (the gradual deformation by shear or tensile stresses) of non-Newtonian fluids is dependent on shear rate or shear rate history. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n6. Some non-Newtonian fluids with shear-independent viscosity, however, still exhibit normal stress-differences or other non-Newtonian behavior. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+      "force": false,
+      "category": "science",
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14",
-  "script_checkpoint": {
-    "key": {
-      "date": "2026-12-15",
-      "topic": null,
-      "category": "science",
-      "feedback": "",
-      "style": "explainer",
-      "version": 2
-    }
-  }
+  "force_today": "2026-12-14"
 }

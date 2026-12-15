@@ -1,0 +1,794 @@
+{
+  "title": "Why Punching This Liquid Breaks Your Hand",
+  "description": "Ever wondered why you can run across oobleck but sink the moment you stop? Learn the physics of non-Newtonian fluids and variable viscosity. Sources: Wikipedia (Non-Newtonian fluid). #shorts #science #physics #stem #education",
+  "tags": [
+    "non newtonian fluid",
+    "physics",
+    "science facts",
+    "viscosity",
+    "oobleck",
+    "ketchup physics",
+    "fluid mechanics",
+    "how it works",
+    "shear thickening",
+    "shear thinning"
+  ],
+  "topic": "non newtonian fluid mechanics",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#3498DB",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "everyday_person"
+    },
+    "dr_quinn": {
+      "body": "#ECF0F1",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "DR QUINN",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Punch this pool, and your fist bounces off.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "IMPACT",
+      "stat": "ZERO SPLASH",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#E74C3C",
+      "direction": {
+        "visual_objective": "Capture the user's fist bouncing cleanly off the dense pool surface without penetrating.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Step in slowly, and you instantly sink.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "SINKING",
+      "stat": "",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3498DB",
+      "direction": {
+        "visual_objective": "Frame a ground-level view of feet sinking gently and immediately into the fluid mixture.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "street_low",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Sprint across the surface, and your feet stay dry.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "run"
+        }
+      ],
+      "screen_text": "RUN",
+      "stat": "",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#2ECC71",
+      "direction": {
+        "visual_objective": "Track alongside the runner skimming rapidly across the basin's resisting surface.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "follow",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Smash it with a mallet, and nothing splashes out.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "giant_rubber_mallet",
+          "slot": "left",
+          "text": "MALLET"
+        },
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "SLAM",
+      "stat": "SOLID HIT",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#F39C12",
+      "direction": {
+        "visual_objective": "Show a heavy mallet slamming hard onto the slime without producing any liquid spray.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "low_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "This substance is known as a non-Newtonian fluid.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "dr_quinn",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PHYSICS",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#9B59B6",
+      "direction": {
+        "visual_objective": "Establish the testing arena as Dr. Quinn gestures toward the mysterious basin.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "It does not follow Newton's classic law of viscosity.",
+      "set": "fluid_testing_arena",
+      "props": [],
+      "characters": [
+        {
+          "who": "dr_quinn",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "NEWTON",
+      "stat": "LAW BROKEN",
+      "photo": "macro documentary photo of clean water surface rippling smoothly under single droplet impact",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#3498DB",
+      "direction": {
+        "visual_objective": "Focus intimately on macro water ripples highlighting classical fluid mechanics.",
+        "claim": "Non-Newtonian fluids do not follow Newton's law of viscosity.",
+        "evidence_quote": "In physical chemistry and fluid mechanics, a non-Newtonian fluid is a fluid that does not follow Newton's law of viscosity; that is, it has variable viscosity dependent on stress.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "extreme_close_up",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "Normal fluids maintain constant viscosity despite applied stress.",
+      "set": "fluid_testing_arena",
+      "props": [],
+      "characters": [
+        {
+          "who": "dr_quinn",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "WATER",
+      "stat": "CONSTANT",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#1ABC9C",
+      "direction": {
+        "visual_objective": "Pan across a clean laboratory setup contrasting predictable constant-viscosity liquids.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pan_left",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "Here, viscosity changes when subjected to outside force.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "STRESS",
+      "stat": "VARIABLE",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#E67E22",
+      "direction": {
+        "visual_objective": "Circle the fluid basin as mechanical stress forces its liquid texture to stiffen.",
+        "claim": "The viscosity of non-Newtonian fluids can change when subjected to force.",
+        "evidence_quote": "In particular, the viscosity of non-Newtonian fluids can change when subjected to force.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "orbit",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "With slow motion, it remains a moderately viscous liquid.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "SLOW",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#27AE60",
+      "direction": {
+        "visual_objective": "View over the character's shoulder as a slow hand stir reveals fluid, viscous behavior.",
+        "claim": "With slow motions, the substance remains a moderately viscous fluid.",
+        "evidence_quote": "With slow motions it is a moderately viscous fluid, increases in viscosity as disturbed, and briefly transforms into a near solid mass upon a sudden impact.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "over_shoulder",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "As it is disturbed, viscosity increases.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "giant_rubber_mallet",
+          "slot": "right",
+          "text": "MALLET"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "SHOCK",
+      "stat": "VISCOSITY +",
+      "photo": "",
+      "camera": "shake",
+      "focus": 0,
+      "target": "right",
+      "mood": "alarm",
+      "accent": "#C0392B",
+      "direction": {
+        "visual_objective": "Convey sharp agitation through rapid camera shudder as disturbance increases fluid thickness.",
+        "claim": "Viscosity increases as the fluid is disturbed.",
+        "evidence_quote": "With slow motions it is a moderately viscous fluid, increases in viscosity as disturbed, and briefly transforms into a near solid mass upon a sudden impact.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "shake",
+        "mood": "alarm"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "Upon sudden impact, it transforms into a near solid mass.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "dr_quinn",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SOLID",
+      "stat": "LOCKS UP",
+      "photo": "macro documentary photograph of cornstarch and water suspension under high-speed compression showing fractured surface",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#F1C40F",
+      "direction": {
+        "visual_objective": "Crane upward revealing the fractured, temporarily rigid solid surface created by impact.",
+        "claim": "A non-Newtonian fluid transforms into a near solid mass upon sudden impact.",
+        "evidence_quote": "With slow motions it is a moderately viscous fluid, increases in viscosity as disturbed, and briefly transforms into a near solid mass upon a sudden impact.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "crane_up",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Remove the force, and it liquefies once again.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "LIQUID",
+      "stat": "",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3498DB",
+      "direction": {
+        "visual_objective": "Pull back as tension dissipates and the cracked surface melts smoothly into fluid.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Remarkably, some non-Newtonian fluids behave in reverse.",
+      "set": "diner_table_corner",
+      "props": [
+        {
+          "name": "glass_ketchup_bottle",
+          "slot": "table",
+          "text": "SAUCE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "dr_quinn",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "REVERSE",
+      "stat": "",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#E74C3C",
+      "direction": {
+        "visual_objective": "Shift focus to a classic diner table setup where Dr. Quinn points out a glass condiment bottle.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "Consider stubborn ketchup resting inside a glass bottle.",
+      "set": "diner_table_corner",
+      "props": [
+        {
+          "name": "glass_ketchup_bottle",
+          "slot": "table",
+          "text": "SAUCE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "KETCHUP",
+      "stat": "",
+      "photo": "vintage diner table with a glass ketchup bottle tipped upside down over fries without dripping",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#C0392B",
+      "direction": {
+        "visual_objective": "Look down at a tipped ketchup bottle failing to pour onto a plate of fries.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "high_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "Sitting still, the sauce remains thick and sluggish.",
+      "set": "diner_table_corner",
+      "props": [
+        {
+          "name": "glass_ketchup_bottle",
+          "slot": "table",
+          "text": "SAUCE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "think"
+        }
+      ],
+      "screen_text": "STUCK",
+      "stat": "HIGH VISC",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#7F8C8D",
+      "direction": {
+        "visual_objective": "Push in closely on the thick, unmoving red sauce clogged inside the glass neck.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "Shaking the bottle subjects ketchup to rapid stress.",
+      "set": "diner_table_corner",
+      "props": [
+        {
+          "name": "glass_ketchup_bottle",
+          "slot": "table",
+          "text": "SAUCE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "SHAKE",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#E67E22",
+      "direction": {
+        "visual_objective": "Tight orbit around the diner patron vigorously tapping and shaking the condiment bottle.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "Viscosity drops, making ketchup runnier when shaken.",
+      "set": "diner_table_corner",
+      "props": [
+        {
+          "name": "glass_ketchup_bottle",
+          "slot": "table",
+          "text": "SAUCE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "dr_quinn",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "RUNNY",
+      "stat": "THINNING",
+      "photo": "high-speed laboratory photograph of red ketchup shearing and flowing smoothly out of a narrow nozzle",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#2ECC71",
+      "direction": {
+        "visual_objective": "Capture ketchup suddenly shearing and flowing freely once agitated.",
+        "claim": "Ketchup becomes runnier when shaken and behaves as a non-Newtonian fluid.",
+        "evidence_quote": "Ketchup, for example, becomes runnier when shaken and is thus a non-Newtonian fluid.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "close_up",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "Most commonly, viscosity depends on shear rate or history.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "dr_quinn",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SHEAR RATE",
+      "stat": "MOST COMMON",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#9B59B6",
+      "direction": {
+        "visual_objective": "Dolly right alongside Dr. Quinn presenting dynamic shear stress equations beside the pool.",
+        "claim": "Viscosity in non-Newtonian fluids most commonly depends on shear rate or shear rate history.",
+        "evidence_quote": "Most commonly, the viscosity (the gradual deformation by shear or tensile stresses) of non-Newtonian fluids is dependent on shear rate or shear rate history.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "dolly_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "Some non-Newtonian fluids show shear-independent behavior instead.",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "viscous_slime_basin",
+          "slot": "center",
+          "text": "POOL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        },
+        {
+          "who": "dr_quinn",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "EXCEPTION",
+      "stat": "INDEPENDENT",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#F39C12",
+      "direction": {
+        "visual_objective": "Wide perspective of the laboratory setting comparing variable fluid properties.",
+        "claim": "Some non-Newtonian fluids exhibit shear-independent viscosity alongside other non-Newtonian traits.",
+        "evidence_quote": "Some non-Newtonian fluids with shear-independent viscosity, however, still exhibit normal stress-differences or other non-Newtonian behavior.",
+        "source_url": "https://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "Fluid behavior depends entirely on applied stress!",
+      "set": "fluid_testing_arena",
+      "props": [
+        {
+          "name": "giant_rubber_mallet",
+          "slot": "right",
+          "text": "MALLET"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "FORCE",
+      "stat": "BE AMAZED",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#27AE60",
+      "direction": {
+        "visual_objective": "Whip pan swiftly across the arena as the characters celebrate their understanding of stress-dependent physics.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "fluid_testing_arena",
+      "kind": "set",
+      "description": "Large indoor test arena with concrete floor, yellow safety guardrails, digital wall screens showing force sensors, overhead industrial floodlights.",
+      "fallback": null
+    },
+    {
+      "name": "diner_table_corner",
+      "kind": "set",
+      "description": "Retro diner booth with turquoise vinyl seat back, black-and-white checkered wall tile, chrome napkin dispenser, small condiment rack.",
+      "fallback": null
+    },
+    {
+      "name": "viscous_slime_basin",
+      "kind": "prop",
+      "description": "Low circular industrial metal vat filled with creamy pale-yellow non-Newtonian suspension, thick textured surface that wrinkles when stepped on.",
+      "fallback": null
+    },
+    {
+      "name": "giant_rubber_mallet",
+      "kind": "prop",
+      "description": "Oversized black industrial rubber mallet with bright yellow-and-black hazard striped handle.",
+      "fallback": null
+    },
+    {
+      "name": "glass_ketchup_bottle",
+      "kind": "prop",
+      "description": "Classic faceted glass ketchup bottle with white neck band, red twist cap, bright red thick sauce inside.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 8,
+      "clarity": 9,
+      "engagement": 8,
+      "factual_consistency": 10,
+      "narrative_flow": 9,
+      "visual_relevance": 9
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Non-Newtonian_fluid"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Mechanics and Variable Viscosity of Non-Newtonian Fluids\nFACTS:\n1. In physical chemistry and fluid mechanics, a non-Newtonian fluid is a fluid that does not follow Newton's law of viscosity; that is, it has variable viscosity dependent on stress. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n2. In particular, the viscosity of non-Newtonian fluids can change when subjected to force. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n3. Ketchup, for example, becomes runnier when shaken and is thus a non-Newtonian fluid. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n4. With slow motions it is a moderately viscous fluid, increases in viscosity as disturbed, and briefly transforms into a near solid mass upon a sudden impact. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n5. Most commonly, the viscosity (the gradual deformation by shear or tensile stresses) of non-Newtonian fluids is dependent on shear rate or shear rate history. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n6. Some non-Newtonian fluids with shear-independent viscosity, however, still exhibit normal stress-differences or other non-Newtonian behavior. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+  "style": "explainer"
+}
