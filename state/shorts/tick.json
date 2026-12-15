@@ -181,5 +181,15 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14"
+  "force_today": "2026-12-14",
+  "script_checkpoint": {
+    "key": {
+      "date": "2026-12-15",
+      "topic": null,
+      "category": "science",
+      "feedback": "",
+      "style": "explainer",
+      "version": 2
+    }
+  }
 }
