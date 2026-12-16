@@ -201,6 +201,588 @@
       "style": "explainer",
       "version": 2
     },
-    "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Human body\nFACTS:\n1. The human body is studied by health professionals, physiologists, anatomists, and artists to assist them in their work. (Source: https://en.wikipedia.org/wiki/Human_body)\n2. The human body is composed of many different types of cells that together create tissues and subsequently organs and then organ systems. (Source: https://en.wikipedia.org/wiki/Human_body)\n3. The external human body consists of a head, hair, neck, torso (which includes the thorax and abdomen), genitals, arms, hands, legs, and feet. (Source: https://en.wikipedia.org/wiki/Human_body)\n4. The internal human body includes organs, teeth, bones, muscles, tendons, ligaments, blood vessels and blood, lymphatic vessels and lymph. (Source: https://en.wikipedia.org/wiki/Human_body)\n5. The study of the human body includes anatomy, physiology, histology, and embryology. (Source: https://en.wikipedia.org/wiki/Human_body)\n6. Physiology focuses on the systems and organs of the human body and their functions. (Source: https://en.wikipedia.org/wiki/Human_body)\n7. The human body is composed of elements including hydrogen, oxygen, carbon, nitrogen, calcium and phosphorus. (Source: https://en.wikipedia.org/wiki/Human_body)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Human_body"
+    "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Human body\nFACTS:\n1. The human body is studied by health professionals, physiologists, anatomists, and artists to assist them in their work. (Source: https://en.wikipedia.org/wiki/Human_body)\n2. The human body is composed of many different types of cells that together create tissues and subsequently organs and then organ systems. (Source: https://en.wikipedia.org/wiki/Human_body)\n3. The external human body consists of a head, hair, neck, torso (which includes the thorax and abdomen), genitals, arms, hands, legs, and feet. (Source: https://en.wikipedia.org/wiki/Human_body)\n4. The internal human body includes organs, teeth, bones, muscles, tendons, ligaments, blood vessels and blood, lymphatic vessels and lymph. (Source: https://en.wikipedia.org/wiki/Human_body)\n5. The study of the human body includes anatomy, physiology, histology, and embryology. (Source: https://en.wikipedia.org/wiki/Human_body)\n6. Physiology focuses on the systems and organs of the human body and their functions. (Source: https://en.wikipedia.org/wiki/Human_body)\n7. The human body is composed of elements including hydrogen, oxygen, carbon, nitrogen, calcium and phosphorus. (Source: https://en.wikipedia.org/wiki/Human_body)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Human_body",
+    "draft": {
+      "title": "What Is the Human Body Made Of?",
+      "description": "Explore what makes up the human body, from external anatomy and internal organs to cells, organ systems, and chemical elements. Sources: Wikipedia #shorts #science #anatomy #biology #facts",
+      "tags": [
+        "human body",
+        "anatomy",
+        "physiology",
+        "histology",
+        "science facts",
+        "biology explained",
+        "human cells",
+        "elements of the body",
+        "educational",
+        "stem"
+      ],
+      "topic": "human body composition and anatomy",
+      "tone": "light",
+      "cast": {
+        "you": {
+          "preset": "everyday_person",
+          "tag": "YOU",
+          "body": "#3b82f6"
+        },
+        "doctor": {
+          "preset": "scientist",
+          "tag": "ANATOMIST",
+          "body": "#10b981",
+          "outfit": "labcoat",
+          "extra": "glasses"
+        },
+        "artist": {
+          "preset": "student",
+          "tag": "ARTIST",
+          "body": "#f59e0b",
+          "hat": "beanie",
+          "outfit": "apron"
+        }
+      },
+      "new_objects": [
+        {
+          "name": "anatomy_studio",
+          "kind": "set",
+          "description": "Spacious sunlit anatomy studio with warm timber floors, large sketch easels, chalkboard wall diagrams, and glowing display stands."
+        },
+        {
+          "name": "cell_lab",
+          "kind": "set",
+          "description": "Futuristic cellular biology chamber featuring floating illuminated hexagonal hologram screens, clean glass counters, and soft cyan overhead lighting."
+        },
+        {
+          "name": "skeleton_model",
+          "kind": "prop",
+          "description": "Full-size articulated white skeleton model mounted on a metal stand with painted red and blue joint ligaments and tendon cords."
+        },
+        {
+          "name": "organ_display",
+          "kind": "prop",
+          "description": "Transparent acrylic anatomical torso model showing colored internal organs within the thoracic and abdominal cavities."
+        },
+        {
+          "name": "element_jars",
+          "kind": "prop",
+          "description": "Polished steel pedestal supporting six glowing cylindrical glass specimen jars labeled H, O, C, N, Ca, and P with colorful luminescent cores."
+        }
+      ],
+      "scenes": [
+        {
+          "narration": "What actually makes up the human body?",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "right",
+              "text": "BODY"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "shocked",
+              "action": "shrug"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "THE HUMAN BODY",
+          "stat": null,
+          "photo": "",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "Externally, the body consists of head, hair, and neck.",
+          "set": "anatomy_studio",
+          "props": [],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "HEAD, HAIR & NECK",
+          "stat": null,
+          "photo": "",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#f59e0b"
+        },
+        {
+          "narration": "Torso anatomy includes both the thorax and abdomen.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "center",
+              "text": "TORSO"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "THORAX & ABDOMEN",
+          "stat": null,
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "External structures also include genitals, arms, and hands.",
+          "set": "anatomy_studio",
+          "props": [],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "wave"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "ARMS & HANDS",
+          "stat": null,
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "Legs and feet complete the external body.",
+          "set": "anatomy_studio",
+          "props": [],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "walk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "LEGS & FEET",
+          "stat": null,
+          "photo": "",
+          "camera": "street_low",
+          "mood": "day",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "Artists study the body to assist their work.",
+          "set": "anatomy_studio",
+          "props": [],
+          "characters": [
+            {
+              "who": "artist",
+              "expression": "excited",
+              "action": "point"
+            },
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "idle"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "ART STUDY",
+          "stat": null,
+          "photo": "",
+          "camera": "orbit",
+          "mood": "day",
+          "accent": "#f59e0b"
+        },
+        {
+          "narration": "Health professionals, physiologists, and anatomists study it too.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "skeleton_model",
+              "slot": "left",
+              "text": "STUDY"
+            }
+          ],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "SPECIALISTS",
+          "stat": null,
+          "photo": "",
+          "camera": "medium",
+          "mood": "day",
+          "accent": "#10b981"
+        },
+        {
+          "narration": "Its study includes anatomy, physiology, histology, and embryology.",
+          "set": "anatomy_studio",
+          "props": [],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "BRANCHES OF STUDY",
+          "stat": null,
+          "photo": "",
+          "camera": "pan_left",
+          "mood": "day",
+          "accent": "#10b981"
+        },
+        {
+          "narration": "Physiology focuses on organs, systems, and their functions.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "right",
+              "text": "SYSTEMS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "PHYSIOLOGY",
+          "stat": null,
+          "photo": "",
+          "camera": "close_up",
+          "mood": "day",
+          "accent": "#10b981"
+        },
+        {
+          "narration": "Internally, the human body includes bones and teeth.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "skeleton_model",
+              "slot": "center",
+              "text": "SKELETON"
+            }
+          ],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "BONES & TEETH",
+          "stat": null,
+          "photo": "Macro photograph of dense white bone structure and mineralized human teeth on clean neutral medical backdrop",
+          "camera": "close_up",
+          "mood": "day",
+          "accent": "#e2e8f0"
+        },
+        {
+          "narration": "Muscles, tendons, and ligaments belong internally as well.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "skeleton_model",
+              "slot": "left",
+              "text": "JOINTS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "MUSCLES & LIGAMENTS",
+          "stat": null,
+          "photo": "",
+          "camera": "low_angle",
+          "mood": "day",
+          "accent": "#ef4444"
+        },
+        {
+          "narration": "Internal organs operate throughout this inner body.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "center",
+              "text": "ORGANS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "shocked",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "INTERNAL ORGANS",
+          "stat": null,
+          "photo": "",
+          "camera": "over_shoulder",
+          "mood": "day",
+          "accent": "#f59e0b"
+        },
+        {
+          "narration": "Blood and blood vessels circulate through internal systems.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "right",
+              "text": "VESSELS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "BLOOD & VESSELS",
+          "stat": null,
+          "photo": "",
+          "camera": "dolly_right",
+          "mood": "day",
+          "accent": "#dc2626"
+        },
+        {
+          "narration": "In addition, lymphatic vessels and lymph circulate internally.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "center",
+              "text": "LYMPH"
+            }
+          ],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "LYMPHATIC VESSELS",
+          "stat": null,
+          "photo": "Detailed scientific illustration of clear glowing lymphatic vessels and nodes beside colored blood vessels in human tissue",
+          "camera": "high_angle",
+          "mood": "day",
+          "accent": "#06b6d4"
+        },
+        {
+          "narration": "Many different cell types compose the body.",
+          "set": "cell_lab",
+          "props": [],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "CELL TYPES",
+          "stat": null,
+          "photo": "Vibrant colored histology microscope slide photograph of stained mammalian cell nuclei and connective tissue fibers",
+          "camera": "crane_up",
+          "mood": "day",
+          "accent": "#8b5cf6"
+        },
+        {
+          "narration": "Together, these cells create various living tissues.",
+          "set": "cell_lab",
+          "props": [],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "shocked",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "TISSUES",
+          "stat": null,
+          "photo": "",
+          "camera": "push_in",
+          "mood": "day",
+          "accent": "#a855f7"
+        },
+        {
+          "narration": "These tissues subsequently create the body's organs.",
+          "set": "cell_lab",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "right",
+              "text": "ORGANS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "ORGANS FORMED",
+          "stat": null,
+          "photo": "",
+          "camera": "orbit_close",
+          "mood": "day",
+          "accent": "#ec4899"
+        },
+        {
+          "narration": "In turn, organs assemble into organ systems.",
+          "set": "cell_lab",
+          "props": [
+            {
+              "name": "organ_display",
+              "slot": "center",
+              "text": "SYSTEMS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "walk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "ORGAN SYSTEMS",
+          "stat": null,
+          "photo": "",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#3b82f6"
+        },
+        {
+          "narration": "Chemically, the human body is composed of elements.",
+          "set": "cell_lab",
+          "props": [
+            {
+              "name": "element_jars",
+              "slot": "center",
+              "text": "ELEMENTS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "CHEMICAL ELEMENTS",
+          "stat": null,
+          "photo": "",
+          "camera": "dolly_left",
+          "mood": "day",
+          "accent": "#eab308"
+        },
+        {
+          "narration": "Elements include hydrogen, oxygen, carbon, and nitrogen.",
+          "set": "cell_lab",
+          "props": [
+            {
+              "name": "element_jars",
+              "slot": "left",
+              "text": "H O C N"
+            }
+          ],
+          "characters": [
+            {
+              "who": "doctor",
+              "expression": "excited",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "H, O, C, N",
+          "stat": null,
+          "photo": "Macro studio photography of raw carbon graphite, sealed liquid nitrogen gas, and pure laboratory water in clear glassware",
+          "camera": "close_up",
+          "mood": "day",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "Calcium and phosphorus complete these vital elements.",
+          "set": "anatomy_studio",
+          "props": [
+            {
+              "name": "element_jars",
+              "slot": "right",
+              "text": "Ca & P"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "wave"
+            },
+            {
+              "who": "artist",
+              "expression": "happy",
+              "action": "celebrate"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "CALCIUM & PHOSPHORUS",
+          "stat": null,
+          "photo": "",
+          "camera": "pull_out",
+          "mood": "day",
+          "accent": "#10b981"
+        }
+      ]
+    }
   }
 }
