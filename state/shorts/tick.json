@@ -191,5 +191,16 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14"
+  "force_today": "2026-12-14",
+  "script_checkpoint": {
+    "key": {
+      "date": "2026-12-16",
+      "topic": null,
+      "category": "body",
+      "feedback": "",
+      "style": "explainer",
+      "version": 2
+    },
+    "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Human body\nFACTS:\n1. The human body is studied by health professionals, physiologists, anatomists, and artists to assist them in their work. (Source: https://en.wikipedia.org/wiki/Human_body)\n2. The human body is composed of many different types of cells that together create tissues and subsequently organs and then organ systems. (Source: https://en.wikipedia.org/wiki/Human_body)\n3. The external human body consists of a head, hair, neck, torso (which includes the thorax and abdomen), genitals, arms, hands, legs, and feet. (Source: https://en.wikipedia.org/wiki/Human_body)\n4. The internal human body includes organs, teeth, bones, muscles, tendons, ligaments, blood vessels and blood, lymphatic vessels and lymph. (Source: https://en.wikipedia.org/wiki/Human_body)\n5. The study of the human body includes anatomy, physiology, histology, and embryology. (Source: https://en.wikipedia.org/wiki/Human_body)\n6. Physiology focuses on the systems and organs of the human body and their functions. (Source: https://en.wikipedia.org/wiki/Human_body)\n7. The human body is composed of elements including hydrogen, oxygen, carbon, nitrogen, calcium and phosphorus. (Source: https://en.wikipedia.org/wiki/Human_body)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Human_body"
+  }
 }
