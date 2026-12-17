@@ -201,5 +201,15 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14"
+  "force_today": "2026-12-14",
+  "script_checkpoint": {
+    "key": {
+      "date": "2026-12-17",
+      "topic": null,
+      "category": "history",
+      "feedback": "",
+      "style": "explainer",
+      "version": 2
+    }
+  }
 }
