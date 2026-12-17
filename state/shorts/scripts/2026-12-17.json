@@ -1,0 +1,794 @@
+{
+  "title": "The 2,000-Year-Old Greek Computer Found Underwater",
+  "description": "In 1901, divers off the Greek island of Antikythera retrieved an encrusted lump from a shipwreck that turned out to be the world's oldest analogue computer. Built in the 2nd century BC, it tracked astronomical positions, eclipses, and the cycle of the Olympic Games.\n\nSources: Wikipedia (Antikythera mechanism)\n\n#shorts #history #science #archaeology #technology",
+  "tags": [
+    "antikythera mechanism",
+    "ancient computer",
+    "ancient greece",
+    "archaeology",
+    "history shorts",
+    "ancient technology",
+    "orrery",
+    "greek history"
+  ],
+  "topic": "antikythera mechanism discovery",
+  "tone": "light",
+  "cast": {
+    "diver": {
+      "body": "#1a365d",
+      "outfit": "none",
+      "hat": "sailor",
+      "extra": "scarf",
+      "hold": "none",
+      "tag": "DIVER",
+      "preset": "sailor"
+    },
+    "archaeologist": {
+      "body": "#2b6cb0",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "SCHOLAR",
+      "preset": "scientist"
+    },
+    "you": {
+      "body": "#dd6b20",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "everyday_person"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "In nineteen hundred and one, divers explored an ancient shipwreck.",
+      "set": "seabed_wreck",
+      "props": [],
+      "characters": [
+        {
+          "who": "diver",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SHIPWRECK DISCOVERY",
+      "stat": "1901",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#319795",
+      "direction": {
+        "visual_objective": "Show divers exploring an ancient shipwreck in 1901.",
+        "claim": "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "evidence_quote": "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "They retrieved a calcified bronze lump off Antikythera island.",
+      "set": "seabed_wreck",
+      "props": [
+        {
+          "name": "corroded_lump",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "diver",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "ANTIKYTHERA FIND",
+      "stat": "BRONZE LUMP",
+      "photo": "A heavily corroded calcified bronze artifact encrusted with marine growth from an ancient Mediterranean shipwreck, museum lighting.",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#2b6cb0",
+      "direction": {
+        "visual_objective": "Highlight the corroded bronze lump retrieved from Antikythera island.",
+        "claim": "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "evidence_quote": "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Conservation work separated the lump into three main fragments.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "corroded_lump",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "INITIAL CONSERVATION",
+      "stat": "3 FRAGMENTS",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#ecc94b",
+      "direction": {
+        "visual_objective": "Depict conservation work separating the lump into three fragments.",
+        "claim": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "evidence_quote": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Later efforts divided the artifact into eighty-two separate pieces.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "gear_fragment",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "shocked",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SAVED FRAGMENTS",
+      "stat": "82 PIECES",
+      "photo": "Archival museum display case containing eighty-two preserved bronze fragments of the Antikythera mechanism on clear acrylic mounts.",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#4fd1c5",
+      "direction": {
+        "visual_objective": "Show eighty-two separate preserved pieces in a museum display.",
+        "claim": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "evidence_quote": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Four fragments contain intricate bronze gear wheels.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "gear_fragment",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "BRONZE GEARS",
+      "stat": "4 WITH GEARS",
+      "photo": "",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#d69e2e",
+      "direction": {
+        "visual_objective": "Focus on four fragments containing intricate bronze gear wheels.",
+        "claim": "Four of these fragments contain gears, while inscriptions are found on many others.",
+        "evidence_quote": "Four of these fragments contain gears, while inscriptions are found on many others.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "extreme_close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "Greek inscriptions cover many of the other fragments.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "gear_fragment",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "GREEK TEXT",
+      "stat": "INSCRIPTIONS",
+      "photo": "Close-up photograph of ancient Greek inscriptions engraved into corroded bronze plates of an archaeological artifact, archival lighting.",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#4299e1",
+      "direction": {
+        "visual_objective": "Display Greek inscriptions covering the other fragments.",
+        "claim": "Four of these fragments contain gears, while inscriptions are found on many others.",
+        "evidence_quote": "Four of these fragments contain gears, while inscriptions are found on many others.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "Scholars dated the device to the second century BC.",
+      "set": "museum_conservation_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "smug",
+          "action": "talk"
+        },
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "ORIGIN DATE",
+      "stat": "2ND CENTURY BC",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#319795",
+      "direction": {
+        "visual_objective": "Illustrate scholars dating the device to the second century BC.",
+        "claim": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "It is the oldest known analogue computer.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ANALOGUE COMPUTER",
+      "stat": "OLDEST COMPUTER",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#ed8936",
+      "direction": {
+        "visual_objective": "Present the device as the oldest known analogue computer.",
+        "claim": "It is the oldest known example of an analogue computer.",
+        "evidence_quote": "It is the oldest known example of an analogue computer.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "low_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "Ancient Greeks built it as a hand-powered astronomical orrery.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "HAND-POWERED",
+      "stat": "ORRERY",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#38b2ac",
+      "direction": {
+        "visual_objective": "Show the hand-powered astronomical orrery build.",
+        "claim": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "orbit_close",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "An orrery models the Solar System mechanically.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SOLAR SYSTEM MODEL",
+      "stat": "COSMIC ORBIT",
+      "photo": "Detailed museum reconstruction of an ancient Greek bronze astronomical orrery dial with pointers and calendar rings.",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#ed8936",
+      "direction": {
+        "visual_objective": "Demonstrate an orrery modeling the Solar System mechanically.",
+        "claim": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "high_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "A wooden case housed it, measuring thirty-four by eighteen by nine centimeters.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CASE DIMENSIONS",
+      "stat": "34 x 18 x 9 CM",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#319795",
+      "direction": {
+        "visual_objective": "Highlight the wooden case dimensions of thirty-four by eighteen by nine centimeters.",
+        "claim": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "evidence_quote": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "crane_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Hand-powered gears drove the device's clockwork display.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "GEARED CLOCKWORK",
+      "stat": "HAND POWERED",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#d69e2e",
+      "direction": {
+        "visual_objective": "Display the hand-powered gears driving the clockwork display.",
+        "claim": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "dolly_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "It predicted astronomical positions decades in advance.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ASTRONOMICAL POSITIONS",
+      "stat": "DECADES AHEAD",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#805ad5",
+      "direction": {
+        "visual_objective": "Visualize predicting astronomical positions decades in advance.",
+        "claim": "It could be used to predict astronomical positions and eclipses decades in advance.",
+        "evidence_quote": "It could be used to predict astronomical positions and eclipses decades in advance.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "The mechanism also calculated eclipses decades ahead.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "think"
+        }
+      ],
+      "screen_text": "ECLIPSE PREDICTION",
+      "stat": "DECADES AHEAD",
+      "photo": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#319795",
+      "direction": {
+        "visual_objective": "Show mechanism calculating eclipses decades ahead.",
+        "claim": "It could be used to predict astronomical positions and eclipses decades in advance.",
+        "evidence_quote": "It could be used to predict astronomical positions and eclipses decades in advance.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "pan_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "It tracked four-year cycles of athletic games.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ATHLETIC GAMES",
+      "stat": "4-YEAR CYCLE",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#ecc94b",
+      "direction": {
+        "visual_objective": "Depict tracking four-year cycles of athletic games.",
+        "claim": "It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+        "evidence_quote": "It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "over_shoulder",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "This cycle matched an olympiad, timing ancient Olympic Games.",
+      "set": "museum_conservation_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "smug",
+          "action": "talk"
+        },
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "OLYMPIAD CYCLE",
+      "stat": "OLYMPIC GAMES",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#dd6b20",
+      "direction": {
+        "visual_objective": "Relate the cycle to ancient Olympic Games timing.",
+        "claim": "It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+        "evidence_quote": "It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "Gear teeth calculated complex celestial paths precisely.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "gear_fragment",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "think"
+        }
+      ],
+      "screen_text": "PRECISION GEARING",
+      "stat": "BRONZE TEETH",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#4fd1c5",
+      "direction": {
+        "visual_objective": "Highlight gear teeth calculating complex celestial paths.",
+        "claim": "Four of these fragments contain gears, while inscriptions are found on many others.",
+        "evidence_quote": "Four of these fragments contain gears, while inscriptions are found on many others.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "The discovery transformed our understanding of ancient technology.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "ANCIENT TECHNOLOGY",
+      "stat": "TRANSFORMED HISTORY",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#319795",
+      "direction": {
+        "visual_objective": "Emphasize how the discovery transformed our understanding of ancient technology.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "Eighty-two fragments showcase extraordinary ancient engineering.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "gear_fragment",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "GREEK ENGINEERING",
+      "stat": "82 FRAGMENTS",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#d69e2e",
+      "direction": {
+        "visual_objective": "Show all eighty-two fragments showcasing ancient engineering.",
+        "claim": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "evidence_quote": "The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "This find remains humanity's earliest mechanical computer.",
+      "set": "museum_conservation_lab",
+      "props": [
+        {
+          "name": "antikythera_box",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "archaeologist",
+          "expression": "happy",
+          "action": "celebrate"
+        },
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "EARLIEST COMPUTER",
+      "stat": "2,000+ YEARS OLD",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#38b2ac",
+      "direction": {
+        "visual_objective": "Conclude with the find as humanity's earliest mechanical computer.",
+        "claim": "It is the oldest known example of an analogue computer.",
+        "evidence_quote": "It is the oldest known example of an analogue computer.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "seabed_wreck",
+      "kind": "set",
+      "description": "Sunken ancient wooden shipwreck on a sandy Mediterranean seabed with amphorae, scattered timber ribs, coral patches, and sea fans.",
+      "fallback": null
+    },
+    {
+      "name": "museum_conservation_lab",
+      "kind": "set",
+      "description": "Clean archaeological conservation lab with wooden examination tables, brass magnifying lamps, glass display stands, and specimen trays.",
+      "fallback": null
+    },
+    {
+      "name": "corroded_lump",
+      "kind": "prop",
+      "description": "Heavily encrusted greenish-brown bronze calcified rock fragment showing hints of cogwheel teeth on an inspection tray.",
+      "fallback": null
+    },
+    {
+      "name": "antikythera_box",
+      "kind": "prop",
+      "description": "Reconstructed open wooden case showing intricate bronze interlocking gear dials, pointers, and Greek astronomical markings.",
+      "fallback": null
+    },
+    {
+      "name": "gear_fragment",
+      "kind": "prop",
+      "description": "Corroded bronze gear fragment showing clear triangular teeth, circular spokes, and faint engraved Greek lettering on a stand.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "engagement": 9,
+      "factual_consistency": 10,
+      "narrative_flow": 9,
+      "visual_relevance": 10
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: The Antikythera Mechanism: Ancient Greece's Astronomical Analogue Computer\nFACTS:\n1. The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n2. It is the oldest known example of an analogue computer. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n3. It could be used to predict astronomical positions and eclipses decades in advance. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n4. It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n5. The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n6. The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n7. Four of these fragments contain gears, while inscriptions are found on many others. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Antikythera_mechanism",
+  "style": "explainer"
+}

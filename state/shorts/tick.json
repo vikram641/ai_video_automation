@@ -18,7 +18,8 @@
     "biological mechanisms cryptobiosis bioluminescence",
     "black hole event horizon science",
     "non newtonian fluid mechanics",
-    "human body composition and anatomy"
+    "human body composition and anatomy",
+    "antikythera mechanism discovery"
   ],
   "days": {
     "2026-11-29": {
@@ -196,20 +197,19 @@
       "category": "body",
       "requested_topic": null,
       "reminded": true
+    },
+    "2026-12-17": {
+      "status": "scripted",
+      "title": "The 2,000-Year-Old Greek Computer Found Underwater",
+      "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: The Antikythera Mechanism: Ancient Greece's Astronomical Analogue Computer\nFACTS:\n1. The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n2. It is the oldest known example of an analogue computer. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n3. It could be used to predict astronomical positions and eclipses decades in advance. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n4. It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n5. The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n6. The device, housed in the remains of a wooden-framed case of (uncertain) overall size 34 cm × 18 cm × 9 cm (13.4 in × 7.1 in × 3.5 in), was found as one lump, later separated into three main fragments which are now divided into 82 separate fragments after conservation efforts. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n7. Four of these fragments contain gears, while inscriptions are found on many others. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "force": false,
+      "category": "history",
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14",
-  "script_checkpoint": {
-    "key": {
-      "date": "2026-12-17",
-      "topic": null,
-      "category": "history",
-      "feedback": "",
-      "style": "explainer",
-      "version": 2
-    }
-  }
+  "force_today": "2026-12-14"
 }
