@@ -1,0 +1,730 @@
+{
+  "title": "How the Internet Protocol Relays Your Data Packets",
+  "description": "Ever wonder how a photo travels across the world in milliseconds? Here is how the Internet Protocol encapsulates, addresses, and routes datagrams across networks.\n\nSources: Wikipedia\n\n#shorts #tech #science #internet #networking",
+  "tags": [
+    "internet protocol",
+    "ip address",
+    "how the internet works",
+    "data packets",
+    "networking",
+    "tech explainer",
+    "computer science",
+    "zack d films style"
+  ],
+  "topic": "internet protocol packet routing",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#3b82f6",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "hat": "none",
+      "preset": "everyday_person"
+    },
+    "friend": {
+      "body": "#ec4899",
+      "outfit": "none",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "FRIEND",
+      "hat": "none",
+      "preset": "everyday_person"
+    },
+    "technician": {
+      "body": "#10b981",
+      "outfit": "overalls",
+      "outfitColor": "#1f2d5a",
+      "hat": "cap",
+      "hold": "wrench",
+      "tag": "TECH",
+      "extra": "glasses",
+      "preset": "technician"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "If you send a picture online, it gets chopped into pieces.",
+      "set": "cozy_desk_room",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "PHOTO"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "CHOPPED",
+      "stat": "DATA SLICES",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Show a picture being chopped into digital pieces online.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Instead of one big file, it splits into datagrams.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "left",
+          "text": "PART 1"
+        },
+        {
+          "name": "ip_packet_box",
+          "slot": "right",
+          "text": "PART 2"
+        }
+      ],
+      "characters": [],
+      "screen_text": "DATAGRAMS",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#60a5fa",
+      "direction": {
+        "visual_objective": "Illustrate a single file splitting into multiple datagrams.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "The Internet Protocol defines packet structures to encapsulate data.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "PACKET"
+        }
+      ],
+      "characters": [],
+      "screen_text": "PACKET",
+      "stat": "ENCAPSULATE",
+      "photo": "A conceptual 3D render of a glowing digital data packet labeled with binary code",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#06b6d4",
+      "direction": {
+        "visual_objective": "Visualize packet structures encapsulating data according to the Internet Protocol.",
+        "claim": "For this purpose, IP defines packet structures that encapsulate the data to be delivered.",
+        "evidence_quote": "For this purpose, IP defines packet structures that encapsulate the data to be delivered.",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+        "camera": "low_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "It defines addressing methods for every single datagram.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "ADDRESS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "technician",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ADDRESSING",
+      "stat": "",
+      "photo": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Show addressing methods being defined for datagrams.",
+        "claim": "It also defines addressing methods that are used to label the datagram with source and destination information.",
+        "evidence_quote": "It also defines addressing methods that are used to label the datagram with source and destination information.",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+        "camera": "pan_right",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Each packet header holds the source IP address.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "hero",
+          "text": "192.168.1.1"
+        }
+      ],
+      "characters": [],
+      "screen_text": "SOURCE IP",
+      "stat": "",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Highlight the source IP address inside a packet header.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "high_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "It also holds the destination host IP address.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "hero",
+          "text": "10.0.0.1"
+        }
+      ],
+      "characters": [],
+      "screen_text": "DEST IP",
+      "stat": "",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Highlight the destination host IP address inside a packet header.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "street_low",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "Delivery happens solely based on these header addresses.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "HEADER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "DELIVERY",
+      "stat": "IP ADDRESS",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Demonstrate delivery happening based solely on header addresses.",
+        "claim": "IP has the task of delivering packets from the source host to the destination host solely based on the IP addresses in the packet headers.",
+        "evidence_quote": "IP has the task of delivering packets from the source host to the destination host solely based on the IP addresses in the packet headers.",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+        "camera": "over_shoulder",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "Next, packets relay across complex network boundaries.",
+      "set": "server_room_hub",
+      "props": [],
+      "characters": [],
+      "screen_text": "BOUNDARIES",
+      "stat": "",
+      "photo": "Industrial internet routers and fiber optic cables inside a high tech data center",
+      "camera": "drone",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Show packets relaying across complex network boundaries.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "drone",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "This routing function enables global internetworking.",
+      "set": "server_room_hub",
+      "props": [
+        {
+          "name": "network_router_box",
+          "slot": "center",
+          "text": "ROUTER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "technician",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ROUTING",
+      "stat": "GLOBAL IP",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Show routing functions enabling global internetworking.",
+        "claim": "Its routing function enables internetworking, and essentially establishes the internet.",
+        "evidence_quote": "Its routing function enables internetworking, and essentially establishes the internet.",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "Physical routers check headers on every passing datagram.",
+      "set": "server_room_hub",
+      "props": [
+        {
+          "name": "network_router_box",
+          "slot": "center",
+          "text": "INSPECT"
+        }
+      ],
+      "characters": [],
+      "screen_text": "INSPECT",
+      "stat": "",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Show physical routers checking headers on passing datagrams.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "follow",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "Separate fragments can travel down completely different paths.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "left",
+          "text": "PATH A"
+        },
+        {
+          "name": "ip_packet_box",
+          "slot": "right",
+          "text": "PATH B"
+        }
+      ],
+      "characters": [],
+      "screen_text": "SPLIT PATH",
+      "stat": "MULTI PATH",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#f59e0b",
+      "direction": {
+        "visual_objective": "Illustrate separate packet fragments traveling down different paths.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Datagrams traverse distinct nodes toward the destination host.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "NODE"
+        }
+      ],
+      "characters": [],
+      "screen_text": "TRANSIT",
+      "stat": "",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#0284c7",
+      "direction": {
+        "visual_objective": "Show datagrams traversing distinct nodes toward the destination.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "crane_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Each node forwards packets dynamically across digital pathways.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "hero",
+          "text": "ROUTE"
+        }
+      ],
+      "characters": [],
+      "screen_text": "FORWARD",
+      "stat": "",
+      "photo": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#8b5cf6",
+      "direction": {
+        "visual_objective": "Visualize nodes forwarding packets dynamically across digital pathways.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "dolly_left",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "Yet all datagrams head toward the destination host.",
+      "set": "cozy_desk_room",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "DESTINATION"
+        }
+      ],
+      "characters": [
+        {
+          "who": "friend",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "TARGET",
+      "stat": "DESTINATION",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#ec4899",
+      "direction": {
+        "visual_objective": "Show all datagrams heading toward the destination host.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "IP is the network layer communications protocol.",
+      "set": "server_room_hub",
+      "props": [],
+      "characters": [
+        {
+          "who": "technician",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "LAYER 3",
+      "stat": "NETWORK LAYER",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Explain that IP is the network layer communications protocol.",
+        "claim": "The Internet Protocol (IP) is the network layer communications protocol in the internet protocol suite for relaying datagrams across network boundaries.",
+        "evidence_quote": "The Internet Protocol (IP) is the network layer communications protocol in the internet protocol suite for relaying datagrams across network boundaries.",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+        "camera": "pan_left",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "It handles relaying datagrams across network boundaries.",
+      "set": "digital_space_network",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "RELAY"
+        }
+      ],
+      "characters": [],
+      "screen_text": "RELAY",
+      "stat": "",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Show datagrams being relayed across network boundaries.",
+        "claim": "The Internet Protocol (IP) is the network layer communications protocol in the internet protocol suite for relaying datagrams across network boundaries.",
+        "evidence_quote": "The Internet Protocol (IP) is the network layer communications protocol in the internet protocol suite for relaying datagrams across network boundaries.",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+        "camera": "dolly_right",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "The destination host inspects arriving packet headers.",
+      "set": "cozy_desk_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "friend",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "INSPECT",
+      "stat": "",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Show the destination host inspecting arriving packet headers.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "Packets arrive at the target system successfully.",
+      "set": "cozy_desk_room",
+      "props": [
+        {
+          "name": "ip_packet_box",
+          "slot": "center",
+          "text": "ARRIVE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "friend",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "ARRIVE",
+      "stat": "REASSEMBLE",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#ec4899",
+      "direction": {
+        "visual_objective": "Show packets arriving successfully at the target system.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "In milliseconds, your friend gets the full picture.",
+      "set": "cozy_desk_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "friend",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "COMPLETE",
+      "stat": "",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#ec4899",
+      "direction": {
+        "visual_objective": "Show the friend receiving the full picture in milliseconds.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "This routing function essentially establishes the internet.",
+      "set": "cozy_desk_room",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "talk"
+        },
+        {
+          "who": "friend",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "THE INTERNET",
+      "stat": "IP CONNECTS",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Summarize how the routing function establishes the internet.",
+        "claim": "Its routing function enables internetworking, and essentially establishes the internet.",
+        "evidence_quote": "Its routing function enables internetworking, and essentially establishes the internet.",
+        "source_url": "https://en.wikipedia.org/wiki/Internet_Protocol",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "cozy_desk_room",
+      "kind": "set",
+      "description": "Cozy room with a wooden computer desk, bright monitor screen, glowing keyboard, potted succulent, and desk lamp.",
+      "fallback": null
+    },
+    {
+      "name": "digital_space_network",
+      "kind": "set",
+      "description": "Futuristic digital grid void with glowing neon blue data nodes, floating light beams, and fiber pathways.",
+      "fallback": null
+    },
+    {
+      "name": "server_room_hub",
+      "kind": "set",
+      "description": "Data center corridor lined with tall black server racks, flickering ethernet LED lights, and blue overhead cable trays.",
+      "fallback": null
+    },
+    {
+      "name": "ip_packet_box",
+      "kind": "prop",
+      "description": "Glowing cyan translucent cube parcel wrapped with a glowing digital header label displaying IP numbers.",
+      "fallback": null
+    },
+    {
+      "name": "network_router_box",
+      "kind": "prop",
+      "description": "Sleek dark router chassis featuring multiple blinking status indicator LEDs and pulsing glass fiber cables.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "engagement": 9,
+      "factual_consistency": 10,
+      "narrative_flow": 9,
+      "visual_relevance": 10
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Internet_Protocol"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: How the Internet Protocol Relays Packets Across Networks\nFACTS:\n1. The Internet Protocol (IP) is the network layer communications protocol in the internet protocol suite for relaying datagrams across network boundaries. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n2. Its routing function enables internetworking, and essentially establishes the internet. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n3. IP has the task of delivering packets from the source host to the destination host solely based on the IP addresses in the packet headers. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n4. For this purpose, IP defines packet structures that encapsulate the data to be delivered. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n5. It also defines addressing methods that are used to label the datagram with source and destination information. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Internet_Protocol",
+  "style": "explainer"
+}

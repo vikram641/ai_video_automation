@@ -19,7 +19,8 @@
     "black hole event horizon science",
     "non newtonian fluid mechanics",
     "human body composition and anatomy",
-    "antikythera mechanism discovery"
+    "antikythera mechanism discovery",
+    "internet protocol packet routing"
   ],
   "days": {
     "2026-11-29": {
@@ -206,20 +207,19 @@
       "category": "history",
       "requested_topic": null,
       "reminded": true
+    },
+    "2026-12-18": {
+      "status": "scripted",
+      "title": "How the Internet Protocol Relays Your Data Packets",
+      "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: How the Internet Protocol Relays Packets Across Networks\nFACTS:\n1. The Internet Protocol (IP) is the network layer communications protocol in the internet protocol suite for relaying datagrams across network boundaries. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n2. Its routing function enables internetworking, and essentially establishes the internet. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n3. IP has the task of delivering packets from the source host to the destination host solely based on the IP addresses in the packet headers. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n4. For this purpose, IP defines packet structures that encapsulate the data to be delivered. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\n5. It also defines addressing methods that are used to label the datagram with source and destination information. (Source: https://en.wikipedia.org/wiki/Internet_Protocol)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Internet_Protocol",
+      "force": false,
+      "category": "tech",
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14",
-  "script_checkpoint": {
-    "key": {
-      "date": "2026-12-18",
-      "topic": null,
-      "category": "tech",
-      "feedback": "",
-      "style": "explainer",
-      "version": 2
-    }
-  }
+  "force_today": "2026-12-14"
 }
