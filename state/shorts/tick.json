@@ -21,7 +21,8 @@
     "human body composition and anatomy",
     "antikythera mechanism discovery",
     "internet protocol packet routing",
-    "mechanisms of biological light"
+    "mechanisms of biological light",
+    "alternate history divergence"
   ],
   "days": {
     "2026-11-29": {
@@ -226,20 +227,19 @@
       "category": "animals",
       "requested_topic": null,
       "reminded": true
+    },
+    "2026-12-20": {
+      "status": "scripted",
+      "title": "What If One Moment Changed All of History?",
+      "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Alternate history\nFACTS:\n1. Alternate history (also alternative history, allohistory, althist, or simply A.H.) is a subgenre of speculative fiction in which one or more historical events happen differently than they did in reality. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n2. As conjecture grounded in historical fact, alternate history stories explore \"what if?\" scenarios about pivotal events in human history and depict outcomes diverge significantly from the historical record. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n3. These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n4. Some alternate histories are considered a subgenre of science fiction or historical fiction. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n5. Since the 1950s, many works in the genre have incorporated tropes such as time travel between timelines, psychic awareness of parallel universes, or the splitting of history into separate timestreams. (Source: https://en.wikipedia.org/wiki/Alternate_history)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Alternate_history",
+      "force": false,
+      "category": "weird",
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14",
-  "script_checkpoint": {
-    "key": {
-      "date": "2026-12-20",
-      "topic": null,
-      "category": "weird",
-      "feedback": "",
-      "style": "explainer",
-      "version": 2
-    }
-  }
+  "force_today": "2026-12-14"
 }

@@ -1,0 +1,830 @@
+{
+  "title": "What If One Moment Changed All of History?",
+  "description": "Discover how alternate history fiction turns one tiny divergence into an entirely new reality. Learn the science and storytelling logic behind diverging timelines. Sources: Wikipedia. #shorts #history #science #fiction #timelines",
+  "tags": [
+    "alternate history",
+    "point of divergence",
+    "what if",
+    "speculative fiction",
+    "timelines",
+    "parallel universes",
+    "science fiction",
+    "historical fiction"
+  ],
+  "topic": "alternate history divergence",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#3b82f6",
+      "outfit": "hoodie",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "hat": "none",
+      "preset": "everyday_person"
+    },
+    "historian": {
+      "body": "#10b981",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "HISTORIAN",
+      "hat": "none",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "What if a single tiny change split your entire reality?",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "center",
+          "text": "1945"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "WHAT IF",
+      "stat": "SPLIT REALITY",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Establish the central concept of alternate realities through a dramatic zoom on the chronicle ledger.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "This is the foundation of alternate history fiction.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "center",
+          "text": "RECORD"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FICTION",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Introduce the narrator historian explaining the foundational concept of alternate history.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Writers take a pivotal event from recorded history.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "left",
+          "text": "PAST"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "HISTORY",
+      "stat": "",
+      "photo": "Archival macro photograph of an authentic centuries-old handwritten peace treaty parchment with wax seals on weathered oak wood.",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#eab308",
+      "direction": {
+        "visual_objective": "Focus on an archival historical peace treaty to illustrate pivotal events in human history.",
+        "claim": "Alternate history stories focus on pivotal events from human history.",
+        "evidence_quote": "As conjecture grounded in historical fact, alternate history stories explore \"what if?\" scenarios about pivotal events in human history and depict outcomes diverge significantly from the historical record.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "over_shoulder",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Then, they introduce a point of divergence.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "divergence_globe",
+          "slot": "center",
+          "text": "SPLIT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "POD",
+      "stat": "POINT OF DIVERGENCE",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Highlight the historian pointing out the Point of Divergence on the globe artifact.",
+        "claim": "Alternate history stories feature a point of divergence from recorded history.",
+        "evidence_quote": "These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "At that moment, one real outcome happens differently.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "divergence_globe",
+          "slot": "center",
+          "text": "SHIFT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "SHIFT",
+      "stat": "",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#f97316",
+      "direction": {
+        "visual_objective": "Close up on the viewer character reacting as historical events take a different outcome.",
+        "claim": "Alternate history depicts historical events happening differently than in reality.",
+        "evidence_quote": "Alternate history (also alternative history, allohistory, althist, or simply A.H.) is a subgenre of speculative fiction in which one or more historical events happen differently than they did in reality.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "The subsequent storyline quickly breaks away from reality.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "center",
+          "text": "BRANCH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "panic"
+        }
+      ],
+      "screen_text": "NEW PATH",
+      "stat": "",
+      "photo": "",
+      "camera": "shake",
+      "focus": 0,
+      "target": "center",
+      "mood": "alarm",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Convey panic and reality breaking away using camera shake and alarm lighting.",
+        "claim": "A point of divergence alters the subsequent course of events.",
+        "evidence_quote": "These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "shake",
+        "mood": "alarm"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "Alternate history remains conjecture grounded in historical fact.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "left",
+          "text": "FACTS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FACT BASED",
+      "stat": "",
+      "photo": "Detailed documentary photograph of vintage military maps and tactical field battle notes spread across an antique planning desk.",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Pan across vintage tactical military maps to show grounding in authentic historical fact.",
+        "claim": "Alternate history is conjecture grounded in historical fact.",
+        "evidence_quote": "As conjecture grounded in historical fact, alternate history stories explore \"what if?\" scenarios about pivotal events in human history and depict outcomes diverge significantly from the historical record.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "pan_left",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "Yet every change unleashes enormous cascading ramifications.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "divergence_globe",
+          "slot": "center",
+          "text": "FLOW"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "CASCADE",
+      "stat": "RAMIFICATIONS",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#8b5cf6",
+      "direction": {
+        "visual_objective": "Crane up to emphasize the expanding scale of cascading ramifications across time.",
+        "claim": "Divergence in alternate history creates subsequent ramifications.",
+        "evidence_quote": "These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "crane_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "It operates as a subgenre of science fiction,",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "divergence_globe",
+          "slot": "center",
+          "text": "SCI FI"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SCI FI",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#06b6d4",
+      "direction": {
+        "visual_objective": "Orbit around the divergence globe to frame alternate history as a subgenre of science fiction.",
+        "claim": "Alternate history is considered a subgenre of science fiction.",
+        "evidence_quote": "Some alternate histories are considered a subgenre of science fiction or historical fiction.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "orbit",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "or as a form of historical fiction.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "right",
+          "text": "NOVEL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "HISTORY",
+      "stat": "",
+      "photo": "Close-up cinematic photograph of antique leather-bound history volumes stacked on a dark mahogany library shelf.",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#eab308",
+      "direction": {
+        "visual_objective": "Low angle view of antique leather-bound history volumes framing it as historical fiction.",
+        "claim": "Alternate history works can be considered historical fiction.",
+        "evidence_quote": "Some alternate histories are considered a subgenre of science fiction or historical fiction.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "low_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "At its core, it explores deep what if scenarios.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "center",
+          "text": "WHAT IF"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "WHAT IF",
+      "stat": "",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Pull out from the core chronicle ledger to reflect on speculative what-if scenarios.",
+        "claim": "Alternate history explores what-if scenarios about history.",
+        "evidence_quote": "As conjecture grounded in historical fact, alternate history stories explore \"what if?\" scenarios about pivotal events in human history and depict outcomes diverge significantly from the historical record.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Since the nineteen fifties, writers added imaginative tropes.",
+      "set": "timeline_void",
+      "props": [
+        {
+          "name": "quantum_portal_ring",
+          "slot": "hero",
+          "text": "1950"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "TROPES",
+      "stat": "SINCE 1950S",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#a855f7",
+      "direction": {
+        "visual_objective": "High angle shot in cosmic space void introducing futuristic genre tropes developed since the 1950s.",
+        "claim": "Many alternate history works have incorporated science fiction tropes since the 1950s.",
+        "evidence_quote": "Since the 1950s, many works in the genre have incorporated tropes such as time travel between timelines, psychic awareness of parallel universes, or the splitting of history into separate timestreams.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "high_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Characters began using time travel between separate timelines.",
+      "set": "timeline_void",
+      "props": [
+        {
+          "name": "quantum_portal_ring",
+          "slot": "hero",
+          "text": "TRAVEL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "run"
+        }
+      ],
+      "screen_text": "TRAVEL",
+      "stat": "",
+      "photo": "Vintage nineteenth-century brass pendulum clock and pocket watch gear mechanisms exposed under dramatic warm museum lighting.",
+      "camera": "follow",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Follow character running past quantum portal rings and clockwork mechanisms representing time travel.",
+        "claim": "Alternate history fiction includes tropes like time travel between timelines.",
+        "evidence_quote": "Since the 1950s, many works in the genre have incorporated tropes such as time travel between timelines, psychic awareness of parallel universes, or the splitting of history into separate timestreams.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "follow",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "Others developed psychic awareness of parallel universes.",
+      "set": "timeline_void",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "PSYCHIC",
+      "stat": "",
+      "photo": "",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#ec4899",
+      "direction": {
+        "visual_objective": "Extreme close up on character contemplating psychic perception of parallel universes.",
+        "claim": "Alternate history tropes include psychic awareness of parallel universes.",
+        "evidence_quote": "Since the 1950s, many works in the genre have incorporated tropes such as time travel between timelines, psychic awareness of parallel universes, or the splitting of history into separate timestreams.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "extreme_close_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "Plots even showed history splitting into separate timestreams.",
+      "set": "timeline_void",
+      "props": [
+        {
+          "name": "quantum_portal_ring",
+          "slot": "hero",
+          "text": "SPLIT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "STREAMS",
+      "stat": "PARALLEL WORLDS",
+      "photo": "Abstract scientific long-exposure photograph of bifurcating fiber-optic light trails against deep dark space.",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#8b5cf6",
+      "direction": {
+        "visual_objective": "Dolly right past fiber-optic light trails to visualize history splitting into separate timestreams.",
+        "claim": "Some alternate history works feature history splitting into separate timestreams.",
+        "evidence_quote": "Since the 1950s, many works in the genre have incorporated tropes such as time travel between timelines, psychic awareness of parallel universes, or the splitting of history into separate timestreams.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "dolly_right",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "Every story traces back to that divergence point.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "divergence_globe",
+          "slot": "center",
+          "text": "ORIGIN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ORIGIN",
+      "stat": "",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#f59e0b",
+      "direction": {
+        "visual_objective": "Ground level view tracing the origin point back on the divergence globe.",
+        "claim": "Alternate history works trace back to a point of divergence.",
+        "evidence_quote": "These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications.",
+        "source_url": "https://en.wikipedia.org/wiki/Alternate_history",
+        "camera": "street_low",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "A single altered event cascades across entire decades.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "center",
+          "text": "YEARS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "DECADES",
+      "stat": "",
+      "photo": "",
+      "camera": "corridor",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#10b981",
+      "direction": {
+        "visual_objective": "Move along the archive library corridor to represent passage through decades of altered history.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "corridor",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "It reveals how fragile recorded human history is.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "divergence_globe",
+          "slot": "right",
+          "text": "PAST"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "FRAGILE",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#6366f1",
+      "direction": {
+        "visual_objective": "Close orbit around globe to emphasize the delicate fragility of human history.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "Conjecture transforms our past into infinite possibilities.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "left",
+          "text": "FUTURE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "historian",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "INFINITE",
+      "stat": "",
+      "photo": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#06b6d4",
+      "direction": {
+        "visual_objective": "Pan right across the library ledger to show infinite speculative possibilities.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pan_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "Change one historical fact,",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "divergence_globe",
+          "slot": "center",
+          "text": "ONE ACT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "REWRITE",
+      "stat": "ONE FACT",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Whip pan to build sudden dramatic tension on changing a single historical fact.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 21,
+      "narration": "and you create an entirely new reality.",
+      "set": "archive_library",
+      "props": [
+        {
+          "name": "chronicle_ledger",
+          "slot": "center",
+          "text": "REAL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        },
+        {
+          "who": "historian",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "NEW WORLD",
+      "stat": "",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3b82f6",
+      "direction": {
+        "visual_objective": "Push in on the celebrating characters as a vibrant new reality is brought to life.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "archive_library",
+      "kind": "set",
+      "description": "Grand historical archive room with towering dark wood bookcases, brass reading lamps on polished green tables, and tall arched windows overlooking a starry sky.",
+      "fallback": null
+    },
+    {
+      "name": "timeline_void",
+      "kind": "set",
+      "description": "Surreal cosmic space with glowing purple nebulae, floating clock faces, and branching luminous glass pathways representing distinct timestreams.",
+      "fallback": null
+    },
+    {
+      "name": "divergence_globe",
+      "kind": "prop",
+      "description": "Ornate brass armillary globe on a pedestal with glowing intertwined ring bands and split timeline ribbons radiating from its center.",
+      "fallback": null
+    },
+    {
+      "name": "chronicle_ledger",
+      "kind": "prop",
+      "description": "Giant antique leather-bound book on a wooden lectern, with glowing golden calligraphy and branching timeline diagrams across its pages.",
+      "fallback": null
+    },
+    {
+      "name": "quantum_portal_ring",
+      "kind": "hero",
+      "description": "Giant hovering circular portal frame emitting shimmering blue and violet temporal energy waves.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 9,
+      "engagement": 9,
+      "factual_consistency": 10,
+      "narrative_flow": 9,
+      "visual_relevance": 9
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Alternate_history"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Alternate history\nFACTS:\n1. Alternate history (also alternative history, allohistory, althist, or simply A.H.) is a subgenre of speculative fiction in which one or more historical events happen differently than they did in reality. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n2. As conjecture grounded in historical fact, alternate history stories explore \"what if?\" scenarios about pivotal events in human history and depict outcomes diverge significantly from the historical record. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n3. These works typically feature a point of divergence (POD) from recorded history, a change that alters the subsequent course of events, and the resulting ramifications. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n4. Some alternate histories are considered a subgenre of science fiction or historical fiction. (Source: https://en.wikipedia.org/wiki/Alternate_history)\n5. Since the 1950s, many works in the genre have incorporated tropes such as time travel between timelines, psychic awareness of parallel universes, or the splitting of history into separate timestreams. (Source: https://en.wikipedia.org/wiki/Alternate_history)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Alternate_history",
+  "style": "explainer"
+}
