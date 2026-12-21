@@ -241,5 +241,529 @@
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14"
+  "force_today": "2026-12-14",
+  "script_checkpoint": {
+    "key": {
+      "date": "2026-12-21",
+      "topic": null,
+      "category": "space",
+      "feedback": "",
+      "style": "explainer",
+      "version": 2
+    },
+    "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: STS-125: The Final Hubble Space Telescope Servicing Mission\nFACTS:\n1. STS-125, or HST-SM4 (Hubble Space Telescope Servicing Mission 4), was the fifth and final Space Shuttle mission to the Hubble Space Telescope (HST). (Source: https://en.wikipedia.org/wiki/STS-125)\n2. Space Shuttle Atlantis carried two new instruments to the Hubble Space Telescope, the Cosmic Origins Spectrograph and the Wide Field Camera 3. (Source: https://en.wikipedia.org/wiki/STS-125)\n3. The mission also replaced a Fine Guidance Sensor, six gyroscopes, and two battery unit modules to allow the telescope to continue to function at least through 2014. (Source: https://en.wikipedia.org/wiki/STS-125)\n4. The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan. (Source: https://en.wikipedia.org/wiki/STS-125)\nSOURCES:\nhttps://en.wikipedia.org/wiki/STS-125",
+    "draft": {
+      "title": "Why NASA Added a Soft-Capture Ring to Hubble",
+      "description": "During STS-125, Space Shuttle Atlantis conducted the final servicing mission to the Hubble Space Telescope, adding new instruments and a soft-capture mechanism for safe de-orbiting. Sources: NASA, Wikipedia. #shorts #space #nasa #science #astronomy",
+      "tags": [
+        "hubble space telescope",
+        "sts 125",
+        "space shuttle atlantis",
+        "nasa",
+        "astronomy",
+        "spacewalk",
+        "cosmic origins spectrograph",
+        "wide field camera 3",
+        "space science",
+        "shorts"
+      ],
+      "topic": "sts-125 hubble servicing mission",
+      "tone": "light",
+      "cast": {
+        "you": {
+          "preset": "astronaut",
+          "tag": "MIKE",
+          "body": "#ffffff",
+          "real": false,
+          "outfit": "spacesuit",
+          "hat": "helmet",
+          "hold": "none"
+        },
+        "crewmate": {
+          "preset": "astronaut",
+          "tag": "JOHN",
+          "body": "#e2e8f0",
+          "real": false,
+          "outfit": "spacesuit",
+          "hat": "helmet",
+          "hold": "wrench"
+        }
+      },
+      "new_objects": [
+        {
+          "name": "shuttle_cargo_bay",
+          "kind": "set",
+          "description": "Open payload bay of Space Shuttle Atlantis orbiting high above blue Earth, white radiator doors opened wide, robotic arm stowed along sill truss under stars."
+        },
+        {
+          "name": "hubble_servicing_perch",
+          "kind": "set",
+          "description": "Orbital work platform holding the giant silver Hubble telescope upright on its flight support ring, surrounded by yellow handrails and floodlights."
+        },
+        {
+          "name": "shuttle_flight_deck",
+          "kind": "set",
+          "description": "Upper cockpit of the space shuttle with digital console displays, control thruster sticks, and overhead windows looking out at orbital sunrise."
+        },
+        {
+          "name": "hubble_telescope",
+          "kind": "hero",
+          "description": "Iconic cylindrical space observatory wrapped in shiny silver foil, twin blue rectangular solar panels extended, circular aperture door open."
+        },
+        {
+          "name": "science_instrument_box",
+          "kind": "prop",
+          "description": "Large phone-booth sized modular space instrument enclosure with bright yellow guide rails, gold thermal foil wrapping, and precision latch latches."
+        },
+        {
+          "name": "soft_capture_ring",
+          "kind": "prop",
+          "description": "Circular metallic docking ring with three internal grab latches, black-and-white optical alignment targets, and titanium bolt brackets."
+        }
+      ],
+      "scenes": [
+        {
+          "narration": "Why did Space Shuttle Atlantis carry a soft-capture mechanism to Hubble?",
+          "set": "shuttle_cargo_bay",
+          "props": [
+            {
+              "name": "soft_capture_ring",
+              "slot": "center",
+              "text": "SCM"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "shocked",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "SOFT CAPTURE",
+          "stat": "STS-125",
+          "photo": "",
+          "camera": "push_in",
+          "mood": "space",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "STS-125 was the fifth and final shuttle mission to Hubble.",
+          "set": null,
+          "props": [],
+          "characters": [],
+          "focus": 0,
+          "target": null,
+          "screen_text": "STS-125",
+          "stat": "FINAL MISSION",
+          "photo": "Space Shuttle Atlantis lifting off from launch pad thirty-nine A with twin solid rocket boosters leaving white smoke trails against blue sky",
+          "camera": "drone",
+          "mood": "space",
+          "accent": "#f97316"
+        },
+        {
+          "narration": "Designated HST-SM4, this flight prepared Hubble for the future.",
+          "set": "shuttle_flight_deck",
+          "props": [],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "HST-SM4",
+          "stat": "SERVICING",
+          "photo": "",
+          "camera": "wide",
+          "mood": "day",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "Astronauts installed a soft-capture mechanism onto the telescope.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "soft_capture_ring",
+              "slot": "center",
+              "text": "SCM"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "walk"
+            },
+            {
+              "who": "crewmate",
+              "expression": "neutral",
+              "action": "wave"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "MECHANISM",
+          "stat": "INSTALLED",
+          "photo": "",
+          "camera": "high_angle",
+          "mood": "space",
+          "accent": "#ef4444"
+        },
+        {
+          "narration": "This mechanism will aid in safe de-orbiting of the telescope.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "hubble_telescope",
+              "slot": "hero",
+              "text": "HST"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "hero",
+          "screen_text": "SAFE DE-ORBIT",
+          "stat": "PLANNING",
+          "photo": "",
+          "camera": "medium",
+          "mood": "space",
+          "accent": "#eab308"
+        },
+        {
+          "narration": "It targets the end of Hubble's operational lifespan.",
+          "set": "shuttle_flight_deck",
+          "props": [],
+          "characters": [
+            {
+              "who": "crewmate",
+              "expression": "worried",
+              "action": "think"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "LIFESPAN",
+          "stat": "OPERATIONAL",
+          "photo": "",
+          "camera": "push_in",
+          "mood": "space",
+          "accent": "#3b82f6"
+        },
+        {
+          "narration": "A robotic spacecraft will latch onto the soft-capture mechanism.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "soft_capture_ring",
+              "slot": "center",
+              "text": "RING"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "ROBOTIC DOCK",
+          "stat": "FUTURE",
+          "photo": "",
+          "camera": "orbit",
+          "mood": "space",
+          "accent": "#22c55e"
+        },
+        {
+          "narration": "That robotic vehicle will assist in safe de-orbiting.",
+          "set": null,
+          "props": [],
+          "characters": [],
+          "focus": 0,
+          "target": null,
+          "screen_text": "SAFE RETURN",
+          "stat": "DE-ORBIT",
+          "photo": "The soft-capture mechanism ring mounted to the aft bulkhead of the Hubble Space Telescope in orbit against deep space background",
+          "camera": "low_angle",
+          "mood": "alarm",
+          "accent": "#ef4444"
+        },
+        {
+          "narration": "Atlantis also brought two new instruments to Hubble.",
+          "set": "shuttle_cargo_bay",
+          "props": [
+            {
+              "name": "science_instrument_box",
+              "slot": "center",
+              "text": "INSTRUMENTS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "2 INSTRUMENTS",
+          "stat": "ATLANTIS",
+          "photo": "",
+          "camera": "crane_up",
+          "mood": "space",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "Astronauts installed the Cosmic Origins Spectrograph.",
+          "set": null,
+          "props": [],
+          "characters": [],
+          "focus": 0,
+          "target": null,
+          "screen_text": "COS",
+          "stat": "SPECTROGRAPH",
+          "photo": "The Cosmic Origins Spectrograph instrument module being inspected in a cleanroom prior to shuttle integration under bright industrial lighting",
+          "camera": "close_up",
+          "mood": "space",
+          "accent": "#a855f7"
+        },
+        {
+          "narration": "They also installed Wide Field Camera 3.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "science_instrument_box",
+              "slot": "right",
+              "text": "WFC3"
+            }
+          ],
+          "characters": [
+            {
+              "who": "crewmate",
+              "expression": "happy",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "right",
+          "screen_text": "WFC3",
+          "stat": "CAMERA 3",
+          "photo": "",
+          "camera": "pan_left",
+          "mood": "space",
+          "accent": "#eab308"
+        },
+        {
+          "narration": "Critical maintenance replaced internal telescope hardware.",
+          "set": "shuttle_flight_deck",
+          "props": [],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "MAINTENANCE",
+          "stat": "HARDWARE",
+          "photo": "",
+          "camera": "dolly_right",
+          "mood": "day",
+          "accent": "#22c55e"
+        },
+        {
+          "narration": "Spacewalkers replaced a Fine Guidance Sensor.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "science_instrument_box",
+              "slot": "left",
+              "text": "FGS"
+            }
+          ],
+          "characters": [
+            {
+              "who": "crewmate",
+              "expression": "neutral",
+              "action": "walk"
+            }
+          ],
+          "focus": 0,
+          "target": "left",
+          "screen_text": "FGS",
+          "stat": "SENSOR",
+          "photo": "",
+          "camera": "street_low",
+          "mood": "space",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "They installed six gyroscopes during the mission.",
+          "set": null,
+          "props": [],
+          "characters": [],
+          "focus": 0,
+          "target": null,
+          "screen_text": "6 GYROS",
+          "stat": "INSTALLED",
+          "photo": "A space telescope precision gyroscope unit resting inside a protective testing mount showing gold wiring and gyroscopic flywheel casing",
+          "camera": "orbit_close",
+          "mood": "space",
+          "accent": "#a855f7"
+        },
+        {
+          "narration": "Two battery unit modules were also replaced.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "science_instrument_box",
+              "slot": "center",
+              "text": "BATTERY"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "happy",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "BATTERIES",
+          "stat": "2 MODULES",
+          "photo": "",
+          "camera": "extreme_close_up",
+          "mood": "space",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "This allowed the telescope to function at least through 2014.",
+          "set": "shuttle_flight_deck",
+          "props": [],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "excited",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": null,
+          "screen_text": "THROUGH 2014",
+          "stat": "FUNCTION",
+          "photo": "",
+          "camera": "pull_out",
+          "mood": "day",
+          "accent": "#f97316"
+        },
+        {
+          "narration": "The crew installed new thermal blanket insulating panels.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "hubble_telescope",
+              "slot": "hero",
+              "text": "THERMAL"
+            }
+          ],
+          "characters": [
+            {
+              "who": "crewmate",
+              "expression": "neutral",
+              "action": "talk"
+            }
+          ],
+          "focus": 0,
+          "target": "hero",
+          "screen_text": "BLANKETS",
+          "stat": "INSULATING",
+          "photo": "",
+          "camera": "orbit",
+          "mood": "space",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "These panels provided improved thermal protection.",
+          "set": null,
+          "props": [],
+          "characters": [],
+          "focus": 0,
+          "target": null,
+          "screen_text": "PROTECTION",
+          "stat": "THERMAL",
+          "photo": "Close-up view of multilayer insulation thermal blankets installed on a satellite hull in orbit with reflective silver foil layers",
+          "camera": "medium",
+          "mood": "space",
+          "accent": "#38bdf8"
+        },
+        {
+          "narration": "These upgrades preserved Hubble's operational lifespan.",
+          "set": "hubble_servicing_perch",
+          "props": [
+            {
+              "name": "hubble_telescope",
+              "slot": "hero",
+              "text": "HUBBLE"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "excited",
+              "action": "wave"
+            }
+          ],
+          "focus": 0,
+          "target": "hero",
+          "screen_text": "LIFESPAN",
+          "stat": "EXTENDED",
+          "photo": "",
+          "camera": "follow",
+          "mood": "space",
+          "accent": "#3b82f6"
+        },
+        {
+          "narration": "The ring awaits a future robotic spacecraft.",
+          "set": "shuttle_cargo_bay",
+          "props": [
+            {
+              "name": "soft_capture_ring",
+              "slot": "center",
+              "text": "RING"
+            }
+          ],
+          "characters": [
+            {
+              "who": "you",
+              "expression": "neutral",
+              "action": "point"
+            }
+          ],
+          "focus": 0,
+          "target": "center",
+          "screen_text": "ROBOTIC CRAFT",
+          "stat": "READY",
+          "photo": "",
+          "camera": "wide",
+          "mood": "space",
+          "accent": "#22c55e"
+        }
+      ]
+    }
+  }
 }
