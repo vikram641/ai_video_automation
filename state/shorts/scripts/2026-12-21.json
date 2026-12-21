@@ -1,0 +1,714 @@
+{
+  "title": "Why NASA Added a Soft-Capture Ring to Hubble",
+  "description": "During STS-125, Space Shuttle Atlantis conducted the final servicing mission to the Hubble Space Telescope, adding new instruments and a soft-capture mechanism for safe de-orbiting. Sources: NASA, Wikipedia. #shorts #space #nasa #science #astronomy",
+  "tags": [
+    "hubble space telescope",
+    "sts 125",
+    "space shuttle atlantis",
+    "nasa",
+    "astronomy",
+    "spacewalk",
+    "cosmic origins spectrograph",
+    "wide field camera 3",
+    "space science",
+    "shorts"
+  ],
+  "topic": "sts-125 hubble servicing mission",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#ffffff",
+      "outfit": "spacesuit",
+      "hat": "helmet",
+      "hold": "none",
+      "tag": "MIKE",
+      "preset": "astronaut"
+    },
+    "crewmate": {
+      "body": "#e2e8f0",
+      "outfit": "spacesuit",
+      "hat": "helmet",
+      "hold": "wrench",
+      "tag": "JOHN",
+      "preset": "astronaut"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Why did Atlantis attach a soft-capture mechanism to Hubble?",
+      "set": "shuttle_cargo_bay",
+      "props": [
+        {
+          "name": "soft_capture_ring",
+          "slot": "center",
+          "text": "SOFT CAPTURE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SOFT CAPTURE",
+      "stat": "STS-125",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Establish the central question about why Atlantis attached a soft-capture mechanism to Hubble.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "STS-125 was the fifth and final shuttle servicing mission.",
+      "set": null,
+      "props": [],
+      "characters": [],
+      "screen_text": "STS-125",
+      "stat": "5TH MISSION",
+      "photo": "Space Shuttle Atlantis lifting off from launch pad thirty-nine A with twin solid rocket boosters leaving white smoke trails against blue sky",
+      "camera": "drone",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#f97316",
+      "direction": {
+        "visual_objective": "Show Space Shuttle Atlantis launching into orbit to highlight STS-125 as the final servicing mission.",
+        "claim": "STS-125 was the fifth and final Space Shuttle mission to the Hubble Space Telescope.",
+        "evidence_quote": "STS-125, or HST-SM4 (Hubble Space Telescope Servicing Mission 4), was the fifth and final Space Shuttle mission to the Hubble Space Telescope (HST).",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "drone",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "The flight was also designated as mission HST-SM4.",
+      "set": "shuttle_flight_deck",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "HST-SM4",
+      "stat": "FINAL VISIT",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Depict the shuttle flight deck detailing the mission designation HST-SM4.",
+        "claim": "The STS-125 flight was also designated as HST-SM4.",
+        "evidence_quote": "STS-125, or HST-SM4 (Hubble Space Telescope Servicing Mission 4), was the fifth and final Space Shuttle mission to the Hubble Space Telescope (HST).",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Atlantis carried two new instruments to the space telescope.",
+      "set": "shuttle_cargo_bay",
+      "props": [
+        {
+          "name": "science_instrument_box",
+          "slot": "center",
+          "text": "PAYLOAD"
+        }
+      ],
+      "characters": [
+        {
+          "who": "crewmate",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "NEW INSTRUMENTS",
+      "stat": "2 MODULES",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Display the shuttle cargo bay loaded with two new science instrument modules for Hubble.",
+        "claim": "Space Shuttle Atlantis carried two new instruments to the Hubble Space Telescope.",
+        "evidence_quote": "Space Shuttle Atlantis carried two new instruments to the Hubble Space Telescope, the Cosmic Origins Spectrograph and the Wide Field Camera 3.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "crane_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Astronauts installed the Cosmic Origins Spectrograph module.",
+      "set": null,
+      "props": [],
+      "characters": [],
+      "screen_text": "SPECTROGRAPH",
+      "stat": "COS MODULE",
+      "photo": "The Cosmic Origins Spectrograph instrument module being inspected in a cleanroom prior to shuttle integration under bright industrial lighting",
+      "camera": "close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#a855f7",
+      "direction": {
+        "visual_objective": "Provide a close view of the Cosmic Origins Spectrograph module prior to installation.",
+        "claim": "Astronauts installed the Cosmic Origins Spectrograph onto the Hubble Space Telescope.",
+        "evidence_quote": "Space Shuttle Atlantis carried two new instruments to the Hubble Space Telescope, the Cosmic Origins Spectrograph and the Wide Field Camera 3.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "close_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "The spacewalkers also installed Wide Field Camera 3.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "science_instrument_box",
+          "slot": "right",
+          "text": "WFC3"
+        }
+      ],
+      "characters": [
+        {
+          "who": "crewmate",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "WFC3 CAMERA",
+      "stat": "NEW CAMERA",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "right",
+      "mood": "space",
+      "accent": "#eab308",
+      "direction": {
+        "visual_objective": "Show astronauts working at the Hubble servicing perch to install Wide Field Camera 3.",
+        "claim": "Astronauts installed Wide Field Camera 3 on the Hubble Space Telescope.",
+        "evidence_quote": "Space Shuttle Atlantis carried two new instruments to the Hubble Space Telescope, the Cosmic Origins Spectrograph and the Wide Field Camera 3.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "pan_left",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "Crew members replaced critical hardware components inside Hubble.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "hubble_telescope",
+          "slot": "hero",
+          "text": "HUBBLE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "MAINTENANCE",
+      "stat": "HARDWARE",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#22c55e",
+      "direction": {
+        "visual_objective": "Focus on the Hubble telescope body as astronauts work to replace internal hardware components.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "medium",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "Astronauts replaced a Fine Guidance Sensor for precision.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "science_instrument_box",
+          "slot": "left",
+          "text": "FGS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "crewmate",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "FGS SENSOR",
+      "stat": "REPLACED",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Highlight the Fine Guidance Sensor replacement hardware at the servicing perch.",
+        "claim": "The mission replaced a Fine Guidance Sensor on Hubble.",
+        "evidence_quote": "The mission also replaced a Fine Guidance Sensor, six gyroscopes, and two battery unit modules to allow the telescope to continue to function at least through 2014.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "street_low",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "The crew installed six new gyroscopes for pointing.",
+      "set": null,
+      "props": [],
+      "characters": [],
+      "screen_text": "6 GYROS",
+      "stat": "POINTING",
+      "photo": "A space telescope precision gyroscope unit resting inside a protective testing mount showing gold wiring and gyroscopic flywheel casing",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#a855f7",
+      "direction": {
+        "visual_objective": "Examine a precision gyroscope unit designed to maintain telescope pointing accuracy.",
+        "claim": "Astronauts replaced six gyroscopes on the telescope.",
+        "evidence_quote": "The mission also replaced a Fine Guidance Sensor, six gyroscopes, and two battery unit modules to allow the telescope to continue to function at least through 2014.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "orbit_close",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "Spacewalkers also replaced two battery unit modules.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "science_instrument_box",
+          "slot": "center",
+          "text": "BATTERIES"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "2 BATTERIES",
+      "stat": "NEW POWER",
+      "photo": "",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Show an extreme close-up of the power replacement battery modules.",
+        "claim": "Astronauts replaced two battery unit modules on Hubble.",
+        "evidence_quote": "The mission also replaced a Fine Guidance Sensor, six gyroscopes, and two battery unit modules to allow the telescope to continue to function at least through 2014.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "extreme_close_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "These repairs allowed Hubble to function through at least 2014.",
+      "set": "shuttle_flight_deck",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "LIFESPAN",
+      "stat": "THROUGH 2014",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#f97316",
+      "direction": {
+        "visual_objective": "Illustrate the extended lifespan operational capability target achieved by the maintenance work.",
+        "claim": "The replacements allowed Hubble to continue functioning through at least 2014.",
+        "evidence_quote": "The mission also replaced a Fine Guidance Sensor, six gyroscopes, and two battery unit modules to allow the telescope to continue to function at least through 2014.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Astronauts also installed new thermal blanket insulating panels.",
+      "set": null,
+      "props": [],
+      "characters": [],
+      "screen_text": "INSULATION",
+      "stat": "THERMAL",
+      "photo": "Close-up view of multilayer insulation thermal blankets installed on a satellite hull in orbit with reflective silver foil layers",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Show high-detail multilayer thermal blanket insulation panels mounted on spacecraft structure.",
+        "claim": "The crew installed new thermal blanket insulating panels.",
+        "evidence_quote": "The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "medium",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "These panels provided improved thermal protection for Hubble.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "hubble_telescope",
+          "slot": "hero",
+          "text": "PROTECTION"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PROTECTION",
+      "stat": "IMPROVED",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Dolly across Hubble to demonstrate the improved thermal protection provided by the new panels.",
+        "claim": "The new thermal blanket insulating panels provided improved thermal protection for Hubble.",
+        "evidence_quote": "The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "dolly_right",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "Crucially, astronauts mounted a soft-capture mechanism onto Hubble.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "soft_capture_ring",
+          "slot": "center",
+          "text": "SCM RING"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        },
+        {
+          "who": "crewmate",
+          "expression": "neutral",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "RING MOUNTED",
+      "stat": "SOFT CAPTURE",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Capture a high-angle view of astronauts installing the soft-capture mechanism ring onto Hubble.",
+        "claim": "Astronauts installed a soft-capture mechanism onto Hubble.",
+        "evidence_quote": "The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "high_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "This mechanism will aid in safe de-orbiting.",
+      "set": null,
+      "props": [],
+      "characters": [],
+      "screen_text": "SAFE DE-ORBIT",
+      "stat": "PURPOSE",
+      "photo": "The soft-capture mechanism ring mounted to the aft bulkhead of the Hubble Space Telescope in orbit against deep space background",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": null,
+      "mood": "alarm",
+      "accent": "#ef4444",
+      "direction": {
+        "visual_objective": "Focus on the mounted soft-capture mechanism against space, emphasizing its role in safe de-orbiting.",
+        "claim": "The soft-capture mechanism would aid in safe de-orbiting of the telescope.",
+        "evidence_quote": "The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "low_angle",
+        "mood": "alarm"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "De-orbiting occurs at the end of operational lifespan.",
+      "set": "shuttle_flight_deck",
+      "props": [],
+      "characters": [
+        {
+          "who": "crewmate",
+          "expression": "worried",
+          "action": "think"
+        }
+      ],
+      "screen_text": "END OF LIFE",
+      "stat": "DE-ORBIT",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#eab308",
+      "direction": {
+        "visual_objective": "Show crewmate deliberating future mission planning on the flight deck regarding end-of-life de-orbiting.",
+        "claim": "De-orbiting is planned for the end of Hubble's operational lifespan.",
+        "evidence_quote": "The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "push_in",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "A robotic spacecraft will attach to this ring.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "soft_capture_ring",
+          "slot": "center",
+          "text": "DOCK RING"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ROBOTIC DOCK",
+      "stat": "FUTURE CRAFT",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#22c55e",
+      "direction": {
+        "visual_objective": "Orbit around the docking ring mechanism to illustrate how a future robotic craft will attach to it.",
+        "claim": "A robotic spacecraft will attach to the soft-capture mechanism for de-orbiting.",
+        "evidence_quote": "The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan.",
+        "source_url": "https://en.wikipedia.org/wiki/STS-125",
+        "camera": "orbit",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "The robotic spacecraft will execute safe de-orbiting.",
+      "set": null,
+      "props": [],
+      "characters": [],
+      "screen_text": "CONTROLLED",
+      "stat": "DE-ORBIT",
+      "photo": "Hubble Space Telescope backdropped by the Earth horizon after being released from Atlantis robot arm into orbit",
+      "camera": "drone",
+      "focus": 0,
+      "target": null,
+      "mood": "space",
+      "accent": "#38bdf8",
+      "direction": {
+        "visual_objective": "Show a wide view of Hubble in orbit over Earth, reinforcing the future robotic controlled de-orbit scenario.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "drone",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "STS-125 restored performance while enabling future safe de-orbiting.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "hubble_telescope",
+          "slot": "hero",
+          "text": "HST"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "MISSION DUAL GOAL",
+      "stat": "SERVICED & READY",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "hero",
+      "mood": "space",
+      "accent": "#22c55e",
+      "direction": {
+        "visual_objective": "Summarize the dual success of STS-125 in restoring instrument performance and preparing for eventual retirement.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "The soft-capture mechanism remains ready for that spacecraft.",
+      "set": "hubble_servicing_perch",
+      "props": [
+        {
+          "name": "soft_capture_ring",
+          "slot": "center",
+          "text": "READY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "READY FOR DOCK",
+      "stat": "INSTALLED",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#22c55e",
+      "direction": {
+        "visual_objective": "Conclude with a steady view of the ready soft-capture ring attached to Hubble in space.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "follow",
+        "mood": "space"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "shuttle_cargo_bay",
+      "kind": "set",
+      "description": "Open payload bay of Space Shuttle Atlantis orbiting high above blue Earth, white radiator doors opened wide, robotic arm stowed along sill truss under stars.",
+      "fallback": null
+    },
+    {
+      "name": "hubble_servicing_perch",
+      "kind": "set",
+      "description": "Orbital work platform holding the giant silver Hubble telescope upright on its flight support ring, surrounded by yellow handrails and floodlights.",
+      "fallback": null
+    },
+    {
+      "name": "shuttle_flight_deck",
+      "kind": "set",
+      "description": "Upper cockpit of the space shuttle with digital console displays, control thruster sticks, and overhead windows looking out at orbital sunrise.",
+      "fallback": null
+    },
+    {
+      "name": "hubble_telescope",
+      "kind": "hero",
+      "description": "Iconic cylindrical space observatory wrapped in shiny silver foil, twin blue rectangular solar panels extended, circular aperture door open.",
+      "fallback": null
+    },
+    {
+      "name": "science_instrument_box",
+      "kind": "prop",
+      "description": "Large phone-booth sized modular space instrument enclosure with bright yellow guide rails, gold thermal foil wrapping, and precision latch latches.",
+      "fallback": null
+    },
+    {
+      "name": "soft_capture_ring",
+      "kind": "prop",
+      "description": "Circular metallic docking ring with three internal grab latches, black-and-white optical alignment targets, and titanium bolt brackets.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "engagement": 9,
+      "factual_consistency": 10,
+      "narrative_flow": 10,
+      "visual_relevance": 10
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/STS-125"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: STS-125: The Final Hubble Space Telescope Servicing Mission\nFACTS:\n1. STS-125, or HST-SM4 (Hubble Space Telescope Servicing Mission 4), was the fifth and final Space Shuttle mission to the Hubble Space Telescope (HST). (Source: https://en.wikipedia.org/wiki/STS-125)\n2. Space Shuttle Atlantis carried two new instruments to the Hubble Space Telescope, the Cosmic Origins Spectrograph and the Wide Field Camera 3. (Source: https://en.wikipedia.org/wiki/STS-125)\n3. The mission also replaced a Fine Guidance Sensor, six gyroscopes, and two battery unit modules to allow the telescope to continue to function at least through 2014. (Source: https://en.wikipedia.org/wiki/STS-125)\n4. The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan. (Source: https://en.wikipedia.org/wiki/STS-125)\nSOURCES:\nhttps://en.wikipedia.org/wiki/STS-125",
+  "style": "explainer"
+}
