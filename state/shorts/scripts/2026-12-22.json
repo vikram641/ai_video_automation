@@ -1,0 +1,781 @@
+{
+  "title": "Why Superhot Pans Keep Water Alive",
+  "description": "Discover why scorching heat actually makes water droplets survive longer through the Leidenfrost effect. Watch how a cushion of steam defies intuition. Sources: Wikipedia. #shorts #science #physics #facts #education",
+  "tags": [
+    "leidenfrost effect",
+    "physics",
+    "science facts",
+    "water boiling",
+    "kitchen science",
+    "experiment",
+    "thermodynamics",
+    "explainer"
+  ],
+  "topic": "leidenfrost effect",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#e67e22",
+      "outfit": "apron",
+      "hat": "chef",
+      "extra": "mustache",
+      "hairColor": "#3a2a1a",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "chef"
+    },
+    "physicist": {
+      "body": "#3498db",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "goggles",
+      "hold": "clipboard",
+      "tag": "PROF",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Pouring water on an intensely hot pan makes it survive longer.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "HOT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SURVIVES",
+      "stat": "SURVIVES HEAT",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Demonstrate the surprising paradox of water lasting longer on an intensely hot skillet.",
+        "claim": "Water poured onto a surface significantly hotter than boiling survives longer than on a cooler pan.",
+        "evidence_quote": "If the pan's temperature is at or above the Leidenfrost point, which is approximately 193 °C (379 °F) for water, the water skitters across the pan and takes longer to evaporate than it would take if the water droplets had been sprinkled onto a cooler pan.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Normally, heat destroys liquid water in seconds.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "WARM"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "NORMAL",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3498db",
+      "direction": {
+        "visual_objective": "Establish the baseline expectation that heat rapidly vaporizes liquid water.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Well below boiling, water stays flat and liquid.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "pipette_dropper",
+          "slot": "left",
+          "text": "DROP"
+        },
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "COOL"
+        }
+      ],
+      "characters": [],
+      "screen_text": "50 C",
+      "stat": "STAYS LIQUID",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#2ecc71",
+      "direction": {
+        "visual_objective": "Show a drop of water staying liquid and flat on a pan heated well below boiling point.",
+        "claim": "When the surface temperature is well below 100 °C, water remains in a liquid state.",
+        "evidence_quote": "Initially, as the temperature of the pan is just below 100 °C (212 °F), the water flattens out and slowly evaporates, or if the temperature of the pan is well below 100 °C (212 °F), the water stays liquid.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Just under boiling, it slowly evaporates away.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "WARMING"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "95 C",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#f39c12",
+      "direction": {
+        "visual_objective": "Illustrate water flattening and slowly evaporating just below boiling temperature.",
+        "claim": "Just below 100 °C, water flattens out and slowly evaporates.",
+        "evidence_quote": "Initially, as the temperature of the pan is just below 100 °C (212 °F), the water flattens out and slowly evaporates, or if the temperature of the pan is well below 100 °C (212 °F), the water stays liquid.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "orbit",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Right at boiling, water hisses and vanishes rapidly.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "BOIL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "point"
+        }
+      ],
+      "screen_text": "100 C",
+      "stat": "RAPID STEAM",
+      "photo": "",
+      "camera": "shake",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#e67e22",
+      "direction": {
+        "visual_objective": "Capture water boiling violently and hissing away into steam right at the boiling point.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "shake",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "So naturally, higher heat should vaporize water faster.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "infrared_thermometer",
+          "slot": "right",
+          "text": "TEMP"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FASTER",
+      "stat": "",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#d35400",
+      "direction": {
+        "visual_objective": "Highlight the presenter pondering the intuitive belief that more heat causes faster evaporation.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "low_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "But crank the stove burner way past that.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "MAX"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "jump"
+        }
+      ],
+      "screen_text": "MAX HEAT",
+      "stat": "",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "alarm",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Emphasize intense burner heat with an ominous glow building across the cooktop.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "high_angle",
+        "mood": "alarm"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "Past one hundred ninety-three degrees Celsius, something strange happens.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "infrared_thermometer",
+          "slot": "right",
+          "text": "193 C"
+        },
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "GLOW"
+        }
+      ],
+      "characters": [],
+      "screen_text": "193 C",
+      "stat": "193 DEGREES",
+      "photo": "Macrophotography of a spherical water bead levitating smoothly over a scorching brushed stainless steel hot plate",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "alarm",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Reveal the temperature crossing 193 degrees Celsius on the infrared readout.",
+        "claim": "At or above approximately 193 °C, the Leidenfrost point is reached for water.",
+        "evidence_quote": "If the pan's temperature is at or above the Leidenfrost point, which is approximately 193 °C (379 °F) for water, the water skitters across the pan and takes longer to evaporate than it would take if the water droplets had been sprinkled onto a cooler pan.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "extreme_close_up",
+        "mood": "alarm"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "The water suddenly balls up into gliding spheres.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "BEADS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SPHERES",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3498db",
+      "direction": {
+        "visual_objective": "Show liquid water beading up into tight spherical droplets rather than spreading flat.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "It skitters across the metal like a hockey puck.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "GLIDE"
+        }
+      ],
+      "characters": [],
+      "screen_text": "NO FRICTION",
+      "stat": "",
+      "photo": "High speed close up photograph of liquid droplets bouncing and skittering across a hot dark metal griddle surface",
+      "camera": "follow",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#2980b9",
+      "direction": {
+        "visual_objective": "Follow droplet beads gliding effortlessly across the scorching metal surface.",
+        "claim": "Water skitters smoothly across a pan heated past its Leidenfrost point.",
+        "evidence_quote": "If the pan's temperature is at or above the Leidenfrost point, which is approximately 193 °C (379 °F) for water, the water skitters across the pan and takes longer to evaporate than it would take if the water droplets had been sprinkled onto a cooler pan.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "follow",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "Incredibly, it survives longer than on cooler pans.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "ALIVE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "shrug"
+        }
+      ],
+      "screen_text": "LONGER",
+      "stat": "LASTS LONGER",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#27ae60",
+      "direction": {
+        "visual_objective": "Display droplet longevity comparing survival time on extreme heat versus moderate heat.",
+        "claim": "Droplets take longer to evaporate on pans at or above the Leidenfrost point than on cooler pans.",
+        "evidence_quote": "the water skitters across the pan and takes longer to evaporate than it would take if the water droplets had been sprinkled onto a cooler pan.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Science calls this curiosity the Leidenfrost effect.",
+      "set": "science_bench",
+      "props": [
+        {
+          "name": "vapor_diagram",
+          "slot": "center",
+          "text": "EFFECT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "LEIDENFROST",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#9b59b6",
+      "direction": {
+        "visual_objective": "Introduce the formal scientific concept of the Leidenfrost effect with a diagram.",
+        "claim": "The phenomenon is scientifically known as the Leidenfrost effect or film boiling.",
+        "evidence_quote": "The Leidenfrost effect or film boiling is a physical phenomenon in which a liquid, close to a solid surface of another body that is significantly hotter than the liquid's boiling point, produces an insulating vapor layer that keeps the liquid from boiling rapidly.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "When metal is far hotter than boiling temperature...",
+      "set": "science_bench",
+      "props": [
+        {
+          "name": "vapor_diagram",
+          "slot": "center",
+          "text": "HEAT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SUPERHOT",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#e67e22",
+      "direction": {
+        "visual_objective": "Diagram heat transfer when a solid surface is substantially hotter than the liquid boiling point.",
+        "claim": "The Leidenfrost effect occurs when the solid surface is significantly hotter than the liquid's boiling point.",
+        "evidence_quote": "The Leidenfrost effect or film boiling is a physical phenomenon in which a liquid, close to a solid surface of another body that is significantly hotter than the liquid's boiling point, produces an insulating vapor layer that keeps the liquid from boiling rapidly.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "over_shoulder",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "...the droplet's bottom flash-boils into steam instantly.",
+      "set": "science_bench",
+      "props": [
+        {
+          "name": "vapor_diagram",
+          "slot": "center",
+          "text": "STEAM"
+        }
+      ],
+      "characters": [],
+      "screen_text": "FLASH BOIL",
+      "stat": "",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3498db",
+      "direction": {
+        "visual_objective": "Zoom in on the contact boundary as the droplet base rapidly vaporizes into gas.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "This produces an insulating layer of vapor underneath.",
+      "set": "science_bench",
+      "props": [
+        {
+          "name": "vapor_diagram",
+          "slot": "center",
+          "text": "BARRIER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "VAPOR LAYER",
+      "stat": "GAS BARRIER",
+      "photo": "Microscopic macro documentary photograph showing the steam vapor layer beneath a hovering water droplet on metal",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#1abc9c",
+      "direction": {
+        "visual_objective": "Depict the formation of a micro-thin insulating vapor cushion between metal and water.",
+        "claim": "A liquid near a significantly hotter solid surface produces an insulating vapor layer.",
+        "evidence_quote": "The Leidenfrost effect or film boiling is a physical phenomenon in which a liquid, close to a solid surface of another body that is significantly hotter than the liquid's boiling point, produces an insulating vapor layer that keeps the liquid from boiling rapidly.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "dolly_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "The repulsive force lifts water off the surface.",
+      "set": "science_bench",
+      "props": [
+        {
+          "name": "vapor_diagram",
+          "slot": "center",
+          "text": "LIFT"
+        }
+      ],
+      "characters": [],
+      "screen_text": "PUSH UP",
+      "stat": "",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#2ecc71",
+      "direction": {
+        "visual_objective": "Illustrate upward repulsive pressure generated by the escaping steam layer lifting the bead.",
+        "claim": "A repulsive force pushes the droplet upward away from the surface.",
+        "evidence_quote": "Because of this repulsive force, a droplet hovers over the surface, rather than making physical contact with it.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "low_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "It hovers without ever making direct physical contact.",
+      "set": "science_bench",
+      "props": [
+        {
+          "name": "vapor_diagram",
+          "slot": "center",
+          "text": "HOVER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "NO CONTACT",
+      "stat": "ZERO TOUCH",
+      "photo": "Detailed side view macro photograph of a water droplet completely suspended above a red hot copper plate",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#3498db",
+      "direction": {
+        "visual_objective": "Showcase a microscopic gap where the droplet hovers cleanly without touching the hot plate.",
+        "claim": "The droplet hovers above the surface without making physical contact.",
+        "evidence_quote": "Because of this repulsive force, a droplet hovers over the surface, rather than making physical contact with it.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "crane_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "Steam conducts heat poorly, shielding the droplet above.",
+      "set": "science_bench",
+      "props": [
+        {
+          "name": "vapor_diagram",
+          "slot": "center",
+          "text": "SHIELD"
+        }
+      ],
+      "characters": [
+        {
+          "who": "physicist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "INSULATOR",
+      "stat": "",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#f1c40f",
+      "direction": {
+        "visual_objective": "Demonstrate the vapor barrier acting as a thermal shield due to poor heat conduction.",
+        "claim": "The vapor layer acts as an insulator protecting the liquid.",
+        "evidence_quote": "The Leidenfrost effect or film boiling is a physical phenomenon in which a liquid, close to a solid surface of another body that is significantly hotter than the liquid's boiling point, produces an insulating vapor layer that keeps the liquid from boiling rapidly.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "pan_left",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "This keeps the liquid from rapidly boiling away.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "PROTECT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SLOW BOIL",
+      "stat": "",
+      "photo": "Close up laboratory photograph of film boiling phenomenon showing vapor cushioning a liquid drop on hot metal",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#27ae60",
+      "direction": {
+        "visual_objective": "Observe the droplet evaporating gradually despite being surrounded by intense heat.",
+        "claim": "The insulating vapor layer prevents the liquid from boiling away rapidly.",
+        "evidence_quote": "produces an insulating vapor layer that keeps the liquid from boiling rapidly.",
+        "source_url": "https://en.wikipedia.org/wiki/Leidenfrost_effect",
+        "camera": "orbit",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "So scorching heat actually keeps the water alive.",
+      "set": "kitchen_cooktop",
+      "props": [
+        {
+          "name": "skillet_pan",
+          "slot": "center",
+          "text": "ALIVE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "SURVIVAL",
+      "stat": "SAVED BY HEAT",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Celebrate the counterintuitive physics phenomenon that allows extreme heat to preserve water.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "kitchen_cooktop",
+      "kind": "set",
+      "description": "Modern domestic kitchen with stainless-steel induction stove, dark granite countertop, ceramic tiled backsplash, and warm overhead spotlight",
+      "fallback": null
+    },
+    {
+      "name": "science_bench",
+      "kind": "set",
+      "description": "High-tech physics demonstration bench with matte black tabletop, glowing measurement grid, blue LED background glow, and technical equipment",
+      "fallback": null
+    },
+    {
+      "name": "skillet_pan",
+      "kind": "prop",
+      "description": "Heavy cast-iron frying pan with polished flat circular cooking surface, thick rim, and long steel handle",
+      "fallback": null
+    },
+    {
+      "name": "pipette_dropper",
+      "kind": "prop",
+      "description": "Clear laboratory glass dropper with a bright red rubber squeeze bulb dispensing a glossy blue water droplet",
+      "fallback": null
+    },
+    {
+      "name": "vapor_diagram",
+      "kind": "prop",
+      "description": "3D cross-section model displaying a floating spherical blue water bead resting on a glowing cyan steam cloud above hot orange metal",
+      "fallback": null
+    },
+    {
+      "name": "infrared_thermometer",
+      "kind": "prop",
+      "description": "Yellow and black handheld digital laser thermometer gun with a bright backlit LCD temperature display",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "engagement": 9,
+      "factual_consistency": 10,
+      "narrative_flow": 10,
+      "visual_relevance": 10
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Leidenfrost_effect"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: The Physical Mechanism of the Leidenfrost Effect\nFACTS:\n1. The Leidenfrost effect or film boiling is a physical phenomenon in which a liquid, close to a solid surface of another body that is significantly hotter than the liquid's boiling point, produces an insulating vapor layer that keeps the liquid from boiling rapidly. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\n2. Because of this repulsive force, a droplet hovers over the surface, rather than making physical contact with it. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\n3. If the pan's temperature is at or above the Leidenfrost point, which is approximately 193 °C (379 °F) for water, the water skitters across the pan and takes longer to evaporate than it would take if the water droplets had been sprinkled onto a cooler pan. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\n4. Initially, as the temperature of the pan is just below 100 °C (212 °F), the water flattens out and slowly evaporates, or if the temperature of the pan is well below 100 °C (212 °F), the water stays liquid. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Leidenfrost_effect",
+  "style": "explainer"
+}

@@ -23,7 +23,8 @@
     "internet protocol packet routing",
     "mechanisms of biological light",
     "alternate history divergence",
-    "sts-125 hubble servicing mission"
+    "sts-125 hubble servicing mission",
+    "leidenfrost effect"
   ],
   "days": {
     "2026-11-29": {
@@ -246,6 +247,14 @@
       "category": "space",
       "requested_topic": null,
       "reminded": true
+    },
+    "2026-12-22": {
+      "status": "scripted",
+      "title": "Why Superhot Pans Keep Water Alive",
+      "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: The Physical Mechanism of the Leidenfrost Effect\nFACTS:\n1. The Leidenfrost effect or film boiling is a physical phenomenon in which a liquid, close to a solid surface of another body that is significantly hotter than the liquid's boiling point, produces an insulating vapor layer that keeps the liquid from boiling rapidly. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\n2. Because of this repulsive force, a droplet hovers over the surface, rather than making physical contact with it. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\n3. If the pan's temperature is at or above the Leidenfrost point, which is approximately 193 °C (379 °F) for water, the water skitters across the pan and takes longer to evaporate than it would take if the water droplets had been sprinkled onto a cooler pan. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\n4. Initially, as the temperature of the pan is just below 100 °C (212 °F), the water flattens out and slowly evaporates, or if the temperature of the pan is well below 100 °C (212 °F), the water stays liquid. (Source: https://en.wikipedia.org/wiki/Leidenfrost_effect)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Leidenfrost_effect",
+      "force": false,
+      "category": "science",
+      "requested_topic": null
     }
   },
   "prompt_msgs": {},
