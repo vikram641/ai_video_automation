@@ -264,7 +264,8 @@
       "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Biological Evidence and the Paleolithic Diet Myth\nFACTS:\n1. The Paleolithic diet, Paleo diet, caveman diet, or Stone Age diet is a modern fad diet consisting of foods thought by its proponents to mirror those eaten by humans during the Paleolithic era. (Source: https://en.wikipedia.org/wiki/Paleolithic_diet)\n2. The diet avoids food processing and typically includes vegetables, fruits, nuts, roots and meat and excludes dairy products, grains, sugar, legumes, processed oils, salt, alcohol, and coffee. (Source: https://en.wikipedia.org/wiki/Paleolithic_diet)\n3. Historians can trace the ideas behind the diet to \"primitive\" diets advocated in the 19th century. (Source: https://en.wikipedia.org/wiki/Paleolithic_diet)\n4. In the 1970s, Walter L. Voegtlin popularized a meat-centric \"Stone Age\" diet; in the 21st century, the best-selling books of Loren Cordain popularized the \"Paleo diet\". (Source: https://en.wikipedia.org/wiki/Paleolithic_diet)\n5. In the 21st century, the sequencing of the human genome and DNA analysis of the remains of anatomically modern humans have found evidence that humans evolved rapidly in response to changing diet. (Source: https://en.wikipedia.org/wiki/Paleolithic_diet)\n6. This evidence undermines a core premise of the Paleolithic diet, that human digestion has remained essentially unchanged over time. (Source: https://en.wikipedia.org/wiki/Paleolithic_diet)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Paleolithic_diet",
       "force": false,
       "category": "body",
-      "requested_topic": null
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
