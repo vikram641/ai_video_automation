@@ -274,7 +274,8 @@
       "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: The Antikythera Mechanism: An Ancient Greek Computer\nFACTS:\n1. The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n2. It is the oldest known example of an analogue computer. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n3. It could be used to predict astronomical positions and eclipses decades in advance. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n4. It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n5. The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Antikythera_mechanism",
       "force": false,
       "category": "history",
-      "requested_topic": null
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
