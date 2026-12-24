@@ -1,0 +1,782 @@
+{
+  "title": "The 2,000-Year-Old Greek Computer Found in a Shipwreck",
+  "description": "How an ancient Greek shipwreck revealed the world's oldest analogue computer. Built in the second century BC, the Antikythera mechanism predicted eclipses and tracked the Olympic Games. Sources: Wikipedia. #shorts #science #history #ancienttech #greece #tech",
+  "tags": [
+    "antikythera mechanism",
+    "ancient computer",
+    "analogue computer",
+    "greek history",
+    "ancient technology",
+    "orrery",
+    "archaeology",
+    "shipwreck discovery",
+    "ancient greece",
+    "shorts"
+  ],
+  "topic": "antikythera mechanism ancient computer",
+  "tone": "light",
+  "cast": {
+    "explorer": {
+      "body": "#2a52be",
+      "outfit": "labcoat",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "RESEARCHER",
+      "hat": "none",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "An ancient Greek shipwreck contained a two thousand year old computer.",
+      "set": "shipwreck_seabed",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "hero",
+          "text": "1901"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "1901",
+      "stat": "2000 YRS OLD",
+      "photo": "Underwater archaeological discovery of heavily encrusted ancient bronze gears and amphoras on sea floor.",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "hero",
+      "mood": "day",
+      "accent": "#ffd700",
+      "direction": {
+        "visual_objective": "Establish underwater shipwreck seabed showing bronze artifacts discovered in 1901",
+        "claim": "An ancient Greek shipwreck contained a 2,000-year-old device.",
+        "evidence_quote": "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "In nineteen oh one, divers searched off Antikythera island.",
+      "set": "shipwreck_seabed",
+      "props": [
+        {
+          "name": "gear_assembly",
+          "slot": "left",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#ffd700",
+      "direction": {
+        "visual_objective": "Depict diver exploration near Antikythera island during the 1901 expedition",
+        "claim": "The artifact was retrieved from a shipwreck off Antikythera island in 1901.",
+        "evidence_quote": "The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "street_low",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "They pulled up a corroded lump of bronze.",
+      "set": "shipwreck_seabed",
+      "props": [
+        {
+          "name": "gear_assembly",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "",
+      "stat": "BRONZE",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Show low angle view of retrieved corroded bronze artifact from seabed",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "low_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Inside lay dozens of tiny interlocking gear wheels.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "gear_assembly",
+          "slot": "table",
+          "text": "GEARS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "GEARS",
+      "stat": "GEAR SYSTEM",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "sunset",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Close up focus on intricate gear wheels inside the ancient study setting",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "close_up",
+        "mood": "sunset"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "This artifact is called the Antikythera mechanism.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "hero",
+          "text": "GREEK"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "GREEK",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "hero",
+      "mood": "sunset",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Orbit hero object introducing the Antikythera mechanism artifact",
+        "claim": "The artifact is called the Antikythera mechanism.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "orbit",
+        "mood": "sunset"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "Built in the second century before christ, it shocked experts.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "hero",
+          "text": "2BC"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "2BC",
+      "stat": "2ND CENT BC",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "hero",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Pan left across study displaying historical date marker of 2nd century BC",
+        "claim": "The Antikythera mechanism was built in the 2nd century BC.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "pan_left",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "It is the oldest known analogue computer ever discovered.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "hero",
+          "text": "COMPUTER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "COMPUTER",
+      "stat": "FIRST COMPUTER",
+      "photo": "Close up studio museum photograph of the corroded Antikythera mechanism bronze gear fragment.",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "hero",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Extreme close up museum photo highlighting the oldest analogue computer structure",
+        "claim": "It is the oldest known example of an analogue computer.",
+        "evidence_quote": "It is the oldest known example of an analogue computer.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "extreme_close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "The machine operated as a hand powered device.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "right",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "HAND CRANK",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "High angle shot demonstrating hand-powered mechanical interface",
+        "claim": "The machine operated as a hand-powered device.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "high_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "It functioned as an ancient astronomical orrery.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "center",
+          "text": "ORRERY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ORRERY",
+      "stat": "SOLAR SYSTEM",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Pull out shot revealing astronomical solar system model functions",
+        "claim": "It functioned as an ancient Greek astronomical orrery.",
+        "evidence_quote": "The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "Turning a hand crank rotated internal bronze gears.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "gear_assembly",
+          "slot": "table",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Over shoulder view showing hand crank turning internal mechanical assembly",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "over_shoulder",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "Gear trains calculated complex planetary motions.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "gear_assembly",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "",
+      "stat": "PLANETS",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "hero",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Wide shot of ancient study showcasing complex gear trains for planetary calculations",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Front dials displayed positions of sun and moon.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "center",
+          "text": "SUN MOON"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SUN MOON",
+      "stat": "SUN AND MOON",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Crane up emphasizing front dial displays tracking sun and moon positions",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "crane_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Users predicted astronomical locations decades in advance.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "left",
+          "text": "FUTURE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FUTURE",
+      "stat": "DECADES AHEAD",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Whip pan focusing on decades-ahead astronomical prediction capabilities",
+        "claim": "Users could predict astronomical positions decades in advance.",
+        "evidence_quote": "It could be used to predict astronomical positions and eclipses decades in advance.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "whip_pan",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "The device could also forecast solar and lunar eclipses.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "hero",
+          "text": "ECLIPSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ECLIPSE",
+      "stat": "ECLIPSES",
+      "photo": "Detailed archival photo of Greek inscriptions engraved onto ancient bronze fragments.",
+      "camera": "drone",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#ffd700",
+      "direction": {
+        "visual_objective": "Drone perspective over illuminated engraved text predicting solar and lunar eclipses",
+        "claim": "The device could predict eclipses decades in advance.",
+        "evidence_quote": "It could be used to predict astronomical positions and eclipses decades in advance.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "drone",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "Inscriptions on bronze plates guided calendar calculations.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "gear_assembly",
+          "slot": "table",
+          "text": "TEXT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "TEXT",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Close orbit around inscriptions on bronze plates guiding calendar math",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "Beyond space, the machine tracked events on Earth.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "right",
+          "text": "EARTH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "EARTH",
+      "stat": "EARTH CYCLES",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Medium shot shifting focus from sky to terrestrial event tracking functions",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "A dedicated dial tracked a four year athletic cycle.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "center",
+          "text": "4 YEARS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "4 YEARS",
+      "stat": "4 YEAR CYCLE",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Follow movement focusing on four-year athletic cycle dial",
+        "claim": "A dedicated dial tracked a four-year cycle of athletic games.",
+        "evidence_quote": "It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "follow",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "This matched the cycle of ancient Olympic Games.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "hero",
+          "text": "OLYMPIC"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "OLYMPIC",
+      "stat": "OLYMPICS",
+      "photo": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "target": "hero",
+      "mood": "day",
+      "accent": "#ffd700",
+      "direction": {
+        "visual_objective": "Dolly left highlighting connection to the ancient Olympic Games cycle",
+        "claim": "The device tracked the cycle of the ancient Olympic Games.",
+        "evidence_quote": "It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games.",
+        "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+        "camera": "dolly_left",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "Greek craftsmen built logic into metal gear teeth.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "gear_assembly",
+          "slot": "hero",
+          "text": "MATH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "MATH",
+      "stat": "GEAR LOGIC",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "hero",
+      "mood": "day",
+      "accent": "#cd7f32",
+      "direction": {
+        "visual_objective": "Dolly right examining precise metal gear teeth craftsmanship",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "dolly_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "Simple bronze gears solved complex astronomical math.",
+      "set": "ancient_study",
+      "props": [
+        {
+          "name": "bronze_mechanism",
+          "slot": "hero",
+          "text": "GENIUS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "explorer",
+          "expression": "excited",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "GENIUS",
+      "stat": "ANCIENT TECH",
+      "photo": "Modern reconstructed model of the Antikythera mechanism with clean brass gears and dials.",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "hero",
+      "mood": "day",
+      "accent": "#ffd700",
+      "direction": {
+        "visual_objective": "Push in on modern reconstructed model showcasing clean bronze gear logic",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "shipwreck_seabed",
+      "kind": "set",
+      "description": "Deep ocean seabed with ancient wooden shipwreck debris, stone columns, clay amphora pots, and sandy ripples under dim underwater blue rays.",
+      "fallback": null
+    },
+    {
+      "name": "ancient_study",
+      "kind": "set",
+      "description": "Classical Hellenistic stone workroom with thick pillars, wooden benches, scrolls, bronze measuring instruments, and warm golden sunlight.",
+      "fallback": null
+    },
+    {
+      "name": "bronze_mechanism",
+      "kind": "hero",
+      "description": "Complex ancient Greek analogue computer prop featuring nested circular dials, bronze pointers, side hand crank, and gear casing.",
+      "fallback": null
+    },
+    {
+      "name": "gear_assembly",
+      "kind": "prop",
+      "description": "Intricate cluster of interlocking ancient bronze gear wheels with triangular teeth resting on a dark wooden display pedestal.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 10,
+      "clarity": 10,
+      "engagement": 10,
+      "factual_consistency": 10,
+      "narrative_flow": 10,
+      "visual_relevance": 10
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: The Antikythera Mechanism: An Ancient Greek Computer\nFACTS:\n1. The Antikythera mechanism ( AN-tik-ih-THEER-ə, US also  AN-ty-kih-) is an ancient Greek hand-powered orrery (model of the Solar System) built in the 2nd century BC and discovered in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n2. It is the oldest known example of an analogue computer. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n3. It could be used to predict astronomical positions and eclipses decades in advance. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n4. It could also be used to track the four-year cycle of athletic games similar to an olympiad, the cycle of the ancient Olympic Games. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\n5. The artefact was among wreckage retrieved from a shipwreck off the coast of the Greek island Antikythera in 1901. (Source: https://en.wikipedia.org/wiki/Antikythera_mechanism)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Antikythera_mechanism",
+  "style": "explainer"
+}

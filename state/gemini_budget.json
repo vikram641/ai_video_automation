@@ -1,8 +1,8 @@
 {
-  "day": "2026-12-22",
-  "used": 29,
+  "day": "2026-12-23",
+  "used": 26,
   "by_purpose": {
-    "general": 28,
-    "final_qa": 1
+    "general": 22,
+    "final_qa": 4
   }
 }
