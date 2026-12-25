@@ -1,0 +1,543 @@
+{
+  "title": "How Artificial Intelligence Actually Operates",
+  "description": "Explore the computational techniques powering artificial intelligence, from state space search to neural networks. Sources: Wikipedia. #shorts #ai #technology #compsci #science",
+  "tags": [
+    "artificial intelligence",
+    "how ai works",
+    "machine learning",
+    "neural networks",
+    "computer science",
+    "robotics",
+    "ai explained",
+    "tech facts"
+  ],
+  "topic": "mechanisms of artificial intelligence",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#3B82F6",
+      "outfit": "hoodie",
+      "outfitColor": "#3a4566",
+      "hair": "short",
+      "hairColor": "#1F2937",
+      "extra": "glasses",
+      "hold": "laptop",
+      "tag": "YOU",
+      "preset": "programmer"
+    },
+    "dr_chen": {
+      "body": "#10B981",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#4B5563",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "DR CHEN",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "How do computational systems perform complex human tasks?",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "HOW AI WORKS",
+      "stat": "",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 2,
+      "narration": "Artificial intelligence develops software that enables machines to act.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "point"
+        },
+        {
+          "who": "dr_chen",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "AI SOFTWARE",
+      "stat": "ACTION",
+      "photo": "",
+      "camera": "wide",
+      "focus": 1,
+      "target": null,
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 3,
+      "narration": "This research spans computer science, engineering, and mathematics.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "dr_chen",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "DISCIPLINES",
+      "stat": "3 FIELDS",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#6366F1"
+    },
+    {
+      "id": 4,
+      "narration": "First, systems perceive their environment using sensors.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "digital_maze_rover",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "PERCEPTION",
+      "stat": "SENSORS",
+      "photo": "Close up documentary photograph of high precision optical lidar perception camera sensors in a sterile technology testing laboratory",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "hero",
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 5,
+      "narration": "Knowledge representation then structures this incoming data.",
+      "set": "ai_research_lab",
+      "props": [
+        {
+          "name": "neural_network_board",
+          "slot": "right",
+          "text": "DATA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "KNOWLEDGE",
+      "stat": "STRUCTURE",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "right",
+      "mood": "studio",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 6,
+      "narration": "Formal logic provides precise rules for machine reasoning.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "dr_chen",
+          "expression": "smug",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FORMAL LOGIC",
+      "stat": "RULES",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    },
+    {
+      "id": 7,
+      "narration": "State space search maps every available decision pathway.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "digital_maze_rover",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "STATE SPACE",
+      "stat": "PATHWAYS",
+      "photo": "Macro photograph of a glowing vector network graph illuminated across dark glass circuit boards with sharp branching nodes",
+      "camera": "drone",
+      "focus": 0,
+      "target": "hero",
+      "mood": "studio",
+      "accent": "#8B5CF6"
+    },
+    {
+      "id": 8,
+      "narration": "Mathematical optimization calculates routes that maximize goal success.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "digital_maze_rover",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "OPTIMIZATION",
+      "stat": "MAX GOAL",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "hero",
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 9,
+      "narration": "Operations research refines complex decisions under tight constraints.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "dr_chen",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "OPERATIONS",
+      "stat": "CONSTRAINTS",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 10,
+      "narration": "Economic methods evaluate choices to maximize outcome probability.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "ECONOMICS",
+      "stat": "UTILITY",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#6366F1"
+    },
+    {
+      "id": 11,
+      "narration": "Automated planning sequences these decisions before execution begins.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "digital_maze_rover",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "PLANNING",
+      "stat": "SEQUENCE",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "hero",
+      "mood": "studio",
+      "accent": "#06B6D4"
+    },
+    {
+      "id": 12,
+      "narration": "Artificial neural networks process data across interconnected nodes.",
+      "set": "ai_research_lab",
+      "props": [
+        {
+          "name": "neural_network_board",
+          "slot": "center",
+          "text": "WEIGHTS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "NEURAL NET",
+      "stat": "NODES",
+      "photo": "Clean microscopic documentary photograph of a silicon microchip die surface showing intricate interconnected golden conductive traces",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#F59E0B"
+    },
+    {
+      "id": 13,
+      "narration": "Statistical methods analyze patterns, allowing systems to learn.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "digital_maze_rover",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "STATISTICS",
+      "stat": "PATTERNS",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "hero",
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 14,
+      "narration": "Learning algorithms continually update performance after every trial.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "digital_maze_rover",
+          "slot": "hero",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "LEARNING",
+      "stat": "UPDATES",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "hero",
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 15,
+      "narration": "Natural language processing interprets complex human verbal communication.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "NLP",
+      "stat": "SPEECH",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#06B6D4"
+    },
+    {
+      "id": 16,
+      "narration": "These combined mechanisms provide essential support for robotics.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "robotic_arm_rig",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "ROBOTICS",
+      "stat": "SUPPORT",
+      "photo": "Documentary still photo of an articulated industrial robotic assembly arm grasping a metal component in an automated manufacturing bay",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#F97316"
+    },
+    {
+      "id": 17,
+      "narration": "Robots use these algorithms inside physical environments.",
+      "set": "virtual_maze_grid",
+      "props": [
+        {
+          "name": "robotic_arm_rig",
+          "slot": "center",
+          "text": ""
+        }
+      ],
+      "characters": [],
+      "screen_text": "PHYSICAL AI",
+      "stat": "ACTION",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#F97316"
+    },
+    {
+      "id": 18,
+      "narration": "Perception, reasoning, and learning help machines achieve goals.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "talk"
+        },
+        {
+          "who": "dr_chen",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "GOAL ACHIEVED",
+      "stat": "SUCCESS",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#10B981"
+    },
+    {
+      "id": 19,
+      "narration": "This unified engineering approach powers modern smart systems.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "dr_chen",
+          "expression": "smug",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ENGINEERING",
+      "stat": "UNIFIED",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#6366F1"
+    },
+    {
+      "id": 20,
+      "narration": "That structured workflow is how artificial intelligence operates.",
+      "set": "ai_research_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "smug",
+          "action": "point"
+        },
+        {
+          "who": "dr_chen",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "AI OPERATING",
+      "stat": "PIPELINE",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#3B82F6"
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "ai_research_lab",
+      "kind": "set",
+      "description": "Futuristic high-tech computer laboratory: sleek glass tables, glowing holographic floor lines, large digital wall screens displaying code, neon blue trim",
+      "fallback": null
+    },
+    {
+      "name": "virtual_maze_grid",
+      "kind": "set",
+      "description": "Abstract virtual reality simulation arena: dark grid floor with glowing neon blue maze partition walls and floating geometric data dust",
+      "fallback": null
+    },
+    {
+      "name": "digital_maze_rover",
+      "kind": "hero",
+      "description": "Stylized compact four-wheeled research rover with yellow chassis, blinking sensor antenna mast, and twin bright cyan LED headlamps",
+      "fallback": null
+    },
+    {
+      "name": "neural_network_board",
+      "kind": "prop",
+      "description": "Transparent vertical glass display panel showing glowing nodes connected by pulsating neon vector lines representing a neural network",
+      "fallback": null
+    },
+    {
+      "name": "robotic_arm_rig",
+      "kind": "prop",
+      "description": "Articulated industrial robot manipulator arm on a square aluminum base, metallic silver joints, and a three-prong motorized mechanical claw",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 8,
+      "clarity": 9,
+      "engagement": 8,
+      "factual_consistency": 10,
+      "narrative_flow": 8,
+      "visual_relevance": 9
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Artificial_intelligence"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "scene_direction": {
+    "status": "unavailable",
+    "reason": "Gemini daily request budget reached (37/30, general)"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Mechanisms and Techniques of Artificial Intelligence\nFACTS:\n1. Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n2. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n3. The traditional goals of AI research include learning, reasoning, knowledge representation, planning, natural language processing, and perception, as well as support for robotics. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n4. To reach these goals, AI researchers use techniques including state space search and mathematical optimization, formal logic, artificial neural networks, and methods based on statistics, operations research, and economics. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Artificial_intelligence",
+  "style": "explainer"
+}
