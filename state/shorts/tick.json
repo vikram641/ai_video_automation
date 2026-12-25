@@ -284,7 +284,8 @@
       "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Mechanisms and Techniques of Artificial Intelligence\nFACTS:\n1. Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n2. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n3. The traditional goals of AI research include learning, reasoning, knowledge representation, planning, natural language processing, and perception, as well as support for robotics. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\n4. To reach these goals, AI researchers use techniques including state space search and mathematical optimization, formal logic, artificial neural networks, and methods based on statistics, operations research, and economics. (Source: https://en.wikipedia.org/wiki/Artificial_intelligence)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Artificial_intelligence",
       "force": false,
       "category": "tech",
-      "requested_topic": null
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
