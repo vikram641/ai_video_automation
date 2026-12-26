@@ -1,0 +1,737 @@
+{
+  "title": "How Living Creatures Produce Bioluminescent Light",
+  "description": "Ever wondered how fireflies and glowing mushrooms light up? Discover the science of bioluminescence and how enzymes catalyze chemical reactions to produce light. Sources: Wikipedia. #shorts #science #nature #bioluminescence #biology #facts",
+  "tags": [
+    "bioluminescence",
+    "science short",
+    "fireflies",
+    "glowing mushrooms",
+    "luciferin",
+    "luciferase",
+    "nature facts",
+    "explainer"
+  ],
+  "topic": "bioluminescence science",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#2e7d32",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "hat": "cap",
+      "preset": "everyday_person"
+    },
+    "scientist": {
+      "body": "#1565c0",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "pointer",
+      "tag": "EXPERT",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Ever wondered how living organisms produce glowing light?",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BIOLUMINESCENCE",
+      "stat": "GLOWING LIGHT",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Introduce the concept of bioluminescence with a character exploring a glowing dark forest path.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Bioluminescence is light production by organisms through chemiluminescence.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        },
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "REACTION",
+      "stat": "CHEMILUMINESCENCE",
+      "photo": "",
+      "camera": "wide",
+      "focus": 1,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Explain the fundamental definition of bioluminescence as light produced by chemiluminescence.",
+        "claim": "Bioluminescence is light produced by organisms through a chemiluminescence reaction.",
+        "evidence_quote": "Bioluminescence is the production of light by an organism as the result of a chemiluminescence reaction.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "wide",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "You walk past glowing mushrooms along dark paths.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "FUNGI",
+      "stat": "GLOWING MUSHROOMS",
+      "photo": "Close-up macro photography of glowing green bioluminescent mushrooms in a dark night forest",
+      "camera": "drone",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Show close-up photography of green bioluminescent fungi along a dark night trail.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "drone",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Fireflies flash nearby, displaying terrestrial arthropod light.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ARTHROPODS",
+      "stat": "FIREFLIES",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#ffeb3b",
+      "direction": {
+        "visual_objective": "Show fireflies flickering nearby, illustrating bioluminescent terrestrial arthropods.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Glowing ocean waves contain bioluminescent dinoflagellates.",
+      "set": "glowing_ocean_beach",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "OCEAN GLOW",
+      "stat": "DINOFLAGELLATES",
+      "photo": "Bioluminescent ocean waves crashing on a sandy beach glowing bright neon blue at night",
+      "camera": "street_low",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Display vibrant glowing ocean waves created by dinoflagellates crashing on a dark beach.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "street_low",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "It occurs in vertebrates, invertebrates, fungi, and microorganisms.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SPECIES",
+      "stat": "DIVERSE LIFE",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Highlight the wide diversity of bioluminescent organisms spanning animals, fungi, and microbes.",
+        "claim": "Bioluminescence occurs across marine vertebrates, invertebrates, terrestrial arthropods, fungi, and microorganisms.",
+        "evidence_quote": "It occurs in a wide variety of organisms, including marine vertebrates and invertebrates, terrestrial arthropods such as fireflies, some fungi, and microorganisms such as some bacteria and dinoflagellates.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "low_angle",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "In some animals, light is bacteriogenic from symbiotic bacteria.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SYMBIOSIS",
+      "stat": "BACTERIOGENIC",
+      "photo": "Microscope photography of glowing bioluminescent Vibrio bacteria inside a deep sea organism",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Illustrate bacteriogenic light generation inside deep-sea hosts with symbiotic microbes.",
+        "claim": "In some animals, bioluminescence is bacteriogenic, produced by symbiotic bacteria.",
+        "evidence_quote": "In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "over_shoulder",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "These symbiotic microbes belong to genus Vibrio.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        },
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "VIBRIO",
+      "stat": "GENUS VIBRIO",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 1,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Focus on microscopic Vibrio bacteria responsible for symbiotic illumination.",
+        "claim": "Symbiotic bacteria producing bioluminescence include those from the genus Vibrio.",
+        "evidence_quote": "In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "close_up",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "Other organisms produce autogenic light directly within themselves.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        },
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SELF PRODUCED",
+      "stat": "AUTOGENIC",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 1,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Contrast symbiotic light production with self-produced autogenic bioluminescence.",
+        "claim": "In other organisms, light is autogenic, produced directly by the animals themselves.",
+        "evidence_quote": "In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "high_angle",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "Bioluminescence evolved independently ninety four times, emerging in octocorals five hundred forty million years ago.",
+      "set": "glowing_ocean_beach",
+      "props": [
+        {
+          "name": "octocoral_fossil_display",
+          "slot": "center",
+          "text": "540M AGO"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "94 TIMES",
+      "stat": "540M YEARS AGO",
+      "photo": "Macro photograph of deep sea octocorals glowing softly on the ocean floor",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "center",
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Present deep ocean octocorals glowing soft blue to highlight evolutionary history.",
+        "claim": "Bioluminescence evolved independently at least 94 times, originating in octocorals around 540 million years ago.",
+        "evidence_quote": "Bioluminescence has evolved independently at least 94 times, first emerging in octocorals some 540 million years ago.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "pan_right",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "Most cases involve substrate luciferin and enzyme luciferase.",
+      "set": "science_laboratory",
+      "props": [
+        {
+          "name": "biolum_molecular_board",
+          "slot": "hero",
+          "text": "REACTION"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PATHWAY",
+      "stat": "TWO COMPONENTS",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Introduce the core chemical reaction components: substrate luciferin and enzyme luciferase.",
+        "claim": "Most bioluminescence reactions involve a substrate named luciferin and an enzyme named luciferase.",
+        "evidence_quote": "In most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "wide",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Substrate luciferin waits ready inside living cells.",
+      "set": "science_laboratory",
+      "props": [
+        {
+          "name": "biolum_molecular_board",
+          "slot": "hero",
+          "text": "LUCIFERIN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SUBSTRATE",
+      "stat": "LUCIFERIN",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Show molecular details of substrate luciferin stored within cellular structures.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Enzyme luciferase catalyzes the oxidation of luciferin.",
+      "set": "science_laboratory",
+      "props": [
+        {
+          "name": "biolum_molecular_board",
+          "slot": "hero",
+          "text": "LUCIFERASE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ENZYME",
+      "stat": "LUCIFERASE",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Demonstrate luciferase catalyzing the chemical oxidation process.",
+        "claim": "Luciferase catalyzes the oxidation of luciferin into an excited state oxyluciferin.",
+        "evidence_quote": "In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "medium",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "Oxidation creates excited state oxyluciferin.",
+      "set": "science_laboratory",
+      "props": [
+        {
+          "name": "biolum_molecular_board",
+          "slot": "hero",
+          "text": "OXYLUCIFERIN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "OXIDATION",
+      "stat": "EXCITED STATE",
+      "photo": "Scientific 3D molecular visualization of oxidized oxyluciferin emitting a bright cyan light burst",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Visualize 3D molecular structures of oxyluciferin forming in an energetic excited state.",
+        "claim": "Luciferin oxidation creates oxyluciferin in an excited state.",
+        "evidence_quote": "In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "extreme_close_up",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "Excited oxyluciferin serves as the actual light emitter.",
+      "set": "science_laboratory",
+      "props": [
+        {
+          "name": "biolum_molecular_board",
+          "slot": "hero",
+          "text": "EMITTER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "LIGHT EMITTER",
+      "stat": "OXYLUCIFERIN",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Highlight excited oxyluciferin as the primary light-emitting molecule.",
+        "claim": "Excited state oxyluciferin acts as the light emitter in bioluminescent chemical reactions.",
+        "evidence_quote": "In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "close_up",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "As oxyluciferin decays down to its ground state,",
+      "set": "science_laboratory",
+      "props": [
+        {
+          "name": "biolum_molecular_board",
+          "slot": "hero",
+          "text": "DECAY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "DECAY",
+      "stat": "GROUND STATE",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "hero",
+      "mood": "night",
+      "accent": "#00e5ff",
+      "direction": {
+        "visual_objective": "Show excited oxyluciferin transitioning downward to its ground state energy level.",
+        "claim": "Oxyluciferin molecules decay from an excited state down to their ground state.",
+        "evidence_quote": "Upon their decay to the ground state they emit visible light.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "pull_out",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "the released chemical energy exits as visible light.",
+      "set": "science_laboratory",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "LIGHT RELEASE",
+      "stat": "VISIBLE LIGHT",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Depict chemical energy releasing a bright burst of visible cyan light.",
+        "claim": "The decay of oxyluciferin to its ground state emits visible light.",
+        "evidence_quote": "Upon their decay to the ground state they emit visible light.",
+        "source_url": "https://en.wikipedia.org/wiki/Bioluminescence",
+        "camera": "orbit_close",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "From octocorals to fireflies, species utilize this chemistry.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "EVOLUTION",
+      "stat": "SHARED CHEMISTRY",
+      "photo": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Connect evolutionary species from marine corals to fireflies using unified chemical principles.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "dolly_left",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "Chemistry transforms living creatures into natural beacons.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "NATURE",
+      "stat": "NATURAL LIGHT",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Show characters observing natural living light sources along dark trails.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "follow",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "That is how living creatures produce light.",
+      "set": "glowing_forest_path",
+      "props": [],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "wave"
+        },
+        {
+          "who": "scientist",
+          "expression": "happy",
+          "action": "wave"
+        }
+      ],
+      "screen_text": "BIOLUMINESCENCE",
+      "stat": "CHEMICAL LIGHT",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": null,
+      "mood": "night",
+      "accent": "#00e676",
+      "direction": {
+        "visual_objective": "Conclude presentation with hosts celebrating the wonder of natural light production.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "night"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "glowing_forest_path",
+      "kind": "set",
+      "description": "Dark night forest scene with glowing cyan and green mushrooms on tree trunks, fireflies hovering in dark foliage, and a dirt walking path.",
+      "fallback": null
+    },
+    {
+      "name": "glowing_ocean_beach",
+      "kind": "set",
+      "description": "Night beach set with dark sand, starry sky backdrop, and bright glowing blue ocean waves breaking on the shore.",
+      "fallback": null
+    },
+    {
+      "name": "science_laboratory",
+      "kind": "set",
+      "description": "Dark sleek science lab with glowing cyan chemical flasks on glass benches and glowing digital molecular display screens.",
+      "fallback": null
+    },
+    {
+      "name": "biolum_molecular_board",
+      "kind": "prop",
+      "description": "Interactive glowing molecular diagram prop showing luciferin substrate and luciferase enzyme bonding with oxygen.",
+      "fallback": null
+    },
+    {
+      "name": "octocoral_fossil_display",
+      "kind": "prop",
+      "description": "3D ocean floor fossil pedestal displaying glowing soft octocoral specimens under a glowing glass dome.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "engagement": 9,
+      "factual_consistency": 10,
+      "narrative_flow": 9,
+      "visual_relevance": 10
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Bioluminescence"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Bioluminescence: Light Production in Living Organisms\nFACTS:\n1. Bioluminescence is the production of light by an organism as the result of a chemiluminescence reaction. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n2. It occurs in a wide variety of organisms, including marine vertebrates and invertebrates, terrestrial arthropods such as fireflies, some fungi, and microorganisms such as some bacteria and dinoflagellates. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n3. In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n4. Bioluminescence has evolved independently at least 94 times, first emerging in octocorals some 540 million years ago. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n5. In most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n6. In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\n7. Upon their decay to the ground state they emit visible light. (Source: https://en.wikipedia.org/wiki/Bioluminescence)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Bioluminescence",
+  "style": "explainer"
+}
