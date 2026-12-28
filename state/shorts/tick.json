@@ -314,7 +314,8 @@
       "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: STS-125\nFACTS:\n1. STS-125, or HST-SM4 (Hubble Space Telescope Servicing Mission 4), was the fifth and final Space Shuttle mission to the Hubble Space Telescope (HST). (Source: https://en.wikipedia.org/wiki/STS-125)\n2. The launch of the Space Shuttle Atlantis occurred on May 11, 2009, at 2:01 pm EDT. (Source: https://en.wikipedia.org/wiki/STS-125)\n3. Landing occurred on May 24 at 11:39 am EDT, with the mission lasting a total of just under 13 days. (Source: https://en.wikipedia.org/wiki/STS-125)\n4. Space Shuttle Atlantis carried two new instruments to the Hubble Space Telescope, the Cosmic Origins Spectrograph and the Wide Field Camera 3. (Source: https://en.wikipedia.org/wiki/STS-125)\n5. The mission also replaced a Fine Guidance Sensor, six gyroscopes, and two battery unit modules to allow the telescope to continue to function at least through 2014. (Source: https://en.wikipedia.org/wiki/STS-125)\n6. The crew also installed new thermal blanket insulating panels to provide improved thermal protection, and a soft-capture mechanism that would aid in the safe de-orbiting of the telescope by a robotic spacecraft at the end of its operational lifespan. (Source: https://en.wikipedia.org/wiki/STS-125)\n7. The mission also carried an IMAX camera with which the crew documented the progress of the mission for the 2010 IMAX film Hubble. (Source: https://en.wikipedia.org/wiki/STS-125)\n8. The crew of STS-125 included three astronauts who had previous experience servicing Hubble. (Source: https://en.wikipedia.org/wiki/STS-125)\nSOURCES:\nhttps://en.wikipedia.org/wiki/STS-125",
       "force": false,
       "category": "space",
-      "requested_topic": null
+      "requested_topic": null,
+      "reminded": true
     }
   },
   "prompt_msgs": {},
