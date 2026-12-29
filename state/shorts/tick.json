@@ -30,7 +30,8 @@
     "mechanisms of artificial intelligence",
     "bioluminescence science",
     "alternate history speculative fiction",
-    "sts125 hubble repair mission"
+    "sts125 hubble repair mission",
+    "non newtonian fluid mechanics"
   ],
   "days": {
     "2026-11-29": {
@@ -316,6 +317,14 @@
       "category": "space",
       "requested_topic": null,
       "reminded": true
+    },
+    "2026-12-29": {
+      "status": "scripted",
+      "title": "Why Can You Run Across This Weird Liquid?",
+      "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Mechanics of Non-Newtonian Fluids\nFACTS:\n1. In physical chemistry and fluid mechanics, a non-Newtonian fluid is a fluid that does not follow Newton's law of viscosity; that is, it has variable viscosity dependent on stress. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n2. In particular, the viscosity of non-Newtonian fluids can change when subjected to force. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n3. With slow motions it is a moderately viscous fluid, increases in viscosity as disturbed, and briefly transforms into a near solid mass upon a sudden impact. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n4. Most commonly, the viscosity (the gradual deformation by shear or tensile stresses) of non-Newtonian fluids is dependent on shear rate or shear rate history. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\n5. Some non-Newtonian fluids with shear-independent viscosity, however, still exhibit normal stress-differences or other non-Newtonian behavior. (Source: https://en.wikipedia.org/wiki/Non-Newtonian_fluid)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Non-Newtonian_fluid",
+      "force": false,
+      "category": "science",
+      "requested_topic": null
     }
   },
   "prompt_msgs": {},
