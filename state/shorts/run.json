@@ -143,21 +143,21 @@
       "error": "Render blocked; scene assets are missing verified generated objects: astronaut_hud_gauge, deep_space_void, event_horizon_sphere, physics_observatory, spacetime_grid_table"
     },
     "2026-12-30": {
-      "tries": 1,
-      "status": "retry",
+      "tries": 2,
+      "status": "failed",
       "objects": {
         "made": [
           "suburban_street",
           "earth_orbit_view",
           "north_pole_snow",
-          "speedometer_sign",
+          "physics_lab",
           "tsunami_wave"
         ],
         "failed": {
-          "physics_lab": "v1: TypeScript error — src/objects_pending/physics_lab/v1.tsx(50,29): error TS2322: Type 'number' is not assignable to type '[number, number, number]'.\n"
+          "speedometer_sign": "v1: TypeScript error — src/objects_pending/speedometer_sign/v1.tsx(67,11): error TS2322: Type 'boolean' is not assignable to type 'string'.\n"
         }
       },
-      "error": "Render blocked; scene assets are missing verified generated objects: physics_lab, tsunami_wave"
+      "error": "Gemini models available nahi: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
     }
   },
   "validations": {}
