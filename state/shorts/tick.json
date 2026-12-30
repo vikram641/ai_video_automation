@@ -336,7 +336,13 @@
       "force": true,
       "category": null,
       "requested_topic": "What if Earth suddenly stopped spinning for 5 seconds?",
-      "reminded": true
+      "reminded": true,
+      "audio": {
+        "file_id": "CQACAgUAAxkBAAIGLms1CXQ7K_I093Jbz1DxHoJxhkE8AAL0KQACov2pVaLjdwZvJPmiPQQ",
+        "name": "ElevenLabs_audio_elevenlabs_v4_If_Earth_stoppe_2026_12_30T13_38.mp3",
+        "duration": 79,
+        "at": 1798638031.3393338
+      }
     }
   },
   "prompt_msgs": {},
