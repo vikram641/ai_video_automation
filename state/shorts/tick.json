@@ -32,7 +32,8 @@
     "alternate history speculative fiction",
     "sts125 hubble repair mission",
     "non newtonian fluid mechanics",
-    "detox cleanse myth"
+    "detox cleanse myth",
+    "earth rotation stop 5 seconds"
   ],
   "days": {
     "2026-11-29": {
@@ -327,21 +328,19 @@
       "category": "science",
       "requested_topic": null,
       "reminded": true
+    },
+    "2026-12-30": {
+      "status": "scripted",
+      "title": "What If Earth Stopped Spinning For 5 Seconds?",
+      "research": "UNVERIFIED_MODEL_KNOWLEDGE\n",
+      "force": true,
+      "category": null,
+      "requested_topic": "What if Earth suddenly stopped spinning for 5 seconds?",
+      "reminded": true
     }
   },
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-30",
-  "topic": "What if Earth suddenly stopped spinning for 5 seconds?",
-  "script_checkpoint": {
-    "key": {
-      "date": "2026-12-30",
-      "topic": "What if Earth suddenly stopped spinning for 5 seconds?",
-      "category": null,
-      "feedback": "",
-      "style": "explainer",
-      "version": 2
-    }
-  }
+  "force_today": "2026-12-30"
 }
