@@ -716,8 +716,6 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
                    f"Count them before answering — a shorter script is rejected.")
 
     quality = c.get("story_quality") or {}
-    threshold = max(1, min(10, int(quality.get("min_score", 8))))
-    attempts = max(1, min(4, int(quality.get("attempts", 3))))
     urls = story_quality.source_urls(research_text)
     if "UNVERIFIED_MODEL_KNOWLEDGE" in research_text or not urls:
         raise RuntimeError("Story research has no grounded source evidence; retry research before scripting")
@@ -728,66 +726,21 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
     if topic:
         prompt += "\nMandatory owner topic (do not substitute another topic): " + json.dumps(topic)
 
-    def validate(candidate):
-        return story_quality.story_problems(candidate, min_words=min_words, max_words=max_words,
-                                            min_shots=min_shots, min_new=min_new if expl else 0)
-
-    def validate_response(text):
-        candidate = story_quality.parse_script(text)
-        errors = validate(candidate)
-        if errors:
-            raise ValueError('; '.join(errors))
-
-    def draft(revision):
-        initial_errors = validate(initial) if isinstance(initial, dict) else []
-        repairing = bool(revision or initial_errors)
-        if initial_errors:
-            text = story_quality.structural_repair_prompt(
-                prompt, initial, initial_errors,
-                min_words=min_words, max_words=max_words, min_shots=min_shots,
-            )
-        else:
-            text = prompt + ("\nRevise the complete script using this editorial feedback: " + revision if revision else "")
-        for attempt in range(4):
-            result = router.generate("script", text, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4),
-                                     validate=story_quality.parse_script,
-                                     purpose="final_qa" if repairing or attempt > 0 else "")
-            candidate = story_quality.parse_script(result.text)
-            if checkpoint:
-                checkpoint(candidate)
-            errors = validate(candidate)
-            if not errors:
-                return candidate
-            print("script: draft validation attempt %d: %s" % (attempt + 1, "; ".join(errors)), flush=True)
-            text = story_quality.structural_repair_prompt(
-                prompt, candidate, errors,
-                min_words=min_words, max_words=max_words, min_shots=min_shots,
-            )
-            repairing = True
-        raise RuntimeError("Script structural repair exhausted: " + "; ".join(errors))
-
-    def critique(candidate):
-        return router.generate("script_critic", story_quality.review_prompt(candidate, research_text) + ("\nReject if not directly answering owner topic: " + json.dumps(topic) if topic else ""),
-                               types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
-                               validate=lambda text: story_quality.parse_review(text, threshold),
-                               purpose="final_qa").text
-
-    def repair(candidate, report):
-        request = story_quality.repair_prompt(
-            candidate, report, research_text, topic,
-            min_words=min_words, max_words=max_words, min_shots=min_shots,
+    # Generate once; retain JSON parsing and normalization, not editorial QA.
+    if isinstance(initial, dict):
+        raw = initial
+    else:
+        result = router.generate(
+            "script", prompt,
+            types.GenerateContentConfig(response_mime_type="application/json", temperature=0.4),
+            validate=story_quality.parse_script,
         )
-        result = router.generate("script", request, types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
-                                 validate=validate_response, purpose="final_qa")
-        return story_quality.parse_script(result.text)
-
-    raw, report = story_quality.editorial_loop(draft, critique, validate, attempts=attempts, threshold=threshold,
-                                               repair=repair, initial=initial, checkpoint=checkpoint)
+        raw = story_quality.parse_script(result.text)
+        if checkpoint:
+            checkpoint(raw)
     script = _clean(raw, lib, fresh=expl)
-    errors = story_quality.story_problems(script, min_words=min_words, max_words=max_words, min_shots=min_shots)
-    if errors:
-        raise RuntimeError("Cleaned script failed QA: " + "; ".join(errors))
-    script["story_quality"] = {**report, "source_urls": urls, "verification": "model_review_against_research_not_independent_fact_check"}
+    script["story_quality"] = {"status": "skipped", "source_urls": urls,
+                               "verification": "not_reviewed"}
     if quality.get("direction_enabled", True):
         direction = scene_plan.direction_prompt(script, research_text, urls, CAMERAS, MOODS)
         for attempt in range(2):
@@ -799,7 +752,7 @@ def write_script(research_text: str, feedback: str = "", *, initial=None, checkp
             except (ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
                 if attempt == 1:
                     reason = str(exc)[:300]
-                    print("scene direction unavailable; retaining QA-approved scene camera/mood: " + reason, flush=True)
+                    print("scene direction unavailable; retaining generated scene camera/mood: " + reason, flush=True)
                     script["scene_direction"] = {"status": "unavailable", "reason": reason}
                 else:
                     direction += "\nPrevious response invalid; correct schema and evidence: " + str(exc)[:300]
