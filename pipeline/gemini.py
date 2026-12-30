@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import time
 import json
-import os
 import threading
 from datetime import datetime
 from pathlib import Path
@@ -15,25 +14,12 @@ _budget_path = Path("state/gemini_budget.json")
 
 
 def reserve_request(purpose: str = ""):
-    """Count attempted requests, including retries, before sending them."""
+    """Track attempted requests without enforcing a local daily cap."""
     with _budget_lock:
         day = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
-        limit = int(os.getenv("GEMINI_DAILY_BUDGET", "55"))
-        object_reserve = int(os.getenv("GEMINI_OBJECT_GEN_RESERVE", "15"))
-        final_qa_reserve = int(os.getenv("GEMINI_FINAL_QA_RESERVE", "10"))
-        if min(object_reserve, final_qa_reserve) < 0 or object_reserve + final_qa_reserve >= limit:
-            raise ValueError("Invalid Gemini budget configuration")
         data = json.loads(_budget_path.read_text()) if _budget_path.exists() else {}
         if data.get("day") != day:
             data = {"day": day, "used": 0, "by_purpose": {}}
-        if purpose == "final_qa":
-            ceiling = limit
-        elif purpose == "object_generation":
-            ceiling = limit - final_qa_reserve
-        else:
-            ceiling = limit - object_reserve - final_qa_reserve
-        if data["used"] >= ceiling:
-            raise RuntimeError(f"Gemini daily request budget reached ({data['used']}/{ceiling}, {purpose or 'general'})")
         data["used"] += 1
         counts = data["by_purpose"]
         key = purpose or "general"
@@ -42,7 +28,7 @@ def reserve_request(purpose: str = ""):
         tmp = _budget_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=2))
         tmp.replace(_budget_path)
-        print(f"[GEMINI BUDGET] {data['used']}/{limit} purpose={key}", flush=True)
+        print(f"[GEMINI USAGE] {data['used']} purpose={key}", flush=True)
 
 
 from .config import CFG, secret
