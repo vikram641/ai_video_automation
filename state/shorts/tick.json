@@ -327,19 +327,21 @@
       "category": "science",
       "requested_topic": null,
       "reminded": true
-    },
-    "2026-12-30": {
-      "status": "scripted",
-      "title": "Why Detox Cleanses Don't Actually Work",
-      "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Biological Detoxification Versus Alternative Medicine Cleansing Myths\nFACTS:\n1. Detoxification (often shortened to detox and sometimes called body cleansing) is a type of alternative medicine treatment which aims to rid the body of unspecified \"toxins\" – substances that proponents claim accumulate in the body over time and have undesirable short-term or long-term effects on individual health. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n2. It is not to be confused with detoxification carried out by the liver and kidneys, which filter the blood and remove harmful substances to be processed and eliminated from the body. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n3. Activities commonly associated with detoxification include dieting, fasting, consuming exclusively or avoiding specific foods (such as fats, carbohydrates, fruits, vegetables, juices, herbs), colon cleansing, chelation therapy, certain kinds of IV therapy and the removal of dental fillings containing amalgam. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n4. Scientists and health organizations have criticized the concept of detoxification for its unsound scientific basis and for the lack of evidence for claims made. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n5. The \"toxins\" usually remain undefined, with little to no evidence of toxic accumulation in the patient. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
-      "force": false,
-      "category": "body",
-      "requested_topic": null,
-      "reminded": true
     }
   },
   "prompt_msgs": {},
   "awaiting": {},
   "intake": {},
-  "force_today": "2026-12-14"
+  "force_today": "2026-12-30",
+  "topic": "What if Earth suddenly stopped spinning for 5 seconds?",
+  "script_checkpoint": {
+    "key": {
+      "date": "2026-12-30",
+      "topic": "What if Earth suddenly stopped spinning for 5 seconds?",
+      "category": null,
+      "feedback": "",
+      "style": "explainer",
+      "version": 2
+    }
+  }
 }
