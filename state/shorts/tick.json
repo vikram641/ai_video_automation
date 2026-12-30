@@ -330,7 +330,7 @@
       "reminded": true
     },
     "2026-12-30": {
-      "status": "render_requested",
+      "status": "failed",
       "title": "What If Earth Stopped Spinning For 5 Seconds?",
       "research": "UNVERIFIED_MODEL_KNOWLEDGE\n",
       "force": true,
