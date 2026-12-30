@@ -1,0 +1,820 @@
+{
+  "title": "Why Detox Cleanses Don't Actually Work",
+  "description": "Detox diets claim to flush mysterious toxins from your body, but science reveals that commercial cleanses have no proven benefit. Your liver and kidneys already handle true biological detoxification around the clock.\nSources: Wikipedia\n#shorts #news #health #science #biology #wellness",
+  "tags": [
+    "detox cleanse",
+    "liver detox",
+    "kidney function",
+    "detox myth",
+    "alternative medicine",
+    "health science",
+    "biology explained",
+    "wellness myths",
+    "human body"
+  ],
+  "topic": "detox cleanse myth",
+  "tone": "serious",
+  "cast": {
+    "you": {
+      "body": "#4a90e2",
+      "outfit": "none",
+      "hair": "short",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "YOU",
+      "preset": "everyday_person"
+    },
+    "wellness_guru": {
+      "body": "#81c784",
+      "outfit": "robe",
+      "hair": "bun",
+      "hairColor": "#8a5a3b",
+      "hold": "none",
+      "tag": "GURU",
+      "outfitColor": "#2e7d32",
+      "preset": "new_guy"
+    },
+    "doctor": {
+      "body": "#ffffff",
+      "outfit": "labcoat",
+      "hair": "short",
+      "hairColor": "#3a2a1a",
+      "extra": "stethoscope",
+      "hold": "clipboard",
+      "tag": "DR. LEE",
+      "preset": "doctor"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Buying detox cleanses will never actually flush your toxins.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "CLEANSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "DETOX",
+      "stat": "0% FLUSHED",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#2ecc71",
+      "direction": {
+        "visual_objective": "Focus on green detox bottle labeled CLEANSE on juice bar table to establish commercial detox promise.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Alternative medicine claims dangerous chemicals accumulate inside your body.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "CLEANSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "wellness_guru",
+          "expression": "neutral",
+          "action": "talk"
+        },
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "TOXINS",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Show wellness guru talking to character about toxins accumulating in the body.",
+        "claim": "Alternative medicine detoxification treatments claim that harmful toxins accumulate in the body over time.",
+        "evidence_quote": "substances that proponents claim accumulate in the body over time and have undesirable short-term or long-term effects on individual health.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "To fix this, people buy strict fasts and juices.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "CLEANSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "worried",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "FASTING",
+      "stat": "$0 BENEFIT",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#f39c12",
+      "direction": {
+        "visual_objective": "Highlight worried character pacing in kitchen near detox bottle representing strict fasts.",
+        "claim": "Detoxification methods often involve dieting, fasting, and consuming specific juices or herbs.",
+        "evidence_quote": "Activities commonly associated with detoxification include dieting, fasting, consuming exclusively or avoiding specific foods (such as fats, carbohydrates, fruits, vegetables, juices, herbs)",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "medium",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Others try intravenous therapy or remove dental fillings.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "CLEANSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "IV THERAPY",
+      "stat": "",
+      "photo": "clean clinical setup showing an intravenous drip bag hanging from a metal stand in bright medical lighting with shallow depth of field",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": null,
+      "mood": "day",
+      "accent": "#3498db",
+      "direction": {
+        "visual_objective": "Display clinical photo of intravenous therapy equipment while character contemplates alternative treatments.",
+        "claim": "Detox practices include IV therapy and the removal of amalgam dental fillings.",
+        "evidence_quote": "certain kinds of IV therapy and the removal of dental fillings containing amalgam.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "pan_left",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "They believe these treatments wipe away harmful buildup.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "toxin_waste_jar",
+          "slot": "table",
+          "text": "WASTE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "point"
+        },
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BUILDUP",
+      "stat": "",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#9b59b6",
+      "direction": {
+        "visual_objective": "Doctor points to waste jar in anatomy lab to illustrate perceived buildup of toxins.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "low_angle",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "Yet health organizations warn these claims lack scientific proof.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "toxin_waste_jar",
+          "slot": "table",
+          "text": "WASTE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "worried",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "UNSOUND",
+      "stat": "NO PROOF",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Orbit around doctor pointing out lack of scientific foundation for alternative detox.",
+        "claim": "Scientists and health organizations criticize detoxification for lacking scientific basis and evidence.",
+        "evidence_quote": "Scientists and health organizations have criticized the concept of detoxification for its unsound scientific basis and for the lack of evidence for claims made.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "orbit",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "First, cleanse sellers never define what these toxins are.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "toxin_waste_jar",
+          "slot": "table",
+          "text": "UNKNOWN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "UNDEFINED",
+      "stat": "",
+      "photo": "assorted glass vials and dropper bottles filled with herbal tinctures and extracts on a wooden surface in natural morning light",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#f1c40f",
+      "direction": {
+        "visual_objective": "High angle on herbal vials as doctor points out the vagueness of toxin definitions.",
+        "claim": "The toxins targeted by alternative detox treatments are typically left undefined.",
+        "evidence_quote": "The \"toxins\" usually remain undefined, with little to no evidence of toxic accumulation in the patient.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "high_angle",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "There is little evidence that unnamed poisons even accumulate.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "CLEANSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ZERO DATA",
+      "stat": "",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#95a5a6",
+      "direction": {
+        "visual_objective": "Close-up on table as character speaks about zero evidence supporting toxin accumulation.",
+        "claim": "There is little to no evidence showing that harmful toxins accumulate in patients.",
+        "evidence_quote": "with little to no evidence of toxic accumulation in the patient.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "More importantly, you already possess a built-in cleaning system.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "body_filter_diagram",
+          "slot": "table",
+          "text": "ORGANS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "talk"
+        },
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "BIOLOGY",
+      "stat": "",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#3498db",
+      "direction": {
+        "visual_objective": "Crane up on body filter diagram with doctor explaining natural biological systems.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "crane_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "Real biological detoxification happens constantly inside you.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "body_filter_diagram",
+          "slot": "table",
+          "text": "ORGANS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "FILTER",
+      "stat": "24/7 ACTIVE",
+      "photo": "",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#2ecc71",
+      "direction": {
+        "visual_objective": "Dolly right on anatomy diagram showing active 24/7 organ filtration.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "dolly_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "Your liver continually filters your bloodstream.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "body_filter_diagram",
+          "slot": "table",
+          "text": "LIVER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "HEPATIC",
+      "stat": "",
+      "photo": "detailed medical illustration of human liver tissue showing microscopic vascular lobules and sinusoids with blood flow in clean scientific style",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#e67e22",
+      "direction": {
+        "visual_objective": "Low angle view of medical diagram illustrating hepatic blood filtration pathways.",
+        "claim": "Biological detoxification is performed by the liver and kidneys by filtering the blood.",
+        "evidence_quote": "detoxification carried out by the liver and kidneys, which filter the blood and remove harmful substances to be processed and eliminated from the body.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "street_low",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "It breaks down harmful compounds into safer byproducts.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "body_filter_diagram",
+          "slot": "table",
+          "text": "LIVER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "PROCESS",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#27ae60",
+      "direction": {
+        "visual_objective": "Orbit close on liver diagram as doctor points out metabolic breakdown of harmful compounds.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "orbit_close",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "Meanwhile, your kidneys continuously sift your blood.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "body_filter_diagram",
+          "slot": "table",
+          "text": "KIDNEYS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "RENAL",
+      "stat": "2 KIDNEYS",
+      "photo": "cross section macro view of a healthy human kidney model highlighting the renal cortex, medulla, and nephron filtration pathways",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#c0392b",
+      "direction": {
+        "visual_objective": "Pull out from kidney cross-section photo while doctor explains renal blood sifting.",
+        "claim": "The kidneys naturally filter blood to remove harmful substances from the body.",
+        "evidence_quote": "detoxification carried out by the liver and kidneys, which filter the blood and remove harmful substances to be processed and eliminated from the body.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "pull_out",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "They pull out waste to be eliminated naturally.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "body_filter_diagram",
+          "slot": "table",
+          "text": "KIDNEYS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "EXCRETE",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#2980b9",
+      "direction": {
+        "visual_objective": "Over shoulder view of doctor explaining natural excretion of processed biological waste.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "over_shoulder",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "No commercial juice blend can perform that task.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "CLEANSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "USELESS",
+      "stat": "",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#d35400",
+      "direction": {
+        "visual_objective": "Whip pan to green detox bottle as character thinks about uselessness of juice cleanses.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "whip_pan",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "Medical experts criticize these cleanses as unproven.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "CLEANSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CRITICISM",
+      "stat": "",
+      "photo": "",
+      "camera": "follow",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Follow character expressing skepticism over unproven commercial cleanse claims.",
+        "claim": "Medical experts criticize detox products due to a lack of scientific evidence.",
+        "evidence_quote": "Scientists and health organizations have criticized the concept of detoxification for its unsound scientific basis and for the lack of evidence for claims made.",
+        "source_url": "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+        "camera": "follow",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "Fasting or drinking juice leaves your organs hungry.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "EMPTY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "sad",
+          "action": "walk"
+        }
+      ],
+      "screen_text": "DEFICIT",
+      "stat": "",
+      "photo": "",
+      "camera": "drone",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#7f8c8d",
+      "direction": {
+        "visual_objective": "Drone view looking down on empty detox bottle representing caloric deficit.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "drone",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "Your kidneys do not need herbal teas to work.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "TEA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "NOT NEEDED",
+      "stat": "",
+      "photo": "glass teapot with dried herbal detox tea leaves brewing in hot steaming water in soft morning window light",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#16a085",
+      "direction": {
+        "visual_objective": "Pan right across herbal tea photo as character explains kidneys do not require cleanses.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "pan_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "They already detox you every single second.",
+      "set": "medical_anatomy_lab",
+      "props": [
+        {
+          "name": "body_filter_diagram",
+          "slot": "table",
+          "text": "LIVER"
+        }
+      ],
+      "characters": [
+        {
+          "who": "doctor",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "ORGANS",
+      "stat": "ALWAYS ON",
+      "photo": "",
+      "camera": "extreme_close_up",
+      "focus": 0,
+      "target": "table",
+      "mood": "studio",
+      "accent": "#27ae60",
+      "direction": {
+        "visual_objective": "Extreme close-up on liver diagram highlighting continuous non-stop organ function.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "extreme_close_up",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "So you can safely dump that overpriced juice.",
+      "set": "juice_bar_kitchen",
+      "props": [
+        {
+          "name": "green_detox_bottle",
+          "slot": "table",
+          "text": "TRASH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FRESH",
+      "stat": "$50 SAVED",
+      "photo": "",
+      "camera": "static",
+      "focus": 0,
+      "target": "table",
+      "mood": "day",
+      "accent": "#2ecc71",
+      "direction": {
+        "visual_objective": "Static view on table with character discarding detox bottle and saving money.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "static",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "juice_bar_kitchen",
+      "kind": "set",
+      "description": "Bright wellness kitchen counter with wooden shelves, glass jars of green powdered herbs, blenders, chalkboard sign reading DETOX, and sunny morning window lighting.",
+      "fallback": null
+    },
+    {
+      "name": "medical_anatomy_lab",
+      "kind": "set",
+      "description": "Sterile modern science laboratory with stainless steel tables, illuminated human organ diagrams on glass walls, microscopes, and cool blue ambient lighting.",
+      "fallback": null
+    },
+    {
+      "name": "green_detox_bottle",
+      "kind": "prop",
+      "description": "Tall faceted glass bottle filled with viscous glowing green liquid, cork stopper, and a paper tag reading CLEANSE hanging from the neck.",
+      "fallback": null
+    },
+    {
+      "name": "body_filter_diagram",
+      "kind": "prop",
+      "description": "Translucent anatomical desktop model featuring an amber liver and two ruby kidneys connected by glowing blue and red blood vessels.",
+      "fallback": null
+    },
+    {
+      "name": "toxin_waste_jar",
+      "kind": "prop",
+      "description": "Heavy glass laboratory beaker filled with dark murky grey sediment and floating question mark icons, sealed with a brass clamp.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "passed": true,
+    "scores": {
+      "hook": 9,
+      "clarity": 10,
+      "engagement": 9,
+      "factual_consistency": 10,
+      "narrative_flow": 9,
+      "visual_relevance": 9
+    },
+    "issues": [],
+    "unsupported_claims": [],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29"
+    ],
+    "verification": "model_review_against_research_not_independent_fact_check"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Biological Detoxification Versus Alternative Medicine Cleansing Myths\nFACTS:\n1. Detoxification (often shortened to detox and sometimes called body cleansing) is a type of alternative medicine treatment which aims to rid the body of unspecified \"toxins\" – substances that proponents claim accumulate in the body over time and have undesirable short-term or long-term effects on individual health. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n2. It is not to be confused with detoxification carried out by the liver and kidneys, which filter the blood and remove harmful substances to be processed and eliminated from the body. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n3. Activities commonly associated with detoxification include dieting, fasting, consuming exclusively or avoiding specific foods (such as fats, carbohydrates, fruits, vegetables, juices, herbs), colon cleansing, chelation therapy, certain kinds of IV therapy and the removal of dental fillings containing amalgam. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n4. Scientists and health organizations have criticized the concept of detoxification for its unsound scientific basis and for the lack of evidence for claims made. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\n5. The \"toxins\" usually remain undefined, with little to no evidence of toxic accumulation in the patient. (Source: https://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Detoxification_%28alternative_medicine%29",
+  "style": "explainer"
+}
