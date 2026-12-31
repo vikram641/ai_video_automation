@@ -158,6 +158,24 @@
         }
       },
       "error": "Gemini models available nahi: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    "2026-12-31": {
+      "tries": 1,
+      "status": "sent",
+      "objects": {
+        "made": [
+          "science_flask",
+          "study_room",
+          "symbolic_blackboard",
+          "logic_scroll"
+        ],
+        "failed": {}
+      },
+      "voice": "gemini+whisper",
+      "seconds": 38.0,
+      "render_min": 23.7,
+      "notes": [],
+      "photos": 0
     }
   },
   "validations": {}
