@@ -9,7 +9,7 @@ from pipeline.config import CFG
 from pipeline.gemini import make_client
 
 STYLES = {
-    "anime": "Cinematic anime illustration, clean line art and refined cel shading.",
+    "anime": "Premium semi-realistic anime-inspired photo illustration, subtle fine linework, restrained soft cel shading, natural skin tones, rich but faithful colors, crisp details and realistic anatomy. Avoid generic anime faces, enlarged eyes, pointed chins or exaggerated hair.",
     "sketch": "Detailed graphite pencil drawing with fine strokes and paper texture.",
     "oil": "Fine art oil painting with rich pigments and textured brush strokes.",
     "watercolor": "Watercolor painting with translucent washes and delicate edges.",
@@ -27,9 +27,9 @@ def main():
     with Image.open(args.image) as source:
         image = ImageOps.exif_transpose(source).convert("RGB")
     prompt = (
-        "Transform the supplied photo into artwork. Preserve recognizable identity, "
-        "pose, clothing, objects, camera angle and background composition. "
-        "Apply the style to the entire image. Do not add text, frames, puzzle lines "
+        "EDIT the supplied photograph, do not recreate or redesign it. Treat it as the exact composition and geometry reference. Preserve facial structure, nose, jaw, hairstyle, skin tone, expression, sunglasses, body proportions, "
+        "pose, hand positions, clothing patterns and colors, objects, camera angle, framing and background layout. Preserve natural lighting and original color relationships. "
+        "Apply only a restrained artistic surface treatment to the entire image; keep photographic likeness as the highest priority. Do not crop, zoom, reposition, beautify or invent details. Do not add text, frames, puzzle lines "
         "or extra objects. Return one complete artwork. "
         + STYLES[args.style]
     )
