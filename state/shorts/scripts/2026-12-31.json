@@ -1,0 +1,490 @@
+{
+  "title": "The Father of Pragmatism Who Revolutionized Logic",
+  "description": "Discover Charles Sanders Peirce, the brilliant American thinker and scientist known as the father of pragmatism and a pioneer in logic. Learn how his groundbreaking work in symbolic logic and semiotics shaped modern philosophy. Sources: Wikipedia. #shorts #philosophy #science #history #logic",
+  "tags": [
+    "Charles Sanders Peirce",
+    "Pragmatism",
+    "Logic",
+    "Philosophy",
+    "History of Science",
+    "Semiotics",
+    "Symbolic Logic",
+    "American Thinkers"
+  ],
+  "topic": "charles sanders Peirce pragmatism",
+  "tone": "light",
+  "cast": {
+    "peirce": {
+      "body": "#2b4c7e",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "PEIRCE",
+      "hat": "none",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Meet the most original mind of nineteenth century America.",
+      "set": "study_room",
+      "props": [
+        {
+          "name": "science_flask",
+          "slot": "left",
+          "text": "1839"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "1839",
+      "stat": "GREATEST MIND",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Introduce Charles Sanders Peirce as the most original mind of the 19th century in his study.",
+        "claim": "he was one of the most original minds of the later nineteenth century and certainly the greatest American thinker ever",
+        "evidence_quote": "he was one of the most original minds of the later nineteenth century and certainly the greatest American thinker ever",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Charles Sanders Peirce was educated as a trained chemist.",
+      "set": "study_room",
+      "props": [
+        {
+          "name": "science_flask",
+          "slot": "right",
+          "text": "CHEM"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "CHEM",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Highlight Peirce's educational background as a trained chemist.",
+        "claim": "Educated as a chemist and employed as a scientist for thirty years",
+        "evidence_quote": "Educated as a chemist and employed as a scientist for thirty years",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "orbit",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "He spent thirty years working directly as a scientist.",
+      "set": "study_room",
+      "props": [
+        {
+          "name": "logic_scroll",
+          "slot": "center",
+          "text": "DATA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "30 YRS",
+      "stat": "30 YEARS",
+      "photo": "",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Showcase his thirty-year career working directly as a scientist.",
+        "claim": "Educated as a chemist and employed as a scientist for thirty years",
+        "evidence_quote": "Educated as a chemist and employed as a scientist for thirty years",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "pan_left",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Yet his greatest impact was in the realm of logic.",
+      "set": "symbolic_blackboard",
+      "props": [
+        {
+          "name": "logic_scroll",
+          "slot": "left",
+          "text": "LOGIC"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "LOGIC",
+      "stat": "",
+      "photo": "",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Emphasize his major impact in the realm of logic against a blackboard backdrop.",
+        "claim": "Peirce made major contributions to logic, such as theories of relations and quantification.",
+        "evidence_quote": "Peirce made major contributions to logic, such as theories of relations and quantification.",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "low_angle",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "He is widely known today as the father of pragmatism.",
+      "set": "symbolic_blackboard",
+      "props": [
+        {
+          "name": "logic_scroll",
+          "slot": "right",
+          "text": "PRAGMA"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "FOUNDER",
+      "stat": "PRAGMATISM",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Establish him as widely known today as the father of pragmatism.",
+        "claim": "Charles Sanders Peirce ( PURSE; September 10, 1839 – April 19, 1914) was an American scientist, mathematician, logician, and philosopher who is sometimes known as \"the father of pragmatism\".",
+        "evidence_quote": "Charles Sanders Peirce ( PURSE; September 10, 1839 – April 19, 1914) was an American scientist, mathematician, logician, and philosopher who is sometimes known as \"the father of pragmatism\".",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "Peirce made major contributions to theories of relations.",
+      "set": "symbolic_blackboard",
+      "props": [
+        {
+          "name": "logic_scroll",
+          "slot": "center",
+          "text": "RELATE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "REL",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Illustrate his specific contributions to theories of relations.",
+        "claim": "Peirce made major contributions to logic, such as theories of relations and quantification.",
+        "evidence_quote": "Peirce made major contributions to logic, such as theories of relations and quantification.",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "over_shoulder",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "His work in symbolic logic was unmatched by any writer.",
+      "set": "symbolic_blackboard",
+      "props": [
+        {
+          "name": "science_flask",
+          "slot": "left",
+          "text": "MATH"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "happy",
+          "action": "point"
+        }
+      ],
+      "screen_text": "SYMBOL",
+      "stat": "TOP WRITER",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#e74c3c",
+      "direction": {
+        "visual_objective": "Display his unmatched work in symbolic logic.",
+        "claim": "The contributions of C. S. Peirce to symbolic logic are more numerous and varied than those of any other writer—at least in the nineteenth century.",
+        "evidence_quote": "The contributions of C. S. Peirce to symbolic logic are more numerous and varied than those of any other writer—at least in the nineteenth century.",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "push_in",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "For him, logic also encompassed the philosophy of science.",
+      "set": "study_room",
+      "props": [
+        {
+          "name": "science_flask",
+          "slot": "right",
+          "text": "SCIENCE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "PHIL",
+      "stat": "",
+      "photo": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Connect his view of logic to the philosophy of science.",
+        "claim": "For Peirce, logic also encompassed much of what is now called epistemology and the philosophy of science.",
+        "evidence_quote": "For Peirce, logic also encompassed much of what is now called epistemology and the philosophy of science.",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "pan_right",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "He saw logic as the formal branch of semiotics.",
+      "set": "symbolic_blackboard",
+      "props": [
+        {
+          "name": "logic_scroll",
+          "slot": "center",
+          "text": "SIGNS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "SIGNS",
+      "stat": "SEMIOTICS",
+      "photo": "A detailed vintage diagram of semiotic triangles and logical signs on parchment paper.",
+      "camera": "wide",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Present logic as the formal branch of semiotics using vintage diagrams.",
+        "claim": "He saw logic as the formal branch of semiotics or study of signs, of which he is a founder, which foreshadowed the debate among logical positivists and proponents of philosophy of language that dominated 20th-century Western philosophy.",
+        "evidence_quote": "He saw logic as the formal branch of semiotics or study of signs, of which he is a founder, which foreshadowed the debate among logical positivists and proponents of philosophy of language that dominated 20th-century Western philosophy.",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "wide",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "He became a pioneer and founder in the study of signs.",
+      "set": "symbolic_blackboard",
+      "props": [
+        {
+          "name": "logic_scroll",
+          "slot": "left",
+          "text": "STUDY"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "happy",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SIGN",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "left",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Focus on his role as a pioneer and founder in the study of signs.",
+        "claim": "He saw logic as the formal branch of semiotics or study of signs, of which he is a founder, which foreshadowed the debate among logical positivists and proponents of philosophy of language that dominated 20th-century Western philosophy.",
+        "evidence_quote": "He saw logic as the formal branch of semiotics or study of signs, of which he is a founder, which foreshadowed the debate among logical positivists and proponents of philosophy of language that dominated 20th-century Western philosophy.",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "orbit_close",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "His ideas foreshadowed major debates in twentieth century philosophy.",
+      "set": "study_room",
+      "props": [
+        {
+          "name": "science_flask",
+          "slot": "right",
+          "text": "FUTURE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "20TH",
+      "stat": "",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "right",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Show how his ideas foreshadowed 20th-century philosophical debates.",
+        "claim": "He saw logic as the formal branch of semiotics or study of signs, of which he is a founder, which foreshadowed the debate among logical positivists and proponents of philosophy of language that dominated 20th-century Western philosophy.",
+        "evidence_quote": "He saw logic as the formal branch of semiotics or study of signs, of which he is a founder, which foreshadowed the debate among logical positivists and proponents of philosophy of language that dominated 20th-century Western philosophy.",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "pull_out",
+        "mood": "day"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "Bertrand Russell called him one of the greatest thinkers ever.",
+      "set": "study_room",
+      "props": [
+        {
+          "name": "logic_scroll",
+          "slot": "center",
+          "text": "RUSSELL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "peirce",
+          "expression": "happy",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "GREAT",
+      "stat": "GREATEST",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#4a90e2",
+      "direction": {
+        "visual_objective": "Conclude with Bertrand Russell's high praise of Peirce as a thinker.",
+        "claim": "he was one of the most original minds of the later nineteenth century and certainly the greatest American thinker ever",
+        "evidence_quote": "he was one of the most original minds of the later nineteenth century and certainly the greatest American thinker ever",
+        "source_url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+        "camera": "close_up",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "study_room",
+      "kind": "set",
+      "description": "Victorian study room with dark wood bookshelves filled with leather-bound books, a wooden desk with papers, and an inkwell.",
+      "fallback": null
+    },
+    {
+      "name": "symbolic_blackboard",
+      "kind": "set",
+      "description": "Large wooden blackboard covered in complex mathematical formulas, symbolic logic notation, and diagrams of signs.",
+      "fallback": null
+    },
+    {
+      "name": "logic_scroll",
+      "kind": "prop",
+      "description": "A long rolled parchment showing detailed diagrams of relations and mathematical logic symbols.",
+      "fallback": null
+    },
+    {
+      "name": "science_flask",
+      "kind": "prop",
+      "description": "A glass Erlenmeyer flask filled with a glowing blue chemical solution on a wooden base.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "status": "skipped",
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce"
+    ],
+    "verification": "not_reviewed"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: Charles Sanders Peirce: The Father of Pragmatism and Pioneer in Logic\nFACTS:\n1. Charles Sanders Peirce ( PURSE; September 10, 1839 – April 19, 1914) was an American scientist, mathematician, logician, and philosopher who is sometimes known as \"the father of pragmatism\". (Source: https://en.wikipedia.org/wiki/Charles_Sanders_Peirce)\n2. According to philosopher Paul Weiss, writing in 1934, Peirce was \"the most original and versatile of America's philosophers and America's greatest logician\". (Source: https://en.wikipedia.org/wiki/Charles_Sanders_Peirce)\n3. Bertrand Russell wrote in 1959, \"he was one of the most original minds of the later nineteenth century and certainly the greatest American thinker ever\". (Source: https://en.wikipedia.org/wiki/Charles_Sanders_Peirce)\n4. Educated as a chemist and employed as a scientist for thirty years, Peirce made major contributions to logic, such as theories of relations and quantification. (Source: https://en.wikipedia.org/wiki/Charles_Sanders_Peirce)\n5. C. I. Lewis wrote, \"The contributions of C. S. Peirce to symbolic logic are more numerous and varied than those of any other writer—at least in the nineteenth century.\" (Source: https://en.wikipedia.org/wiki/Charles_Sanders_Peirce)\n6. For Peirce, logic also encompassed much of what is now called epistemology and the philosophy of science. (Source: https://en.wikipedia.org/wiki/Charles_Sanders_Peirce)\n7. He saw logic as the formal branch of semiotics or study of signs, of which he is a founder, which foreshadowed the debate among logical positivists and proponents of philosophy of language that dominated 20th-century Western philosophy. (Source: https://en.wikipedia.org/wiki/Charles_Sanders_Peirce)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
+  "style": "explainer"
+}
