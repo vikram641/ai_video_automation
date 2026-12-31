@@ -1,4 +1,5 @@
 name: PuzzArt Image API Test
+# High fidelity anime prompt retest
 on:
   push:
     branches: [experiment/puzzart-image-api]
