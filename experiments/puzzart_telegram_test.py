@@ -6,10 +6,10 @@ import sys
 from pathlib import Path
 import requests
 
-token = os.environ["PUZZART_TELEGRAM_BOT_TOKEN"]
+token = os.environ["TELEGRAM_BOT_TOKEN"]
 chat = os.environ["TELEGRAM_CHAT_ID"]
 if not token or not chat:
-    raise SystemExit("Set PUZZART_TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets")
+    raise SystemExit("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets")
 base = f"https://api.telegram.org/bot{token}/"
 
 def call(method, **kwargs):
@@ -26,7 +26,7 @@ def say(message):
     call("sendMessage", data={"chat_id": chat, "text": message})
 
 def main():
-    say("PuzzArt test ready. Send a photo now (within 5 minutes).")
+    say("PuzzArt test ready. Send a photo with caption /puzzart now (within 5 minutes).")
     deadline = time.monotonic() + 300
     offset = None
     photo = None
@@ -39,7 +39,7 @@ def main():
             msg = update.get("message", {})
             if str(msg.get("chat", {}).get("id")) != chat:
                 continue
-            if msg.get("photo") and msg.get("date", 0) >= time.time() - 300:
+            if msg.get("photo") and msg.get("caption", "").strip() == "/puzzart" and msg.get("date", 0) >= time.time() - 300:
                 photo = msg["photo"][-1]["file_id"]
                 break
     if not photo:
