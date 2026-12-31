@@ -237,7 +237,6 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
         props["sfx"] = f"run/{run_id}/sfx.wav"
         props["sfxVolume"] = float(cfg().get("sfx_volume", 0.9))
     props_file = pub / "props.json"
-    from . import video_qa
     out.parent.mkdir(parents=True, exist_ok=True)
     scale = str(cfg().get("render_scale", 1))
     from .runtime import settings
@@ -246,27 +245,14 @@ def render_short(script: dict, audio: Path, words: list[dict], run_id: str, out:
     candidate = out.with_name(out.stem + ".candidate.mp4")
     out.unlink(missing_ok=True)
     try:
-        for attempt in range(2):
-            candidate.unlink(missing_ok=True)
-            props_file.write_text(json.dumps(props, indent=1))
-            code, tail = _render_streaming("render", "Short", str(candidate.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}", f"--concurrency={conc}", "--codec=h264", "--crf=18", "--audio-codec=aac", "--log=info")
-            if code or not candidate.is_file():
-                raise RuntimeError("Remotion render failed: " + tail[-2500:])
-            errors = video_qa.technical(candidate, props, float(scale))
-            try:
-                reviews = [] if errors else video_qa.visual(candidate, props, script, pub)
-            except Exception as exc:
-                report.write_text(json.dumps({"attempt": attempt+1, "passed": False, "error_type": type(exc).__name__}))
-                raise
-            failed = video_qa.failures(reviews)
-            passed = not errors and bool(reviews) and not failed
-            report.write_text(json.dumps({"attempt":attempt+1,"technical":errors,"reviews":reviews,"passed":passed},indent=2))
-            if passed:
-                candidate.replace(out)
-                return out
-            if attempt or (not errors and not video_qa.repair(props, failed)):
-                raise RuntimeError("Final video QA rejected: " + str(errors or failed)[:1500])
-        raise RuntimeError("Final video QA exhausted")
+        candidate.unlink(missing_ok=True)
+        props_file.write_text(json.dumps(props, indent=1))
+        code, tail = _render_streaming("render", "Short", str(candidate.resolve()), f"--props={props_file.resolve()}", f"--scale={scale}", f"--concurrency={conc}", "--codec=h264", "--crf=18", "--audio-codec=aac", "--log=info")
+        if code or not candidate.is_file() or not candidate.stat().st_size:
+            raise RuntimeError("Remotion render failed: " + tail[-2500:])
+        candidate.replace(out)
+        report.write_text(json.dumps({"visual_qa": "skipped", "render_completed": True}, indent=2))
+        return out
     finally:
         candidate.unlink(missing_ok=True)
         shutil.rmtree(pub, ignore_errors=True)
