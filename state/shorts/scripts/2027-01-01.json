@@ -1,0 +1,759 @@
+{
+  "title": "How Artificial Neural Networks Actually Think",
+  "description": "Ever wonder how artificial neural networks process information like a human brain? From inputs to hidden layers, here is the math and science behind machine learning. Sources: Wikipedia. #shorts #news #ai #tech #science #neuralnetworks",
+  "tags": [
+    "neural networks",
+    "machine learning",
+    "artificial intelligence",
+    "deep learning",
+    "how ai works",
+    "activation function",
+    "computer science",
+    "tech explainer"
+  ],
+  "topic": "artificial neural networks",
+  "tone": "light",
+  "cast": {
+    "you": {
+      "body": "#2563EB",
+      "outfit": "hoodie",
+      "outfitColor": "#1D4ED8",
+      "hair": "short",
+      "hairColor": "#3a2a1a",
+      "extra": "glasses",
+      "hold": "laptop",
+      "tag": "CODER",
+      "hat": "none",
+      "preset": "programmer"
+    },
+    "scientist": {
+      "body": "#10B981",
+      "outfit": "labcoat",
+      "hair": "curly",
+      "hairColor": "#8a5a3b",
+      "extra": "glasses",
+      "hold": "clipboard",
+      "tag": "DR LEE",
+      "hat": "none",
+      "outfitColor": "#F3F4F6",
+      "preset": "scientist"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "A computer can recognize shapes without ever having eyes.",
+      "set": "ai_server_lab",
+      "props": [
+        {
+          "name": "hologram_cat_scan",
+          "slot": "center",
+          "text": "SCAN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "point"
+        }
+      ],
+      "screen_text": "INPUT",
+      "stat": "NO EYES",
+      "photo": "",
+      "camera": "push_in",
+      "focus": 0,
+      "target": "center",
+      "mood": "night",
+      "accent": "#38BDF8",
+      "direction": {
+        "visual_objective": "Introduce the concept of computer vision by highlighting a scanned object without optical sensors.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "push_in",
+        "mood": "night"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "It uses an artificial neural network to do it.",
+      "set": "ai_server_lab",
+      "props": [
+        {
+          "name": "digital_layer_board",
+          "slot": "right",
+          "text": "ANN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "ANN ONLINE",
+      "stat": "",
+      "photo": "",
+      "camera": "wide",
+      "focus": 0,
+      "target": "right",
+      "mood": "studio",
+      "accent": "#38BDF8",
+      "direction": {
+        "visual_objective": "Show the scientist introducing the artificial neural network architecture on a digital display.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "wide",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "This system is inspired by biological neural networks.",
+      "set": "ai_server_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "BRAIN",
+      "stat": "BIOLOGICAL",
+      "photo": "Macro biological brain tissue showing branching neurons and synaptic connections illuminated with fluorescent dye under a high resolution microscope.",
+      "camera": "low_angle",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#10B981",
+      "direction": {
+        "visual_objective": "Display microscopic biological brain tissue to reveal the biological inspiration behind neural networks.",
+        "claim": "Artificial neural networks are computational models inspired by biological neural networks.",
+        "evidence_quote": "In machine learning, a neural network (NN) or artificial neural network (ANN) is a computational model inspired by the structure and functions of biological neural networks.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "low_angle",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Connected nodes called artificial neurons mimic real brain cells.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "glowing_node_cluster",
+          "slot": "center",
+          "text": "NODES"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "NEURONS",
+      "stat": "",
+      "photo": "",
+      "camera": "over_shoulder",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#F59E0B",
+      "direction": {
+        "visual_objective": "Illustrate clusters of artificial nodes mimicking biological brain cells in a digital neural space.",
+        "claim": "A neural network consists of connected artificial neurons that model neurons in the brain.",
+        "evidence_quote": "A neural network consists of connected units or nodes called artificial neurons, which loosely model the neurons in the brain.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "over_shoulder",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "These nodes connect together using lines called edges.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "glowing_node_cluster",
+          "slot": "center",
+          "text": "EDGES"
+        }
+      ],
+      "characters": [],
+      "screen_text": "EDGES",
+      "stat": "",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#F59E0B",
+      "direction": {
+        "visual_objective": "Highlight the connecting lines between nodes representing network edges.",
+        "claim": "Artificial neurons are connected to each other by edges.",
+        "evidence_quote": "These are connected by edges, which model the synapses in the brain.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "crane_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 6,
+      "narration": "The edges loosely model synapses in the brain.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "glowing_node_cluster",
+          "slot": "left",
+          "text": "SYNAPSE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "SYNAPSE",
+      "stat": "SYNAPSES",
+      "photo": "Detailed scientific illustration of biological synapses transmitting neurotransmitter chemicals between two nerve cells in deep blue tone.",
+      "camera": "dolly_right",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#38BDF8",
+      "direction": {
+        "visual_objective": "Contrast network connection lines with a scientific illustration of biological synapses.",
+        "claim": "Edges in a neural network model biological synapses.",
+        "evidence_quote": "These are connected by edges, which model the synapses in the brain.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "dolly_right",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 7,
+      "narration": "Neurons are grouped into stacked tiers called layers.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "digital_layer_board",
+          "slot": "center",
+          "text": "LAYERS"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "LAYERS",
+      "stat": "3 TIERS",
+      "photo": "",
+      "camera": "high_angle",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#6366F1",
+      "direction": {
+        "visual_objective": "Provide a high-angle structural view of neurons arranged into distinct tiered layers.",
+        "claim": "Neurons in artificial neural networks are organized into layers.",
+        "evidence_quote": "Groups of neurons are aggregated into layers.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "high_angle",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 8,
+      "narration": "Data first enters through the front input layer.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "digital_layer_board",
+          "slot": "left",
+          "text": "INPUT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "point"
+        }
+      ],
+      "screen_text": "INPUT",
+      "stat": "",
+      "photo": "",
+      "camera": "close_up",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#6366F1",
+      "direction": {
+        "visual_objective": "Focus on the first layer of nodes as external input data enters the system.",
+        "claim": "Signals in a neural network enter through the initial input layer.",
+        "evidence_quote": "Signals travel from the first layer (the input layer) to the last layer (the output layer), typically passing through multiple intermediate layers (hidden layers).",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "close_up",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 9,
+      "narration": "Each incoming signal is simply a real number.",
+      "set": "ai_server_lab",
+      "props": [
+        {
+          "name": "hologram_cat_scan",
+          "slot": "center",
+          "text": "0.82"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "shocked",
+          "action": "think"
+        }
+      ],
+      "screen_text": "NUMBERS",
+      "stat": "REAL NUM",
+      "photo": "Macro close up of a glowing digital display matrix showing raw numerical pixel values in high contrast green.",
+      "camera": "pan_left",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#10B981",
+      "direction": {
+        "visual_objective": "Show raw numerical pixel values entering the system as real numbers.",
+        "claim": "Incoming signals in a neural network are real numbers.",
+        "evidence_quote": "The \"signal\" is a real number, and the output of each neuron is computed by some non-linear function of the totality of its inputs, called the activation function.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "pan_left",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 10,
+      "narration": "Every connection holds a value called a weight.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "glowing_node_cluster",
+          "slot": "center",
+          "text": "W = 1.4"
+        }
+      ],
+      "characters": [],
+      "screen_text": "WEIGHTS",
+      "stat": "",
+      "photo": "",
+      "camera": "orbit_close",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#F59E0B",
+      "direction": {
+        "visual_objective": "Zoom in on an edge connecting two nodes to reveal its assigned numerical weight.",
+        "claim": "Connections between neurons have an associated weight.",
+        "evidence_quote": "The strength of the signal at each connection is determined by a weight, which adjusts as part of the training process.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "orbit_close",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 11,
+      "narration": "Weights decide how strong that connection will be.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "glowing_node_cluster",
+          "slot": "right",
+          "text": "SIGNAL"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "STRENGTH",
+      "stat": "SIGNAL",
+      "photo": "",
+      "camera": "medium",
+      "focus": 0,
+      "target": "right",
+      "mood": "space",
+      "accent": "#F59E0B",
+      "direction": {
+        "visual_objective": "Demonstrate the varying brightness and strength of connection lines based on their weight values.",
+        "claim": "The strength of the signal across a connection is governed by its weight.",
+        "evidence_quote": "The strength of the signal at each connection is determined by a weight, which adjusts as part of the training process.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "medium",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 12,
+      "narration": "A neuron collects numbers from all connected nodes.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "glowing_node_cluster",
+          "slot": "center",
+          "text": "SUM"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "idle"
+        }
+      ],
+      "screen_text": "RECEIVE",
+      "stat": "",
+      "photo": "",
+      "camera": "whip_pan",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#38BDF8",
+      "direction": {
+        "visual_objective": "Depict a single node converging incoming signals from multiple connected predecessor nodes.",
+        "claim": "An artificial neuron collects incoming signals from other connected neurons.",
+        "evidence_quote": "Each artificial neuron receives signals from connected neurons, then processes them and sends a signal to other connected neurons.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "whip_pan",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 13,
+      "narration": "It processes them through a special activation function.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "digital_layer_board",
+          "slot": "center",
+          "text": "F(X)"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "FUNCTION",
+      "stat": "ACTIVATION",
+      "photo": "",
+      "camera": "pull_out",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#EC4899",
+      "direction": {
+        "visual_objective": "Show aggregated inputs passing through an activation mathematical function.",
+        "claim": "A neuron's output is calculated using an activation function applied to its combined inputs.",
+        "evidence_quote": "The \"signal\" is a real number, and the output of each neuron is computed by some non-linear function of the totality of its inputs, called the activation function.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "pull_out",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 14,
+      "narration": "This non-linear formula calculates a brand new output.",
+      "set": "ai_server_lab",
+      "props": [],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "CURVE",
+      "stat": "NON LINEAR",
+      "photo": "Graph visualization of a non linear activation mathematical curve plotted on a dark grid with glowing coordinates.",
+      "camera": "follow",
+      "focus": 0,
+      "target": null,
+      "mood": "studio",
+      "accent": "#EC4899",
+      "direction": {
+        "visual_objective": "Display a glowing non-linear activation curve plotting the transformational computation.",
+        "claim": "Neuron output computation relies on a non-linear mathematical formula.",
+        "evidence_quote": "The \"signal\" is a real number, and the output of each neuron is computed by some non-linear function of the totality of its inputs, called the activation function.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "follow",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 15,
+      "narration": "Then, the neuron sends signals to connected peers.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "glowing_node_cluster",
+          "slot": "center",
+          "text": "FIRE"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "FORWARD",
+      "stat": "",
+      "photo": "",
+      "camera": "drone",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#10B981",
+      "direction": {
+        "visual_objective": "Capture a neuron firing and transmitting outgoing electrical pulses forward to neighboring nodes.",
+        "claim": "After processing inputs, a neuron forwards a signal to other connected neurons.",
+        "evidence_quote": "Each artificial neuron receives signals from connected neurons, then processes them and sends a signal to other connected neurons.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "drone",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 16,
+      "narration": "Data passes across multiple intermediate hidden layers.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "digital_layer_board",
+          "slot": "center",
+          "text": "HIDDEN"
+        }
+      ],
+      "characters": [],
+      "screen_text": "HIDDEN",
+      "stat": "HIDDEN",
+      "photo": "",
+      "camera": "street_low",
+      "focus": 0,
+      "target": "center",
+      "mood": "space",
+      "accent": "#6366F1",
+      "direction": {
+        "visual_objective": "Track data flowing sequentially through intermediate hidden layers in the network.",
+        "claim": "Data signals pass through intermediate hidden layers between input and output.",
+        "evidence_quote": "Signals travel from the first layer (the input layer) to the last layer (the output layer), typically passing through multiple intermediate layers (hidden layers).",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "street_low",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 17,
+      "narration": "Each layer performs a transformation on its inputs.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "digital_layer_board",
+          "slot": "left",
+          "text": "TRANSFORM"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "neutral",
+          "action": "talk"
+        }
+      ],
+      "screen_text": "TRANSFORM",
+      "stat": "",
+      "photo": "",
+      "camera": "dolly_left",
+      "focus": 0,
+      "target": "left",
+      "mood": "space",
+      "accent": "#6366F1",
+      "direction": {
+        "visual_objective": "Illustrate each intermediate layer altering and transforming the representations of input signals.",
+        "claim": "Each layer in a neural network executes a transformation on its received inputs.",
+        "evidence_quote": "Each layer performs a transformation on its inputs.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "dolly_left",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 18,
+      "narration": "During training, weights constantly adjust their values.",
+      "set": "ai_server_lab",
+      "props": [
+        {
+          "name": "hologram_cat_scan",
+          "slot": "center",
+          "text": "TRAIN"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "neutral",
+          "action": "think"
+        }
+      ],
+      "screen_text": "TUNING",
+      "stat": "TRAINING",
+      "photo": "Complex abstract diagram of machine learning training loss convergence and weight distribution gradients.",
+      "camera": "orbit",
+      "focus": 0,
+      "target": "center",
+      "mood": "studio",
+      "accent": "#F59E0B",
+      "direction": {
+        "visual_objective": "Show training loss gradients dynamically adjusting connection weights across the network.",
+        "claim": "Connection weights are modified throughout the network training process.",
+        "evidence_quote": "The strength of the signal at each connection is determined by a weight, which adjusts as part of the training process.",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "orbit",
+        "mood": "studio"
+      }
+    },
+    {
+      "id": 19,
+      "narration": "The signal finally arrives at the output layer.",
+      "set": "neural_matrix_space",
+      "props": [
+        {
+          "name": "digital_layer_board",
+          "slot": "right",
+          "text": "OUTPUT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "scientist",
+          "expression": "excited",
+          "action": "point"
+        }
+      ],
+      "screen_text": "OUTPUT",
+      "stat": "FINAL",
+      "photo": "",
+      "camera": "pan_right",
+      "focus": 0,
+      "target": "right",
+      "mood": "space",
+      "accent": "#10B981",
+      "direction": {
+        "visual_objective": "Pan across to the final output layer as processed data produces final activation values.",
+        "claim": "Processed signals ultimately conclude at the output layer.",
+        "evidence_quote": "Signals travel from the first layer (the input layer) to the last layer (the output layer), typically passing through multiple intermediate layers (hidden layers).",
+        "source_url": "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+        "camera": "pan_right",
+        "mood": "space"
+      }
+    },
+    {
+      "id": 20,
+      "narration": "Turning raw numbers into a smart decision.",
+      "set": "ai_server_lab",
+      "props": [
+        {
+          "name": "hologram_cat_scan",
+          "slot": "center",
+          "text": "CAT"
+        }
+      ],
+      "characters": [
+        {
+          "who": "you",
+          "expression": "excited",
+          "action": "celebrate"
+        }
+      ],
+      "screen_text": "MATCH",
+      "stat": "SOLVED",
+      "photo": "",
+      "camera": "crane_up",
+      "focus": 0,
+      "target": "center",
+      "mood": "day",
+      "accent": "#10B981",
+      "direction": {
+        "visual_objective": "Conclude with a successful classification match on screen celebrating the final result.",
+        "claim": "",
+        "evidence_quote": "",
+        "source_url": "",
+        "camera": "crane_up",
+        "mood": "day"
+      }
+    }
+  ],
+  "new_objects": [
+    {
+      "name": "ai_server_lab",
+      "kind": "set",
+      "description": "Futuristic machine learning laboratory with glowing server pillars, polished dark reflective flooring, and illuminated neon cyan overhead ceiling panels.",
+      "fallback": null
+    },
+    {
+      "name": "neural_matrix_space",
+      "kind": "set",
+      "description": "Surreal dark void with a faint glowing grid floor and floating digital coordinate lines connecting geometric nodes across dimensional space.",
+      "fallback": null
+    },
+    {
+      "name": "glowing_node_cluster",
+      "kind": "prop",
+      "description": "Cluster of luminous floating sphere nodes linked by translucent glowing glass tubes pulsing with bright orange and gold light.",
+      "fallback": null
+    },
+    {
+      "name": "hologram_cat_scan",
+      "kind": "prop",
+      "description": "Floating holographic pedestal projecting a neon green wireframe of an object broken down into floating pixel numbers and probability tags.",
+      "fallback": null
+    },
+    {
+      "name": "digital_layer_board",
+      "kind": "prop",
+      "description": "Tall transparent vertical glass display board showing three glowing columns of circle nodes labeled Input, Hidden, and Output connected by light beams.",
+      "fallback": null
+    }
+  ],
+  "story_quality": {
+    "status": "skipped",
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29"
+    ],
+    "verification": "not_reviewed"
+  },
+  "direction_verification": "exact_quote_in_supplied_research_not_independent_source_verification",
+  "scene_direction": {
+    "status": "applied"
+  },
+  "research": "RESEARCH STATUS: RETRIEVED_SOURCE_EXCERPTS\nHEADLINE: How Artificial Neural Networks Process Information\nFACTS:\n1. In machine learning, a neural network (NN) or artificial neural network (ANN) is a computational model inspired by the structure and functions of biological neural networks. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n2. A neural network consists of connected units or nodes called artificial neurons, which loosely model the neurons in the brain. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n3. These are connected by edges, which model the synapses in the brain. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n4. Each artificial neuron receives signals from connected neurons, then processes them and sends a signal to other connected neurons. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n5. The \"signal\" is a real number, and the output of each neuron is computed by some non-linear function of the totality of its inputs, called the activation function. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n6. The strength of the signal at each connection is determined by a weight, which adjusts as part of the training process. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n7. Groups of neurons are aggregated into layers. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n8. Each layer performs a transformation on its inputs. (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\n9. Signals travel from the first layer (the input layer) to the last layer (the output layer), typically passing through multiple intermediate layers (hidden layers). (Source: https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29)\nSOURCES:\nhttps://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29",
+  "style": "explainer"
+}

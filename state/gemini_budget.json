@@ -1,7 +1,8 @@
 {
   "day": "2026-12-31",
-  "used": 17,
+  "used": 27,
   "by_purpose": {
-    "object_generation": 17
+    "object_generation": 17,
+    "general": 10
   }
 }
